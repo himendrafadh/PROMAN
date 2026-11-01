@@ -1,0 +1,717 @@
+[
+  {
+    "threshold": 0.5,
+    "rules": [],
+    "strict": {
+      "tp": 284,
+      "fp": 45,
+      "fn": 40,
+      "precision": 0.8632218844984803,
+      "recall": 0.8765432098765432,
+      "f1": 0.8698315467075038
+    },
+    "partial": {
+      "tp": 298,
+      "fp": 31,
+      "fn": 26,
+      "precision": 0.9057750759878419,
+      "recall": 0.9197530864197531,
+      "f1": 0.9127105666156201
+    },
+    "variant": "baseline"
+  },
+  {
+    "threshold": 0.6,
+    "rules": [],
+    "strict": {
+      "tp": 279,
+      "fp": 38,
+      "fn": 45,
+      "precision": 0.8801261829652997,
+      "recall": 0.8611111111111112,
+      "f1": 0.8705148205928238
+    },
+    "partial": {
+      "tp": 293,
+      "fp": 24,
+      "fn": 31,
+      "precision": 0.9242902208201893,
+      "recall": 0.904320987654321,
+      "f1": 0.9141965678627145
+    },
+    "variant": "baseline"
+  },
+  {
+    "threshold": 0.7,
+    "rules": [],
+    "strict": {
+      "tp": 273,
+      "fp": 34,
+      "fn": 51,
+      "precision": 0.8892508143322475,
+      "recall": 0.8425925925925926,
+      "f1": 0.8652931854199682
+    },
+    "partial": {
+      "tp": 286,
+      "fp": 21,
+      "fn": 38,
+      "precision": 0.9315960912052117,
+      "recall": 0.8827160493827161,
+      "f1": 0.9064976228209192
+    },
+    "variant": "baseline"
+  },
+  {
+    "threshold": 0.8,
+    "rules": [],
+    "strict": {
+      "tp": 258,
+      "fp": 28,
+      "fn": 66,
+      "precision": 0.9020979020979021,
+      "recall": 0.7962962962962963,
+      "f1": 0.8459016393442623
+    },
+    "partial": {
+      "tp": 270,
+      "fp": 16,
+      "fn": 54,
+      "precision": 0.9440559440559441,
+      "recall": 0.8333333333333334,
+      "f1": 0.8852459016393444
+    },
+    "variant": "baseline"
+  },
+  {
+    "threshold": 0.85,
+    "rules": [],
+    "strict": {
+      "tp": 246,
+      "fp": 27,
+      "fn": 78,
+      "precision": 0.9010989010989011,
+      "recall": 0.7592592592592593,
+      "f1": 0.8241206030150754
+    },
+    "partial": {
+      "tp": 258,
+      "fp": 15,
+      "fn": 66,
+      "precision": 0.945054945054945,
+      "recall": 0.7962962962962963,
+      "f1": 0.864321608040201
+    },
+    "variant": "baseline"
+  },
+  {
+    "threshold": 0.5,
+    "rules": [
+      "titles"
+    ],
+    "strict": {
+      "tp": 290,
+      "fp": 39,
+      "fn": 34,
+      "precision": 0.8814589665653495,
+      "recall": 0.8950617283950617,
+      "f1": 0.888208269525268
+    },
+    "partial": {
+      "tp": 298,
+      "fp": 31,
+      "fn": 26,
+      "precision": 0.9057750759878419,
+      "recall": 0.9197530864197531,
+      "f1": 0.9127105666156201
+    },
+    "variant": "titles"
+  },
+  {
+    "threshold": 0.6,
+    "rules": [
+      "titles"
+    ],
+    "strict": {
+      "tp": 285,
+      "fp": 32,
+      "fn": 39,
+      "precision": 0.8990536277602523,
+      "recall": 0.8796296296296297,
+      "f1": 0.8892355694227769
+    },
+    "partial": {
+      "tp": 293,
+      "fp": 24,
+      "fn": 31,
+      "precision": 0.9242902208201893,
+      "recall": 0.904320987654321,
+      "f1": 0.9141965678627145
+    },
+    "variant": "titles"
+  },
+  {
+    "threshold": 0.7,
+    "rules": [
+      "titles"
+    ],
+    "strict": {
+      "tp": 279,
+      "fp": 28,
+      "fn": 45,
+      "precision": 0.9087947882736156,
+      "recall": 0.8611111111111112,
+      "f1": 0.884310618066561
+    },
+    "partial": {
+      "tp": 286,
+      "fp": 21,
+      "fn": 38,
+      "precision": 0.9315960912052117,
+      "recall": 0.8827160493827161,
+      "f1": 0.9064976228209192
+    },
+    "variant": "titles"
+  },
+  {
+    "threshold": 0.8,
+    "rules": [
+      "titles"
+    ],
+    "strict": {
+      "tp": 264,
+      "fp": 22,
+      "fn": 60,
+      "precision": 0.9230769230769231,
+      "recall": 0.8148148148148148,
+      "f1": 0.8655737704918033
+    },
+    "partial": {
+      "tp": 270,
+      "fp": 16,
+      "fn": 54,
+      "precision": 0.9440559440559441,
+      "recall": 0.8333333333333334,
+      "f1": 0.8852459016393444
+    },
+    "variant": "titles"
+  },
+  {
+    "threshold": 0.85,
+    "rules": [
+      "titles"
+    ],
+    "strict": {
+      "tp": 252,
+      "fp": 21,
+      "fn": 72,
+      "precision": 0.9230769230769231,
+      "recall": 0.7777777777777778,
+      "f1": 0.8442211055276381
+    },
+    "partial": {
+      "tp": 258,
+      "fp": 15,
+      "fn": 66,
+      "precision": 0.945054945054945,
+      "recall": 0.7962962962962963,
+      "f1": 0.864321608040201
+    },
+    "variant": "titles"
+  },
+  {
+    "threshold": 0.5,
+    "rules": [
+      "titles",
+      "trailing_org"
+    ],
+    "strict": {
+      "tp": 291,
+      "fp": 38,
+      "fn": 33,
+      "precision": 0.8844984802431611,
+      "recall": 0.8981481481481481,
+      "f1": 0.8912710566615619
+    },
+    "partial": {
+      "tp": 298,
+      "fp": 31,
+      "fn": 26,
+      "precision": 0.9057750759878419,
+      "recall": 0.9197530864197531,
+      "f1": 0.9127105666156201
+    },
+    "variant": "titles_trailing_org"
+  },
+  {
+    "threshold": 0.6,
+    "rules": [
+      "titles",
+      "trailing_org"
+    ],
+    "strict": {
+      "tp": 286,
+      "fp": 31,
+      "fn": 38,
+      "precision": 0.9022082018927445,
+      "recall": 0.8827160493827161,
+      "f1": 0.8923556942277692
+    },
+    "partial": {
+      "tp": 293,
+      "fp": 24,
+      "fn": 31,
+      "precision": 0.9242902208201893,
+      "recall": 0.904320987654321,
+      "f1": 0.9141965678627145
+    },
+    "variant": "titles_trailing_org"
+  },
+  {
+    "threshold": 0.7,
+    "rules": [
+      "titles",
+      "trailing_org"
+    ],
+    "strict": {
+      "tp": 280,
+      "fp": 27,
+      "fn": 44,
+      "precision": 0.9120521172638436,
+      "recall": 0.8641975308641975,
+      "f1": 0.8874801901743264
+    },
+    "partial": {
+      "tp": 286,
+      "fp": 21,
+      "fn": 38,
+      "precision": 0.9315960912052117,
+      "recall": 0.8827160493827161,
+      "f1": 0.9064976228209192
+    },
+    "variant": "titles_trailing_org"
+  },
+  {
+    "threshold": 0.8,
+    "rules": [
+      "titles",
+      "trailing_org"
+    ],
+    "strict": {
+      "tp": 265,
+      "fp": 21,
+      "fn": 59,
+      "precision": 0.9265734265734266,
+      "recall": 0.8179012345679012,
+      "f1": 0.8688524590163934
+    },
+    "partial": {
+      "tp": 270,
+      "fp": 16,
+      "fn": 54,
+      "precision": 0.9440559440559441,
+      "recall": 0.8333333333333334,
+      "f1": 0.8852459016393444
+    },
+    "variant": "titles_trailing_org"
+  },
+  {
+    "threshold": 0.85,
+    "rules": [
+      "titles",
+      "trailing_org"
+    ],
+    "strict": {
+      "tp": 253,
+      "fp": 20,
+      "fn": 71,
+      "precision": 0.9267399267399268,
+      "recall": 0.7808641975308642,
+      "f1": 0.8475711892797321
+    },
+    "partial": {
+      "tp": 258,
+      "fp": 15,
+      "fn": 66,
+      "precision": 0.945054945054945,
+      "recall": 0.7962962962962963,
+      "f1": 0.864321608040201
+    },
+    "variant": "titles_trailing_org"
+  },
+  {
+    "threshold": 0.5,
+    "rules": [
+      "titles",
+      "trailing_common",
+      "trailing_org"
+    ],
+    "strict": {
+      "tp": 292,
+      "fp": 37,
+      "fn": 32,
+      "precision": 0.8875379939209727,
+      "recall": 0.9012345679012346,
+      "f1": 0.8943338437978561
+    },
+    "partial": {
+      "tp": 298,
+      "fp": 31,
+      "fn": 26,
+      "precision": 0.9057750759878419,
+      "recall": 0.9197530864197531,
+      "f1": 0.9127105666156201
+    },
+    "variant": "titles_trailing_org_common"
+  },
+  {
+    "threshold": 0.6,
+    "rules": [
+      "titles",
+      "trailing_common",
+      "trailing_org"
+    ],
+    "strict": {
+      "tp": 287,
+      "fp": 30,
+      "fn": 37,
+      "precision": 0.9053627760252366,
+      "recall": 0.8858024691358025,
+      "f1": 0.8954758190327613
+    },
+    "partial": {
+      "tp": 293,
+      "fp": 24,
+      "fn": 31,
+      "precision": 0.9242902208201893,
+      "recall": 0.904320987654321,
+      "f1": 0.9141965678627145
+    },
+    "variant": "titles_trailing_org_common"
+  },
+  {
+    "threshold": 0.7,
+    "rules": [
+      "titles",
+      "trailing_common",
+      "trailing_org"
+    ],
+    "strict": {
+      "tp": 281,
+      "fp": 26,
+      "fn": 43,
+      "precision": 0.9153094462540716,
+      "recall": 0.8672839506172839,
+      "f1": 0.8906497622820918
+    },
+    "partial": {
+      "tp": 286,
+      "fp": 21,
+      "fn": 38,
+      "precision": 0.9315960912052117,
+      "recall": 0.8827160493827161,
+      "f1": 0.9064976228209192
+    },
+    "variant": "titles_trailing_org_common"
+  },
+  {
+    "threshold": 0.8,
+    "rules": [
+      "titles",
+      "trailing_common",
+      "trailing_org"
+    ],
+    "strict": {
+      "tp": 266,
+      "fp": 20,
+      "fn": 58,
+      "precision": 0.9300699300699301,
+      "recall": 0.8209876543209876,
+      "f1": 0.8721311475409836
+    },
+    "partial": {
+      "tp": 270,
+      "fp": 16,
+      "fn": 54,
+      "precision": 0.9440559440559441,
+      "recall": 0.8333333333333334,
+      "f1": 0.8852459016393444
+    },
+    "variant": "titles_trailing_org_common"
+  },
+  {
+    "threshold": 0.85,
+    "rules": [
+      "titles",
+      "trailing_common",
+      "trailing_org"
+    ],
+    "strict": {
+      "tp": 254,
+      "fp": 19,
+      "fn": 70,
+      "precision": 0.9304029304029304,
+      "recall": 0.7839506172839507,
+      "f1": 0.8509212730318257
+    },
+    "partial": {
+      "tp": 258,
+      "fp": 15,
+      "fn": 66,
+      "precision": 0.945054945054945,
+      "recall": 0.7962962962962963,
+      "f1": 0.864321608040201
+    },
+    "variant": "titles_trailing_org_common"
+  },
+  {
+    "threshold": 0.5,
+    "rules": [
+      "split_compound",
+      "titles"
+    ],
+    "strict": {
+      "tp": 292,
+      "fp": 38,
+      "fn": 32,
+      "precision": 0.8848484848484849,
+      "recall": 0.9012345679012346,
+      "f1": 0.8929663608562691
+    },
+    "partial": {
+      "tp": 299,
+      "fp": 31,
+      "fn": 25,
+      "precision": 0.906060606060606,
+      "recall": 0.9228395061728395,
+      "f1": 0.9143730886850152
+    },
+    "variant": "titles_split"
+  },
+  {
+    "threshold": 0.6,
+    "rules": [
+      "split_compound",
+      "titles"
+    ],
+    "strict": {
+      "tp": 287,
+      "fp": 31,
+      "fn": 37,
+      "precision": 0.9025157232704403,
+      "recall": 0.8858024691358025,
+      "f1": 0.8940809968847352
+    },
+    "partial": {
+      "tp": 294,
+      "fp": 24,
+      "fn": 30,
+      "precision": 0.9245283018867925,
+      "recall": 0.9074074074074074,
+      "f1": 0.9158878504672898
+    },
+    "variant": "titles_split"
+  },
+  {
+    "threshold": 0.7,
+    "rules": [
+      "split_compound",
+      "titles"
+    ],
+    "strict": {
+      "tp": 281,
+      "fp": 27,
+      "fn": 43,
+      "precision": 0.9123376623376623,
+      "recall": 0.8672839506172839,
+      "f1": 0.8892405063291139
+    },
+    "partial": {
+      "tp": 287,
+      "fp": 21,
+      "fn": 37,
+      "precision": 0.9318181818181818,
+      "recall": 0.8858024691358025,
+      "f1": 0.9082278481012658
+    },
+    "variant": "titles_split"
+  },
+  {
+    "threshold": 0.8,
+    "rules": [
+      "split_compound",
+      "titles"
+    ],
+    "strict": {
+      "tp": 264,
+      "fp": 22,
+      "fn": 60,
+      "precision": 0.9230769230769231,
+      "recall": 0.8148148148148148,
+      "f1": 0.8655737704918033
+    },
+    "partial": {
+      "tp": 270,
+      "fp": 16,
+      "fn": 54,
+      "precision": 0.9440559440559441,
+      "recall": 0.8333333333333334,
+      "f1": 0.8852459016393444
+    },
+    "variant": "titles_split"
+  },
+  {
+    "threshold": 0.85,
+    "rules": [
+      "split_compound",
+      "titles"
+    ],
+    "strict": {
+      "tp": 252,
+      "fp": 21,
+      "fn": 72,
+      "precision": 0.9230769230769231,
+      "recall": 0.7777777777777778,
+      "f1": 0.8442211055276381
+    },
+    "partial": {
+      "tp": 258,
+      "fp": 15,
+      "fn": 66,
+      "precision": 0.945054945054945,
+      "recall": 0.7962962962962963,
+      "f1": 0.864321608040201
+    },
+    "variant": "titles_split"
+  },
+  {
+    "threshold": 0.5,
+    "rules": [
+      "split_compound",
+      "titles",
+      "trailing_common",
+      "trailing_org"
+    ],
+    "strict": {
+      "tp": 294,
+      "fp": 36,
+      "fn": 30,
+      "precision": 0.8909090909090909,
+      "recall": 0.9074074074074074,
+      "f1": 0.8990825688073394
+    },
+    "partial": {
+      "tp": 299,
+      "fp": 31,
+      "fn": 25,
+      "precision": 0.906060606060606,
+      "recall": 0.9228395061728395,
+      "f1": 0.9143730886850152
+    },
+    "variant": "titles_trailing_org_common_split"
+  },
+  {
+    "threshold": 0.6,
+    "rules": [
+      "split_compound",
+      "titles",
+      "trailing_common",
+      "trailing_org"
+    ],
+    "strict": {
+      "tp": 289,
+      "fp": 29,
+      "fn": 35,
+      "precision": 0.9088050314465409,
+      "recall": 0.8919753086419753,
+      "f1": 0.9003115264797508
+    },
+    "partial": {
+      "tp": 294,
+      "fp": 24,
+      "fn": 30,
+      "precision": 0.9245283018867925,
+      "recall": 0.9074074074074074,
+      "f1": 0.9158878504672898
+    },
+    "variant": "titles_trailing_org_common_split"
+  },
+  {
+    "threshold": 0.7,
+    "rules": [
+      "split_compound",
+      "titles",
+      "trailing_common",
+      "trailing_org"
+    ],
+    "strict": {
+      "tp": 283,
+      "fp": 25,
+      "fn": 41,
+      "precision": 0.9188311688311688,
+      "recall": 0.8734567901234568,
+      "f1": 0.8955696202531646
+    },
+    "partial": {
+      "tp": 287,
+      "fp": 21,
+      "fn": 37,
+      "precision": 0.9318181818181818,
+      "recall": 0.8858024691358025,
+      "f1": 0.9082278481012658
+    },
+    "variant": "titles_trailing_org_common_split"
+  },
+  {
+    "threshold": 0.8,
+    "rules": [
+      "split_compound",
+      "titles",
+      "trailing_common",
+      "trailing_org"
+    ],
+    "strict": {
+      "tp": 266,
+      "fp": 20,
+      "fn": 58,
+      "precision": 0.9300699300699301,
+      "recall": 0.8209876543209876,
+      "f1": 0.8721311475409836
+    },
+    "partial": {
+      "tp": 270,
+      "fp": 16,
+      "fn": 54,
+      "precision": 0.9440559440559441,
+      "recall": 0.8333333333333334,
+      "f1": 0.8852459016393444
+    },
+    "variant": "titles_trailing_org_common_split"
+  },
+  {
+    "threshold": 0.85,
+    "rules": [
+      "split_compound",
+      "titles",
+      "trailing_common",
+      "trailing_org"
+    ],
+    "strict": {
+      "tp": 254,
+      "fp": 19,
+      "fn": 70,
+      "precision": 0.9304029304029304,
+      "recall": 0.7839506172839507,
+      "f1": 0.8509212730318257
+    },
+    "partial": {
+      "tp": 258,
+      "fp": 15,
+      "fn": 66,
+      "precision": 0.945054945054945,
+      "recall": 0.7962962962962963,
+      "f1": 0.864321608040201
+    },
+    "variant": "titles_trailing_org_common_split"
+  }
+]

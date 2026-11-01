@@ -9,6 +9,8 @@ from presidio_anonymizer import AnonymizerEngine
 from presidio_anonymizer.entities import OperatorConfig
 from spacy.language import Language
 
+from person_postprocessing import postprocess_person_results
+
 # =====================================================================
 # 1. INISIALISASI APLIKASI FASTAPI + CORS
 # =====================================================================
@@ -30,25 +32,54 @@ app.add_middleware(
 )
 
 # =====================================================================
-# 2. KONFIGURASI NLP ENGINE (spaCy Multilingual)
+# 2. KONFIGURASI NLP ENGINE
 # =====================================================================
 LANGUAGE = "id"
-
-# PENTING: Jalankan perintah berikut di terminal sebelum menjalankan server:
-# python -m spacy download xx_ent_wiki_sm
-NLP_CONFIGURATION = {
-    "nlp_engine_name": "spacy",
-    "models": [
-        {"lang_code": LANGUAGE, "model_name": "xx_ent_wiki_sm"},
-    ],
-}
+PERSON_MODEL = "cahya/bert-base-indonesian-NER"
+PERSON_SCORE_THRESHOLD = 0.64
 
 print("Menginisialisasi NLP Engine Presidio...")
-nlp_engine = NlpEngineProvider(nlp_configuration=NLP_CONFIGURATION).create_engine()
 
-# xx_ent_wiki_sm tidak memiliki komponen lemmatizer. Presidio memakai lemma
-# untuk context words, jadi tambahkan lemmatizer sederhana (lowercase) agar
-# context words tetap berfungsi.
+try:
+    from presidio_analyzer.nlp_engine import TransformersNlpEngine
+    from presidio_analyzer.nlp_engine.ner_model_configuration import (
+        NerModelConfiguration,
+    )
+
+    nlp_engine = TransformersNlpEngine(
+        models=[
+            {
+                "lang_code": LANGUAGE,
+                "model_name": {
+                    "spacy": "xx_ent_wiki_sm",
+                    "transformers": PERSON_MODEL,
+                },
+            }
+        ],
+        ner_model_configuration=NerModelConfiguration(
+            aggregation_strategy="simple",
+            model_to_presidio_entity_mapping={
+                "PER": "PERSON",
+                "PERSON": "PERSON",
+                "LOC": "LOCATION",
+                "GPE": "LOCATION",
+                "ORG": "ORGANIZATION",
+            },
+        ),
+    )
+    nlp_engine.load()
+    PERSON_ENGINE = PERSON_MODEL
+except Exception as exc:
+    print(f"Transformer engine tidak tersedia ({exc}); fallback ke xx_ent_wiki_sm.")
+    NLP_CONFIGURATION = {
+        "nlp_engine_name": "spacy",
+        "models": [
+            {"lang_code": LANGUAGE, "model_name": "xx_ent_wiki_sm"},
+        ],
+    }
+    nlp_engine = NlpEngineProvider(nlp_configuration=NLP_CONFIGURATION).create_engine()
+    PERSON_ENGINE = "xx_ent_wiki_sm"
+
 @Language.component("lowercase_lemmatizer")
 def lowercase_lemmatizer(doc):
     for token in doc:
@@ -66,6 +97,7 @@ for nlp in nlp_engine.nlp.values():
 analyzer = AnalyzerEngine(
     nlp_engine=nlp_engine,
     supported_languages=[LANGUAGE],
+    default_score_threshold=0.0,
 )
 
 # =====================================================================
@@ -207,8 +239,6 @@ class PromptResponse(BaseModel):
 # =====================================================================
 # HELPER: BERSIHKAN HASIL ANALISIS
 # =====================================================================
-CUSTOM_ENTITY_TYPES = {"ID_NIK", "ID_PHONE", "ID_NPWP", "ID_ADDRESS"}
-
 FALSE_POSITIVE_PERSON_WORDS = {
     "halo",
     "hai",
@@ -267,10 +297,10 @@ def _is_false_positive_person(entity_type, value):
 
 
 def _clean_analysis_results(results, text):
-    custom_spans = [
+    protected_spans = [
         (result.start, result.end)
         for result in results
-        if result.entity_type in CUSTOM_ENTITY_TYPES
+        if result.entity_type != "PERSON"
     ]
 
     filtered_results = []
@@ -280,15 +310,15 @@ def _clean_analysis_results(results, text):
         if _is_false_positive_person(result.entity_type, value):
             continue
 
-        if result.entity_type in CUSTOM_ENTITY_TYPES:
+        if result.entity_type != "PERSON":
             filtered_results.append(result)
             continue
 
-        overlaps_custom = any(
+        overlaps_protected = any(
             result.start < end and start < result.end
-            for start, end in custom_spans
+            for start, end in protected_spans
         )
-        if not overlaps_custom:
+        if not overlaps_protected:
             filtered_results.append(result)
 
     return filtered_results
@@ -302,8 +332,14 @@ def sanitize_prompt(request: PromptRequest):
         text=request.text,
         entities=ENTITY_TYPES,
         language=LANGUAGE,
+        score_threshold=0.0,
     )
 
+    analysis_results = postprocess_person_results(
+        analysis_results,
+        request.text,
+        PERSON_SCORE_THRESHOLD,
+    )
     analysis_results = _clean_analysis_results(analysis_results, request.text)
 
     anonymized_result = anonymizer.anonymize(
@@ -330,4 +366,4 @@ def sanitize_prompt(request: PromptRequest):
     )
 
 
-print("Sistem NLP siap! Menunggu request...")
+print(f"Sistem NLP siap! Engine PERSON: {PERSON_ENGINE}. Menunggu request...")

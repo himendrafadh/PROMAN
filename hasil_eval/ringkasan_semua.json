@@ -9,11 +9,11 @@
     "precision_persen": 100.0,
     "recall_persen": 94.85,
     "f1_persen": 97.36,
-    "latensi_rata_rata_ms": 19.0,
-    "latensi_median_ms": 17.42
+    "latensi_rata_rata_ms": 17.07,
+    "latensi_median_ms": 16.57
   },
-  "indonlu": {
-    "dataset": "IndoNLU",
+  "indonlu_strict": {
+    "dataset": "IndoNLU Strict/Exact (sebelum filter)",
     "total_request": 840,
     "request_gagal": 0,
     "tp": 122,
@@ -22,7 +22,20 @@
     "precision_persen": 7.18,
     "recall_persen": 19.55,
     "f1_persen": 10.5,
-    "latensi_rata_rata_ms": 20.44,
-    "latensi_median_ms": 17.89
+    "latensi_rata_rata_ms": 19.1,
+    "latensi_median_ms": 17.32
+  },
+  "indonlu_partial": {
+    "dataset": "IndoNLU Partial Match (sesudah filter)",
+    "total_request": 835,
+    "request_gagal": 0,
+    "tp": 289,
+    "fp": 1409,
+    "fn": 334,
+    "precision_persen": 17.02,
+    "recall_persen": 46.39,
+    "f1_persen": 24.9,
+    "latensi_rata_rata_ms": 20.65,
+    "latensi_median_ms": 17.83
   }
 }

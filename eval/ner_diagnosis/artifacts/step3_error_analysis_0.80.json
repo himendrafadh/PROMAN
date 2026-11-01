@@ -1,0 +1,5730 @@
+{
+  "threshold": 0.8,
+  "fp": 28,
+  "fn": 66,
+  "category_counts": {
+    "fp": {
+      "boundary_too_long": 9,
+      "no_gold_entity": 11,
+      "boundary_too_short": 3,
+      "gold_other_type": 5
+    },
+    "fn": {
+      "detected_other_type": 15,
+      "boundary_error": 13,
+      "below_threshold": 33,
+      "not_detected": 5
+    },
+    "fp_subtype": {
+      "boundary_too_long": 9,
+      "boundary_too_short": 3
+    },
+    "fn_subtype": {}
+  },
+  "fp_items": [
+    {
+      "id": 19,
+      "text": "film yang skenarionya ditulis arifin c. noer dan sejarawan nugroho notosutanto , hingga kini membentuk cara pandang masyarakat seputar peristiwa politik pada 30 september 1965 itu . salah satu kesimpulan sederhananya , partai komunis indonesia ( pki ) adalah tokoh antagonis yang kejam , dan panglima kostrad saat itu , mayjen soeharto , adalah tokoh protagonis .",
+      "pred": {
+        "entity_type": "PERSON",
+        "start": 320,
+        "end": 335,
+        "score": 0.9904212951660156,
+        "value": "mayjen soeharto"
+      },
+      "gold_all": [
+        {
+          "label": "PPL",
+          "entity_type": "PERSON",
+          "token_start": 4,
+          "token_end": 6,
+          "start": 30,
+          "end": 44,
+          "value": "arifin c. noer",
+          "token_value": "arifin c. noer",
+          "orphan_i": false
+        },
+        {
+          "label": "PPL",
+          "entity_type": "PERSON",
+          "token_start": 9,
+          "token_end": 10,
+          "start": 59,
+          "end": 78,
+          "value": "nugroho notosutanto",
+          "token_value": "nugroho notosutanto",
+          "orphan_i": false
+        },
+        {
+          "label": "PPL",
+          "entity_type": "PERSON",
+          "token_start": 50,
+          "token_end": 50,
+          "start": 327,
+          "end": 335,
+          "value": "soeharto",
+          "token_value": "soeharto",
+          "orphan_i": false
+        }
+      ],
+      "category": "boundary_too_long",
+      "details": {
+        "gold": {
+          "label": "PPL",
+          "entity_type": "PERSON",
+          "token_start": 50,
+          "token_end": 50,
+          "start": 327,
+          "end": 335,
+          "value": "soeharto",
+          "token_value": "soeharto",
+          "orphan_i": false
+        },
+        "overlap": 8
+      }
+    },
+    {
+      "id": 95,
+      "text": "usai pelantikan , salah satu saingan anies-sandi saat pilkada , agus yudhoyono mengakui bahwa pilkada sempat membuat warga jakarta ' terpecah ' .",
+      "pred": {
+        "entity_type": "PERSON",
+        "start": 43,
+        "end": 48,
+        "score": 0.9959161877632141,
+        "value": "sandi"
+      },
+      "gold_all": [
+        {
+          "label": "PPL",
+          "entity_type": "PERSON",
+          "token_start": 9,
+          "token_end": 10,
+          "start": 64,
+          "end": 78,
+          "value": "agus yudhoyono",
+          "token_value": "agus yudhoyono",
+          "orphan_i": false
+        },
+        {
+          "label": "PLC",
+          "entity_type": "PLC",
+          "token_start": 17,
+          "token_end": 17,
+          "start": 123,
+          "end": 130,
+          "value": "jakarta",
+          "token_value": "jakarta",
+          "orphan_i": false
+        }
+      ],
+      "category": "no_gold_entity",
+      "details": {}
+    },
+    {
+      "id": 95,
+      "text": "usai pelantikan , salah satu saingan anies-sandi saat pilkada , agus yudhoyono mengakui bahwa pilkada sempat membuat warga jakarta ' terpecah ' .",
+      "pred": {
+        "entity_type": "PERSON",
+        "start": 37,
+        "end": 42,
+        "score": 0.9947291016578674,
+        "value": "anies"
+      },
+      "gold_all": [
+        {
+          "label": "PPL",
+          "entity_type": "PERSON",
+          "token_start": 9,
+          "token_end": 10,
+          "start": 64,
+          "end": 78,
+          "value": "agus yudhoyono",
+          "token_value": "agus yudhoyono",
+          "orphan_i": false
+        },
+        {
+          "label": "PLC",
+          "entity_type": "PLC",
+          "token_start": 17,
+          "token_end": 17,
+          "start": 123,
+          "end": 130,
+          "value": "jakarta",
+          "token_value": "jakarta",
+          "orphan_i": false
+        }
+      ],
+      "category": "no_gold_entity",
+      "details": {}
+    },
+    {
+      "id": 119,
+      "text": "markus alias makelar kasus hingga perlindungan kepada kaum minoritas menjadi topik yang diangkat presiden ri joko widodo dalam amanat di hut bhayangkara ke - 69 .",
+      "pred": {
+        "entity_type": "PERSON",
+        "start": 0,
+        "end": 6,
+        "score": 0.9899471402168274,
+        "value": "markus"
+      },
+      "gold_all": [
+        {
+          "label": "PPL",
+          "entity_type": "PERSON",
+          "token_start": 2,
+          "token_end": 2,
+          "start": 13,
+          "end": 20,
+          "value": "makelar",
+          "token_value": "makelar",
+          "orphan_i": false
+        },
+        {
+          "label": "PPL",
+          "entity_type": "PERSON",
+          "token_start": 15,
+          "token_end": 16,
+          "start": 109,
+          "end": 120,
+          "value": "joko widodo",
+          "token_value": "joko widodo",
+          "orphan_i": false
+        }
+      ],
+      "category": "no_gold_entity",
+      "details": {}
+    },
+    {
+      "id": 181,
+      "text": "pihak keluarga mendiang pembawa acara dan komedian olga syahputra saat ini tengah menggelar tahlilan untuk mendoakan olga yang tutup usia di singapura , jumat ( 27/3/2015 ) , kira-kira pukul 17.00 waktu setempat .",
+      "pred": {
+        "entity_type": "PERSON",
+        "start": 51,
+        "end": 65,
+        "score": 0.9961376190185547,
+        "value": "olga syahputra"
+      },
+      "gold_all": [
+        {
+          "label": "PLC",
+          "entity_type": "PLC",
+          "token_start": 21,
+          "token_end": 21,
+          "start": 141,
+          "end": 150,
+          "value": "singapura",
+          "token_value": "singapura",
+          "orphan_i": false
+        }
+      ],
+      "category": "no_gold_entity",
+      "details": {}
+    },
+    {
+      "id": 181,
+      "text": "pihak keluarga mendiang pembawa acara dan komedian olga syahputra saat ini tengah menggelar tahlilan untuk mendoakan olga yang tutup usia di singapura , jumat ( 27/3/2015 ) , kira-kira pukul 17.00 waktu setempat .",
+      "pred": {
+        "entity_type": "PERSON",
+        "start": 117,
+        "end": 121,
+        "score": 0.9910191893577576,
+        "value": "olga"
+      },
+      "gold_all": [
+        {
+          "label": "PLC",
+          "entity_type": "PLC",
+          "token_start": 21,
+          "token_end": 21,
+          "start": 141,
+          "end": 150,
+          "value": "singapura",
+          "token_value": "singapura",
+          "orphan_i": false
+        }
+      ],
+      "category": "no_gold_entity",
+      "details": {}
+    },
+    {
+      "id": 187,
+      "text": "dalam persidangan , lukman abbas mengaku memberikan uang kepada kahar muzakir</person>. setya dan kahar juga pernah dihadirkan di persidangan rusli zainal di pengadilan tipikor riau .",
+      "pred": {
+        "entity_type": "PERSON",
+        "start": 64,
+        "end": 85,
+        "score": 0.9617844820022583,
+        "value": "kahar muzakir</person"
+      },
+      "gold_all": [
+        {
+          "label": "PPL",
+          "entity_type": "PERSON",
+          "token_start": 3,
+          "token_end": 4,
+          "start": 20,
+          "end": 32,
+          "value": "lukman abbas",
+          "token_value": "lukman abbas",
+          "orphan_i": false
+        },
+        {
+          "label": "PPL",
+          "entity_type": "PERSON",
+          "token_start": 9,
+          "token_end": 10,
+          "start": 64,
+          "end": 87,
+          "value": "kahar muzakir</person>.",
+          "token_value": "kahar muzakir</person>.",
+          "orphan_i": false
+        },
+        {
+          "label": "PPL",
+          "entity_type": "PERSON",
+          "token_start": 11,
+          "token_end": 11,
+          "start": 88,
+          "end": 93,
+          "value": "setya",
+          "token_value": "setya",
+          "orphan_i": false
+        },
+        {
+          "label": "PPL",
+          "entity_type": "PERSON",
+          "token_start": 13,
+          "token_end": 13,
+          "start": 98,
+          "end": 103,
+          "value": "kahar",
+          "token_value": "kahar",
+          "orphan_i": false
+        },
+        {
+          "label": "PPL",
+          "entity_type": "PERSON",
+          "token_start": 19,
+          "token_end": 20,
+          "start": 142,
+          "end": 154,
+          "value": "rusli zainal",
+          "token_value": "rusli zainal",
+          "orphan_i": false
+        },
+        {
+          "label": "PLC",
+          "entity_type": "PLC",
+          "token_start": 24,
+          "token_end": 24,
+          "start": 177,
+          "end": 181,
+          "value": "riau",
+          "token_value": "riau",
+          "orphan_i": false
+        }
+      ],
+      "category": "boundary_too_short",
+      "details": {
+        "gold": {
+          "label": "PPL",
+          "entity_type": "PERSON",
+          "token_start": 9,
+          "token_end": 10,
+          "start": 64,
+          "end": 87,
+          "value": "kahar muzakir</person>.",
+          "token_value": "kahar muzakir</person>.",
+          "orphan_i": false
+        },
+        "overlap": 21
+      }
+    },
+    {
+      "id": 198,
+      "text": "bapak o ' reilly mengatakan kelompok melakukan penyelidikan warga kota dalam unjuk rasa pada keterlibatan pine gap dalam perang yang sedang berlangsung di irak setelah kelompok itu menolak masuk nya pejabat kementrian pertahanan robert hill .",
+      "pred": {
+        "entity_type": "PERSON",
+        "start": 229,
+        "end": 240,
+        "score": 0.9954253435134888,
+        "value": "robert hill"
+      },
+      "gold_all": [
+        {
+          "label": "PPL",
+          "entity_type": "PERSON",
+          "token_start": 1,
+          "token_end": 1,
+          "start": 6,
+          "end": 7,
+          "value": "o",
+          "token_value": "o",
+          "orphan_i": false
+        },
+        {
+          "label": "PPL",
+          "entity_type": "PERSON",
+          "token_start": 3,
+          "token_end": 3,
+          "start": 10,
+          "end": 16,
+          "value": "reilly",
+          "token_value": "reilly",
+          "orphan_i": true
+        },
+        {
+          "label": "PLC",
+          "entity_type": "PLC",
+          "token_start": 15,
+          "token_end": 16,
+          "start": 106,
+          "end": 114,
+          "value": "pine gap",
+          "token_value": "pine gap",
+          "orphan_i": false
+        },
+        {
+          "label": "PLC",
+          "entity_type": "PLC",
+          "token_start": 23,
+          "token_end": 23,
+          "start": 155,
+          "end": 159,
+          "value": "irak",
+          "token_value": "irak",
+          "orphan_i": false
+        },
+        {
+          "label": "PLC",
+          "entity_type": "PLC",
+          "token_start": 33,
+          "token_end": 34,
+          "start": 229,
+          "end": 240,
+          "value": "robert hill",
+          "token_value": "robert hill",
+          "orphan_i": false
+        }
+      ],
+      "category": "gold_other_type",
+      "details": {
+        "gold": {
+          "label": "PLC",
+          "entity_type": "PLC",
+          "token_start": 33,
+          "token_end": 34,
+          "start": 229,
+          "end": 240,
+          "value": "robert hill",
+          "token_value": "robert hill",
+          "orphan_i": false
+        }
+      }
+    },
+    {
+      "id": 198,
+      "text": "bapak o ' reilly mengatakan kelompok melakukan penyelidikan warga kota dalam unjuk rasa pada keterlibatan pine gap dalam perang yang sedang berlangsung di irak setelah kelompok itu menolak masuk nya pejabat kementrian pertahanan robert hill .",
+      "pred": {
+        "entity_type": "PERSON",
+        "start": 6,
+        "end": 16,
+        "score": 0.9563608169555664,
+        "value": "o ' reilly"
+      },
+      "gold_all": [
+        {
+          "label": "PPL",
+          "entity_type": "PERSON",
+          "token_start": 1,
+          "token_end": 1,
+          "start": 6,
+          "end": 7,
+          "value": "o",
+          "token_value": "o",
+          "orphan_i": false
+        },
+        {
+          "label": "PPL",
+          "entity_type": "PERSON",
+          "token_start": 3,
+          "token_end": 3,
+          "start": 10,
+          "end": 16,
+          "value": "reilly",
+          "token_value": "reilly",
+          "orphan_i": true
+        },
+        {
+          "label": "PLC",
+          "entity_type": "PLC",
+          "token_start": 15,
+          "token_end": 16,
+          "start": 106,
+          "end": 114,
+          "value": "pine gap",
+          "token_value": "pine gap",
+          "orphan_i": false
+        },
+        {
+          "label": "PLC",
+          "entity_type": "PLC",
+          "token_start": 23,
+          "token_end": 23,
+          "start": 155,
+          "end": 159,
+          "value": "irak",
+          "token_value": "irak",
+          "orphan_i": false
+        },
+        {
+          "label": "PLC",
+          "entity_type": "PLC",
+          "token_start": 33,
+          "token_end": 34,
+          "start": 229,
+          "end": 240,
+          "value": "robert hill",
+          "token_value": "robert hill",
+          "orphan_i": false
+        }
+      ],
+      "category": "boundary_too_long",
+      "details": {
+        "gold": {
+          "label": "PPL",
+          "entity_type": "PERSON",
+          "token_start": 3,
+          "token_end": 3,
+          "start": 10,
+          "end": 16,
+          "value": "reilly",
+          "token_value": "reilly",
+          "orphan_i": true
+        },
+        "overlap": 6
+      }
+    },
+    {
+      "id": 199,
+      "text": "dia menulis status yang ditujukan untuk menimbulkan rasa kebencian atau permusuhan terkait kericuhan di tanjungbalai , ujar wakil direktur reserse kriminal khusus akbp hengki haryadi di mapolda metro jaya , seperti dilansir kompas.com , selasa ( 2016/02/08 ) .",
+      "pred": {
+        "entity_type": "PERSON",
+        "start": 163,
+        "end": 182,
+        "score": 0.9759180545806885,
+        "value": "akbp hengki haryadi"
+      },
+      "gold_all": [
+        {
+          "label": "PLC",
+          "entity_type": "PLC",
+          "token_start": 14,
+          "token_end": 14,
+          "start": 104,
+          "end": 116,
+          "value": "tanjungbalai",
+          "token_value": "tanjungbalai",
+          "orphan_i": false
+        },
+        {
+          "label": "PPL",
+          "entity_type": "PERSON",
+          "token_start": 23,
+          "token_end": 24,
+          "start": 168,
+          "end": 182,
+          "value": "hengki haryadi",
+          "token_value": "hengki haryadi",
+          "orphan_i": false
+        },
+        {
+          "label": "IND",
+          "entity_type": "IND",
+          "token_start": 32,
+          "token_end": 32,
+          "start": 224,
+          "end": 234,
+          "value": "kompas.com",
+          "token_value": "kompas.com",
+          "orphan_i": false
+        }
+      ],
+      "category": "boundary_too_long",
+      "details": {
+        "gold": {
+          "label": "PPL",
+          "entity_type": "PERSON",
+          "token_start": 23,
+          "token_end": 24,
+          "start": 168,
+          "end": 182,
+          "value": "hengki haryadi",
+          "token_value": "hengki haryadi",
+          "orphan_i": false
+        },
+        "overlap": 14
+      }
+    },
+    {
+      "id": 211,
+      "text": "gagal ikut pon , tak membuat semangat ketut surut .",
+      "pred": {
+        "entity_type": "PERSON",
+        "start": 38,
+        "end": 43,
+        "score": 0.9854940176010132,
+        "value": "ketut"
+      },
+      "gold_all": [],
+      "category": "no_gold_entity",
+      "details": {}
+    },
+    {
+      "id": 235,
+      "text": "karena perbedaan tarif subsidi dan keekonomian besar , kata jarman. adapun skema yang akan dilakukan adalah : tahap pertama pada pertengahan tahun ini , tarif pelanggan golongan 900 va akan dinakkan 23 persen menjadi rp722 per kwh dari sebelumnya sebesar rp586 per kwh atau rata-rata menajdi rp91.000 per bulan .",
+      "pred": {
+        "entity_type": "PERSON",
+        "start": 60,
+        "end": 66,
+        "score": 0.9698470234870911,
+        "value": "jarman"
+      },
+      "gold_all": [
+        {
+          "label": "PPL",
+          "entity_type": "PERSON",
+          "token_start": 9,
+          "token_end": 9,
+          "start": 60,
+          "end": 67,
+          "value": "jarman.",
+          "token_value": "jarman.",
+          "orphan_i": false
+        }
+      ],
+      "category": "boundary_too_short",
+      "details": {
+        "gold": {
+          "label": "PPL",
+          "entity_type": "PERSON",
+          "token_start": 9,
+          "token_end": 9,
+          "start": 60,
+          "end": 67,
+          "value": "jarman.",
+          "token_value": "jarman.",
+          "orphan_i": false
+        },
+        "overlap": 6
+      }
+    },
+    {
+      "id": 255,
+      "text": "motif hanya merampas barang saja , tak ada motif lainnya , ujar kabid humas polda metro jaya , kombes pol argo yuwono , dilansir kumparan ( 10 / 4 ) .",
+      "pred": {
+        "entity_type": "PERSON",
+        "start": 95,
+        "end": 117,
+        "score": 0.9863072037696838,
+        "value": "kombes pol argo yuwono"
+      },
+      "gold_all": [
+        {
+          "label": "PPL",
+          "entity_type": "PERSON",
+          "token_start": 20,
+          "token_end": 21,
+          "start": 106,
+          "end": 117,
+          "value": "argo yuwono",
+          "token_value": "argo yuwono",
+          "orphan_i": false
+        },
+        {
+          "label": "IND",
+          "entity_type": "IND",
+          "token_start": 24,
+          "token_end": 24,
+          "start": 129,
+          "end": 137,
+          "value": "kumparan",
+          "token_value": "kumparan",
+          "orphan_i": false
+        }
+      ],
+      "category": "boundary_too_long",
+      "details": {
+        "gold": {
+          "label": "PPL",
+          "entity_type": "PERSON",
+          "token_start": 20,
+          "token_end": 21,
+          "start": 106,
+          "end": 117,
+          "value": "argo yuwono",
+          "token_value": "argo yuwono",
+          "orphan_i": false
+        },
+        "overlap": 11
+      }
+    },
+    {
+      "id": 284,
+      "text": "sebuah kecerdasan buatan ( ai ) bernama mogia menebak dengan benar kemenangan kandidat dari partai republik , donald trump , di pemilihan presiden amerika serikat 2016 .",
+      "pred": {
+        "entity_type": "PERSON",
+        "start": 40,
+        "end": 45,
+        "score": 0.9608520269393921,
+        "value": "mogia"
+      },
+      "gold_all": [
+        {
+          "label": "IND",
+          "entity_type": "IND",
+          "token_start": 7,
+          "token_end": 7,
+          "start": 40,
+          "end": 45,
+          "value": "mogia",
+          "token_value": "mogia",
+          "orphan_i": false
+        },
+        {
+          "label": "PPL",
+          "entity_type": "PERSON",
+          "token_start": 17,
+          "token_end": 18,
+          "start": 110,
+          "end": 122,
+          "value": "donald trump",
+          "token_value": "donald trump",
+          "orphan_i": false
+        },
+        {
+          "label": "EVT",
+          "entity_type": "EVT",
+          "token_start": 21,
+          "token_end": 25,
+          "start": 128,
+          "end": 167,
+          "value": "pemilihan presiden amerika serikat 2016",
+          "token_value": "pemilihan presiden amerika serikat 2016",
+          "orphan_i": false
+        }
+      ],
+      "category": "gold_other_type",
+      "details": {
+        "gold": {
+          "label": "IND",
+          "entity_type": "IND",
+          "token_start": 7,
+          "token_end": 7,
+          "start": 40,
+          "end": 45,
+          "value": "mogia",
+          "token_value": "mogia",
+          "orphan_i": false
+        }
+      }
+    },
+    {
+      "id": 325,
+      "text": "penyidik satlantas polresta medan , aiptu k. nasution mengatakan , tersangka marini dijerat pasal 310 ayat 3 uu no 22 tahun 2009 atau pasal 360 kuhp dengan ancaman hukuman 6 tahun penjara .",
+      "pred": {
+        "entity_type": "PERSON",
+        "start": 36,
+        "end": 53,
+        "score": 0.9510819911956787,
+        "value": "aiptu k. nasution"
+      },
+      "gold_all": [
+        {
+          "label": "PLC",
+          "entity_type": "PLC",
+          "token_start": 3,
+          "token_end": 3,
+          "start": 28,
+          "end": 33,
+          "value": "medan",
+          "token_value": "medan",
+          "orphan_i": false
+        },
+        {
+          "label": "PPL",
+          "entity_type": "PERSON",
+          "token_start": 6,
+          "token_end": 7,
+          "start": 42,
+          "end": 53,
+          "value": "k. nasution",
+          "token_value": "k. nasution",
+          "orphan_i": false
+        },
+        {
+          "label": "PPL",
+          "entity_type": "PERSON",
+          "token_start": 11,
+          "token_end": 11,
+          "start": 77,
+          "end": 83,
+          "value": "marini",
+          "token_value": "marini",
+          "orphan_i": false
+        }
+      ],
+      "category": "boundary_too_long",
+      "details": {
+        "gold": {
+          "label": "PPL",
+          "entity_type": "PERSON",
+          "token_start": 6,
+          "token_end": 7,
+          "start": 42,
+          "end": 53,
+          "value": "k. nasution",
+          "token_value": "k. nasution",
+          "orphan_i": false
+        },
+        "overlap": 11
+      }
+    },
+    {
+      "id": 339,
+      "text": "para penggugat adalah direktur eksekutif walhi kalteng arie rompas , deputi direktur walhi kalteng afandy , direktur save our borneo nordin , direktur jari mariaty niun , koordinator fire watch kalteng faturokhman , bendahara walhi kalteng herlina , dan warga kota palangkaraya bernama kartika sari walhi , dalam siaran persnya menyatakan , pemerintah juga harus peninjauan ulang dan merevisi izin usaha pengelolaan hutan dan perkebunan yang terbakar maupun belum terbakar .",
+      "pred": {
+        "entity_type": "PERSON",
+        "start": 286,
+        "end": 304,
+        "score": 0.9911864995956421,
+        "value": "kartika sari walhi"
+      },
+      "gold_all": [
+        {
+          "label": "PLC",
+          "entity_type": "PLC",
+          "token_start": 6,
+          "token_end": 6,
+          "start": 47,
+          "end": 54,
+          "value": "kalteng",
+          "token_value": "kalteng",
+          "orphan_i": false
+        },
+        {
+          "label": "PPL",
+          "entity_type": "PERSON",
+          "token_start": 7,
+          "token_end": 8,
+          "start": 55,
+          "end": 66,
+          "value": "arie rompas",
+          "token_value": "arie rompas",
+          "orphan_i": false
+        },
+        {
+          "label": "PLC",
+          "entity_type": "PLC",
+          "token_start": 13,
+          "token_end": 13,
+          "start": 91,
+          "end": 98,
+          "value": "kalteng",
+          "token_value": "kalteng",
+          "orphan_i": false
+        },
+        {
+          "label": "PPL",
+          "entity_type": "PERSON",
+          "token_start": 14,
+          "token_end": 14,
+          "start": 99,
+          "end": 105,
+          "value": "afandy",
+          "token_value": "afandy",
+          "orphan_i": false
+        },
+        {
+          "label": "PLC",
+          "entity_type": "PLC",
+          "token_start": 19,
+          "token_end": 19,
+          "start": 126,
+          "end": 132,
+          "value": "borneo",
+          "token_value": "borneo",
+          "orphan_i": false
+        },
+        {
+          "label": "PPL",
+          "entity_type": "PERSON",
+          "token_start": 20,
+          "token_end": 20,
+          "start": 133,
+          "end": 139,
+          "value": "nordin",
+          "token_value": "nordin",
+          "orphan_i": false
+        },
+        {
+          "label": "PPL",
+          "entity_type": "PERSON",
+          "token_start": 24,
+          "token_end": 25,
+          "start": 156,
+          "end": 168,
+          "value": "mariaty niun",
+          "token_value": "mariaty niun",
+          "orphan_i": false
+        },
+        {
+          "label": "PLC",
+          "entity_type": "PLC",
+          "token_start": 30,
+          "token_end": 30,
+          "start": 194,
+          "end": 201,
+          "value": "kalteng",
+          "token_value": "kalteng",
+          "orphan_i": false
+        },
+        {
+          "label": "PPL",
+          "entity_type": "PERSON",
+          "token_start": 31,
+          "token_end": 31,
+          "start": 202,
+          "end": 213,
+          "value": "faturokhman",
+          "token_value": "faturokhman",
+          "orphan_i": false
+        },
+        {
+          "label": "PLC",
+          "entity_type": "PLC",
+          "token_start": 35,
+          "token_end": 35,
+          "start": 232,
+          "end": 239,
+          "value": "kalteng",
+          "token_value": "kalteng",
+          "orphan_i": false
+        },
+        {
+          "label": "PPL",
+          "entity_type": "PERSON",
+          "token_start": 36,
+          "token_end": 36,
+          "start": 240,
+          "end": 247,
+          "value": "herlina",
+          "token_value": "herlina",
+          "orphan_i": false
+        },
+        {
+          "label": "PLC",
+          "entity_type": "PLC",
+          "token_start": 40,
+          "token_end": 41,
+          "start": 260,
+          "end": 277,
+          "value": "kota palangkaraya",
+          "token_value": "kota palangkaraya",
+          "orphan_i": false
+        },
+        {
+          "label": "PPL",
+          "entity_type": "PERSON",
+          "token_start": 43,
+          "token_end": 44,
+          "start": 286,
+          "end": 298,
+          "value": "kartika sari",
+          "token_value": "kartika sari",
+          "orphan_i": false
+        }
+      ],
+      "category": "boundary_too_long",
+      "details": {
+        "gold": {
+          "label": "PPL",
+          "entity_type": "PERSON",
+          "token_start": 43,
+          "token_end": 44,
+          "start": 286,
+          "end": 298,
+          "value": "kartika sari",
+          "token_value": "kartika sari",
+          "orphan_i": false
+        },
+        "overlap": 12
+      }
+    },
+    {
+      "id": 341,
+      "text": "walaupun dengan telinga yang putus sebagian , holyfield membawa pulang uang sebesar $35 juta sedangkan tyson $30 juta .",
+      "pred": {
+        "entity_type": "PERSON",
+        "start": 103,
+        "end": 108,
+        "score": 0.9554861783981323,
+        "value": "tyson"
+      },
+      "gold_all": [
+        {
+          "label": "PPL",
+          "entity_type": "PERSON",
+          "token_start": 7,
+          "token_end": 7,
+          "start": 46,
+          "end": 55,
+          "value": "holyfield",
+          "token_value": "holyfield",
+          "orphan_i": false
+        }
+      ],
+      "category": "no_gold_entity",
+      "details": {}
+    },
+    {
+      "id": 346,
+      "text": "siyono , menurut kapolri jenderal badrodin haiti , anggota jamaah islamiyah (ji) yang bertanggung jawab untuk penyimpanan senjata .",
+      "pred": {
+        "entity_type": "PERSON",
+        "start": 25,
+        "end": 48,
+        "score": 0.9835149645805359,
+        "value": "jenderal badrodin haiti"
+      },
+      "gold_all": [
+        {
+          "label": "PPL",
+          "entity_type": "PERSON",
+          "token_start": 0,
+          "token_end": 0,
+          "start": 0,
+          "end": 6,
+          "value": "siyono",
+          "token_value": "siyono",
+          "orphan_i": false
+        },
+        {
+          "label": "PPL",
+          "entity_type": "PERSON",
+          "token_start": 5,
+          "token_end": 6,
+          "start": 34,
+          "end": 48,
+          "value": "badrodin haiti",
+          "token_value": "badrodin haiti",
+          "orphan_i": false
+        }
+      ],
+      "category": "boundary_too_long",
+      "details": {
+        "gold": {
+          "label": "PPL",
+          "entity_type": "PERSON",
+          "token_start": 5,
+          "token_end": 6,
+          "start": 34,
+          "end": 48,
+          "value": "badrodin haiti",
+          "token_value": "badrodin haiti",
+          "orphan_i": false
+        },
+        "overlap": 14
+      }
+    },
+    {
+      "id": 356,
+      "text": "said aqil bahkan menyerukan jihad melawan korupsi. nahdlatul ulama di belakang kpk .",
+      "pred": {
+        "entity_type": "PERSON",
+        "start": 0,
+        "end": 9,
+        "score": 0.9921350479125977,
+        "value": "said aqil"
+      },
+      "gold_all": [
+        {
+          "label": "IND",
+          "entity_type": "IND",
+          "token_start": 0,
+          "token_end": 1,
+          "start": 0,
+          "end": 9,
+          "value": "said aqil",
+          "token_value": "said aqil",
+          "orphan_i": false
+        }
+      ],
+      "category": "gold_other_type",
+      "details": {
+        "gold": {
+          "label": "IND",
+          "entity_type": "IND",
+          "token_start": 0,
+          "token_end": 1,
+          "start": 0,
+          "end": 9,
+          "value": "said aqil",
+          "token_value": "said aqil",
+          "orphan_i": false
+        }
+      }
+    },
+    {
+      "id": 460,
+      "text": "tapi ternyata segmen ini ( city car , red. ) masih eksis , karena masih ada orang-orang yang tidak ingin masuk ke dalam segmen sejuta umat , kata budi optimis saat pengenalan march 2017. budi memaparkan bahwa sejak diperkenalkan pada desember 2010 , populasi march di indonesia telah menyentuh angka 40 ribu unit .",
+      "pred": {
+        "entity_type": "PERSON",
+        "start": 146,
+        "end": 158,
+        "score": 0.8506542444229126,
+        "value": "budi optimis"
+      },
+      "gold_all": [
+        {
+          "label": "PPL",
+          "entity_type": "PERSON",
+          "token_start": 28,
+          "token_end": 28,
+          "start": 146,
+          "end": 150,
+          "value": "budi",
+          "token_value": "budi",
+          "orphan_i": false
+        },
+        {
+          "label": "IND",
+          "entity_type": "IND",
+          "token_start": 32,
+          "token_end": 32,
+          "start": 175,
+          "end": 180,
+          "value": "march",
+          "token_value": "march",
+          "orphan_i": false
+        },
+        {
+          "label": "PPL",
+          "entity_type": "PERSON",
+          "token_start": 34,
+          "token_end": 34,
+          "start": 187,
+          "end": 191,
+          "value": "budi",
+          "token_value": "budi",
+          "orphan_i": false
+        },
+        {
+          "label": "IND",
+          "entity_type": "IND",
+          "token_start": 44,
+          "token_end": 44,
+          "start": 259,
+          "end": 264,
+          "value": "march",
+          "token_value": "march",
+          "orphan_i": false
+        },
+        {
+          "label": "PLC",
+          "entity_type": "PLC",
+          "token_start": 46,
+          "token_end": 46,
+          "start": 268,
+          "end": 277,
+          "value": "indonesia",
+          "token_value": "indonesia",
+          "orphan_i": false
+        }
+      ],
+      "category": "boundary_too_long",
+      "details": {
+        "gold": {
+          "label": "PPL",
+          "entity_type": "PERSON",
+          "token_start": 28,
+          "token_end": 28,
+          "start": 146,
+          "end": 150,
+          "value": "budi",
+          "token_value": "budi",
+          "orphan_i": false
+        },
+        "overlap": 4
+      }
+    },
+    {
+      "id": 470,
+      "text": "bapak law dan empat anggota ditangkap , sebelumnya merupakan perisai manusia donna mulhearn , 37 tahun ( ditangkap sebagai sandera oleh kaum militan di fallujah di irak tahun lalu ) dibebaskan .",
+      "pred": {
+        "entity_type": "PERSON",
+        "start": 77,
+        "end": 91,
+        "score": 0.9904730319976807,
+        "value": "donna mulhearn"
+      },
+      "gold_all": [
+        {
+          "label": "PPL",
+          "entity_type": "PERSON",
+          "token_start": 1,
+          "token_end": 1,
+          "start": 6,
+          "end": 9,
+          "value": "law",
+          "token_value": "law",
+          "orphan_i": false
+        },
+        {
+          "label": "PLC",
+          "entity_type": "PLC",
+          "token_start": 24,
+          "token_end": 24,
+          "start": 152,
+          "end": 160,
+          "value": "fallujah",
+          "token_value": "fallujah",
+          "orphan_i": false
+        },
+        {
+          "label": "PLC",
+          "entity_type": "PLC",
+          "token_start": 26,
+          "token_end": 26,
+          "start": 164,
+          "end": 168,
+          "value": "irak",
+          "token_value": "irak",
+          "orphan_i": false
+        }
+      ],
+      "category": "no_gold_entity",
+      "details": {}
+    },
+    {
+      "id": 513,
+      "text": "kapolres jakarta selatan kombes imam sugianto mengatakan , pelaku diperkirakan berjumlah lebih dari dua orang .",
+      "pred": {
+        "entity_type": "PERSON",
+        "start": 25,
+        "end": 45,
+        "score": 0.9881330728530884,
+        "value": "kombes imam sugianto"
+      },
+      "gold_all": [
+        {
+          "label": "PLC",
+          "entity_type": "PLC",
+          "token_start": 1,
+          "token_end": 2,
+          "start": 9,
+          "end": 24,
+          "value": "jakarta selatan",
+          "token_value": "jakarta selatan",
+          "orphan_i": false
+        },
+        {
+          "label": "PPL",
+          "entity_type": "PERSON",
+          "token_start": 4,
+          "token_end": 5,
+          "start": 32,
+          "end": 45,
+          "value": "imam sugianto",
+          "token_value": "imam sugianto",
+          "orphan_i": false
+        }
+      ],
+      "category": "boundary_too_long",
+      "details": {
+        "gold": {
+          "label": "PPL",
+          "entity_type": "PERSON",
+          "token_start": 4,
+          "token_end": 5,
+          "start": 32,
+          "end": 45,
+          "value": "imam sugianto",
+          "token_value": "imam sugianto",
+          "orphan_i": false
+        },
+        "overlap": 13
+      }
+    },
+    {
+      "id": 519,
+      "text": "atut awalnya divonis penjara 4 tahun karena memberikan uang rp1 miliar kepada ketua mahkamah konstitusi saat itu , akil mochtar , melalui advokat susi tur andayani .",
+      "pred": {
+        "entity_type": "PERSON",
+        "start": 0,
+        "end": 4,
+        "score": 0.9210784435272217,
+        "value": "atut"
+      },
+      "gold_all": [
+        {
+          "label": "PLC",
+          "entity_type": "PLC",
+          "token_start": 0,
+          "token_end": 0,
+          "start": 0,
+          "end": 4,
+          "value": "atut",
+          "token_value": "atut",
+          "orphan_i": false
+        },
+        {
+          "label": "PPL",
+          "entity_type": "PERSON",
+          "token_start": 18,
+          "token_end": 19,
+          "start": 115,
+          "end": 127,
+          "value": "akil mochtar",
+          "token_value": "akil mochtar",
+          "orphan_i": false
+        },
+        {
+          "label": "PPL",
+          "entity_type": "PERSON",
+          "token_start": 23,
+          "token_end": 25,
+          "start": 146,
+          "end": 163,
+          "value": "susi tur andayani",
+          "token_value": "susi tur andayani",
+          "orphan_i": false
+        }
+      ],
+      "category": "gold_other_type",
+      "details": {
+        "gold": {
+          "label": "PLC",
+          "entity_type": "PLC",
+          "token_start": 0,
+          "token_end": 0,
+          "start": 0,
+          "end": 4,
+          "value": "atut",
+          "token_value": "atut",
+          "orphan_i": false
+        }
+      }
+    },
+    {
+      "id": 553,
+      "text": "duo erwin dan jay sebelumnya juga terlibat dalam 40 tahun erros djarot berkarya (14/2/2014). erwin yang eks bassis kelompok karimata itu mengajak superman is dead , raisa , tulus , ran , judika , nowela , the overtunes untuk tampil membawakan lagu-lagu gsp sesuai ciri khas mereka .",
+      "pred": {
+        "entity_type": "PERSON",
+        "start": 58,
+        "end": 79,
+        "score": 0.8481954336166382,
+        "value": "erros djarot berkarya"
+      },
+      "gold_all": [
+        {
+          "label": "PPL",
+          "entity_type": "PERSON",
+          "token_start": 1,
+          "token_end": 1,
+          "start": 4,
+          "end": 9,
+          "value": "erwin",
+          "token_value": "erwin",
+          "orphan_i": false
+        },
+        {
+          "label": "PPL",
+          "entity_type": "PERSON",
+          "token_start": 3,
+          "token_end": 3,
+          "start": 14,
+          "end": 17,
+          "value": "jay",
+          "token_value": "jay",
+          "orphan_i": false
+        },
+        {
+          "label": "PLC",
+          "entity_type": "PLC",
+          "token_start": 8,
+          "token_end": 12,
+          "start": 49,
+          "end": 79,
+          "value": "40 tahun erros djarot berkarya",
+          "token_value": "40 tahun erros djarot berkarya",
+          "orphan_i": false
+        },
+        {
+          "label": "PPL",
+          "entity_type": "PERSON",
+          "token_start": 14,
+          "token_end": 14,
+          "start": 93,
+          "end": 98,
+          "value": "erwin",
+          "token_value": "erwin",
+          "orphan_i": false
+        },
+        {
+          "label": "IND",
+          "entity_type": "IND",
+          "token_start": 19,
+          "token_end": 19,
+          "start": 124,
+          "end": 132,
+          "value": "karimata",
+          "token_value": "karimata",
+          "orphan_i": false
+        },
+        {
+          "label": "IND",
+          "entity_type": "IND",
+          "token_start": 22,
+          "token_end": 24,
+          "start": 146,
+          "end": 162,
+          "value": "superman is dead",
+          "token_value": "superman is dead",
+          "orphan_i": false
+        },
+        {
+          "label": "PPL",
+          "entity_type": "PERSON",
+          "token_start": 26,
+          "token_end": 26,
+          "start": 165,
+          "end": 170,
+          "value": "raisa",
+          "token_value": "raisa",
+          "orphan_i": false
+        },
+        {
+          "label": "PPL",
+          "entity_type": "PERSON",
+          "token_start": 28,
+          "token_end": 28,
+          "start": 173,
+          "end": 178,
+          "value": "tulus",
+          "token_value": "tulus",
+          "orphan_i": false
+        },
+        {
+          "label": "IND",
+          "entity_type": "IND",
+          "token_start": 30,
+          "token_end": 30,
+          "start": 181,
+          "end": 184,
+          "value": "ran",
+          "token_value": "ran",
+          "orphan_i": false
+        },
+        {
+          "label": "PPL",
+          "entity_type": "PERSON",
+          "token_start": 32,
+          "token_end": 32,
+          "start": 187,
+          "end": 193,
+          "value": "judika",
+          "token_value": "judika",
+          "orphan_i": false
+        },
+        {
+          "label": "PPL",
+          "entity_type": "PERSON",
+          "token_start": 34,
+          "token_end": 34,
+          "start": 196,
+          "end": 202,
+          "value": "nowela",
+          "token_value": "nowela",
+          "orphan_i": false
+        },
+        {
+          "label": "IND",
+          "entity_type": "IND",
+          "token_start": 36,
+          "token_end": 37,
+          "start": 205,
+          "end": 218,
+          "value": "the overtunes",
+          "token_value": "the overtunes",
+          "orphan_i": false
+        },
+        {
+          "label": "IND",
+          "entity_type": "IND",
+          "token_start": 42,
+          "token_end": 42,
+          "start": 253,
+          "end": 256,
+          "value": "gsp",
+          "token_value": "gsp",
+          "orphan_i": false
+        }
+      ],
+      "category": "gold_other_type",
+      "details": {
+        "gold": {
+          "label": "PLC",
+          "entity_type": "PLC",
+          "token_start": 8,
+          "token_end": 12,
+          "start": 49,
+          "end": 79,
+          "value": "40 tahun erros djarot berkarya",
+          "token_value": "40 tahun erros djarot berkarya",
+          "orphan_i": false
+        }
+      }
+    },
+    {
+      "id": 577,
+      "text": "jika kasus ini sukses maka dapat mengancam film ; yang diperankan tom hanks dan siri ian mckellen dari pembukaan nya .",
+      "pred": {
+        "entity_type": "PERSON",
+        "start": 85,
+        "end": 97,
+        "score": 0.9225946068763733,
+        "value": "ian mckellen"
+      },
+      "gold_all": [
+        {
+          "label": "PPL",
+          "entity_type": "PERSON",
+          "token_start": 11,
+          "token_end": 12,
+          "start": 66,
+          "end": 75,
+          "value": "tom hanks",
+          "token_value": "tom hanks",
+          "orphan_i": false
+        },
+        {
+          "label": "PPL",
+          "entity_type": "PERSON",
+          "token_start": 14,
+          "token_end": 16,
+          "start": 80,
+          "end": 97,
+          "value": "siri ian mckellen",
+          "token_value": "siri ian mckellen",
+          "orphan_i": false
+        }
+      ],
+      "category": "boundary_too_short",
+      "details": {
+        "gold": {
+          "label": "PPL",
+          "entity_type": "PERSON",
+          "token_start": 14,
+          "token_end": 16,
+          "start": 80,
+          "end": 97,
+          "value": "siri ian mckellen",
+          "token_value": "siri ian mckellen",
+          "orphan_i": false
+        },
+        "overlap": 12
+      }
+    },
+    {
+      "id": 599,
+      "text": "\" kita semua ingat , tema golkar adalah suara rakyat , suara golkar . kalau mayoritas rakyat menentukan pilihan kepada jokowi , memang paling baik golkar ikut mendukung pemerintahan ini , \" jelas siswono .",
+      "pred": {
+        "entity_type": "PERSON",
+        "start": 119,
+        "end": 125,
+        "score": 0.991731584072113,
+        "value": "jokowi"
+      },
+      "gold_all": [
+        {
+          "label": "PPL",
+          "entity_type": "PERSON",
+          "token_start": 33,
+          "token_end": 33,
+          "start": 196,
+          "end": 203,
+          "value": "siswono",
+          "token_value": "siswono",
+          "orphan_i": false
+        }
+      ],
+      "category": "no_gold_entity",
+      "details": {}
+    },
+    {
+      "id": 720,
+      "text": "di awal bulan ini , rep . zoe lofgren ( . ) berkata di forum yang diselenggarakan oleh conyers : \" jika anda membaca catatan dari penulisan konstitusi , ' kejahatan tingkat tinggi dan perbuatan kurang baik ' memiliki arti yang sangat khusus pada saat menyusun draf konstitusi . \"",
+      "pred": {
+        "entity_type": "PERSON",
+        "start": 20,
+        "end": 23,
+        "score": 0.8881264925003052,
+        "value": "rep"
+      },
+      "gold_all": [
+        {
+          "label": "PPL",
+          "entity_type": "PERSON",
+          "token_start": 7,
+          "token_end": 8,
+          "start": 26,
+          "end": 37,
+          "value": "zoe lofgren",
+          "token_value": "zoe lofgren",
+          "orphan_i": false
+        },
+        {
+          "label": "PPL",
+          "entity_type": "PERSON",
+          "token_start": 18,
+          "token_end": 18,
+          "start": 87,
+          "end": 94,
+          "value": "conyers",
+          "token_value": "conyers",
+          "orphan_i": false
+        }
+      ],
+      "category": "no_gold_entity",
+      "details": {}
+    },
+    {
+      "id": 806,
+      "text": "ada juga aktor asal thailand bernama pukaii yang sepanjang proses syuting film dipanggil dengan sebutan sukun. fedi nuril juga ikutan bergabung dalam the guys , namun belum bisa membocorkan nama tokoh yang ia mainkan .",
+      "pred": {
+        "entity_type": "PERSON",
+        "start": 104,
+        "end": 109,
+        "score": 0.87483811378479,
+        "value": "sukun"
+      },
+      "gold_all": [
+        {
+          "label": "PLC",
+          "entity_type": "PLC",
+          "token_start": 4,
+          "token_end": 4,
+          "start": 20,
+          "end": 28,
+          "value": "thailand",
+          "token_value": "thailand",
+          "orphan_i": false
+        },
+        {
+          "label": "PPL",
+          "entity_type": "PERSON",
+          "token_start": 6,
+          "token_end": 6,
+          "start": 37,
+          "end": 43,
+          "value": "pukaii",
+          "token_value": "pukaii",
+          "orphan_i": false
+        },
+        {
+          "label": "PPL",
+          "entity_type": "PERSON",
+          "token_start": 16,
+          "token_end": 17,
+          "start": 111,
+          "end": 121,
+          "value": "fedi nuril",
+          "token_value": "fedi nuril",
+          "orphan_i": false
+        },
+        {
+          "label": "IND",
+          "entity_type": "IND",
+          "token_start": 22,
+          "token_end": 23,
+          "start": 150,
+          "end": 158,
+          "value": "the guys",
+          "token_value": "the guys",
+          "orphan_i": false
+        }
+      ],
+      "category": "no_gold_entity",
+      "details": {}
+    }
+  ],
+  "fn_items": [
+    {
+      "id": 18,
+      "text": "lantas digeser oleh 8 mile ( 2002 ) yang dibintangi oleh eminem karena mendapatkan usd51,24 juta .",
+      "gold": {
+        "label": "PPL",
+        "entity_type": "PERSON",
+        "token_start": 11,
+        "token_end": 11,
+        "start": 57,
+        "end": 63,
+        "value": "eminem",
+        "token_value": "eminem",
+        "orphan_i": false
+      },
+      "pred_person": [],
+      "pred_all": [
+        {
+          "entity_type": "ORGANIZATION",
+          "start": 57,
+          "end": 63,
+          "score": 0.47172853350639343,
+          "value": "eminem"
+        }
+      ],
+      "category": "detected_other_type",
+      "details": {
+        "best": {
+          "entity_type": "ORGANIZATION",
+          "start": 57,
+          "end": 63,
+          "score": 0.47172853350639343,
+          "value": "eminem"
+        }
+      }
+    },
+    {
+      "id": 19,
+      "text": "film yang skenarionya ditulis arifin c. noer dan sejarawan nugroho notosutanto , hingga kini membentuk cara pandang masyarakat seputar peristiwa politik pada 30 september 1965 itu . salah satu kesimpulan sederhananya , partai komunis indonesia ( pki ) adalah tokoh antagonis yang kejam , dan panglima kostrad saat itu , mayjen soeharto , adalah tokoh protagonis .",
+      "gold": {
+        "label": "PPL",
+        "entity_type": "PERSON",
+        "token_start": 50,
+        "token_end": 50,
+        "start": 327,
+        "end": 335,
+        "value": "soeharto",
+        "token_value": "soeharto",
+        "orphan_i": false
+      },
+      "pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 30,
+          "end": 44,
+          "score": 0.9935989379882812,
+          "value": "arifin c. noer"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 320,
+          "end": 335,
+          "score": 0.9904212951660156,
+          "value": "mayjen soeharto"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 59,
+          "end": 78,
+          "score": 0.9884352684020996,
+          "value": "nugroho notosutanto"
+        }
+      ],
+      "pred_all": [
+        {
+          "entity_type": "PERSON",
+          "start": 30,
+          "end": 44,
+          "score": 0.9935989379882812,
+          "value": "arifin c. noer"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 320,
+          "end": 335,
+          "score": 0.9904212951660156,
+          "value": "mayjen soeharto"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 59,
+          "end": 78,
+          "score": 0.9884352684020996,
+          "value": "nugroho notosutanto"
+        }
+      ],
+      "category": "boundary_error",
+      "details": {
+        "best": {
+          "entity_type": "PERSON",
+          "start": 320,
+          "end": 335,
+          "score": 0.9904212951660156,
+          "value": "mayjen soeharto"
+        }
+      }
+    },
+    {
+      "id": 31,
+      "text": "kylie jenner baru saja merayakan ulang tahunnya 10 agustus lalu .",
+      "gold": {
+        "label": "PPL",
+        "entity_type": "PERSON",
+        "token_start": 0,
+        "token_end": 1,
+        "start": 0,
+        "end": 12,
+        "value": "kylie jenner",
+        "token_value": "kylie jenner",
+        "orphan_i": false
+      },
+      "pred_person": [],
+      "pred_all": [
+        {
+          "entity_type": "PERSON",
+          "start": 0,
+          "end": 12,
+          "score": 0.5804262757301331,
+          "value": "kylie jenner"
+        }
+      ],
+      "category": "below_threshold",
+      "details": {
+        "best": {
+          "entity_type": "PERSON",
+          "start": 0,
+          "end": 12,
+          "score": 0.5804262757301331,
+          "value": "kylie jenner"
+        }
+      }
+    },
+    {
+      "id": 32,
+      "text": "bandung great sale adalah event diskon di kota bandung selama satu bulan penuh .",
+      "gold": {
+        "label": "PPL",
+        "entity_type": "PERSON",
+        "token_start": 4,
+        "token_end": 5,
+        "start": 26,
+        "end": 38,
+        "value": "event diskon",
+        "token_value": "event diskon",
+        "orphan_i": false
+      },
+      "pred_person": [],
+      "pred_all": [
+        {
+          "entity_type": "LOCATION",
+          "start": 42,
+          "end": 54,
+          "score": 0.9467023611068726,
+          "value": "kota bandung"
+        }
+      ],
+      "category": "not_detected",
+      "details": {}
+    },
+    {
+      "id": 90,
+      "text": "floyd ' money ' mayweather belum pernah terkalahkan sebelumnya dengan rekor 37-0 , sementara de la hoya mempunyai rekor 38-4 dengan 30 ko .",
+      "gold": {
+        "label": "PPL",
+        "entity_type": "PERSON",
+        "token_start": 0,
+        "token_end": 0,
+        "start": 0,
+        "end": 5,
+        "value": "floyd",
+        "token_value": "floyd",
+        "orphan_i": false
+      },
+      "pred_person": [],
+      "pred_all": [
+        {
+          "entity_type": "PERSON",
+          "start": 93,
+          "end": 103,
+          "score": 0.6465519070625305,
+          "value": "de la hoya"
+        },
+        {
+          "entity_type": "ORGANIZATION",
+          "start": 0,
+          "end": 5,
+          "score": 0.4873753488063812,
+          "value": "floyd"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 6,
+          "end": 13,
+          "score": 0.4758071303367615,
+          "value": "' money"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 16,
+          "end": 26,
+          "score": 0.32952865958213806,
+          "value": "mayweather"
+        }
+      ],
+      "category": "detected_other_type",
+      "details": {
+        "best": {
+          "entity_type": "ORGANIZATION",
+          "start": 0,
+          "end": 5,
+          "score": 0.4873753488063812,
+          "value": "floyd"
+        }
+      }
+    },
+    {
+      "id": 90,
+      "text": "floyd ' money ' mayweather belum pernah terkalahkan sebelumnya dengan rekor 37-0 , sementara de la hoya mempunyai rekor 38-4 dengan 30 ko .",
+      "gold": {
+        "label": "PPL",
+        "entity_type": "PERSON",
+        "token_start": 4,
+        "token_end": 4,
+        "start": 16,
+        "end": 26,
+        "value": "mayweather",
+        "token_value": "mayweather",
+        "orphan_i": true
+      },
+      "pred_person": [],
+      "pred_all": [
+        {
+          "entity_type": "PERSON",
+          "start": 93,
+          "end": 103,
+          "score": 0.6465519070625305,
+          "value": "de la hoya"
+        },
+        {
+          "entity_type": "ORGANIZATION",
+          "start": 0,
+          "end": 5,
+          "score": 0.4873753488063812,
+          "value": "floyd"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 6,
+          "end": 13,
+          "score": 0.4758071303367615,
+          "value": "' money"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 16,
+          "end": 26,
+          "score": 0.32952865958213806,
+          "value": "mayweather"
+        }
+      ],
+      "category": "below_threshold",
+      "details": {
+        "best": {
+          "entity_type": "PERSON",
+          "start": 16,
+          "end": 26,
+          "score": 0.32952865958213806,
+          "value": "mayweather"
+        }
+      }
+    },
+    {
+      "id": 90,
+      "text": "floyd ' money ' mayweather belum pernah terkalahkan sebelumnya dengan rekor 37-0 , sementara de la hoya mempunyai rekor 38-4 dengan 30 ko .",
+      "gold": {
+        "label": "PPL",
+        "entity_type": "PERSON",
+        "token_start": 14,
+        "token_end": 16,
+        "start": 93,
+        "end": 103,
+        "value": "de la hoya",
+        "token_value": "de la hoya",
+        "orphan_i": false
+      },
+      "pred_person": [],
+      "pred_all": [
+        {
+          "entity_type": "PERSON",
+          "start": 93,
+          "end": 103,
+          "score": 0.6465519070625305,
+          "value": "de la hoya"
+        },
+        {
+          "entity_type": "ORGANIZATION",
+          "start": 0,
+          "end": 5,
+          "score": 0.4873753488063812,
+          "value": "floyd"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 6,
+          "end": 13,
+          "score": 0.4758071303367615,
+          "value": "' money"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 16,
+          "end": 26,
+          "score": 0.32952865958213806,
+          "value": "mayweather"
+        }
+      ],
+      "category": "below_threshold",
+      "details": {
+        "best": {
+          "entity_type": "PERSON",
+          "start": 93,
+          "end": 103,
+          "score": 0.6465519070625305,
+          "value": "de la hoya"
+        }
+      }
+    },
+    {
+      "id": 100,
+      "text": "tribunnews . com , jakarta - persija jakarta akan bertemu dengan psms medan pada babak semifinal piala presiden 2018 setelah sebelumnya mengalahkan mitra kukar dengan skor 3-1 .",
+      "gold": {
+        "label": "PPL",
+        "entity_type": "PERSON",
+        "token_start": 11,
+        "token_end": 11,
+        "start": 65,
+        "end": 69,
+        "value": "psms",
+        "token_value": "psms",
+        "orphan_i": false
+      },
+      "pred_person": [],
+      "pred_all": [
+        {
+          "entity_type": "LOCATION",
+          "start": 19,
+          "end": 26,
+          "score": 0.9960210919380188,
+          "value": "jakarta"
+        },
+        {
+          "entity_type": "ORGANIZATION",
+          "start": 65,
+          "end": 75,
+          "score": 0.9875686168670654,
+          "value": "psms medan"
+        },
+        {
+          "entity_type": "ORGANIZATION",
+          "start": 148,
+          "end": 159,
+          "score": 0.9851848483085632,
+          "value": "mitra kukar"
+        },
+        {
+          "entity_type": "ORGANIZATION",
+          "start": 29,
+          "end": 44,
+          "score": 0.9623868465423584,
+          "value": "persija jakarta"
+        },
+        {
+          "entity_type": "ORGANIZATION",
+          "start": 0,
+          "end": 16,
+          "score": 0.8344936370849609,
+          "value": "tribunnews . com"
+        }
+      ],
+      "category": "detected_other_type",
+      "details": {
+        "best": {
+          "entity_type": "ORGANIZATION",
+          "start": 65,
+          "end": 75,
+          "score": 0.9875686168670654,
+          "value": "psms medan"
+        }
+      }
+    },
+    {
+      "id": 103,
+      "text": "namun sebelumnya , dia merupakan pemenang miss asean yang diselenggarakan pada tahun 1991 .",
+      "gold": {
+        "label": "PPL",
+        "entity_type": "PERSON",
+        "token_start": 7,
+        "token_end": 7,
+        "start": 47,
+        "end": 52,
+        "value": "asean",
+        "token_value": "asean",
+        "orphan_i": false
+      },
+      "pred_person": [],
+      "pred_all": [],
+      "category": "not_detected",
+      "details": {}
+    },
+    {
+      "id": 115,
+      "text": "isaf memiliki sekitar 130 tentara di afghanistan untuk memerangi kelompok pejuang taliban yang memimpin pemberontakan terhadap pemerintah presiden hamid karzai dan sekutu barat - nya .",
+      "gold": {
+        "label": "PPL",
+        "entity_type": "PERSON",
+        "token_start": 18,
+        "token_end": 19,
+        "start": 147,
+        "end": 159,
+        "value": "hamid karzai",
+        "token_value": "hamid karzai",
+        "orphan_i": false
+      },
+      "pred_person": [],
+      "pred_all": [
+        {
+          "entity_type": "LOCATION",
+          "start": 37,
+          "end": 48,
+          "score": 0.9963285326957703,
+          "value": "afghanistan"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 0,
+          "end": 4,
+          "score": 0.5580115914344788,
+          "value": "isaf"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 147,
+          "end": 159,
+          "score": 0.5089526772499084,
+          "value": "hamid karzai"
+        }
+      ],
+      "category": "below_threshold",
+      "details": {
+        "best": {
+          "entity_type": "PERSON",
+          "start": 147,
+          "end": 159,
+          "score": 0.5089526772499084,
+          "value": "hamid karzai"
+        }
+      }
+    },
+    {
+      "id": 119,
+      "text": "markus alias makelar kasus hingga perlindungan kepada kaum minoritas menjadi topik yang diangkat presiden ri joko widodo dalam amanat di hut bhayangkara ke - 69 .",
+      "gold": {
+        "label": "PPL",
+        "entity_type": "PERSON",
+        "token_start": 2,
+        "token_end": 2,
+        "start": 13,
+        "end": 20,
+        "value": "makelar",
+        "token_value": "makelar",
+        "orphan_i": false
+      },
+      "pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 109,
+          "end": 120,
+          "score": 0.9953630566596985,
+          "value": "joko widodo"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 0,
+          "end": 6,
+          "score": 0.9899471402168274,
+          "value": "markus"
+        }
+      ],
+      "pred_all": [
+        {
+          "entity_type": "PERSON",
+          "start": 109,
+          "end": 120,
+          "score": 0.9953630566596985,
+          "value": "joko widodo"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 0,
+          "end": 6,
+          "score": 0.9899471402168274,
+          "value": "markus"
+        }
+      ],
+      "category": "not_detected",
+      "details": {}
+    },
+    {
+      "id": 141,
+      "text": "giias memberikan gambaran pada masyarakat indonesia tentang kemajuan dunia otomotif global , dan lewat berbagai produk terkini yang hadir .",
+      "gold": {
+        "label": "PPL",
+        "entity_type": "PERSON",
+        "token_start": 0,
+        "token_end": 0,
+        "start": 0,
+        "end": 5,
+        "value": "giias",
+        "token_value": "giias",
+        "orphan_i": false
+      },
+      "pred_person": [],
+      "pred_all": [
+        {
+          "entity_type": "LOCATION",
+          "start": 42,
+          "end": 51,
+          "score": 0.9803574681282043,
+          "value": "indonesia"
+        },
+        {
+          "entity_type": "ORGANIZATION",
+          "start": 0,
+          "end": 5,
+          "score": 0.8084985613822937,
+          "value": "giias"
+        }
+      ],
+      "category": "detected_other_type",
+      "details": {
+        "best": {
+          "entity_type": "ORGANIZATION",
+          "start": 0,
+          "end": 5,
+          "score": 0.8084985613822937,
+          "value": "giias"
+        }
+      }
+    },
+    {
+      "id": 152,
+      "text": "\" seneng banget pastinya lagunya banyak yang apresiasi . lagunya memang bagus sih . kalau ayah pidi yang bikin pasti nggak akan gagal , \" ujar ajeng kf kepada jawapos . com , sabtu ( 3 / 2 ) .",
+      "gold": {
+        "label": "PPL",
+        "entity_type": "PERSON",
+        "token_start": 16,
+        "token_end": 16,
+        "start": 95,
+        "end": 99,
+        "value": "pidi",
+        "token_value": "pidi",
+        "orphan_i": false
+      },
+      "pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 143,
+          "end": 151,
+          "score": 0.8617570996284485,
+          "value": "ajeng kf"
+        }
+      ],
+      "pred_all": [
+        {
+          "entity_type": "ORGANIZATION",
+          "start": 159,
+          "end": 172,
+          "score": 0.984674870967865,
+          "value": "jawapos . com"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 143,
+          "end": 151,
+          "score": 0.8617570996284485,
+          "value": "ajeng kf"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 95,
+          "end": 99,
+          "score": 0.7736986875534058,
+          "value": "pidi"
+        }
+      ],
+      "category": "below_threshold",
+      "details": {
+        "best": {
+          "entity_type": "PERSON",
+          "start": 95,
+          "end": 99,
+          "score": 0.7736986875534058,
+          "value": "pidi"
+        }
+      }
+    },
+    {
+      "id": 168,
+      "text": "tapi oneill memilih tetap menangani timnas republik irlandia .",
+      "gold": {
+        "label": "PPL",
+        "entity_type": "PERSON",
+        "token_start": 1,
+        "token_end": 1,
+        "start": 5,
+        "end": 11,
+        "value": "oneill",
+        "token_value": "oneill",
+        "orphan_i": false
+      },
+      "pred_person": [],
+      "pred_all": [
+        {
+          "entity_type": "ORGANIZATION",
+          "start": 36,
+          "end": 60,
+          "score": 0.915560781955719,
+          "value": "timnas republik irlandia"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 5,
+          "end": 11,
+          "score": 0.6118011474609375,
+          "value": "oneill"
+        }
+      ],
+      "category": "below_threshold",
+      "details": {
+        "best": {
+          "entity_type": "PERSON",
+          "start": 5,
+          "end": 11,
+          "score": 0.6118011474609375,
+          "value": "oneill"
+        }
+      }
+    },
+    {
+      "id": 187,
+      "text": "dalam persidangan , lukman abbas mengaku memberikan uang kepada kahar muzakir</person>. setya dan kahar juga pernah dihadirkan di persidangan rusli zainal di pengadilan tipikor riau .",
+      "gold": {
+        "label": "PPL",
+        "entity_type": "PERSON",
+        "token_start": 9,
+        "token_end": 10,
+        "start": 64,
+        "end": 87,
+        "value": "kahar muzakir</person>.",
+        "token_value": "kahar muzakir</person>.",
+        "orphan_i": false
+      },
+      "pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 20,
+          "end": 32,
+          "score": 0.9954904317855835,
+          "value": "lukman abbas"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 142,
+          "end": 154,
+          "score": 0.9882820248603821,
+          "value": "rusli zainal"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 88,
+          "end": 93,
+          "score": 0.9779855012893677,
+          "value": "setya"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 64,
+          "end": 85,
+          "score": 0.9617844820022583,
+          "value": "kahar muzakir</person"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 98,
+          "end": 103,
+          "score": 0.8289037942886353,
+          "value": "kahar"
+        }
+      ],
+      "pred_all": [
+        {
+          "entity_type": "PERSON",
+          "start": 20,
+          "end": 32,
+          "score": 0.9954904317855835,
+          "value": "lukman abbas"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 142,
+          "end": 154,
+          "score": 0.9882820248603821,
+          "value": "rusli zainal"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 88,
+          "end": 93,
+          "score": 0.9779855012893677,
+          "value": "setya"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 64,
+          "end": 85,
+          "score": 0.9617844820022583,
+          "value": "kahar muzakir</person"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 98,
+          "end": 103,
+          "score": 0.8289037942886353,
+          "value": "kahar"
+        }
+      ],
+      "category": "boundary_error",
+      "details": {
+        "best": {
+          "entity_type": "PERSON",
+          "start": 64,
+          "end": 85,
+          "score": 0.9617844820022583,
+          "value": "kahar muzakir</person"
+        }
+      }
+    },
+    {
+      "id": 195,
+      "text": "kali ini , usher yang kebagian menemani sang living legend stevie wonder .",
+      "gold": {
+        "label": "PPL",
+        "entity_type": "PERSON",
+        "token_start": 3,
+        "token_end": 3,
+        "start": 11,
+        "end": 16,
+        "value": "usher",
+        "token_value": "usher",
+        "orphan_i": false
+      },
+      "pred_person": [],
+      "pred_all": [
+        {
+          "entity_type": "PERSON",
+          "start": 11,
+          "end": 16,
+          "score": 0.783561110496521,
+          "value": "usher"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 59,
+          "end": 72,
+          "score": 0.5653519630432129,
+          "value": "stevie wonder"
+        }
+      ],
+      "category": "below_threshold",
+      "details": {
+        "best": {
+          "entity_type": "PERSON",
+          "start": 11,
+          "end": 16,
+          "score": 0.783561110496521,
+          "value": "usher"
+        }
+      }
+    },
+    {
+      "id": 195,
+      "text": "kali ini , usher yang kebagian menemani sang living legend stevie wonder .",
+      "gold": {
+        "label": "PPL",
+        "entity_type": "PERSON",
+        "token_start": 10,
+        "token_end": 11,
+        "start": 59,
+        "end": 72,
+        "value": "stevie wonder",
+        "token_value": "stevie wonder",
+        "orphan_i": false
+      },
+      "pred_person": [],
+      "pred_all": [
+        {
+          "entity_type": "PERSON",
+          "start": 11,
+          "end": 16,
+          "score": 0.783561110496521,
+          "value": "usher"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 59,
+          "end": 72,
+          "score": 0.5653519630432129,
+          "value": "stevie wonder"
+        }
+      ],
+      "category": "below_threshold",
+      "details": {
+        "best": {
+          "entity_type": "PERSON",
+          "start": 59,
+          "end": 72,
+          "score": 0.5653519630432129,
+          "value": "stevie wonder"
+        }
+      }
+    },
+    {
+      "id": 198,
+      "text": "bapak o ' reilly mengatakan kelompok melakukan penyelidikan warga kota dalam unjuk rasa pada keterlibatan pine gap dalam perang yang sedang berlangsung di irak setelah kelompok itu menolak masuk nya pejabat kementrian pertahanan robert hill .",
+      "gold": {
+        "label": "PPL",
+        "entity_type": "PERSON",
+        "token_start": 1,
+        "token_end": 1,
+        "start": 6,
+        "end": 7,
+        "value": "o",
+        "token_value": "o",
+        "orphan_i": false
+      },
+      "pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 229,
+          "end": 240,
+          "score": 0.9954253435134888,
+          "value": "robert hill"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 6,
+          "end": 16,
+          "score": 0.9563608169555664,
+          "value": "o ' reilly"
+        }
+      ],
+      "pred_all": [
+        {
+          "entity_type": "LOCATION",
+          "start": 155,
+          "end": 159,
+          "score": 0.9977871179580688,
+          "value": "irak"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 229,
+          "end": 240,
+          "score": 0.9954253435134888,
+          "value": "robert hill"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 6,
+          "end": 16,
+          "score": 0.9563608169555664,
+          "value": "o ' reilly"
+        },
+        {
+          "entity_type": "ORGANIZATION",
+          "start": 106,
+          "end": 114,
+          "score": 0.505608856678009,
+          "value": "pine gap"
+        }
+      ],
+      "category": "boundary_error",
+      "details": {
+        "best": {
+          "entity_type": "PERSON",
+          "start": 6,
+          "end": 16,
+          "score": 0.9563608169555664,
+          "value": "o ' reilly"
+        }
+      }
+    },
+    {
+      "id": 198,
+      "text": "bapak o ' reilly mengatakan kelompok melakukan penyelidikan warga kota dalam unjuk rasa pada keterlibatan pine gap dalam perang yang sedang berlangsung di irak setelah kelompok itu menolak masuk nya pejabat kementrian pertahanan robert hill .",
+      "gold": {
+        "label": "PPL",
+        "entity_type": "PERSON",
+        "token_start": 3,
+        "token_end": 3,
+        "start": 10,
+        "end": 16,
+        "value": "reilly",
+        "token_value": "reilly",
+        "orphan_i": true
+      },
+      "pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 229,
+          "end": 240,
+          "score": 0.9954253435134888,
+          "value": "robert hill"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 6,
+          "end": 16,
+          "score": 0.9563608169555664,
+          "value": "o ' reilly"
+        }
+      ],
+      "pred_all": [
+        {
+          "entity_type": "LOCATION",
+          "start": 155,
+          "end": 159,
+          "score": 0.9977871179580688,
+          "value": "irak"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 229,
+          "end": 240,
+          "score": 0.9954253435134888,
+          "value": "robert hill"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 6,
+          "end": 16,
+          "score": 0.9563608169555664,
+          "value": "o ' reilly"
+        },
+        {
+          "entity_type": "ORGANIZATION",
+          "start": 106,
+          "end": 114,
+          "score": 0.505608856678009,
+          "value": "pine gap"
+        }
+      ],
+      "category": "boundary_error",
+      "details": {
+        "best": {
+          "entity_type": "PERSON",
+          "start": 6,
+          "end": 16,
+          "score": 0.9563608169555664,
+          "value": "o ' reilly"
+        }
+      }
+    },
+    {
+      "id": 199,
+      "text": "dia menulis status yang ditujukan untuk menimbulkan rasa kebencian atau permusuhan terkait kericuhan di tanjungbalai , ujar wakil direktur reserse kriminal khusus akbp hengki haryadi di mapolda metro jaya , seperti dilansir kompas.com , selasa ( 2016/02/08 ) .",
+      "gold": {
+        "label": "PPL",
+        "entity_type": "PERSON",
+        "token_start": 23,
+        "token_end": 24,
+        "start": 168,
+        "end": 182,
+        "value": "hengki haryadi",
+        "token_value": "hengki haryadi",
+        "orphan_i": false
+      },
+      "pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 163,
+          "end": 182,
+          "score": 0.9759180545806885,
+          "value": "akbp hengki haryadi"
+        }
+      ],
+      "pred_all": [
+        {
+          "entity_type": "PERSON",
+          "start": 163,
+          "end": 182,
+          "score": 0.9759180545806885,
+          "value": "akbp hengki haryadi"
+        },
+        {
+          "entity_type": "ORGANIZATION",
+          "start": 224,
+          "end": 234,
+          "score": 0.9420974850654602,
+          "value": "kompas.com"
+        },
+        {
+          "entity_type": "LOCATION",
+          "start": 186,
+          "end": 204,
+          "score": 0.7442165017127991,
+          "value": "mapolda metro jaya"
+        },
+        {
+          "entity_type": "LOCATION",
+          "start": 104,
+          "end": 116,
+          "score": 0.6458153128623962,
+          "value": "tanjungbalai"
+        },
+        {
+          "entity_type": "DATE_TIME",
+          "start": 246,
+          "end": 256,
+          "score": 0.6,
+          "value": "2016/02/08"
+        },
+        {
+          "entity_type": "URL",
+          "start": 224,
+          "end": 234,
+          "score": 0.5,
+          "value": "kompas.com"
+        }
+      ],
+      "category": "boundary_error",
+      "details": {
+        "best": {
+          "entity_type": "PERSON",
+          "start": 163,
+          "end": 182,
+          "score": 0.9759180545806885,
+          "value": "akbp hengki haryadi"
+        }
+      }
+    },
+    {
+      "id": 235,
+      "text": "karena perbedaan tarif subsidi dan keekonomian besar , kata jarman. adapun skema yang akan dilakukan adalah : tahap pertama pada pertengahan tahun ini , tarif pelanggan golongan 900 va akan dinakkan 23 persen menjadi rp722 per kwh dari sebelumnya sebesar rp586 per kwh atau rata-rata menajdi rp91.000 per bulan .",
+      "gold": {
+        "label": "PPL",
+        "entity_type": "PERSON",
+        "token_start": 9,
+        "token_end": 9,
+        "start": 60,
+        "end": 67,
+        "value": "jarman.",
+        "token_value": "jarman.",
+        "orphan_i": false
+      },
+      "pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 60,
+          "end": 66,
+          "score": 0.9698470234870911,
+          "value": "jarman"
+        }
+      ],
+      "pred_all": [
+        {
+          "entity_type": "PERSON",
+          "start": 60,
+          "end": 66,
+          "score": 0.9698470234870911,
+          "value": "jarman"
+        }
+      ],
+      "category": "boundary_error",
+      "details": {
+        "best": {
+          "entity_type": "PERSON",
+          "start": 60,
+          "end": 66,
+          "score": 0.9698470234870911,
+          "value": "jarman"
+        }
+      }
+    },
+    {
+      "id": 251,
+      "text": "\" ekspor tepung kelapa ke lima negara tersebut tercatat sebanyak 118 ton senilai us$161.780, \" kata kepala dinas b-pplindustrian dan perdagangan ( disb-pplindag ) sulut sanny parengkuan di manado , sabtu ( 7/4 ) .",
+      "gold": {
+        "label": "PPL",
+        "entity_type": "PERSON",
+        "token_start": 25,
+        "token_end": 26,
+        "start": 169,
+        "end": 185,
+        "value": "sanny parengkuan",
+        "token_value": "sanny parengkuan",
+        "orphan_i": false
+      },
+      "pred_person": [],
+      "pred_all": [
+        {
+          "entity_type": "LOCATION",
+          "start": 189,
+          "end": 195,
+          "score": 0.9962605834007263,
+          "value": "manado"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 169,
+          "end": 185,
+          "score": 0.7792738676071167,
+          "value": "sanny parengkuan"
+        }
+      ],
+      "category": "below_threshold",
+      "details": {
+        "best": {
+          "entity_type": "PERSON",
+          "start": 169,
+          "end": 185,
+          "score": 0.7792738676071167,
+          "value": "sanny parengkuan"
+        }
+      }
+    },
+    {
+      "id": 255,
+      "text": "motif hanya merampas barang saja , tak ada motif lainnya , ujar kabid humas polda metro jaya , kombes pol argo yuwono , dilansir kumparan ( 10 / 4 ) .",
+      "gold": {
+        "label": "PPL",
+        "entity_type": "PERSON",
+        "token_start": 20,
+        "token_end": 21,
+        "start": 106,
+        "end": 117,
+        "value": "argo yuwono",
+        "token_value": "argo yuwono",
+        "orphan_i": false
+      },
+      "pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 95,
+          "end": 117,
+          "score": 0.9863072037696838,
+          "value": "kombes pol argo yuwono"
+        }
+      ],
+      "pred_all": [
+        {
+          "entity_type": "PERSON",
+          "start": 95,
+          "end": 117,
+          "score": 0.9863072037696838,
+          "value": "kombes pol argo yuwono"
+        },
+        {
+          "entity_type": "ORGANIZATION",
+          "start": 129,
+          "end": 137,
+          "score": 0.5170782208442688,
+          "value": "kumparan"
+        }
+      ],
+      "category": "boundary_error",
+      "details": {
+        "best": {
+          "entity_type": "PERSON",
+          "start": 95,
+          "end": 117,
+          "score": 0.9863072037696838,
+          "value": "kombes pol argo yuwono"
+        }
+      }
+    },
+    {
+      "id": 263,
+      "text": "proses balik nama dari ahli waris ks menjadi atas nama pemerintah dki jakarta ini belum selesai sampai ada pemeriksaan dari bpk .",
+      "gold": {
+        "label": "PPL",
+        "entity_type": "PERSON",
+        "token_start": 6,
+        "token_end": 6,
+        "start": 34,
+        "end": 36,
+        "value": "ks",
+        "token_value": "ks",
+        "orphan_i": false
+      },
+      "pred_person": [],
+      "pred_all": [
+        {
+          "entity_type": "PERSON",
+          "start": 34,
+          "end": 36,
+          "score": 0.74775230884552,
+          "value": "ks"
+        }
+      ],
+      "category": "below_threshold",
+      "details": {
+        "best": {
+          "entity_type": "PERSON",
+          "start": 34,
+          "end": 36,
+          "score": 0.74775230884552,
+          "value": "ks"
+        }
+      }
+    },
+    {
+      "id": 267,
+      "text": "hasil dari pertemuan tersebut adalah senator dunn dan anggota masyarakat akan melihat fasilitas markland dan bertemu dengan pejabat daerah , dan pertemuan umum yang lain akan diselenggarakan di beberapa minggu ke depan .",
+      "gold": {
+        "label": "PPL",
+        "entity_type": "PERSON",
+        "token_start": 6,
+        "token_end": 6,
+        "start": 45,
+        "end": 49,
+        "value": "dunn",
+        "token_value": "dunn",
+        "orphan_i": false
+      },
+      "pred_person": [],
+      "pred_all": [
+        {
+          "entity_type": "PERSON",
+          "start": 45,
+          "end": 49,
+          "score": 0.7337651252746582,
+          "value": "dunn"
+        },
+        {
+          "entity_type": "LOCATION",
+          "start": 96,
+          "end": 104,
+          "score": 0.6718509197235107,
+          "value": "markland"
+        }
+      ],
+      "category": "below_threshold",
+      "details": {
+        "best": {
+          "entity_type": "PERSON",
+          "start": 45,
+          "end": 49,
+          "score": 0.7337651252746582,
+          "value": "dunn"
+        }
+      }
+    },
+    {
+      "id": 280,
+      "text": "kami tak sabar untuk memberi kesempatan pada jutaan penggemar di seluruh dunia untuk merasakan karya agung akira kurosawa , ujar kato zhang zhengfeng , petinggi jinke menambahkan bahwa pihaknya ingin mengulang kesuksesan yang telah mereka dapat dalam ranah game mobile .",
+      "gold": {
+        "label": "PPL",
+        "entity_type": "PERSON",
+        "token_start": 16,
+        "token_end": 17,
+        "start": 107,
+        "end": 121,
+        "value": "akira kurosawa",
+        "token_value": "akira kurosawa",
+        "orphan_i": false
+      },
+      "pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 129,
+          "end": 149,
+          "score": 0.9600129723548889,
+          "value": "kato zhang zhengfeng"
+        }
+      ],
+      "pred_all": [
+        {
+          "entity_type": "PERSON",
+          "start": 129,
+          "end": 149,
+          "score": 0.9600129723548889,
+          "value": "kato zhang zhengfeng"
+        },
+        {
+          "entity_type": "ORGANIZATION",
+          "start": 152,
+          "end": 166,
+          "score": 0.8531002402305603,
+          "value": "petinggi jinke"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 113,
+          "end": 121,
+          "score": 0.6069992780685425,
+          "value": "kurosawa"
+        }
+      ],
+      "category": "below_threshold",
+      "details": {
+        "best": {
+          "entity_type": "PERSON",
+          "start": 113,
+          "end": 121,
+          "score": 0.6069992780685425,
+          "value": "kurosawa"
+        }
+      }
+    },
+    {
+      "id": 285,
+      "text": "bedanya , & amp ; ldquo ; mucikari itu bahasa jawa .",
+      "gold": {
+        "label": "PPL",
+        "entity_type": "PERSON",
+        "token_start": 5,
+        "token_end": 5,
+        "start": 18,
+        "end": 23,
+        "value": "ldquo",
+        "token_value": "ldquo",
+        "orphan_i": false
+      },
+      "pred_person": [],
+      "pred_all": [
+        {
+          "entity_type": "ORGANIZATION",
+          "start": 18,
+          "end": 23,
+          "score": 0.6007224321365356,
+          "value": "ldquo"
+        }
+      ],
+      "category": "detected_other_type",
+      "details": {
+        "best": {
+          "entity_type": "ORGANIZATION",
+          "start": 18,
+          "end": 23,
+          "score": 0.6007224321365356,
+          "value": "ldquo"
+        }
+      }
+    },
+    {
+      "id": 324,
+      "text": "pihak chisinau \" menahan dokumen resmi dari kekanseliran saddam hussein yang menunjukkan bahwa transnistria telah mensuplai senjata ringan dan seluruh garis manufaktur persenjataan kepada irak . \" voronin mengatakan sekelompok wartawan rusia menambahkan bahwa penyelidikan kasus ini sedang berjalan .",
+      "gold": {
+        "label": "PPL",
+        "entity_type": "PERSON",
+        "token_start": 8,
+        "token_end": 9,
+        "start": 57,
+        "end": 71,
+        "value": "saddam hussein",
+        "token_value": "saddam hussein",
+        "orphan_i": false
+      },
+      "pred_person": [],
+      "pred_all": [
+        {
+          "entity_type": "LOCATION",
+          "start": 188,
+          "end": 192,
+          "score": 0.9850487112998962,
+          "value": "irak"
+        },
+        {
+          "entity_type": "LOCATION",
+          "start": 236,
+          "end": 241,
+          "score": 0.9798739552497864,
+          "value": "rusia"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 57,
+          "end": 71,
+          "score": 0.7737370729446411,
+          "value": "saddam hussein"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 197,
+          "end": 204,
+          "score": 0.7057984471321106,
+          "value": "voronin"
+        },
+        {
+          "entity_type": "LOCATION",
+          "start": 95,
+          "end": 107,
+          "score": 0.5648168325424194,
+          "value": "transnistria"
+        },
+        {
+          "entity_type": "ORGANIZATION",
+          "start": 6,
+          "end": 14,
+          "score": 0.507489025592804,
+          "value": "chisinau"
+        }
+      ],
+      "category": "below_threshold",
+      "details": {
+        "best": {
+          "entity_type": "PERSON",
+          "start": 57,
+          "end": 71,
+          "score": 0.7737370729446411,
+          "value": "saddam hussein"
+        }
+      }
+    },
+    {
+      "id": 324,
+      "text": "pihak chisinau \" menahan dokumen resmi dari kekanseliran saddam hussein yang menunjukkan bahwa transnistria telah mensuplai senjata ringan dan seluruh garis manufaktur persenjataan kepada irak . \" voronin mengatakan sekelompok wartawan rusia menambahkan bahwa penyelidikan kasus ini sedang berjalan .",
+      "gold": {
+        "label": "PPL",
+        "entity_type": "PERSON",
+        "token_start": 27,
+        "token_end": 27,
+        "start": 197,
+        "end": 204,
+        "value": "voronin",
+        "token_value": "voronin",
+        "orphan_i": false
+      },
+      "pred_person": [],
+      "pred_all": [
+        {
+          "entity_type": "LOCATION",
+          "start": 188,
+          "end": 192,
+          "score": 0.9850487112998962,
+          "value": "irak"
+        },
+        {
+          "entity_type": "LOCATION",
+          "start": 236,
+          "end": 241,
+          "score": 0.9798739552497864,
+          "value": "rusia"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 57,
+          "end": 71,
+          "score": 0.7737370729446411,
+          "value": "saddam hussein"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 197,
+          "end": 204,
+          "score": 0.7057984471321106,
+          "value": "voronin"
+        },
+        {
+          "entity_type": "LOCATION",
+          "start": 95,
+          "end": 107,
+          "score": 0.5648168325424194,
+          "value": "transnistria"
+        },
+        {
+          "entity_type": "ORGANIZATION",
+          "start": 6,
+          "end": 14,
+          "score": 0.507489025592804,
+          "value": "chisinau"
+        }
+      ],
+      "category": "below_threshold",
+      "details": {
+        "best": {
+          "entity_type": "PERSON",
+          "start": 197,
+          "end": 204,
+          "score": 0.7057984471321106,
+          "value": "voronin"
+        }
+      }
+    },
+    {
+      "id": 325,
+      "text": "penyidik satlantas polresta medan , aiptu k. nasution mengatakan , tersangka marini dijerat pasal 310 ayat 3 uu no 22 tahun 2009 atau pasal 360 kuhp dengan ancaman hukuman 6 tahun penjara .",
+      "gold": {
+        "label": "PPL",
+        "entity_type": "PERSON",
+        "token_start": 6,
+        "token_end": 7,
+        "start": 42,
+        "end": 53,
+        "value": "k. nasution",
+        "token_value": "k. nasution",
+        "orphan_i": false
+      },
+      "pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 77,
+          "end": 83,
+          "score": 0.9811544418334961,
+          "value": "marini"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 36,
+          "end": 53,
+          "score": 0.9510819911956787,
+          "value": "aiptu k. nasution"
+        }
+      ],
+      "pred_all": [
+        {
+          "entity_type": "PERSON",
+          "start": 77,
+          "end": 83,
+          "score": 0.9811544418334961,
+          "value": "marini"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 36,
+          "end": 53,
+          "score": 0.9510819911956787,
+          "value": "aiptu k. nasution"
+        }
+      ],
+      "category": "boundary_error",
+      "details": {
+        "best": {
+          "entity_type": "PERSON",
+          "start": 36,
+          "end": 53,
+          "score": 0.9510819911956787,
+          "value": "aiptu k. nasution"
+        }
+      }
+    },
+    {
+      "id": 329,
+      "text": "tidak hanya itu , dilansir hypeallergic , warhol juga ternyata dikenal sangat terpesona dengan keindahan boneka barbie .",
+      "gold": {
+        "label": "PPL",
+        "entity_type": "PERSON",
+        "token_start": 7,
+        "token_end": 7,
+        "start": 42,
+        "end": 48,
+        "value": "warhol",
+        "token_value": "warhol",
+        "orphan_i": false
+      },
+      "pred_person": [],
+      "pred_all": [
+        {
+          "entity_type": "ORGANIZATION",
+          "start": 27,
+          "end": 39,
+          "score": 0.7906183004379272,
+          "value": "hypeallergic"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 42,
+          "end": 48,
+          "score": 0.660476565361023,
+          "value": "warhol"
+        }
+      ],
+      "category": "below_threshold",
+      "details": {
+        "best": {
+          "entity_type": "PERSON",
+          "start": 42,
+          "end": 48,
+          "score": 0.660476565361023,
+          "value": "warhol"
+        }
+      }
+    },
+    {
+      "id": 338,
+      "text": "dalam wawancara dengan toronto star ( 9/3/2017 ) , pria kelahiran kanada itu menyatakan , ( penayangan tahun 2018 ) tak akan terjadi .",
+      "gold": {
+        "label": "PPL",
+        "entity_type": "PERSON",
+        "token_start": 3,
+        "token_end": 4,
+        "start": 23,
+        "end": 35,
+        "value": "toronto star",
+        "token_value": "toronto star",
+        "orphan_i": false
+      },
+      "pred_person": [],
+      "pred_all": [
+        {
+          "entity_type": "LOCATION",
+          "start": 66,
+          "end": 72,
+          "score": 0.9847787022590637,
+          "value": "kanada"
+        },
+        {
+          "entity_type": "ORGANIZATION",
+          "start": 23,
+          "end": 35,
+          "score": 0.9688924551010132,
+          "value": "toronto star"
+        },
+        {
+          "entity_type": "DATE_TIME",
+          "start": 38,
+          "end": 46,
+          "score": 0.6,
+          "value": "9/3/2017"
+        }
+      ],
+      "category": "detected_other_type",
+      "details": {
+        "best": {
+          "entity_type": "ORGANIZATION",
+          "start": 23,
+          "end": 35,
+          "score": 0.9688924551010132,
+          "value": "toronto star"
+        }
+      }
+    },
+    {
+      "id": 339,
+      "text": "para penggugat adalah direktur eksekutif walhi kalteng arie rompas , deputi direktur walhi kalteng afandy , direktur save our borneo nordin , direktur jari mariaty niun , koordinator fire watch kalteng faturokhman , bendahara walhi kalteng herlina , dan warga kota palangkaraya bernama kartika sari walhi , dalam siaran persnya menyatakan , pemerintah juga harus peninjauan ulang dan merevisi izin usaha pengelolaan hutan dan perkebunan yang terbakar maupun belum terbakar .",
+      "gold": {
+        "label": "PPL",
+        "entity_type": "PERSON",
+        "token_start": 20,
+        "token_end": 20,
+        "start": 133,
+        "end": 139,
+        "value": "nordin",
+        "token_value": "nordin",
+        "orphan_i": false
+      },
+      "pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 55,
+          "end": 66,
+          "score": 0.9950695037841797,
+          "value": "arie rompas"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 286,
+          "end": 304,
+          "score": 0.9911864995956421,
+          "value": "kartika sari walhi"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 99,
+          "end": 105,
+          "score": 0.9842640161514282,
+          "value": "afandy"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 240,
+          "end": 247,
+          "score": 0.9828295111656189,
+          "value": "herlina"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 202,
+          "end": 213,
+          "score": 0.9786944389343262,
+          "value": "faturokhman"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 156,
+          "end": 168,
+          "score": 0.8826448917388916,
+          "value": "mariaty niun"
+        }
+      ],
+      "pred_all": [
+        {
+          "entity_type": "PERSON",
+          "start": 55,
+          "end": 66,
+          "score": 0.9950695037841797,
+          "value": "arie rompas"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 286,
+          "end": 304,
+          "score": 0.9911864995956421,
+          "value": "kartika sari walhi"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 99,
+          "end": 105,
+          "score": 0.9842640161514282,
+          "value": "afandy"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 240,
+          "end": 247,
+          "score": 0.9828295111656189,
+          "value": "herlina"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 202,
+          "end": 213,
+          "score": 0.9786944389343262,
+          "value": "faturokhman"
+        },
+        {
+          "entity_type": "ORGANIZATION",
+          "start": 108,
+          "end": 139,
+          "score": 0.8900945782661438,
+          "value": "direktur save our borneo nordin"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 156,
+          "end": 168,
+          "score": 0.8826448917388916,
+          "value": "mariaty niun"
+        },
+        {
+          "entity_type": "ORGANIZATION",
+          "start": 142,
+          "end": 155,
+          "score": 0.8211721181869507,
+          "value": "direktur jari"
+        },
+        {
+          "entity_type": "LOCATION",
+          "start": 260,
+          "end": 277,
+          "score": 0.7914987206459045,
+          "value": "kota palangkaraya"
+        },
+        {
+          "entity_type": "ORGANIZATION",
+          "start": 183,
+          "end": 201,
+          "score": 0.5910811424255371,
+          "value": "fire watch kalteng"
+        }
+      ],
+      "category": "detected_other_type",
+      "details": {
+        "best": {
+          "entity_type": "ORGANIZATION",
+          "start": 108,
+          "end": 139,
+          "score": 0.8900945782661438,
+          "value": "direktur save our borneo nordin"
+        }
+      }
+    },
+    {
+      "id": 339,
+      "text": "para penggugat adalah direktur eksekutif walhi kalteng arie rompas , deputi direktur walhi kalteng afandy , direktur save our borneo nordin , direktur jari mariaty niun , koordinator fire watch kalteng faturokhman , bendahara walhi kalteng herlina , dan warga kota palangkaraya bernama kartika sari walhi , dalam siaran persnya menyatakan , pemerintah juga harus peninjauan ulang dan merevisi izin usaha pengelolaan hutan dan perkebunan yang terbakar maupun belum terbakar .",
+      "gold": {
+        "label": "PPL",
+        "entity_type": "PERSON",
+        "token_start": 43,
+        "token_end": 44,
+        "start": 286,
+        "end": 298,
+        "value": "kartika sari",
+        "token_value": "kartika sari",
+        "orphan_i": false
+      },
+      "pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 55,
+          "end": 66,
+          "score": 0.9950695037841797,
+          "value": "arie rompas"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 286,
+          "end": 304,
+          "score": 0.9911864995956421,
+          "value": "kartika sari walhi"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 99,
+          "end": 105,
+          "score": 0.9842640161514282,
+          "value": "afandy"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 240,
+          "end": 247,
+          "score": 0.9828295111656189,
+          "value": "herlina"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 202,
+          "end": 213,
+          "score": 0.9786944389343262,
+          "value": "faturokhman"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 156,
+          "end": 168,
+          "score": 0.8826448917388916,
+          "value": "mariaty niun"
+        }
+      ],
+      "pred_all": [
+        {
+          "entity_type": "PERSON",
+          "start": 55,
+          "end": 66,
+          "score": 0.9950695037841797,
+          "value": "arie rompas"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 286,
+          "end": 304,
+          "score": 0.9911864995956421,
+          "value": "kartika sari walhi"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 99,
+          "end": 105,
+          "score": 0.9842640161514282,
+          "value": "afandy"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 240,
+          "end": 247,
+          "score": 0.9828295111656189,
+          "value": "herlina"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 202,
+          "end": 213,
+          "score": 0.9786944389343262,
+          "value": "faturokhman"
+        },
+        {
+          "entity_type": "ORGANIZATION",
+          "start": 108,
+          "end": 139,
+          "score": 0.8900945782661438,
+          "value": "direktur save our borneo nordin"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 156,
+          "end": 168,
+          "score": 0.8826448917388916,
+          "value": "mariaty niun"
+        },
+        {
+          "entity_type": "ORGANIZATION",
+          "start": 142,
+          "end": 155,
+          "score": 0.8211721181869507,
+          "value": "direktur jari"
+        },
+        {
+          "entity_type": "LOCATION",
+          "start": 260,
+          "end": 277,
+          "score": 0.7914987206459045,
+          "value": "kota palangkaraya"
+        },
+        {
+          "entity_type": "ORGANIZATION",
+          "start": 183,
+          "end": 201,
+          "score": 0.5910811424255371,
+          "value": "fire watch kalteng"
+        }
+      ],
+      "category": "boundary_error",
+      "details": {
+        "best": {
+          "entity_type": "PERSON",
+          "start": 286,
+          "end": 304,
+          "score": 0.9911864995956421,
+          "value": "kartika sari walhi"
+        }
+      }
+    },
+    {
+      "id": 341,
+      "text": "walaupun dengan telinga yang putus sebagian , holyfield membawa pulang uang sebesar $35 juta sedangkan tyson $30 juta .",
+      "gold": {
+        "label": "PPL",
+        "entity_type": "PERSON",
+        "token_start": 7,
+        "token_end": 7,
+        "start": 46,
+        "end": 55,
+        "value": "holyfield",
+        "token_value": "holyfield",
+        "orphan_i": false
+      },
+      "pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 103,
+          "end": 108,
+          "score": 0.9554861783981323,
+          "value": "tyson"
+        }
+      ],
+      "pred_all": [
+        {
+          "entity_type": "PERSON",
+          "start": 103,
+          "end": 108,
+          "score": 0.9554861783981323,
+          "value": "tyson"
+        },
+        {
+          "entity_type": "ORGANIZATION",
+          "start": 46,
+          "end": 55,
+          "score": 0.6474165916442871,
+          "value": "holyfield"
+        }
+      ],
+      "category": "detected_other_type",
+      "details": {
+        "best": {
+          "entity_type": "ORGANIZATION",
+          "start": 46,
+          "end": 55,
+          "score": 0.6474165916442871,
+          "value": "holyfield"
+        }
+      }
+    },
+    {
+      "id": 346,
+      "text": "siyono , menurut kapolri jenderal badrodin haiti , anggota jamaah islamiyah (ji) yang bertanggung jawab untuk penyimpanan senjata .",
+      "gold": {
+        "label": "PPL",
+        "entity_type": "PERSON",
+        "token_start": 5,
+        "token_end": 6,
+        "start": 34,
+        "end": 48,
+        "value": "badrodin haiti",
+        "token_value": "badrodin haiti",
+        "orphan_i": false
+      },
+      "pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 25,
+          "end": 48,
+          "score": 0.9835149645805359,
+          "value": "jenderal badrodin haiti"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 0,
+          "end": 6,
+          "score": 0.9724485874176025,
+          "value": "siyono"
+        }
+      ],
+      "pred_all": [
+        {
+          "entity_type": "PERSON",
+          "start": 25,
+          "end": 48,
+          "score": 0.9835149645805359,
+          "value": "jenderal badrodin haiti"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 0,
+          "end": 6,
+          "score": 0.9724485874176025,
+          "value": "siyono"
+        },
+        {
+          "entity_type": "ORGANIZATION",
+          "start": 59,
+          "end": 75,
+          "score": 0.7407499551773071,
+          "value": "jamaah islamiyah"
+        },
+        {
+          "entity_type": "ORGANIZATION",
+          "start": 77,
+          "end": 79,
+          "score": 0.566311776638031,
+          "value": "ji"
+        }
+      ],
+      "category": "boundary_error",
+      "details": {
+        "best": {
+          "entity_type": "PERSON",
+          "start": 25,
+          "end": 48,
+          "score": 0.9835149645805359,
+          "value": "jenderal badrodin haiti"
+        }
+      }
+    },
+    {
+      "id": 364,
+      "text": "\" jaksa memakai dua pasal, \" katanya achmad sumarjoko , anggota tim kuasa hukum man , kepada detikcom usai sidang .",
+      "gold": {
+        "label": "PPL",
+        "entity_type": "PERSON",
+        "token_start": 14,
+        "token_end": 14,
+        "start": 80,
+        "end": 83,
+        "value": "man",
+        "token_value": "man",
+        "orphan_i": false
+      },
+      "pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 37,
+          "end": 53,
+          "score": 0.9729093909263611,
+          "value": "achmad sumarjoko"
+        }
+      ],
+      "pred_all": [
+        {
+          "entity_type": "ORGANIZATION",
+          "start": 93,
+          "end": 101,
+          "score": 0.9918174743652344,
+          "value": "detikcom"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 37,
+          "end": 53,
+          "score": 0.9729093909263611,
+          "value": "achmad sumarjoko"
+        },
+        {
+          "entity_type": "ORGANIZATION",
+          "start": 64,
+          "end": 83,
+          "score": 0.9440509676933289,
+          "value": "tim kuasa hukum man"
+        }
+      ],
+      "category": "detected_other_type",
+      "details": {
+        "best": {
+          "entity_type": "ORGANIZATION",
+          "start": 64,
+          "end": 83,
+          "score": 0.9440509676933289,
+          "value": "tim kuasa hukum man"
+        }
+      }
+    },
+    {
+      "id": 438,
+      "text": "\" saya kandidat yang tinggal di sini dengan akar di sini . \" kuasa hukum teamster berasal dari edmonton , namun tinggal di sekitar vancouver sejak tahun 1991 .",
+      "gold": {
+        "label": "PPL",
+        "entity_type": "PERSON",
+        "token_start": 15,
+        "token_end": 15,
+        "start": 73,
+        "end": 81,
+        "value": "teamster",
+        "token_value": "teamster",
+        "orphan_i": false
+      },
+      "pred_person": [],
+      "pred_all": [
+        {
+          "entity_type": "LOCATION",
+          "start": 131,
+          "end": 140,
+          "score": 0.9612402319908142,
+          "value": "vancouver"
+        },
+        {
+          "entity_type": "LOCATION",
+          "start": 95,
+          "end": 103,
+          "score": 0.8078336119651794,
+          "value": "edmonton"
+        },
+        {
+          "entity_type": "ORGANIZATION",
+          "start": 73,
+          "end": 81,
+          "score": 0.7341609001159668,
+          "value": "teamster"
+        },
+        {
+          "entity_type": "ORGANIZATION",
+          "start": 61,
+          "end": 66,
+          "score": 0.5115593671798706,
+          "value": "kuasa"
+        }
+      ],
+      "category": "detected_other_type",
+      "details": {
+        "best": {
+          "entity_type": "ORGANIZATION",
+          "start": 73,
+          "end": 81,
+          "score": 0.7341609001159668,
+          "value": "teamster"
+        }
+      }
+    },
+    {
+      "id": 444,
+      "text": "kicauan asif diduga kuat berpangkal dari kabar bohong yang ditulis awd news .",
+      "gold": {
+        "label": "PPL",
+        "entity_type": "PERSON",
+        "token_start": 1,
+        "token_end": 1,
+        "start": 8,
+        "end": 12,
+        "value": "asif",
+        "token_value": "asif",
+        "orphan_i": false
+      },
+      "pred_person": [],
+      "pred_all": [
+        {
+          "entity_type": "ORGANIZATION",
+          "start": 67,
+          "end": 75,
+          "score": 0.9496534466743469,
+          "value": "awd news"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 8,
+          "end": 12,
+          "score": 0.42811164259910583,
+          "value": "asif"
+        }
+      ],
+      "category": "below_threshold",
+      "details": {
+        "best": {
+          "entity_type": "PERSON",
+          "start": 8,
+          "end": 12,
+          "score": 0.42811164259910583,
+          "value": "asif"
+        }
+      }
+    },
+    {
+      "id": 460,
+      "text": "tapi ternyata segmen ini ( city car , red. ) masih eksis , karena masih ada orang-orang yang tidak ingin masuk ke dalam segmen sejuta umat , kata budi optimis saat pengenalan march 2017. budi memaparkan bahwa sejak diperkenalkan pada desember 2010 , populasi march di indonesia telah menyentuh angka 40 ribu unit .",
+      "gold": {
+        "label": "PPL",
+        "entity_type": "PERSON",
+        "token_start": 28,
+        "token_end": 28,
+        "start": 146,
+        "end": 150,
+        "value": "budi",
+        "token_value": "budi",
+        "orphan_i": false
+      },
+      "pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 187,
+          "end": 191,
+          "score": 0.998217761516571,
+          "value": "budi"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 146,
+          "end": 158,
+          "score": 0.8506542444229126,
+          "value": "budi optimis"
+        }
+      ],
+      "pred_all": [
+        {
+          "entity_type": "PERSON",
+          "start": 187,
+          "end": 191,
+          "score": 0.998217761516571,
+          "value": "budi"
+        },
+        {
+          "entity_type": "LOCATION",
+          "start": 268,
+          "end": 277,
+          "score": 0.993486225605011,
+          "value": "indonesia"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 146,
+          "end": 158,
+          "score": 0.8506542444229126,
+          "value": "budi optimis"
+        }
+      ],
+      "category": "boundary_error",
+      "details": {
+        "best": {
+          "entity_type": "PERSON",
+          "start": 146,
+          "end": 158,
+          "score": 0.8506542444229126,
+          "value": "budi optimis"
+        }
+      }
+    },
+    {
+      "id": 462,
+      "text": "dream - usai sudah gelaran pesta olahraga se-asia tenggara , sea games 2015",
+      "gold": {
+        "label": "PPL",
+        "entity_type": "PERSON",
+        "token_start": 0,
+        "token_end": 0,
+        "start": 0,
+        "end": 5,
+        "value": "dream",
+        "token_value": "dream",
+        "orphan_i": false
+      },
+      "pred_person": [],
+      "pred_all": [
+        {
+          "entity_type": "LOCATION",
+          "start": 45,
+          "end": 58,
+          "score": 0.9684536457061768,
+          "value": "asia tenggara"
+        },
+        {
+          "entity_type": "ORGANIZATION",
+          "start": 0,
+          "end": 5,
+          "score": 0.23180334270000458,
+          "value": "dream"
+        }
+      ],
+      "category": "detected_other_type",
+      "details": {
+        "best": {
+          "entity_type": "ORGANIZATION",
+          "start": 0,
+          "end": 5,
+          "score": 0.23180334270000458,
+          "value": "dream"
+        }
+      }
+    },
+    {
+      "id": 464,
+      "text": "' silly , '' kata erez sasson , penduduk kota yerusalem , saat ditanya tentang serangkaian unjuk rasa menentang deklarasi trump .",
+      "gold": {
+        "label": "PPL",
+        "entity_type": "PERSON",
+        "token_start": 20,
+        "token_end": 20,
+        "start": 122,
+        "end": 127,
+        "value": "trump",
+        "token_value": "trump",
+        "orphan_i": false
+      },
+      "pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 18,
+          "end": 29,
+          "score": 0.9880327582359314,
+          "value": "erez sasson"
+        }
+      ],
+      "pred_all": [
+        {
+          "entity_type": "PERSON",
+          "start": 18,
+          "end": 29,
+          "score": 0.9880327582359314,
+          "value": "erez sasson"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 122,
+          "end": 127,
+          "score": 0.7983671426773071,
+          "value": "trump"
+        },
+        {
+          "entity_type": "LOCATION",
+          "start": 41,
+          "end": 45,
+          "score": 0.7545198202133179,
+          "value": "kota"
+        },
+        {
+          "entity_type": "LOCATION",
+          "start": 46,
+          "end": 55,
+          "score": 0.7386587858200073,
+          "value": "yerusalem"
+        }
+      ],
+      "category": "below_threshold",
+      "details": {
+        "best": {
+          "entity_type": "PERSON",
+          "start": 122,
+          "end": 127,
+          "score": 0.7983671426773071,
+          "value": "trump"
+        }
+      }
+    },
+    {
+      "id": 470,
+      "text": "bapak law dan empat anggota ditangkap , sebelumnya merupakan perisai manusia donna mulhearn , 37 tahun ( ditangkap sebagai sandera oleh kaum militan di fallujah di irak tahun lalu ) dibebaskan .",
+      "gold": {
+        "label": "PPL",
+        "entity_type": "PERSON",
+        "token_start": 1,
+        "token_end": 1,
+        "start": 6,
+        "end": 9,
+        "value": "law",
+        "token_value": "law",
+        "orphan_i": false
+      },
+      "pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 77,
+          "end": 91,
+          "score": 0.9904730319976807,
+          "value": "donna mulhearn"
+        }
+      ],
+      "pred_all": [
+        {
+          "entity_type": "LOCATION",
+          "start": 164,
+          "end": 168,
+          "score": 0.9966279864311218,
+          "value": "irak"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 77,
+          "end": 91,
+          "score": 0.9904730319976807,
+          "value": "donna mulhearn"
+        },
+        {
+          "entity_type": "LOCATION",
+          "start": 152,
+          "end": 160,
+          "score": 0.9170905351638794,
+          "value": "fallujah"
+        },
+        {
+          "entity_type": "ORGANIZATION",
+          "start": 0,
+          "end": 9,
+          "score": 0.43918246030807495,
+          "value": "bapak law"
+        }
+      ],
+      "category": "detected_other_type",
+      "details": {
+        "best": {
+          "entity_type": "ORGANIZATION",
+          "start": 0,
+          "end": 9,
+          "score": 0.43918246030807495,
+          "value": "bapak law"
+        }
+      }
+    },
+    {
+      "id": 513,
+      "text": "kapolres jakarta selatan kombes imam sugianto mengatakan , pelaku diperkirakan berjumlah lebih dari dua orang .",
+      "gold": {
+        "label": "PPL",
+        "entity_type": "PERSON",
+        "token_start": 4,
+        "token_end": 5,
+        "start": 32,
+        "end": 45,
+        "value": "imam sugianto",
+        "token_value": "imam sugianto",
+        "orphan_i": false
+      },
+      "pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 25,
+          "end": 45,
+          "score": 0.9881330728530884,
+          "value": "kombes imam sugianto"
+        }
+      ],
+      "pred_all": [
+        {
+          "entity_type": "PERSON",
+          "start": 25,
+          "end": 45,
+          "score": 0.9881330728530884,
+          "value": "kombes imam sugianto"
+        }
+      ],
+      "category": "boundary_error",
+      "details": {
+        "best": {
+          "entity_type": "PERSON",
+          "start": 25,
+          "end": 45,
+          "score": 0.9881330728530884,
+          "value": "kombes imam sugianto"
+        }
+      }
+    },
+    {
+      "id": 528,
+      "text": "slash , mckagan , clarke , adler , dan sorum tampil membawakan lagu mr. brownstone , sweet child o mine , dan paradise city dalam acara tersebut didukung myles kennedy sebagai vokalis . 2014 craig duswalt yang kala itu bertugas sebagai manajer personal axl menyebut bahwa reuni gnr kemungkinan terjadi pada 2016 .",
+      "gold": {
+        "label": "PPL",
+        "entity_type": "PERSON",
+        "token_start": 0,
+        "token_end": 0,
+        "start": 0,
+        "end": 5,
+        "value": "slash",
+        "token_value": "slash",
+        "orphan_i": false
+      },
+      "pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 191,
+          "end": 204,
+          "score": 0.9586876630783081,
+          "value": "craig duswalt"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 18,
+          "end": 24,
+          "score": 0.9352425932884216,
+          "value": "clarke"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 27,
+          "end": 32,
+          "score": 0.8986772894859314,
+          "value": "adler"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 154,
+          "end": 167,
+          "score": 0.8419857025146484,
+          "value": "myles kennedy"
+        }
+      ],
+      "pred_all": [
+        {
+          "entity_type": "PERSON",
+          "start": 191,
+          "end": 204,
+          "score": 0.9586876630783081,
+          "value": "craig duswalt"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 18,
+          "end": 24,
+          "score": 0.9352425932884216,
+          "value": "clarke"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 27,
+          "end": 32,
+          "score": 0.8986772894859314,
+          "value": "adler"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 154,
+          "end": 167,
+          "score": 0.8419857025146484,
+          "value": "myles kennedy"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 39,
+          "end": 44,
+          "score": 0.7956920862197876,
+          "value": "sorum"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 8,
+          "end": 15,
+          "score": 0.780387282371521,
+          "value": "mckagan"
+        },
+        {
+          "entity_type": "ORGANIZATION",
+          "start": 278,
+          "end": 281,
+          "score": 0.7706594467163086,
+          "value": "gnr"
+        },
+        {
+          "entity_type": "ORGANIZATION",
+          "start": 236,
+          "end": 256,
+          "score": 0.7248207330703735,
+          "value": "manajer personal axl"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 0,
+          "end": 5,
+          "score": 0.6188378930091858,
+          "value": "slash"
+        }
+      ],
+      "category": "below_threshold",
+      "details": {
+        "best": {
+          "entity_type": "PERSON",
+          "start": 0,
+          "end": 5,
+          "score": 0.6188378930091858,
+          "value": "slash"
+        }
+      }
+    },
+    {
+      "id": 528,
+      "text": "slash , mckagan , clarke , adler , dan sorum tampil membawakan lagu mr. brownstone , sweet child o mine , dan paradise city dalam acara tersebut didukung myles kennedy sebagai vokalis . 2014 craig duswalt yang kala itu bertugas sebagai manajer personal axl menyebut bahwa reuni gnr kemungkinan terjadi pada 2016 .",
+      "gold": {
+        "label": "PPL",
+        "entity_type": "PERSON",
+        "token_start": 2,
+        "token_end": 2,
+        "start": 8,
+        "end": 15,
+        "value": "mckagan",
+        "token_value": "mckagan",
+        "orphan_i": false
+      },
+      "pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 191,
+          "end": 204,
+          "score": 0.9586876630783081,
+          "value": "craig duswalt"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 18,
+          "end": 24,
+          "score": 0.9352425932884216,
+          "value": "clarke"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 27,
+          "end": 32,
+          "score": 0.8986772894859314,
+          "value": "adler"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 154,
+          "end": 167,
+          "score": 0.8419857025146484,
+          "value": "myles kennedy"
+        }
+      ],
+      "pred_all": [
+        {
+          "entity_type": "PERSON",
+          "start": 191,
+          "end": 204,
+          "score": 0.9586876630783081,
+          "value": "craig duswalt"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 18,
+          "end": 24,
+          "score": 0.9352425932884216,
+          "value": "clarke"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 27,
+          "end": 32,
+          "score": 0.8986772894859314,
+          "value": "adler"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 154,
+          "end": 167,
+          "score": 0.8419857025146484,
+          "value": "myles kennedy"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 39,
+          "end": 44,
+          "score": 0.7956920862197876,
+          "value": "sorum"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 8,
+          "end": 15,
+          "score": 0.780387282371521,
+          "value": "mckagan"
+        },
+        {
+          "entity_type": "ORGANIZATION",
+          "start": 278,
+          "end": 281,
+          "score": 0.7706594467163086,
+          "value": "gnr"
+        },
+        {
+          "entity_type": "ORGANIZATION",
+          "start": 236,
+          "end": 256,
+          "score": 0.7248207330703735,
+          "value": "manajer personal axl"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 0,
+          "end": 5,
+          "score": 0.6188378930091858,
+          "value": "slash"
+        }
+      ],
+      "category": "below_threshold",
+      "details": {
+        "best": {
+          "entity_type": "PERSON",
+          "start": 8,
+          "end": 15,
+          "score": 0.780387282371521,
+          "value": "mckagan"
+        }
+      }
+    },
+    {
+      "id": 528,
+      "text": "slash , mckagan , clarke , adler , dan sorum tampil membawakan lagu mr. brownstone , sweet child o mine , dan paradise city dalam acara tersebut didukung myles kennedy sebagai vokalis . 2014 craig duswalt yang kala itu bertugas sebagai manajer personal axl menyebut bahwa reuni gnr kemungkinan terjadi pada 2016 .",
+      "gold": {
+        "label": "PPL",
+        "entity_type": "PERSON",
+        "token_start": 9,
+        "token_end": 9,
+        "start": 39,
+        "end": 44,
+        "value": "sorum",
+        "token_value": "sorum",
+        "orphan_i": false
+      },
+      "pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 191,
+          "end": 204,
+          "score": 0.9586876630783081,
+          "value": "craig duswalt"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 18,
+          "end": 24,
+          "score": 0.9352425932884216,
+          "value": "clarke"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 27,
+          "end": 32,
+          "score": 0.8986772894859314,
+          "value": "adler"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 154,
+          "end": 167,
+          "score": 0.8419857025146484,
+          "value": "myles kennedy"
+        }
+      ],
+      "pred_all": [
+        {
+          "entity_type": "PERSON",
+          "start": 191,
+          "end": 204,
+          "score": 0.9586876630783081,
+          "value": "craig duswalt"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 18,
+          "end": 24,
+          "score": 0.9352425932884216,
+          "value": "clarke"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 27,
+          "end": 32,
+          "score": 0.8986772894859314,
+          "value": "adler"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 154,
+          "end": 167,
+          "score": 0.8419857025146484,
+          "value": "myles kennedy"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 39,
+          "end": 44,
+          "score": 0.7956920862197876,
+          "value": "sorum"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 8,
+          "end": 15,
+          "score": 0.780387282371521,
+          "value": "mckagan"
+        },
+        {
+          "entity_type": "ORGANIZATION",
+          "start": 278,
+          "end": 281,
+          "score": 0.7706594467163086,
+          "value": "gnr"
+        },
+        {
+          "entity_type": "ORGANIZATION",
+          "start": 236,
+          "end": 256,
+          "score": 0.7248207330703735,
+          "value": "manajer personal axl"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 0,
+          "end": 5,
+          "score": 0.6188378930091858,
+          "value": "slash"
+        }
+      ],
+      "category": "below_threshold",
+      "details": {
+        "best": {
+          "entity_type": "PERSON",
+          "start": 39,
+          "end": 44,
+          "score": 0.7956920862197876,
+          "value": "sorum"
+        }
+      }
+    },
+    {
+      "id": 528,
+      "text": "slash , mckagan , clarke , adler , dan sorum tampil membawakan lagu mr. brownstone , sweet child o mine , dan paradise city dalam acara tersebut didukung myles kennedy sebagai vokalis . 2014 craig duswalt yang kala itu bertugas sebagai manajer personal axl menyebut bahwa reuni gnr kemungkinan terjadi pada 2016 .",
+      "gold": {
+        "label": "PPL",
+        "entity_type": "PERSON",
+        "token_start": 43,
+        "token_end": 43,
+        "start": 253,
+        "end": 256,
+        "value": "axl",
+        "token_value": "axl",
+        "orphan_i": false
+      },
+      "pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 191,
+          "end": 204,
+          "score": 0.9586876630783081,
+          "value": "craig duswalt"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 18,
+          "end": 24,
+          "score": 0.9352425932884216,
+          "value": "clarke"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 27,
+          "end": 32,
+          "score": 0.8986772894859314,
+          "value": "adler"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 154,
+          "end": 167,
+          "score": 0.8419857025146484,
+          "value": "myles kennedy"
+        }
+      ],
+      "pred_all": [
+        {
+          "entity_type": "PERSON",
+          "start": 191,
+          "end": 204,
+          "score": 0.9586876630783081,
+          "value": "craig duswalt"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 18,
+          "end": 24,
+          "score": 0.9352425932884216,
+          "value": "clarke"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 27,
+          "end": 32,
+          "score": 0.8986772894859314,
+          "value": "adler"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 154,
+          "end": 167,
+          "score": 0.8419857025146484,
+          "value": "myles kennedy"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 39,
+          "end": 44,
+          "score": 0.7956920862197876,
+          "value": "sorum"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 8,
+          "end": 15,
+          "score": 0.780387282371521,
+          "value": "mckagan"
+        },
+        {
+          "entity_type": "ORGANIZATION",
+          "start": 278,
+          "end": 281,
+          "score": 0.7706594467163086,
+          "value": "gnr"
+        },
+        {
+          "entity_type": "ORGANIZATION",
+          "start": 236,
+          "end": 256,
+          "score": 0.7248207330703735,
+          "value": "manajer personal axl"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 0,
+          "end": 5,
+          "score": 0.6188378930091858,
+          "value": "slash"
+        }
+      ],
+      "category": "detected_other_type",
+      "details": {
+        "best": {
+          "entity_type": "ORGANIZATION",
+          "start": 236,
+          "end": 256,
+          "score": 0.7248207330703735,
+          "value": "manajer personal axl"
+        }
+      }
+    },
+    {
+      "id": 536,
+      "text": "salah seorang petani di kecamatan legok , kabupaten tangerang , harun mengaku musim panen 2012 cukup berhasil . oduksi gabah meningkat karena serangan hama dan penyakit tanaman bisa dikendalikan . ( ant / ol - 5 )",
+      "gold": {
+        "label": "PPL",
+        "entity_type": "PERSON",
+        "token_start": 33,
+        "token_end": 33,
+        "start": 205,
+        "end": 207,
+        "value": "ol",
+        "token_value": "ol",
+        "orphan_i": false
+      },
+      "pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 64,
+          "end": 69,
+          "score": 0.9985296726226807,
+          "value": "harun"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 199,
+          "end": 202,
+          "score": 0.8719284534454346,
+          "value": "ant"
+        }
+      ],
+      "pred_all": [
+        {
+          "entity_type": "PERSON",
+          "start": 64,
+          "end": 69,
+          "score": 0.9985296726226807,
+          "value": "harun"
+        },
+        {
+          "entity_type": "LOCATION",
+          "start": 42,
+          "end": 61,
+          "score": 0.9897632598876953,
+          "value": "kabupaten tangerang"
+        },
+        {
+          "entity_type": "LOCATION",
+          "start": 24,
+          "end": 39,
+          "score": 0.9798418879508972,
+          "value": "kecamatan legok"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 199,
+          "end": 202,
+          "score": 0.8719284534454346,
+          "value": "ant"
+        }
+      ],
+      "category": "not_detected",
+      "details": {}
+    },
+    {
+      "id": 553,
+      "text": "duo erwin dan jay sebelumnya juga terlibat dalam 40 tahun erros djarot berkarya (14/2/2014). erwin yang eks bassis kelompok karimata itu mengajak superman is dead , raisa , tulus , ran , judika , nowela , the overtunes untuk tampil membawakan lagu-lagu gsp sesuai ciri khas mereka .",
+      "gold": {
+        "label": "PPL",
+        "entity_type": "PERSON",
+        "token_start": 1,
+        "token_end": 1,
+        "start": 4,
+        "end": 9,
+        "value": "erwin",
+        "token_value": "erwin",
+        "orphan_i": false
+      },
+      "pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 93,
+          "end": 98,
+          "score": 0.9817078113555908,
+          "value": "erwin"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 173,
+          "end": 178,
+          "score": 0.961105227470398,
+          "value": "tulus"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 165,
+          "end": 170,
+          "score": 0.9441956281661987,
+          "value": "raisa"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 187,
+          "end": 193,
+          "score": 0.9312124252319336,
+          "value": "judika"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 14,
+          "end": 17,
+          "score": 0.9037678837776184,
+          "value": "jay"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 58,
+          "end": 79,
+          "score": 0.8481954336166382,
+          "value": "erros djarot berkarya"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 196,
+          "end": 202,
+          "score": 0.8038194179534912,
+          "value": "nowela"
+        }
+      ],
+      "pred_all": [
+        {
+          "entity_type": "PERSON",
+          "start": 93,
+          "end": 98,
+          "score": 0.9817078113555908,
+          "value": "erwin"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 173,
+          "end": 178,
+          "score": 0.961105227470398,
+          "value": "tulus"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 165,
+          "end": 170,
+          "score": 0.9441956281661987,
+          "value": "raisa"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 187,
+          "end": 193,
+          "score": 0.9312124252319336,
+          "value": "judika"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 14,
+          "end": 17,
+          "score": 0.9037678837776184,
+          "value": "jay"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 58,
+          "end": 79,
+          "score": 0.8481954336166382,
+          "value": "erros djarot berkarya"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 196,
+          "end": 202,
+          "score": 0.8038194179534912,
+          "value": "nowela"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 181,
+          "end": 184,
+          "score": 0.7993870377540588,
+          "value": "ran"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 4,
+          "end": 9,
+          "score": 0.7766368985176086,
+          "value": "erwin"
+        },
+        {
+          "entity_type": "ORGANIZATION",
+          "start": 115,
+          "end": 132,
+          "score": 0.7641094326972961,
+          "value": "kelompok karimata"
+        },
+        {
+          "entity_type": "DATE_TIME",
+          "start": 81,
+          "end": 90,
+          "score": 0.6,
+          "value": "14/2/2014"
+        },
+        {
+          "entity_type": "ORGANIZATION",
+          "start": 205,
+          "end": 208,
+          "score": 0.4434812664985657,
+          "value": "the"
+        }
+      ],
+      "category": "below_threshold",
+      "details": {
+        "best": {
+          "entity_type": "PERSON",
+          "start": 4,
+          "end": 9,
+          "score": 0.7766368985176086,
+          "value": "erwin"
+        }
+      }
+    },
+    {
+      "id": 559,
+      "text": "contohnya , adegan panjang dalam birdman or ( the unexpected virtue of ignorance ) ( 2014 ) dan adegan leonardo dicaprio melawan beruang dalam the revenant ( 2015 ) .",
+      "gold": {
+        "label": "PPL",
+        "entity_type": "PERSON",
+        "token_start": 19,
+        "token_end": 20,
+        "start": 103,
+        "end": 120,
+        "value": "leonardo dicaprio",
+        "token_value": "leonardo dicaprio",
+        "orphan_i": false
+      },
+      "pred_person": [],
+      "pred_all": [
+        {
+          "entity_type": "PERSON",
+          "start": 103,
+          "end": 120,
+          "score": 0.6585828065872192,
+          "value": "leonardo dicaprio"
+        }
+      ],
+      "category": "below_threshold",
+      "details": {
+        "best": {
+          "entity_type": "PERSON",
+          "start": 103,
+          "end": 120,
+          "score": 0.6585828065872192,
+          "value": "leonardo dicaprio"
+        }
+      }
+    },
+    {
+      "id": 572,
+      "text": "\" tapi kita serahkan ke pks . kalau betah di koalisi ya silakan bertahan . kalau gerah ya silakan keluar . itu saja kan intinya , \" ujar ketua dpp bidang ekonomi partai demokrat sutan bhatoegana saat dihubungi wartawan di jakarta , sabtu ( 10/15/11 ) .",
+      "gold": {
+        "label": "PPL",
+        "entity_type": "PERSON",
+        "token_start": 40,
+        "token_end": 40,
+        "start": 222,
+        "end": 229,
+        "value": "jakarta",
+        "token_value": "jakarta",
+        "orphan_i": false
+      },
+      "pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 178,
+          "end": 194,
+          "score": 0.9870160222053528,
+          "value": "sutan bhatoegana"
+        }
+      ],
+      "pred_all": [
+        {
+          "entity_type": "LOCATION",
+          "start": 222,
+          "end": 229,
+          "score": 0.9948221445083618,
+          "value": "jakarta"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 178,
+          "end": 194,
+          "score": 0.9870160222053528,
+          "value": "sutan bhatoegana"
+        },
+        {
+          "entity_type": "DATE_TIME",
+          "start": 240,
+          "end": 248,
+          "score": 0.6,
+          "value": "10/15/11"
+        }
+      ],
+      "category": "detected_other_type",
+      "details": {
+        "best": {
+          "entity_type": "LOCATION",
+          "start": 222,
+          "end": 229,
+          "score": 0.9948221445083618,
+          "value": "jakarta"
+        }
+      }
+    },
+    {
+      "id": 575,
+      "text": "delp bergabung dengan boston di awal tahun 70an setelah bertemu dengan gitaris , penulis lagu dan produser tom scholz .",
+      "gold": {
+        "label": "PPL",
+        "entity_type": "PERSON",
+        "token_start": 0,
+        "token_end": 0,
+        "start": 0,
+        "end": 4,
+        "value": "delp",
+        "token_value": "delp",
+        "orphan_i": false
+      },
+      "pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 107,
+          "end": 117,
+          "score": 0.9693513512611389,
+          "value": "tom scholz"
+        }
+      ],
+      "pred_all": [
+        {
+          "entity_type": "PERSON",
+          "start": 107,
+          "end": 117,
+          "score": 0.9693513512611389,
+          "value": "tom scholz"
+        },
+        {
+          "entity_type": "ORGANIZATION",
+          "start": 22,
+          "end": 28,
+          "score": 0.9280007481575012,
+          "value": "boston"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 0,
+          "end": 4,
+          "score": 0.7020683288574219,
+          "value": "delp"
+        }
+      ],
+      "category": "below_threshold",
+      "details": {
+        "best": {
+          "entity_type": "PERSON",
+          "start": 0,
+          "end": 4,
+          "score": 0.7020683288574219,
+          "value": "delp"
+        }
+      }
+    },
+    {
+      "id": 577,
+      "text": "jika kasus ini sukses maka dapat mengancam film ; yang diperankan tom hanks dan siri ian mckellen dari pembukaan nya .",
+      "gold": {
+        "label": "PPL",
+        "entity_type": "PERSON",
+        "token_start": 14,
+        "token_end": 16,
+        "start": 80,
+        "end": 97,
+        "value": "siri ian mckellen",
+        "token_value": "siri ian mckellen",
+        "orphan_i": false
+      },
+      "pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 66,
+          "end": 75,
+          "score": 0.9719176292419434,
+          "value": "tom hanks"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 85,
+          "end": 97,
+          "score": 0.9225946068763733,
+          "value": "ian mckellen"
+        }
+      ],
+      "pred_all": [
+        {
+          "entity_type": "PERSON",
+          "start": 66,
+          "end": 75,
+          "score": 0.9719176292419434,
+          "value": "tom hanks"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 85,
+          "end": 97,
+          "score": 0.9225946068763733,
+          "value": "ian mckellen"
+        }
+      ],
+      "category": "boundary_error",
+      "details": {
+        "best": {
+          "entity_type": "PERSON",
+          "start": 85,
+          "end": 97,
+          "score": 0.9225946068763733,
+          "value": "ian mckellen"
+        }
+      }
+    },
+    {
+      "id": 586,
+      "text": "unjuk rasa massa prabowo - hatta di sekitar patung kuda , jakarta pusat sempat ricuh karena massa memaksa mendekati gedung mk yang harusnya steril .",
+      "gold": {
+        "label": "PPL",
+        "entity_type": "PERSON",
+        "token_start": 3,
+        "token_end": 3,
+        "start": 17,
+        "end": 24,
+        "value": "prabowo",
+        "token_value": "prabowo",
+        "orphan_i": false
+      },
+      "pred_person": [],
+      "pred_all": [
+        {
+          "entity_type": "LOCATION",
+          "start": 58,
+          "end": 71,
+          "score": 0.989574670791626,
+          "value": "jakarta pusat"
+        },
+        {
+          "entity_type": "LOCATION",
+          "start": 44,
+          "end": 55,
+          "score": 0.8997699618339539,
+          "value": "patung kuda"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 17,
+          "end": 32,
+          "score": 0.7889099717140198,
+          "value": "prabowo - hatta"
+        },
+        {
+          "entity_type": "LOCATION",
+          "start": 123,
+          "end": 125,
+          "score": 0.5910099744796753,
+          "value": "mk"
+        }
+      ],
+      "category": "below_threshold",
+      "details": {
+        "best": {
+          "entity_type": "PERSON",
+          "start": 17,
+          "end": 32,
+          "score": 0.7889099717140198,
+          "value": "prabowo - hatta"
+        }
+      }
+    },
+    {
+      "id": 586,
+      "text": "unjuk rasa massa prabowo - hatta di sekitar patung kuda , jakarta pusat sempat ricuh karena massa memaksa mendekati gedung mk yang harusnya steril .",
+      "gold": {
+        "label": "PPL",
+        "entity_type": "PERSON",
+        "token_start": 5,
+        "token_end": 5,
+        "start": 27,
+        "end": 32,
+        "value": "hatta",
+        "token_value": "hatta",
+        "orphan_i": false
+      },
+      "pred_person": [],
+      "pred_all": [
+        {
+          "entity_type": "LOCATION",
+          "start": 58,
+          "end": 71,
+          "score": 0.989574670791626,
+          "value": "jakarta pusat"
+        },
+        {
+          "entity_type": "LOCATION",
+          "start": 44,
+          "end": 55,
+          "score": 0.8997699618339539,
+          "value": "patung kuda"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 17,
+          "end": 32,
+          "score": 0.7889099717140198,
+          "value": "prabowo - hatta"
+        },
+        {
+          "entity_type": "LOCATION",
+          "start": 123,
+          "end": 125,
+          "score": 0.5910099744796753,
+          "value": "mk"
+        }
+      ],
+      "category": "below_threshold",
+      "details": {
+        "best": {
+          "entity_type": "PERSON",
+          "start": 17,
+          "end": 32,
+          "score": 0.7889099717140198,
+          "value": "prabowo - hatta"
+        }
+      }
+    },
+    {
+      "id": 627,
+      "text": "johnson & amp ; johnson pernah pula berada dalam bidikan sebuah lembaga kesehatan dan konsumen ihwal kemungkinan adanya kandungan bahan berbahaya dalam produk-produknya , seperti misalnya pada sampo bayi no more tears carol goodrich , juru bicara johnson & amp ; johnson , mengatakan bahwa produknya mengandung bahan aman .",
+      "gold": {
+        "label": "PPL",
+        "entity_type": "PERSON",
+        "token_start": 32,
+        "token_end": 33,
+        "start": 218,
+        "end": 232,
+        "value": "carol goodrich",
+        "token_value": "carol goodrich",
+        "orphan_i": false
+      },
+      "pred_person": [],
+      "pred_all": [
+        {
+          "entity_type": "ORGANIZATION",
+          "start": 8,
+          "end": 23,
+          "score": 0.834082841873169,
+          "value": "& amp ; johnson"
+        },
+        {
+          "entity_type": "ORGANIZATION",
+          "start": 235,
+          "end": 270,
+          "score": 0.83073490858078,
+          "value": "juru bicara johnson & amp ; johnson"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 218,
+          "end": 232,
+          "score": 0.7969583868980408,
+          "value": "carol goodrich"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 0,
+          "end": 7,
+          "score": 0.5773966312408447,
+          "value": "johnson"
+        }
+      ],
+      "category": "below_threshold",
+      "details": {
+        "best": {
+          "entity_type": "PERSON",
+          "start": 218,
+          "end": 232,
+          "score": 0.7969583868980408,
+          "value": "carol goodrich"
+        }
+      }
+    },
+    {
+      "id": 646,
+      "text": "keyakinan aguero dan pellegrini juga disandang kiper joe hart .",
+      "gold": {
+        "label": "PPL",
+        "entity_type": "PERSON",
+        "token_start": 3,
+        "token_end": 3,
+        "start": 21,
+        "end": 31,
+        "value": "pellegrini",
+        "token_value": "pellegrini",
+        "orphan_i": false
+      },
+      "pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 53,
+          "end": 61,
+          "score": 0.9876090884208679,
+          "value": "joe hart"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 10,
+          "end": 16,
+          "score": 0.8367657661437988,
+          "value": "aguero"
+        }
+      ],
+      "pred_all": [
+        {
+          "entity_type": "PERSON",
+          "start": 53,
+          "end": 61,
+          "score": 0.9876090884208679,
+          "value": "joe hart"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 10,
+          "end": 16,
+          "score": 0.8367657661437988,
+          "value": "aguero"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 21,
+          "end": 31,
+          "score": 0.5354471802711487,
+          "value": "pellegrini"
+        }
+      ],
+      "category": "below_threshold",
+      "details": {
+        "best": {
+          "entity_type": "PERSON",
+          "start": 21,
+          "end": 31,
+          "score": 0.5354471802711487,
+          "value": "pellegrini"
+        }
+      }
+    },
+    {
+      "id": 672,
+      "text": "entah kekuatan yang dimiliki jt . napi yang ditangkap badan narkotika nasional ( bnn ) di lp pekanbaru , riau ini ternyata mendapat fasilitas istimewa .",
+      "gold": {
+        "label": "PPL",
+        "entity_type": "PERSON",
+        "token_start": 4,
+        "token_end": 4,
+        "start": 29,
+        "end": 31,
+        "value": "jt",
+        "token_value": "jt",
+        "orphan_i": false
+      },
+      "pred_person": [],
+      "pred_all": [
+        {
+          "entity_type": "LOCATION",
+          "start": 105,
+          "end": 109,
+          "score": 0.9938672184944153,
+          "value": "riau"
+        },
+        {
+          "entity_type": "ORGANIZATION",
+          "start": 32,
+          "end": 38,
+          "score": 0.8022894263267517,
+          "value": ". napi"
+        },
+        {
+          "entity_type": "LOCATION",
+          "start": 90,
+          "end": 102,
+          "score": 0.6136234998703003,
+          "value": "lp pekanbaru"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 29,
+          "end": 31,
+          "score": 0.47807401418685913,
+          "value": "jt"
+        }
+      ],
+      "category": "below_threshold",
+      "details": {
+        "best": {
+          "entity_type": "PERSON",
+          "start": 29,
+          "end": 31,
+          "score": 0.47807401418685913,
+          "value": "jt"
+        }
+      }
+    },
+    {
+      "id": 707,
+      "text": "benarkah gigi hadid memotong pendek rambutnya ? dilansir pop sugar , saat giuliana rancic , menanyakan kebenaran tentang rambutnya , gigi hadid hanya menyuruhnya untuk mengecek akun instagramnya esok hari apakah rambutnya tetap pendek atau tidak . sementara itu sang penata rambut, brcye scarlett mengakui bahwa rambut pendek kliennya tersebut hanyalah keahlian tangannya dalam menata rambut .",
+      "gold": {
+        "label": "PPL",
+        "entity_type": "PERSON",
+        "token_start": 12,
+        "token_end": 13,
+        "start": 74,
+        "end": 89,
+        "value": "giuliana rancic",
+        "token_value": "giuliana rancic",
+        "orphan_i": false
+      },
+      "pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 133,
+          "end": 143,
+          "score": 0.9718713760375977,
+          "value": "gigi hadid"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 9,
+          "end": 19,
+          "score": 0.9416202902793884,
+          "value": "gigi hadid"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 282,
+          "end": 296,
+          "score": 0.9390641450881958,
+          "value": "brcye scarlett"
+        }
+      ],
+      "pred_all": [
+        {
+          "entity_type": "PERSON",
+          "start": 133,
+          "end": 143,
+          "score": 0.9718713760375977,
+          "value": "gigi hadid"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 9,
+          "end": 19,
+          "score": 0.9416202902793884,
+          "value": "gigi hadid"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 282,
+          "end": 296,
+          "score": 0.9390641450881958,
+          "value": "brcye scarlett"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 57,
+          "end": 66,
+          "score": 0.7258048057556152,
+          "value": "pop sugar"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 74,
+          "end": 82,
+          "score": 0.3645617365837097,
+          "value": "giuliana"
+        }
+      ],
+      "category": "below_threshold",
+      "details": {
+        "best": {
+          "entity_type": "PERSON",
+          "start": 74,
+          "end": 82,
+          "score": 0.3645617365837097,
+          "value": "giuliana"
+        }
+      }
+    },
+    {
+      "id": 720,
+      "text": "di awal bulan ini , rep . zoe lofgren ( . ) berkata di forum yang diselenggarakan oleh conyers : \" jika anda membaca catatan dari penulisan konstitusi , ' kejahatan tingkat tinggi dan perbuatan kurang baik ' memiliki arti yang sangat khusus pada saat menyusun draf konstitusi . \"",
+      "gold": {
+        "label": "PPL",
+        "entity_type": "PERSON",
+        "token_start": 18,
+        "token_end": 18,
+        "start": 87,
+        "end": 94,
+        "value": "conyers",
+        "token_value": "conyers",
+        "orphan_i": false
+      },
+      "pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 26,
+          "end": 37,
+          "score": 0.9085694551467896,
+          "value": "zoe lofgren"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 20,
+          "end": 23,
+          "score": 0.8881264925003052,
+          "value": "rep"
+        }
+      ],
+      "pred_all": [
+        {
+          "entity_type": "ORGANIZATION",
+          "start": 87,
+          "end": 94,
+          "score": 0.955615222454071,
+          "value": "conyers"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 26,
+          "end": 37,
+          "score": 0.9085694551467896,
+          "value": "zoe lofgren"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 20,
+          "end": 23,
+          "score": 0.8881264925003052,
+          "value": "rep"
+        },
+        {
+          "entity_type": "ORGANIZATION",
+          "start": 24,
+          "end": 25,
+          "score": 0.43623149394989014,
+          "value": "."
+        }
+      ],
+      "category": "detected_other_type",
+      "details": {
+        "best": {
+          "entity_type": "ORGANIZATION",
+          "start": 87,
+          "end": 94,
+          "score": 0.955615222454071,
+          "value": "conyers"
+        }
+      }
+    },
+    {
+      "id": 725,
+      "text": "ppp lanjut lukman juga merasa terhormat bisa diterima di wisma negara oleh presiden sby .",
+      "gold": {
+        "label": "PPL",
+        "entity_type": "PERSON",
+        "token_start": 13,
+        "token_end": 13,
+        "start": 84,
+        "end": 87,
+        "value": "sby",
+        "token_value": "sby",
+        "orphan_i": false
+      },
+      "pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 11,
+          "end": 17,
+          "score": 0.9928205609321594,
+          "value": "lukman"
+        }
+      ],
+      "pred_all": [
+        {
+          "entity_type": "PERSON",
+          "start": 11,
+          "end": 17,
+          "score": 0.9928205609321594,
+          "value": "lukman"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 84,
+          "end": 87,
+          "score": 0.773935079574585,
+          "value": "sby"
+        }
+      ],
+      "category": "below_threshold",
+      "details": {
+        "best": {
+          "entity_type": "PERSON",
+          "start": 84,
+          "end": 87,
+          "score": 0.773935079574585,
+          "value": "sby"
+        }
+      }
+    },
+    {
+      "id": 771,
+      "text": "kan sudah dipecat , masak digaji , kata direktur penyuluhan , pelayanan , dan hubungan masyarakat ditjen pajak mekar satria utama melalui pesan pendeknya kepada tempo.co , selasa ( 5/3/2016 ) .",
+      "gold": {
+        "label": "PPL",
+        "entity_type": "PERSON",
+        "token_start": 18,
+        "token_end": 20,
+        "start": 111,
+        "end": 129,
+        "value": "mekar satria utama",
+        "token_value": "mekar satria utama",
+        "orphan_i": false
+      },
+      "pred_person": [],
+      "pred_all": [
+        {
+          "entity_type": "ORGANIZATION",
+          "start": 161,
+          "end": 169,
+          "score": 0.9031919836997986,
+          "value": "tempo.co"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 111,
+          "end": 129,
+          "score": 0.690280020236969,
+          "value": "mekar satria utama"
+        },
+        {
+          "entity_type": "DATE_TIME",
+          "start": 181,
+          "end": 189,
+          "score": 0.6,
+          "value": "5/3/2016"
+        },
+        {
+          "entity_type": "ORGANIZATION",
+          "start": 60,
+          "end": 77,
+          "score": 0.5236145257949829,
+          "value": ", pelayanan , dan"
+        },
+        {
+          "entity_type": "URL",
+          "start": 161,
+          "end": 169,
+          "score": 0.5,
+          "value": "tempo.co"
+        }
+      ],
+      "category": "below_threshold",
+      "details": {
+        "best": {
+          "entity_type": "PERSON",
+          "start": 111,
+          "end": 129,
+          "score": 0.690280020236969,
+          "value": "mekar satria utama"
+        }
+      }
+    },
+    {
+      "id": 799,
+      "text": "menteri keuangan p. chidambaram berkata bahwa dia sangat khawatir terhadap angka inflasi yang lebih tinggi akibat keterbatasan sisi pasokan .",
+      "gold": {
+        "label": "PPL",
+        "entity_type": "PERSON",
+        "token_start": 2,
+        "token_end": 3,
+        "start": 17,
+        "end": 31,
+        "value": "p. chidambaram",
+        "token_value": "p. chidambaram",
+        "orphan_i": false
+      },
+      "pred_person": [],
+      "pred_all": [
+        {
+          "entity_type": "PERSON",
+          "start": 17,
+          "end": 31,
+          "score": 0.7716183066368103,
+          "value": "p. chidambaram"
+        }
+      ],
+      "category": "below_threshold",
+      "details": {
+        "best": {
+          "entity_type": "PERSON",
+          "start": 17,
+          "end": 31,
+          "score": 0.7716183066368103,
+          "value": "p. chidambaram"
+        }
+      }
+    },
+    {
+      "id": 804,
+      "text": "siap-siap ketagihan , karena sekali makan mie teror , konon bikin penikmatnya nambah terus .",
+      "gold": {
+        "label": "PPL",
+        "entity_type": "PERSON",
+        "token_start": 0,
+        "token_end": 1,
+        "start": 0,
+        "end": 19,
+        "value": "siap-siap ketagihan",
+        "token_value": "siap-siap ketagihan",
+        "orphan_i": false
+      },
+      "pred_person": [],
+      "pred_all": [],
+      "category": "not_detected",
+      "details": {}
+    },
+    {
+      "id": 821,
+      "text": "\" tapi jangan salah , hubungan kami dengan beliau ( sri mulyani ) sangat dekat . tapi , konsepnya beda dengan kami , konsep pemerintahan yang sekarang , kelanjutan dari apa yang dijalankan bu sri saat beliau menjabat menteri keuangan , \" tegasnya .",
+      "gold": {
+        "label": "PPL",
+        "entity_type": "PERSON",
+        "token_start": 34,
+        "token_end": 34,
+        "start": 192,
+        "end": 195,
+        "value": "sri",
+        "token_value": "sri",
+        "orphan_i": false
+      },
+      "pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 52,
+          "end": 63,
+          "score": 0.989144504070282,
+          "value": "sri mulyani"
+        }
+      ],
+      "pred_all": [
+        {
+          "entity_type": "PERSON",
+          "start": 52,
+          "end": 63,
+          "score": 0.989144504070282,
+          "value": "sri mulyani"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 189,
+          "end": 191,
+          "score": 0.7684099674224854,
+          "value": "bu"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 192,
+          "end": 195,
+          "score": 0.5782552361488342,
+          "value": "sri"
+        }
+      ],
+      "category": "below_threshold",
+      "details": {
+        "best": {
+          "entity_type": "PERSON",
+          "start": 192,
+          "end": 195,
+          "score": 0.5782552361488342,
+          "value": "sri"
+        }
+      }
+    }
+  ]
+}

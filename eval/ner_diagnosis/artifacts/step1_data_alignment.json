@@ -1,0 +1,909 @@
+{
+  "raw_sentences": 840,
+  "dedup_sentences": 835,
+  "duplicates_removed": 5,
+  "duplicates": [
+    {
+      "source_index": 305,
+      "first_source_index": 151,
+      "text": "perang paregreg adalah perang yang identik dengan tokoh bhre wirabhumi ."
+    },
+    {
+      "source_index": 416,
+      "first_source_index": 179,
+      "text": "selain kemeriahan , tahun baru imlek juga ternyata membuka pintu rezeki lho ."
+    },
+    {
+      "source_index": 501,
+      "first_source_index": 43,
+      "text": "empat penjaja kuliner indonesia dihadirkan oleh kecap bango dalam ​ world street food congress di singapura bulan april lalu ."
+    },
+    {
+      "source_index": 537,
+      "first_source_index": 348,
+      "text": "tahun ini , sejumlah kontroversi memenuhi perhelatan grammy awards ."
+    },
+    {
+      "source_index": 796,
+      "first_source_index": 271,
+      "text": "untuk sementara , latihan militer gabungan itu dihentikan sementara selama olimpiade musim dingin digelar pada 9-25 februari ini ."
+    }
+  ],
+  "tag_counts": {
+    "B-EVT": 133,
+    "B-FNB": 77,
+    "B-IND": 381,
+    "B-PLC": 552,
+    "B-PPL": 621,
+    "I-EVT": 199,
+    "I-FNB": 70,
+    "I-IND": 267,
+    "I-PLC": 229,
+    "I-PPL": 379,
+    "O": 17044
+  },
+  "b_counts": {
+    "PPL": 621,
+    "PLC": 552,
+    "IND": 381,
+    "EVT": 133,
+    "FNB": 77
+  },
+  "i_counts": {
+    "PPL": 379,
+    "PLC": 229,
+    "IND": 267,
+    "EVT": 199,
+    "FNB": 70
+  },
+  "orphan_i_counts": {
+    "PPL": 3,
+    "PLC": 2,
+    "IND": 2,
+    "EVT": 4,
+    "FNB": 0
+  },
+  "merged_span_counts": {
+    "PPL": 624,
+    "PLC": 554,
+    "IND": 383,
+    "EVT": 137,
+    "FNB": 77
+  },
+  "gold_person_simple": 624,
+  "gold_person_detok": 624,
+  "sentences_with_person": 417,
+  "sentences_without_person": 418,
+  "tokens": 19952,
+  "lowercase_tokens": 19952,
+  "tokens_with_uppercase": 0,
+  "simple_offset_mismatches": 0,
+  "detok_offset_mismatches": 0,
+  "simple_mismatch_examples": [],
+  "detok_mismatch_examples": [],
+  "split": {
+    "path": "C:\\Users\\ThinkPad\\Documents\\folderhimend\\Semester 7\\Data & Network Security\\AI Prompt Security\\eval\\ner_diagnosis\\artifacts\\split_dev_test.json",
+    "dev": 417,
+    "test": 418,
+    "dev_person_sentences": 208,
+    "test_person_sentences": 209
+  },
+  "examples": [
+    {
+      "id": 646,
+      "text_simple": "keyakinan aguero dan pellegrini juga disandang kiper joe hart .",
+      "text_detok": "keyakinan aguero dan pellegrini juga disandang kiper joe hart.",
+      "gold_person": [
+        {
+          "value": "aguero",
+          "start": 10,
+          "end": 16,
+          "substring": "aguero",
+          "token_start": 1,
+          "token_end": 1,
+          "orphan_i": false
+        },
+        {
+          "value": "pellegrini",
+          "start": 21,
+          "end": 31,
+          "substring": "pellegrini",
+          "token_start": 3,
+          "token_end": 3,
+          "orphan_i": false
+        },
+        {
+          "value": "joe hart",
+          "start": 53,
+          "end": 61,
+          "substring": "joe hart",
+          "token_start": 7,
+          "token_end": 8,
+          "orphan_i": false
+        }
+      ]
+    },
+    {
+      "id": 117,
+      "text_simple": "selain gaga , variety mencantumkan nama beberapa aktris seperti dove cameron , margot robbie , dakota johnson , julianne hough , dan anak madonna , lourdes leon .",
+      "text_detok": "selain gaga, variety mencantumkan nama beberapa aktris seperti dove cameron, margot robbie, dakota johnson, julianne hough, dan anak madonna, lourdes leon.",
+      "gold_person": [
+        {
+          "value": "gaga",
+          "start": 7,
+          "end": 11,
+          "substring": "gaga",
+          "token_start": 1,
+          "token_end": 1,
+          "orphan_i": false
+        },
+        {
+          "value": "dove cameron",
+          "start": 64,
+          "end": 76,
+          "substring": "dove cameron",
+          "token_start": 9,
+          "token_end": 10,
+          "orphan_i": false
+        },
+        {
+          "value": "margot robbie",
+          "start": 79,
+          "end": 92,
+          "substring": "margot robbie",
+          "token_start": 12,
+          "token_end": 13,
+          "orphan_i": false
+        },
+        {
+          "value": "dakota johnson",
+          "start": 95,
+          "end": 109,
+          "substring": "dakota johnson",
+          "token_start": 15,
+          "token_end": 16,
+          "orphan_i": false
+        },
+        {
+          "value": "julianne hough",
+          "start": 112,
+          "end": 126,
+          "substring": "julianne hough",
+          "token_start": 18,
+          "token_end": 19,
+          "orphan_i": false
+        },
+        {
+          "value": "madonna",
+          "start": 138,
+          "end": 145,
+          "substring": "madonna",
+          "token_start": 23,
+          "token_end": 23,
+          "orphan_i": false
+        },
+        {
+          "value": "lourdes leon",
+          "start": 148,
+          "end": 160,
+          "substring": "lourdes leon",
+          "token_start": 25,
+          "token_end": 26,
+          "orphan_i": false
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "text_simple": "pada rabu ( 23/8/2017 ) malam , gibran rakabuming raka didaulat menjadi host acara mata najwa edisi pamungkas , ' catatan tanpa titik ' .",
+      "text_detok": "pada rabu (23/8/2017) malam, gibran rakabuming raka didaulat menjadi host acara mata najwa edisi pamungkas,'catatan tanpa titik'.",
+      "gold_person": [
+        {
+          "value": "gibran rakabuming raka",
+          "start": 32,
+          "end": 54,
+          "substring": "gibran rakabuming raka",
+          "token_start": 7,
+          "token_end": 9,
+          "orphan_i": false
+        }
+      ]
+    },
+    {
+      "id": 755,
+      "text_simple": "jacki mensinyalir banyak pekerja tambang yang menggunakan bahan beracun seperti merkuri dan sianida dalam oses pemisahan emas dalam aktivitas pertambangan itu .",
+      "text_detok": "jacki mensinyalir banyak pekerja tambang yang menggunakan bahan beracun seperti merkuri dan sianida dalam oses pemisahan emas dalam aktivitas pertambangan itu.",
+      "gold_person": [
+        {
+          "value": "jacki",
+          "start": 0,
+          "end": 5,
+          "substring": "jacki",
+          "token_start": 0,
+          "token_end": 0,
+          "orphan_i": false
+        }
+      ]
+    },
+    {
+      "id": 286,
+      "text_simple": "selain itu , bakkar wibowo sebagai project director jogjarockarta juga menjelaskan , \" panggung sengaja akan kami desain maksimal dengan sentuhan seniman dan perupa .",
+      "text_detok": "selain itu, bakkar wibowo sebagai project director jogjarockarta juga menjelaskan, \"panggung sengaja akan kami desain maksimal dengan sentuhan seniman dan perupa.",
+      "gold_person": [
+        {
+          "value": "bakkar wibowo",
+          "start": 13,
+          "end": 26,
+          "substring": "bakkar wibowo",
+          "token_start": 2,
+          "token_end": 3,
+          "orphan_i": false
+        }
+      ]
+    },
+    {
+      "id": 250,
+      "text_simple": "ketua serikat guru queensland , steve ryan , mengatakan bahwa dia mendukung para staf dalam membuat keputusan sendiri untuk melihat balapan atau tidak , tetapi statistik bisa diajarkan bersamaan dengan menunjukkan balapan tersebut .",
+      "text_detok": "ketua serikat guru queensland, steve ryan, mengatakan bahwa dia mendukung para staf dalam membuat keputusan sendiri untuk melihat balapan atau tidak, tetapi statistik bisa diajarkan bersamaan dengan menunjukkan balapan tersebut.",
+      "gold_person": [
+        {
+          "value": "steve ryan",
+          "start": 32,
+          "end": 42,
+          "substring": "steve ryan",
+          "token_start": 5,
+          "token_end": 6,
+          "orphan_i": false
+        }
+      ]
+    },
+    {
+      "id": 230,
+      "text_simple": "\" kami sebagai host harus memberikan roadshow untuk pengenalan . kalau ada tokoh baru masuk partai kita akan kenalkan ke kader dan para stakeholder supaya lebih dekat , \" ungkap wiranto usai peluncuran hanura digital di gedung pusat perfilman usmar ismail , jakarta , senin ( 2/25/13 ) .",
+      "text_detok": "\"kami sebagai host harus memberikan roadshow untuk pengenalan. kalau ada tokoh baru masuk partai kita akan kenalkan ke kader dan para stakeholder supaya lebih dekat,\" ungkap wiranto usai peluncuran hanura digital di gedung pusat perfilman usmar ismail, jakarta, senin (2/25/13).",
+      "gold_person": [
+        {
+          "value": "wiranto",
+          "start": 178,
+          "end": 185,
+          "substring": "wiranto",
+          "token_start": 30,
+          "token_end": 30,
+          "orphan_i": false
+        },
+        {
+          "value": "usmar ismail",
+          "start": 243,
+          "end": 255,
+          "substring": "usmar ismail",
+          "token_start": 39,
+          "token_end": 40,
+          "orphan_i": false
+        }
+      ]
+    },
+    {
+      "id": 150,
+      "text_simple": "yang main maudy koesnaedi , nadine chandrawinata dan anak-anak asli orang pulo .",
+      "text_detok": "yang main maudy koesnaedi, nadine chandrawinata dan anak-anak asli orang pulo.",
+      "gold_person": [
+        {
+          "value": "maudy koesnaedi",
+          "start": 10,
+          "end": 25,
+          "substring": "maudy koesnaedi",
+          "token_start": 2,
+          "token_end": 3,
+          "orphan_i": false
+        },
+        {
+          "value": "nadine chandrawinata",
+          "start": 28,
+          "end": 48,
+          "substring": "nadine chandrawinata",
+          "token_start": 5,
+          "token_end": 6,
+          "orphan_i": false
+        }
+      ]
+    },
+    {
+      "id": 752,
+      "text_simple": "gitaris ronald jay blumenthal alias bumblefoot menyatakan keluar setelah delapan tahun bergabung .",
+      "text_detok": "gitaris ronald jay blumenthal alias bumblefoot menyatakan keluar setelah delapan tahun bergabung.",
+      "gold_person": [
+        {
+          "value": "ronald jay blumenthal",
+          "start": 8,
+          "end": 29,
+          "substring": "ronald jay blumenthal",
+          "token_start": 1,
+          "token_end": 3,
+          "orphan_i": false
+        },
+        {
+          "value": "bumblefoot",
+          "start": 36,
+          "end": 46,
+          "substring": "bumblefoot",
+          "token_start": 5,
+          "token_end": 5,
+          "orphan_i": false
+        }
+      ]
+    },
+    {
+      "id": 109,
+      "text_simple": "termasuk dengan ketua umum pdip megawati soekarnoputri .",
+      "text_detok": "termasuk dengan ketua umum pdip megawati soekarnoputri.",
+      "gold_person": [
+        {
+          "value": "megawati soekarnoputri",
+          "start": 32,
+          "end": 54,
+          "substring": "megawati soekarnoputri",
+          "token_start": 4,
+          "token_end": 5,
+          "orphan_i": false
+        }
+      ]
+    },
+    {
+      "id": 683,
+      "text_simple": "perempuan yang pernah diisukan menikah siri dengan dengan raja dangdut rhoma irama itu maju di daerah pemilihan jawa tengah v dengan nomor urut 1 .",
+      "text_detok": "perempuan yang pernah diisukan menikah siri dengan dengan raja dangdut rhoma irama itu maju di daerah pemilihan jawa tengah v dengan nomor urut 1.",
+      "gold_person": [
+        {
+          "value": "rhoma irama",
+          "start": 71,
+          "end": 82,
+          "substring": "rhoma irama",
+          "token_start": 10,
+          "token_end": 11,
+          "orphan_i": false
+        }
+      ]
+    },
+    {
+      "id": 551,
+      "text_simple": "rekan sesama pemain james neal dan john vigilante mengambil sisa nya .",
+      "text_detok": "rekan sesama pemain james neal dan john vigilante mengambil sisa nya.",
+      "gold_person": [
+        {
+          "value": "james neal",
+          "start": 20,
+          "end": 30,
+          "substring": "james neal",
+          "token_start": 3,
+          "token_end": 4,
+          "orphan_i": false
+        },
+        {
+          "value": "john vigilante",
+          "start": 35,
+          "end": 49,
+          "substring": "john vigilante",
+          "token_start": 6,
+          "token_end": 7,
+          "orphan_i": false
+        }
+      ]
+    },
+    {
+      "id": 95,
+      "text_simple": "usai pelantikan , salah satu saingan anies-sandi saat pilkada , agus yudhoyono mengakui bahwa pilkada sempat membuat warga jakarta ' terpecah ' .",
+      "text_detok": "usai pelantikan, salah satu saingan anies-sandi saat pilkada, agus yudhoyono mengakui bahwa pilkada sempat membuat warga jakarta'terpecah'.",
+      "gold_person": [
+        {
+          "value": "agus yudhoyono",
+          "start": 64,
+          "end": 78,
+          "substring": "agus yudhoyono",
+          "token_start": 9,
+          "token_end": 10,
+          "orphan_i": false
+        }
+      ]
+    },
+    {
+      "id": 600,
+      "text_simple": "ahmad riyadi menambahkan , budaya bank asing sebenarnya berbeda dengan budaya perbankan nasional . oleh karena itu , bank sentra indonesia harus mengkaji arah kebijakan bank dbs ke depan terhadap bank danamon .",
+      "text_detok": "ahmad riyadi menambahkan, budaya bank asing sebenarnya berbeda dengan budaya perbankan nasional. oleh karena itu, bank sentra indonesia harus mengkaji arah kebijakan bank dbs ke depan terhadap bank danamon.",
+      "gold_person": [
+        {
+          "value": "ahmad riyadi",
+          "start": 0,
+          "end": 12,
+          "substring": "ahmad riyadi",
+          "token_start": 0,
+          "token_end": 1,
+          "orphan_i": false
+        }
+      ]
+    },
+    {
+      "id": 425,
+      "text_simple": "\" ojo kesusu . bersabar saja . saya tidak ingin berandai - andai karena soal itu sepenuhnya kewenangan hak prerogatif presiden . bukan setgab , apalagi partai, \" kata ruhut .",
+      "text_detok": "\"ojo kesusu. bersabar saja. saya tidak ingin berandai-andai karena soal itu sepenuhnya kewenangan hak prerogatif presiden. bukan setgab, apalagi partai,\" kata ruhut.",
+      "gold_person": [
+        {
+          "value": "ruhut",
+          "start": 167,
+          "end": 172,
+          "substring": "ruhut",
+          "token_start": 29,
+          "token_end": 29,
+          "orphan_i": false
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "text_simple": "kylie jenner baru saja merayakan ulang tahunnya 10 agustus lalu .",
+      "text_detok": "kylie jenner baru saja merayakan ulang tahunnya 10 agustus lalu.",
+      "gold_person": [
+        {
+          "value": "kylie jenner",
+          "start": 0,
+          "end": 12,
+          "substring": "kylie jenner",
+          "token_start": 0,
+          "token_end": 1,
+          "orphan_i": false
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "text_simple": "jadi kita ikutin regulasinya saja , sambung sudirman . sementara itu , direktorat jenderal bea dan cukai ( djbc ) kementerian keuangan ( kemenkeu ) memprediksi peluang ekspor freeport pada 2016 ini akan mengalami penurunan .",
+      "text_detok": "jadi kita ikutin regulasinya saja, sambung sudirman. sementara itu, direktorat jenderal bea dan cukai (djbc) kementerian keuangan (kemenkeu) memprediksi peluang ekspor freeport pada 2016 ini akan mengalami penurunan.",
+      "gold_person": [
+        {
+          "value": "sudirman",
+          "start": 44,
+          "end": 52,
+          "substring": "sudirman",
+          "token_start": 7,
+          "token_end": 7,
+          "orphan_i": false
+        }
+      ]
+    },
+    {
+      "id": 99,
+      "text_simple": "apapun formatnya , jerman pasti lolos , ujar infantino dikutip bein sports .",
+      "text_detok": "apapun formatnya, jerman pasti lolos, ujar infantino dikutip bein sports.",
+      "gold_person": [
+        {
+          "value": "infantino",
+          "start": 45,
+          "end": 54,
+          "substring": "infantino",
+          "token_start": 8,
+          "token_end": 8,
+          "orphan_i": false
+        }
+      ]
+    },
+    {
+      "id": 227,
+      "text_simple": "ali mengatakan bara obat nyamuk tersebut membakar karpet yang membentang di ruang tamu . api kemudian membesar dan terus merayap ke dinding dan langit-langit rumah .",
+      "text_detok": "ali mengatakan bara obat nyamuk tersebut membakar karpet yang membentang di ruang tamu. api kemudian membesar dan terus merayap ke dinding dan langit-langit rumah.",
+      "gold_person": [
+        {
+          "value": "ali",
+          "start": 0,
+          "end": 3,
+          "substring": "ali",
+          "token_start": 0,
+          "token_end": 0,
+          "orphan_i": false
+        }
+      ]
+    },
+    {
+      "id": 241,
+      "text_simple": "mereka yang membawakan ulang lagu ciptaan guruh soekarnoputra dan roni harahap itu adalah iwan hasan , keenan nasution , marcel , indra lesmana , ubiet , kompyang raka , dan rick wakeman ( keyboardis grup progresif rock yes ) .",
+      "text_detok": "mereka yang membawakan ulang lagu ciptaan guruh soekarnoputra dan roni harahap itu adalah iwan hasan, keenan nasution, marcel, indra lesmana, ubiet, kompyang raka, dan rick wakeman (keyboardis grup progresif rock yes).",
+      "gold_person": [
+        {
+          "value": "guruh soekarnoputra",
+          "start": 42,
+          "end": 61,
+          "substring": "guruh soekarnoputra",
+          "token_start": 6,
+          "token_end": 7,
+          "orphan_i": false
+        },
+        {
+          "value": "roni harahap",
+          "start": 66,
+          "end": 78,
+          "substring": "roni harahap",
+          "token_start": 9,
+          "token_end": 10,
+          "orphan_i": false
+        },
+        {
+          "value": "iwan hasan",
+          "start": 90,
+          "end": 100,
+          "substring": "iwan hasan",
+          "token_start": 13,
+          "token_end": 14,
+          "orphan_i": false
+        },
+        {
+          "value": "keenan nasution",
+          "start": 103,
+          "end": 118,
+          "substring": "keenan nasution",
+          "token_start": 16,
+          "token_end": 17,
+          "orphan_i": false
+        },
+        {
+          "value": "marcel",
+          "start": 121,
+          "end": 127,
+          "substring": "marcel",
+          "token_start": 19,
+          "token_end": 19,
+          "orphan_i": false
+        },
+        {
+          "value": "indra lesmana",
+          "start": 130,
+          "end": 143,
+          "substring": "indra lesmana",
+          "token_start": 21,
+          "token_end": 22,
+          "orphan_i": false
+        },
+        {
+          "value": "ubiet",
+          "start": 146,
+          "end": 151,
+          "substring": "ubiet",
+          "token_start": 24,
+          "token_end": 24,
+          "orphan_i": false
+        },
+        {
+          "value": "kompyang raka",
+          "start": 154,
+          "end": 167,
+          "substring": "kompyang raka",
+          "token_start": 26,
+          "token_end": 27,
+          "orphan_i": false
+        },
+        {
+          "value": "rick wakeman",
+          "start": 174,
+          "end": 186,
+          "substring": "rick wakeman",
+          "token_start": 30,
+          "token_end": 31,
+          "orphan_i": false
+        }
+      ]
+    }
+  ],
+  "orphan_examples": [
+    {
+      "id": 21,
+      "text": "pertandingan berdarah antara kedua petinju dimulai ketika tyson berkata kepada lewis \" i want your heart . i want to eat your children \" . pada akhirnya , lennox mendominasi pertandingan dan meng ko tyson pada ronde ke-8 . kedua petinju membawa pulang $17.5 juta .",
+      "tokens": [
+        "pertandingan",
+        "berdarah",
+        "antara",
+        "kedua",
+        "petinju",
+        "dimulai",
+        "ketika",
+        "tyson",
+        "berkata",
+        "kepada",
+        "lewis",
+        "\"",
+        "i",
+        "want",
+        "your",
+        "heart",
+        ".",
+        "i",
+        "want",
+        "to",
+        "eat",
+        "your",
+        "children",
+        "\"",
+        ".",
+        "pada",
+        "akhirnya",
+        ",",
+        "lennox",
+        "mendominasi",
+        "pertandingan",
+        "dan",
+        "meng",
+        "ko",
+        "tyson",
+        "pada",
+        "ronde",
+        "ke-8",
+        ".",
+        "kedua",
+        "petinju",
+        "membawa",
+        "pulang",
+        "$17.5",
+        "juta",
+        "."
+      ],
+      "tags": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-PPL",
+        "O",
+        "O",
+        "I-PPL",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-PPL",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-PPL",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "spans": [
+        {
+          "value": "tyson",
+          "start": 58,
+          "end": 63,
+          "token_start": 7,
+          "token_end": 7,
+          "orphan_i": false
+        },
+        {
+          "value": "lewis",
+          "start": 79,
+          "end": 84,
+          "token_start": 10,
+          "token_end": 10,
+          "orphan_i": true
+        },
+        {
+          "value": "lennox",
+          "start": 155,
+          "end": 161,
+          "token_start": 28,
+          "token_end": 28,
+          "orphan_i": false
+        },
+        {
+          "value": "tyson",
+          "start": 199,
+          "end": 204,
+          "token_start": 34,
+          "token_end": 34,
+          "orphan_i": false
+        }
+      ]
+    },
+    {
+      "id": 90,
+      "text": "floyd ' money ' mayweather belum pernah terkalahkan sebelumnya dengan rekor 37-0 , sementara de la hoya mempunyai rekor 38-4 dengan 30 ko .",
+      "tokens": [
+        "floyd",
+        "'",
+        "money",
+        "'",
+        "mayweather",
+        "belum",
+        "pernah",
+        "terkalahkan",
+        "sebelumnya",
+        "dengan",
+        "rekor",
+        "37-0",
+        ",",
+        "sementara",
+        "de",
+        "la",
+        "hoya",
+        "mempunyai",
+        "rekor",
+        "38-4",
+        "dengan",
+        "30",
+        "ko",
+        "."
+      ],
+      "tags": [
+        "B-PPL",
+        "O",
+        "O",
+        "O",
+        "I-PPL",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-PPL",
+        "I-PPL",
+        "I-PPL",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "spans": [
+        {
+          "value": "floyd",
+          "start": 0,
+          "end": 5,
+          "token_start": 0,
+          "token_end": 0,
+          "orphan_i": false
+        },
+        {
+          "value": "mayweather",
+          "start": 16,
+          "end": 26,
+          "token_start": 4,
+          "token_end": 4,
+          "orphan_i": true
+        },
+        {
+          "value": "de la hoya",
+          "start": 93,
+          "end": 103,
+          "token_start": 14,
+          "token_end": 16,
+          "orphan_i": false
+        }
+      ]
+    },
+    {
+      "id": 198,
+      "text": "bapak o ' reilly mengatakan kelompok melakukan penyelidikan warga kota dalam unjuk rasa pada keterlibatan pine gap dalam perang yang sedang berlangsung di irak setelah kelompok itu menolak masuk nya pejabat kementrian pertahanan robert hill .",
+      "tokens": [
+        "bapak",
+        "o",
+        "'",
+        "reilly",
+        "mengatakan",
+        "kelompok",
+        "melakukan",
+        "penyelidikan",
+        "warga",
+        "kota",
+        "dalam",
+        "unjuk",
+        "rasa",
+        "pada",
+        "keterlibatan",
+        "pine",
+        "gap",
+        "dalam",
+        "perang",
+        "yang",
+        "sedang",
+        "berlangsung",
+        "di",
+        "irak",
+        "setelah",
+        "kelompok",
+        "itu",
+        "menolak",
+        "masuk",
+        "nya",
+        "pejabat",
+        "kementrian",
+        "pertahanan",
+        "robert",
+        "hill",
+        "."
+      ],
+      "tags": [
+        "O",
+        "B-PPL",
+        "O",
+        "I-PPL",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-PLC",
+        "I-PLC",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-PLC",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "B-PLC",
+        "I-PLC",
+        "O"
+      ],
+      "spans": [
+        {
+          "value": "o",
+          "start": 6,
+          "end": 7,
+          "token_start": 1,
+          "token_end": 1,
+          "orphan_i": false
+        },
+        {
+          "value": "reilly",
+          "start": 10,
+          "end": 16,
+          "token_start": 3,
+          "token_end": 3,
+          "orphan_i": true
+        }
+      ]
+    }
+  ]
+}
