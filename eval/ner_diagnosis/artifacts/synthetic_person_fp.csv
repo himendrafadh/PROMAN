@@ -1,0 +1,206 @@
+id,category,template_type,case,control,text,pred_value,pred_start,pred_end,pred_score,gold_values,error_category
+6,formal,formal,normal,False,Berkas pendaftaran milik Asmuni Dewi sudah kami terima dengan lengkap. Data Cengkir Pratama juga perlu diperiksa.,Asmuni,25,31,0.9059,Asmuni Dewi | Cengkir Pratama,model_split_name
+6,formal,formal,normal,False,Berkas pendaftaran milik Asmuni Dewi sudah kami terima dengan lengkap. Data Cengkir Pratama juga perlu diperiksa.,Cengkir,76,83,0.6426,Asmuni Dewi | Cengkir Pratama,model_split_name
+6,formal,formal,normal,False,Berkas pendaftaran milik Asmuni Dewi sudah kami terima dengan lengkap. Data Cengkir Pratama juga perlu diperiksa.,Pratama,84,91,0.8162,Asmuni Dewi | Cengkir Pratama,model_split_name
+23,formal,formal,normal,False,Data pegawai bernama Sdr. Langgeng Utami telah diperbarui oleh bagian administrasi.,Langgeng,26,34,0.8762,Langgeng Utami,model_split_name
+23,formal,formal,normal,False,Data pegawai bernama Sdr. Langgeng Utami telah diperbarui oleh bagian administrasi.,Utami,35,40,0.9081,Langgeng Utami,model_split_name
+34,formal,formal,normal,False,Surat kuasa ini diberikan kepada Kasusra Zulaika untuk mengurus dokumen perusahaan.,Kasusra,33,40,0.6826,Kasusra Zulaika,model_split_name
+36,formal,formal,normal,False,Berkas pendaftaran milik Cakrabirawa Sudiati sudah kami terima dengan lengkap.,Sudiati,37,44,0.7485,Cakrabirawa Sudiati,model_split_name
+59,formal,formal,normal,False,Harap hubungi Enteng Sari untuk mendapatkan informasi lebih lanjut. Data Cici Lailasari juga perlu diperiksa.,Lailasari,78,87,0.7729,Enteng Sari | Cici Lailasari,model_split_name
+75,formal,formal,normal,False,Mohon verifikasi identitas Langgeng Fujiati sebelum proses persetujuan dilakukan.,Fujiati,36,43,0.6852,Langgeng Fujiati,model_split_name
+80,formal,formal,normal,False,Mohon periksa data atas nama Danuja Budi dan konfirmasikan hasilnya.,Budi,36,40,0.833,Danuja Budi,model_split_name
+88,formal,formal,normal,False,Pihak yang bertanggung jawab adalah Luwes Permadi dari divisi operasional.,Luwes,36,41,0.8546,Luwes Permadi,model_split_name
+88,formal,formal,normal,False,Pihak yang bertanggung jawab adalah Luwes Permadi dari divisi operasional.,Permadi,42,49,0.7416,Luwes Permadi,model_split_name
+90,formal,formal,normal,False,Mohon periksa data atas nama Cawisono Laksita dan konfirmasikan hasilnya. Data Cahyo Nasyidah juga perlu diperiksa.,Laksita,38,45,0.925,Cawisono Laksita | Cahyo Nasyidah,model_split_name
+95,formal,formal,normal,False,Mohon verifikasi identitas Ghaliyati Pangestu sebelum proses persetujuan dilakukan.,Ghaliyati,27,36,0.8582,Ghaliyati Pangestu,model_split_name
+96,formal,formal,normal,False,Berkas pendaftaran milik Leo Wacana sudah kami terima dengan lengkap.,Leo,25,28,0.6677,Leo Wacana,model_split_name
+105,colloquial,colloquial,normal,False,"nanti sore kita meeting sama Jagaraga Rahmawati, jangan lupa.",Rahmawati,38,47,0.9753,Jagaraga Rahmawati,model_split_name
+114,colloquial,colloquial,normal,False,bisa minta Ikhsan Dewi buat balikin file itu?,Ikhsan,11,17,0.7179,Ikhsan Dewi,model_split_name
+117,colloquial,colloquial,normal,False,tolong ingetin Kamila Permata soal deadline besok ya. Sekalian cek Warsita Prasasta juga ya.,Warsita,67,74,0.8595,Kamila Permata | Warsita Prasasta,model_split_name
+117,colloquial,colloquial,normal,False,tolong ingetin Kamila Permata soal deadline besok ya. Sekalian cek Warsita Prasasta juga ya.,Prasasta,75,83,0.7378,Kamila Permata | Warsita Prasasta,model_split_name
+124,colloquial,colloquial,normal,False,bisa minta Vanesa Yolanda buat balikin file itu?,Vanesa,11,17,0.6672,Vanesa Yolanda,model_split_name
+126,colloquial,colloquial,normal,False,"si Banawi Dewi lagi cuti, jadi hubungi yang lain aja. Sekalian cek Reksa Sirait juga ya.",Reksa,67,72,0.9083,Banawi Dewi | Reksa Sirait,model_split_name
+132,colloquial,colloquial,normal,False,"eh, kamu udah kontak Cakrawangsa Handayani belum? Sekalian cek Humaira Januar juga ya.",Humaira,63,70,0.7371,Cakrawangsa Handayani | Humaira Januar,model_split_name
+142,colloquial,colloquial,normal,False,"eh, kamu udah kontak Purwadi Saptono belum? Sekalian cek Upik Suwarno juga ya.",Suwarno,62,69,0.8663,Purwadi Saptono | Upik Suwarno,model_split_name
+148,colloquial,colloquial,normal,False,kayaknya Halima Halim belum baca pesan dari kemarin. Sekalian cek Lutfan Hakim juga ya.,Lutfan,66,72,0.8495,Halima Halim | Lutfan Hakim,model_split_name
+152,colloquial,colloquial,normal,False,"eh, kamu udah kontak Caraka Nashiruddin belum?",Caraka,21,27,0.7614,Caraka Nashiruddin,model_split_name
+152,colloquial,colloquial,normal,False,"eh, kamu udah kontak Caraka Nashiruddin belum?",Nashiruddin,28,39,0.8614,Caraka Nashiruddin,model_split_name
+154,colloquial,colloquial,normal,False,bisa minta Cahya Wulandari buat balikin file itu? Sekalian cek Jarwadi Bulan juga ya.,Cahya,11,16,0.8523,Cahya Wulandari | Jarwadi Bulan,model_split_name
+154,colloquial,colloquial,normal,False,bisa minta Cahya Wulandari buat balikin file itu? Sekalian cek Jarwadi Bulan juga ya.,Wulandari,17,26,0.803,Cahya Wulandari | Jarwadi Bulan,model_split_name
+164,colloquial,colloquial,normal,False,bisa minta Karta Widodo buat balikin file itu? Sekalian cek Eluh Winarsih juga ya.,Winarsih,65,73,0.7005,Karta Widodo | Eluh Winarsih,model_split_name
+168,colloquial,colloquial,normal,False,kayaknya Janet Putra belum baca pesan dari kemarin. Sekalian cek Daliono Maya juga ya.,Maya,73,77,0.9213,Janet Putra | Daliono Maya,model_split_name
+172,colloquial,colloquial,normal,False,"eh, kamu udah kontak Nalar Hidayat belum?",Hidayat,27,34,0.9261,Nalar Hidayat,model_split_name
+177,colloquial,colloquial,normal,False,tolong ingetin Ulya Puspasari soal deadline besok ya.,Puspasari,20,29,0.8937,Ulya Puspasari,model_split_name
+199,colloquial,colloquial,normal,False,"gw udah chat Cakrawangsa Maryadi, tapi belum dibales. Sekalian cek Hafshah Firgantoro juga ya.",Maryadi,25,32,0.8784,Cakrawangsa Maryadi | Hafshah Firgantoro,model_split_name
+209,mixed,mixed,normal,False,Silakan hubungi Unjani Jailani if you need further assistance.,Unjani,16,22,0.7485,Unjani Jailani,model_split_name
+218,mixed,mixed,normal,False,The meeting with Darijan Budi is scheduled for next Monday.,Darijan,17,24,0.7948,Darijan Budi,model_split_name
+220,mixed,mixed,normal,False,Please update the record for Wage Prasetya and send the confirmation email.,Prasetya,34,42,0.7644,Wage Prasetya,model_split_name
+234,mixed,mixed,normal,False,Kindly contact Nilam Putra for the next onboarding session. Please also check Calista Latupono.,Latupono,86,94,0.8689,Nilam Putra | Calista Latupono,model_split_name
+249,mixed,mixed,normal,False,Silakan hubungi Reksa Sihombing if you need further assistance.,Reksa,16,21,0.8634,Reksa Sihombing,model_split_name
+255,mixed,mixed,normal,False,"Data milik Jelita Maya sudah di-update di sistem, please verify. Please also check Luhung Waskita.",Waskita,90,97,0.6448,Jelita Maya | Luhung Waskita,model_split_name
+277,mixed,mixed,normal,False,Mohon cc Dariati Maya saat mengirim email ke client.,Dariati,9,16,0.7334,Dariati Maya,model_split_name
+277,mixed,mixed,normal,False,Mohon cc Dariati Maya saat mengirim email ke client.,Maya,17,21,0.6459,Dariati Maya,model_split_name
+278,mixed,mixed,normal,False,The meeting with Soleh Prasetya is scheduled for next Monday. Please also check Garan Maryati.,Maryati,86,93,0.9748,Soleh Prasetya | Garan Maryati,model_split_name
+283,mixed,mixed,normal,False,Tolong follow up ke Ina Riyanti regarding the pending task. Please also check Mahesa Handayani.,Mahesa,78,84,0.8917,Ina Riyanti | Mahesa Handayani,model_split_name
+294,mixed,mixed,normal,False,Kindly contact Enteng Ratu for the next onboarding session. Please also check Gada Pradipta.,Pradipta,83,91,0.8185,Enteng Ratu | Gada Pradipta,model_split_name
+296,mixed,mixed,normal,False,We need approval from Cagak Maya before proceeding with the request. Please also check Radit Wasita.,Wasita,93,99,0.6543,Cagak Maya | Radit Wasita,model_split_name
+300,lowercase,formal,lower,False,mohon periksa data atas nama sdr. laila damanik dan konfirmasikan hasilnya. data kasiyah wibowo juga perlu diperiksa.,kasiyah,81,88,0.6788,laila damanik | kasiyah wibowo,model_split_name
+302,lowercase,mixed,lower,False,the request from pak adinata putri has been approved by the admin team. please also check niyaga salahudin.,niyaga,90,96,0.8741,adinata putri | niyaga salahudin,model_split_name
+311,lowercase,mixed,lower,False,can you ask winda waskita to review the document before tomorrow? please also check gamblang hastuti.,hastuti,93,100,0.9419,winda waskita | gamblang hastuti,model_split_name
+336,lowercase,formal,lower,False,berkas pendaftaran milik ibrani hastuti sudah kami terima dengan lengkap.,hastuti,32,39,0.7657,ibrani hastuti,model_split_name
+343,lowercase,colloquial,lower,False,"aku tadi ketemu kasiyah wastuti di kantin, dia nitip pesan.",wastuti,24,31,0.6829,kasiyah wastuti,model_split_name
+344,lowercase,mixed,lower,False,kindly contact pardi widodo for the next onboarding session. please also check hasta ratu.,pardi,15,20,0.9785,pardi widodo | hasta ratu,model_split_name
+352,lowercase,colloquial,lower,False,"eh, kamu udah kontak opung hidayat belum?",opung,21,26,0.6892,opung hidayat,model_split_name
+352,lowercase,colloquial,lower,False,"eh, kamu udah kontak opung hidayat belum?",hidayat,27,34,0.9419,opung hidayat,model_split_name
+358,lowercase,colloquial,lower,False,kayaknya rahmi haryanti belum baca pesan dari kemarin. sekalian cek gaduh budi juga ya.,budi,74,78,0.8298,rahmi haryanti | gaduh budi,model_split_name
+359,lowercase,mixed,lower,False,silakan hubungi ibu tedi budi if you need further assistance.,budi,25,29,0.7565,tedi budi,model_split_name
+363,lowercase,formal,lower,False,data pegawai bernama pak genta laksmiwati telah diperbarui oleh bagian administrasi. data wadi fujiati juga perlu diperiksa.,wadi,90,94,0.683,genta laksmiwati | wadi fujiati,model_split_name
+367,lowercase,colloquial,lower,False,tolong ingetin cawuk setiawan soal deadline besok ya. sekalian cek umay prasasta juga ya.,setiawan,21,29,0.974,cawuk setiawan | umay prasasta,model_split_name
+385,lowercase,colloquial,lower,False,"nanti sore kita meeting sama anom iswahyudi, jangan lupa. sekalian cek lanjar prasetya juga ya.",lanjar,71,77,0.6794,anom iswahyudi | lanjar prasetya,model_split_name
+390,lowercase,formal,lower,False,mohon periksa data atas nama febi situmorang dan konfirmasikan hasilnya.,febi,29,33,0.7827,febi situmorang,model_split_name
+391,lowercase,colloquial,lower,False,"tolong cek dong, soleh raja katanya mau ganti jadwal. sekalian cek humaira maya juga ya.",humaira,67,74,0.6776,soleh raja | humaira maya,model_split_name
+397,lowercase,colloquial,lower,False,tolong ingetin harjo pratama soal deadline besok ya.,harjo,15,20,0.9275,harjo pratama,model_split_name
+2,formal,formal,normal,False,Dengan ini kami mengundang Bu Ivan Raja untuk menghadiri acara tersebut. Data Estiawan Jailani juga perlu diperiksa.,Ivan,30,34,0.9831,Ivan Raja | Estiawan Jailani,trailing_common_strip
+22,formal,formal,normal,False,Dengan ini kami mengundang Pak Indah Putri untuk menghadiri acara tersebut.,Indah,31,36,0.6919,Indah Putri,trailing_common_strip
+29,formal,formal,normal,False,Harap hubungi Damar Putra untuk mendapatkan informasi lebih lanjut.,Damar,14,19,0.9616,Damar Putra,trailing_common_strip
+33,formal,formal,normal,False,Data pegawai bernama H. Nyana Pranowo telah diperbarui oleh bagian administrasi. Data Umi Raja juga perlu diperiksa.,Umi,86,89,0.9787,Nyana Pranowo | Umi Raja,trailing_common_strip
+39,formal,formal,normal,False,Harap hubungi Bu Gamanto Putri untuk mendapatkan informasi lebih lanjut.,Gamanto,17,24,0.9428,Gamanto Putri,trailing_common_strip
+40,formal,formal,normal,False,Mohon periksa data atas nama Wahyu Putri dan konfirmasikan hasilnya. Data Prabu Saputra juga perlu diperiksa.,Wahyu,29,34,0.9875,Wahyu Putri | Prabu Saputra,trailing_common_strip
+41,formal,formal,normal,False,"Kepada Yth. Siti Bulan, mohon hadir pada rapat koordinasi besok. Data Yuni Puspita juga perlu diperiksa.",Siti,12,16,0.9726,Siti Bulan | Yuni Puspita,trailing_common_strip
+54,formal,formal,normal,False,Surat kuasa ini diberikan kepada Estiawan Bulan untuk mengurus dokumen perusahaan.,Estiawan,33,41,0.7915,Estiawan Bulan,trailing_common_strip
+57,formal,formal,normal,False,"Atas nama Bu Laila Aryani, kami mengajukan permohonan perpanjangan kontrak. Data Latika Bulan juga perlu diperiksa.",Latika,81,87,0.9566,Laila Aryani | Latika Bulan,trailing_common_strip
+61,formal,formal,normal,False,"Kepada Yth. Prof. Bakiono Raja, mohon hadir pada rapat koordinasi besok. Data Darmaji Putra juga perlu diperiksa.",Bakiono,18,25,0.8523,Bakiono Raja | Darmaji Putra,trailing_common_strip
+61,formal,formal,normal,False,"Kepada Yth. Prof. Bakiono Raja, mohon hadir pada rapat koordinasi besok. Data Darmaji Putra juga perlu diperiksa.",Darmaji,78,85,0.9728,Bakiono Raja | Darmaji Putra,trailing_common_strip
+66,formal,formal,normal,False,Berkas pendaftaran milik Mutia Putra sudah kami terima dengan lengkap.,Mutia,25,30,0.8524,Mutia Putra,trailing_common_strip
+67,formal,formal,normal,False,"Atas nama Bapak Waluyo Putra, kami mengajukan permohonan perpanjangan kontrak.",Waluyo,16,22,0.8976,Waluyo Putra,trailing_common_strip
+77,formal,formal,normal,False,"Atas nama Adiarja Saptono, kami mengajukan permohonan perpanjangan kontrak. Data Belinda Ratu juga perlu diperiksa.",Belinda,81,88,0.6544,Adiarja Saptono | Belinda Ratu,trailing_common_strip
+84,formal,formal,normal,False,Surat kuasa ini diberikan kepada Ibu Gaman Putra untuk mengurus dokumen perusahaan. Data Ghaliyati Nuraini juga perlu diperiksa.,Gaman,37,42,0.9122,Gaman Putra | Ghaliyati Nuraini,trailing_common_strip
+94,formal,formal,normal,False,Surat kuasa ini diberikan kepada Najwa Putra untuk mengurus dokumen perusahaan. Data Slamet Prabowo juga perlu diperiksa.,Najwa,33,38,0.9716,Najwa Putra | Slamet Prabowo,trailing_common_strip
+99,formal,formal,normal,False,Harap hubungi Taufik Putri untuk mendapatkan informasi lebih lanjut. Data Dina Hartati juga perlu diperiksa.,Taufik,14,20,0.989,Taufik Putri | Dina Hartati,trailing_common_strip
+111,colloquial,colloquial,normal,False,"tolong cek dong, Caket Putra katanya mau ganti jadwal.",Caket,17,22,0.7171,Caket Putra,trailing_common_strip
+130,colloquial,colloquial,normal,False,"gw mau tanya, si Surya Sari udah kirim laporan belum? Sekalian cek Ghani Putri juga ya.",Ghani,67,72,0.6757,Surya Sari | Ghani Putri,trailing_common_strip
+131,colloquial,colloquial,normal,False,"tolong cek dong, Kalim Hariyah katanya mau ganti jadwal. Sekalian cek Jamil Ratu juga ya.",Jamil,70,75,0.7398,Kalim Hariyah | Jamil Ratu,trailing_common_strip
+161,colloquial,colloquial,normal,False,"tolong cek dong, Karman Putra katanya mau ganti jadwal.",Karman,17,23,0.8852,Karman Putra,trailing_common_strip
+168,colloquial,colloquial,normal,False,kayaknya Janet Putra belum baca pesan dari kemarin. Sekalian cek Daliono Maya juga ya.,Janet,9,14,0.9692,Janet Putra | Daliono Maya,trailing_common_strip
+175,colloquial,colloquial,normal,False,"nanti sore kita meeting sama Lukita Suryatmi, jangan lupa. Sekalian cek Silvia Putra juga ya.",Silvia,72,78,0.9551,Lukita Suryatmi | Silvia Putra,trailing_common_strip
+191,colloquial,colloquial,normal,False,"tolong cek dong, Rachel Ratu katanya mau ganti jadwal.",Rachel,17,23,0.9869,Rachel Ratu,trailing_common_strip
+225,mixed,mixed,normal,False,"Data milik Sdr. Raditya Putri sudah di-update di sistem, please verify. Please also check Maryadi Setiawan.",Raditya,16,23,0.9526,Raditya Putri | Maryadi Setiawan,trailing_common_strip
+235,mixed,mixed,normal,False,"Data milik Prasetya Putri sudah di-update di sistem, please verify.",Prasetya,11,19,0.9617,Prasetya Putri,trailing_common_strip
+237,mixed,mixed,normal,False,Mohon cc Kacung Sari saat mengirim email ke client. Please also check Bakidin Putra.,Bakidin,70,77,0.7742,Kacung Sari | Bakidin Putra,trailing_common_strip
+245,mixed,mixed,normal,False,"Data milik Drajat Bulan sudah di-update di sistem, please verify.",Drajat,11,17,0.7875,Drajat Bulan,trailing_common_strip
+288,mixed,mixed,normal,False,The meeting with Jumari Uyainah is scheduled for next Monday. Please also check Kadir Putra.,Kadir,80,85,0.7971,Jumari Uyainah | Kadir Putra,trailing_common_strip
+299,mixed,mixed,normal,False,Silakan hubungi Hendri Raja if you need further assistance. Please also check Saadat Wibisono.,Hendri,16,22,0.9239,Hendri Raja | Saadat Wibisono,trailing_common_strip
+302,lowercase,mixed,lower,False,the request from pak adinata putri has been approved by the admin team. please also check niyaga salahudin.,adinata,21,28,0.8591,adinata putri | niyaga salahudin,trailing_common_strip
+315,lowercase,formal,lower,False,mohon verifikasi identitas pak tantri dongoran sebelum proses persetujuan dilakukan. data caturangga putra juga perlu diperiksa.,caturangga,90,100,0.6938,tantri dongoran | caturangga putra,trailing_common_strip
+328,lowercase,colloquial,lower,False,kayaknya shania putri belum baca pesan dari kemarin.,shania,9,15,0.956,shania putri,trailing_common_strip
+342,lowercase,formal,lower,False,dengan ini kami mengundang bapak leo putra untuk menghadiri acara tersebut.,leo,33,36,0.9678,leo putra,trailing_common_strip
+344,lowercase,mixed,lower,False,kindly contact pardi widodo for the next onboarding session. please also check hasta ratu.,hasta,79,84,0.844,pardi widodo | hasta ratu,trailing_common_strip
+351,lowercase,formal,lower,False,"kepada yth. ibu farah putra, mohon hadir pada rapat koordinasi besok. data sabri wijayanti juga perlu diperiksa.",farah,16,21,0.9556,farah putra | sabri wijayanti,trailing_common_strip
+354,lowercase,formal,lower,False,surat kuasa ini diberikan kepada ajiono bulan untuk mengurus dokumen perusahaan.,ajiono,33,39,0.9371,ajiono bulan,trailing_common_strip
+357,lowercase,formal,lower,False,"atas nama nyoman raja, kami mengajukan permohonan perpanjangan kontrak.",nyoman,10,16,0.9495,nyoman raja,trailing_common_strip
+364,lowercase,colloquial,lower,False,bisa minta maida putri buat balikin file itu?,maida,11,16,0.8358,maida putri,trailing_common_strip
+369,lowercase,formal,lower,False,harap hubungi oni winarsih untuk mendapatkan informasi lebih lanjut. data prabu raja juga perlu diperiksa.,prabu,74,79,0.6813,oni winarsih | prabu raja,trailing_common_strip
+381,lowercase,formal,lower,False,"kepada yth. ibu aisyah ratu, mohon hadir pada rapat koordinasi besok.",aisyah,16,22,0.927,aisyah ratu,trailing_common_strip
+391,lowercase,colloquial,lower,False,"tolong cek dong, soleh raja katanya mau ganti jadwal. sekalian cek humaira maya juga ya.",soleh,17,22,0.8502,soleh raja | humaira maya,trailing_common_strip
+399,lowercase,formal,lower,False,harap hubungi h. maria novitasari untuk mendapatkan informasi lebih lanjut. data michelle ratu juga perlu diperiksa.,michelle,81,89,0.9955,maria novitasari | michelle ratu,trailing_common_strip
+11,formal,formal,normal,False,"Kepada Yth. Salman Prasetya, mohon hadir pada rapat koordinasi besok.",Yth,7,10,0.7809,Salman Prasetya,no_gold_entity
+21,formal,formal,normal,False,"Kepada Yth. H. Praba Hutapea, mohon hadir pada rapat koordinasi besok.",Yth,7,10,0.8991,Praba Hutapea,no_gold_entity
+41,formal,formal,normal,False,"Kepada Yth. Siti Bulan, mohon hadir pada rapat koordinasi besok. Data Yuni Puspita juga perlu diperiksa.",Yth,7,10,0.9419,Siti Bulan | Yuni Puspita,no_gold_entity
+51,formal,formal,normal,False,"Kepada Yth. Syahrini Haryanti, mohon hadir pada rapat koordinasi besok.",Yth,7,10,0.6993,Syahrini Haryanti,no_gold_entity
+61,formal,formal,normal,False,"Kepada Yth. Prof. Bakiono Raja, mohon hadir pada rapat koordinasi besok. Data Darmaji Putra juga perlu diperiksa.",Yth,7,10,0.6901,Bakiono Raja | Darmaji Putra,no_gold_entity
+91,formal,formal,normal,False,"Kepada Yth. Dwi Mahendra, mohon hadir pada rapat koordinasi besok.",Yth,7,10,0.8353,Dwi Mahendra,no_gold_entity
+100,colloquial,colloquial,normal,False,"gw mau tanya, si Dimas Dewi udah kirim laporan belum?",gw,0,2,0.9275,Dimas Dewi,no_gold_entity
+109,colloquial,colloquial,normal,False,"gw udah chat Jagapati Hidayat, tapi belum dibales.",gw,0,2,0.8514,Jagapati Hidayat,no_gold_entity
+110,colloquial,colloquial,normal,False,"gw mau tanya, si Atma Sitompul udah kirim laporan belum?",gw,0,2,0.8459,Atma Sitompul,no_gold_entity
+119,colloquial,colloquial,normal,False,"gw udah chat Harjasa Kuswoyo, tapi belum dibales.",gw,0,2,0.8792,Harjasa Kuswoyo,no_gold_entity
+120,colloquial,colloquial,normal,False,"gw mau tanya, si Dagel Wahyuni udah kirim laporan belum?",gw,0,2,0.9257,Dagel Wahyuni,no_gold_entity
+129,colloquial,colloquial,normal,False,"gw udah chat Estiono Raja, tapi belum dibales.",gw udah,0,7,0.7361,Estiono Raja,no_gold_entity
+130,colloquial,colloquial,normal,False,"gw mau tanya, si Surya Sari udah kirim laporan belum? Sekalian cek Ghani Putri juga ya.",gw,0,2,0.9374,Surya Sari | Ghani Putri,no_gold_entity
+140,colloquial,colloquial,normal,False,"gw mau tanya, si Gambira Maya udah kirim laporan belum?",gw,0,2,0.9251,Gambira Maya,no_gold_entity
+149,colloquial,colloquial,normal,False,"gw udah chat Baktianto Padmasari, tapi belum dibales. Sekalian cek Xanana Mardhiyah juga ya.",gw,0,2,0.8996,Baktianto Padmasari | Xanana Mardhiyah,no_gold_entity
+150,colloquial,colloquial,normal,False,"gw mau tanya, si Febi Putra udah kirim laporan belum?",gw,0,2,0.9365,Febi Putra,no_gold_entity
+159,colloquial,colloquial,normal,False,"gw udah chat Salman Wahyuni, tapi belum dibales. Sekalian cek Latika Pratiwi juga ya.",gw udah,0,7,0.7046,Salman Wahyuni | Latika Pratiwi,no_gold_entity
+160,colloquial,colloquial,normal,False,"gw mau tanya, si Elisa Sihotang udah kirim laporan belum?",gw,0,2,0.9364,Elisa Sihotang,no_gold_entity
+170,colloquial,colloquial,normal,False,"gw mau tanya, si Irsad Mayasari udah kirim laporan belum?",gw,0,2,0.9385,Irsad Mayasari,no_gold_entity
+179,colloquial,colloquial,normal,False,"gw udah chat Daniswara Mansur, tapi belum dibales.",gw udah,0,7,0.7405,Daniswara Mansur,no_gold_entity
+180,colloquial,colloquial,normal,False,"gw mau tanya, si Karsana Ratu udah kirim laporan belum?",gw,0,2,0.9321,Karsana Ratu,no_gold_entity
+189,colloquial,colloquial,normal,False,"gw udah chat Jefri Habibi, tapi belum dibales.",gw,0,2,0.8319,Jefri Habibi,no_gold_entity
+190,colloquial,colloquial,normal,False,"gw mau tanya, si Cengkal Sari udah kirim laporan belum?",gw,0,2,0.8858,Cengkal Sari,no_gold_entity
+199,colloquial,colloquial,normal,False,"gw udah chat Cakrawangsa Maryadi, tapi belum dibales. Sekalian cek Hafshah Firgantoro juga ya.",gw udah,0,7,0.717,Cakrawangsa Maryadi | Hafshah Firgantoro,no_gold_entity
+227,mixed,mixed,normal,False,Mohon cc Nardi Yuniar saat mengirim email ke client.,cc,6,8,0.7008,Nardi Yuniar,no_gold_entity
+257,mixed,mixed,normal,False,Mohon cc H. Lulut Suwarno saat mengirim email ke client. Please also check Imam Astuti.,cc,6,8,0.7157,Lulut Suwarno | Imam Astuti,no_gold_entity
+257,mixed,mixed,normal,False,Mohon cc H. Lulut Suwarno saat mengirim email ke client. Please also check Imam Astuti.,H.,9,11,0.8464,Lulut Suwarno | Imam Astuti,no_gold_entity
+267,mixed,mixed,normal,False,Mohon cc Pia Sitorus saat mengirim email ke client.,cc,6,8,0.7191,Pia Sitorus,no_gold_entity
+300,lowercase,formal,lower,False,mohon periksa data atas nama sdr. laila damanik dan konfirmasikan hasilnya. data kasiyah wibowo juga perlu diperiksa.,sdr,29,32,0.9518,laila damanik | kasiyah wibowo,no_gold_entity
+310,lowercase,colloquial,lower,False,"gw mau tanya, si muni winarsih udah kirim laporan belum?",gw,0,2,0.9377,muni winarsih,no_gold_entity
+319,lowercase,colloquial,lower,False,"gw udah chat karma wibowo, tapi belum dibales.",gw,0,2,0.8532,karma wibowo,no_gold_entity
+321,lowercase,formal,lower,False,"kepada yth. upik simbolon, mohon hadir pada rapat koordinasi besok.",yth,7,10,0.8568,upik simbolon,no_gold_entity
+340,lowercase,colloquial,lower,False,"gw mau tanya, si gamanto saragih udah kirim laporan belum?",gw,0,2,0.8979,gamanto saragih,no_gold_entity
+347,lowercase,mixed,lower,False,mohon cc jayeng bulan saat mengirim email ke client.,cc,6,8,0.6416,jayeng bulan,no_gold_entity
+351,lowercase,formal,lower,False,"kepada yth. ibu farah putra, mohon hadir pada rapat koordinasi besok. data sabri wijayanti juga perlu diperiksa.",yth,7,10,0.9359,farah putra | sabri wijayanti,no_gold_entity
+370,lowercase,colloquial,lower,False,"gw mau tanya, si muni dabukke udah kirim laporan belum?",gw,0,2,0.9597,muni dabukke,no_gold_entity
+379,lowercase,colloquial,lower,False,"gw udah chat harjaya hutasoit, tapi belum dibales.",gw udah,0,7,0.682,harjaya hutasoit,no_gold_entity
+381,lowercase,formal,lower,False,"kepada yth. ibu aisyah ratu, mohon hadir pada rapat koordinasi besok.",yth,7,10,0.8361,aisyah ratu,no_gold_entity
+3,formal,formal,normal,False,Data pegawai bernama H. Vicky Palastri telah diperbarui oleh bagian administrasi.,H. Vicky Palastri,21,38,0.9228,Vicky Palastri,boundary_too_long
+21,formal,formal,normal,False,"Kepada Yth. H. Praba Hutapea, mohon hadir pada rapat koordinasi besok.",. H. Praba Hutapea,10,28,0.7966,Praba Hutapea,boundary_too_long
+33,formal,formal,normal,False,Data pegawai bernama H. Nyana Pranowo telah diperbarui oleh bagian administrasi. Data Umi Raja juga perlu diperiksa.,H. Nyana Pranowo,21,37,0.9311,Nyana Pranowo | Umi Raja,boundary_too_long
+50,formal,formal,normal,False,Mohon periksa data atas nama H. Betania Widodo dan konfirmasikan hasilnya.,H. Betania Widodo,29,46,0.9801,Betania Widodo,boundary_too_long
+55,formal,formal,normal,False,Mohon verifikasi identitas H. Jumadi Purwanti sebelum proses persetujuan dilakukan.,H. Jumadi Purwanti,27,45,0.9628,Jumadi Purwanti,boundary_too_long
+69,formal,formal,normal,False,Harap hubungi H. Jefri Puspasari untuk mendapatkan informasi lebih lanjut.,H. Jefri Puspasari,14,32,0.9825,Jefri Puspasari,boundary_too_long
+109,colloquial,colloquial,normal,False,"gw udah chat Jagapati Hidayat, tapi belum dibales.",chat Jagapati Hidayat,8,29,0.8185,Jagapati Hidayat,boundary_too_long
+110,colloquial,colloquial,normal,False,"gw mau tanya, si Atma Sitompul udah kirim laporan belum?",si Atma Sitompul,14,30,0.6593,Atma Sitompul,boundary_too_long
+119,colloquial,colloquial,normal,False,"gw udah chat Harjasa Kuswoyo, tapi belum dibales.",chat Harjasa Kuswoyo,8,28,0.9442,Harjasa Kuswoyo,boundary_too_long
+139,colloquial,colloquial,normal,False,"gw udah chat Rama Halim, tapi belum dibales.",gw udah chat Rama Halim,0,23,0.7669,Rama Halim,boundary_too_long
+149,colloquial,colloquial,normal,False,"gw udah chat Baktianto Padmasari, tapi belum dibales. Sekalian cek Xanana Mardhiyah juga ya.",chat Baktianto Padmasari,8,32,0.879,Baktianto Padmasari | Xanana Mardhiyah,boundary_too_long
+159,colloquial,colloquial,normal,False,"gw udah chat Salman Wahyuni, tapi belum dibales. Sekalian cek Latika Pratiwi juga ya.",chat Salman Wahyuni,8,27,0.7902,Salman Wahyuni | Latika Pratiwi,boundary_too_long
+169,colloquial,colloquial,normal,False,"gw udah chat Cakrajiya Nasyiah, tapi belum dibales.",gw udah chat Cakrajiya Nasyiah,0,30,0.8017,Cakrajiya Nasyiah,boundary_too_long
+179,colloquial,colloquial,normal,False,"gw udah chat Daniswara Mansur, tapi belum dibales.",chat Daniswara Mansur,8,29,0.8877,Daniswara Mansur,boundary_too_long
+186,colloquial,colloquial,normal,False,"si Imam Siregar lagi cuti, jadi hubungi yang lain aja.",si Imam Siregar,0,15,0.8095,Imam Siregar,boundary_too_long
+189,colloquial,colloquial,normal,False,"gw udah chat Jefri Habibi, tapi belum dibales.",chat Jefri Habibi,8,25,0.829,Jefri Habibi,boundary_too_long
+203,mixed,mixed,normal,False,Tolong follow up ke Pak Satya Budi regarding the pending task.,Satya Budi regarding,24,44,0.8699,Satya Budi,boundary_too_long
+207,mixed,mixed,normal,False,Mohon cc Imam Zulaika saat mengirim email ke client.,cc Imam Zulaika,6,21,0.8697,Imam Zulaika,boundary_too_long
+213,mixed,mixed,normal,False,Tolong follow up ke Rudi Dongoran regarding the pending task.,Rudi Dongoran regarding,20,43,0.9291,Rudi Dongoran,boundary_too_long
+223,mixed,mixed,normal,False,Tolong follow up ke Ibu Ivan Dongoran regarding the pending task.,Ivan Dongoran regarding,24,47,0.9262,Ivan Dongoran,boundary_too_long
+253,mixed,mixed,normal,False,Tolong follow up ke Bapak Prabu Wastuti regarding the pending task.,Prabu Wastuti regarding,26,49,0.942,Prabu Wastuti,boundary_too_long
+263,mixed,mixed,normal,False,Tolong follow up ke Prof. Gandi Wahyuni regarding the pending task.,Gandi Wahyuni regarding,26,49,0.933,Gandi Wahyuni,boundary_too_long
+273,mixed,mixed,normal,False,Tolong follow up ke Radit Usamah regarding the pending task.,Radit Usamah regarding,20,42,0.7574,Radit Usamah,boundary_too_long
+283,mixed,mixed,normal,False,Tolong follow up ke Ina Riyanti regarding the pending task. Please also check Mahesa Handayani.,Ina Riyanti regarding,20,41,0.7692,Ina Riyanti | Mahesa Handayani,boundary_too_long
+306,lowercase,formal,lower,False,berkas pendaftaran milik h. ayu prasetya sudah kami terima dengan lengkap.,h. ayu prasetya,25,40,0.948,ayu prasetya,boundary_too_long
+317,lowercase,mixed,lower,False,mohon cc emong hariyah saat mengirim email ke client.,cc emong hariyah,6,22,0.8133,emong hariyah,boundary_too_long
+319,lowercase,colloquial,lower,False,"gw udah chat karma wibowo, tapi belum dibales.",chat karma wibowo,8,25,0.8389,karma wibowo,boundary_too_long
+321,lowercase,formal,lower,False,"kepada yth. upik simbolon, mohon hadir pada rapat koordinasi besok.",. upik simbolon,10,25,0.7091,upik simbolon,boundary_too_long
+345,lowercase,formal,lower,False,mohon verifikasi identitas h. cakrawangsa sari sebelum proses persetujuan dilakukan.,h. cakrawangsa sari,27,46,0.8568,cakrawangsa sari,boundary_too_long
+348,lowercase,formal,lower,False,pihak yang bertanggung jawab adalah h. damu sihombing dari divisi operasional.,h. damu sihombing,36,53,0.9877,damu sihombing,boundary_too_long
+349,lowercase,colloquial,lower,False,"gw udah chat yani rahimah, tapi belum dibales. sekalian cek dimas pratiwi juga ya.",chat yani rahimah,8,25,0.939,yani rahimah | dimas pratiwi,boundary_too_long
+371,lowercase,mixed,lower,False,can you ask h. alika simbolon to review the document before tomorrow?,h. alika simbolon,12,29,0.9018,alika simbolon,boundary_too_long
+377,lowercase,mixed,lower,False,mohon cc ida sari saat mengirim email ke client.,cc ida sari,6,17,0.7663,ida sari,boundary_too_long
+379,lowercase,colloquial,lower,False,"gw udah chat harjaya hutasoit, tapi belum dibales.",chat harjaya hutasoit,8,29,0.8651,harjaya hutasoit,boundary_too_long
+383,lowercase,mixed,lower,False,tolong follow up ke prof. safina budi regarding the pending task.,safina budi regarding,26,47,0.9645,safina budi,boundary_too_long
+399,lowercase,formal,lower,False,harap hubungi h. maria novitasari untuk mendapatkan informasi lebih lanjut. data michelle ratu juga perlu diperiksa.,h. maria novitasari,14,33,0.9862,maria novitasari | michelle ratu,boundary_too_long
+440,control,control,normal,True,Apa arti kata eka dalam KBBI?,eka,14,17,0.9707,,control_false_positive
+443,control,control,normal,True,Apa perbedaan fajar dan rizki?,fajar,14,19,0.9849,,control_false_positive
+443,control,control,normal,True,Apa perbedaan fajar dan rizki?,rizki,24,29,0.9658,,control_false_positive
+445,control,control,normal,True,Apakah budi termasuk kata baku?,budi,7,11,0.9897,,control_false_positive
+445,control,control,normal,True,Apakah budi termasuk kata baku?,baku,26,30,0.693,,control_false_positive
+446,control,control,normal,True,Tolong buatkan contoh kalimat dengan kata ayu.,ayu,42,45,0.9817,,control_false_positive
+449,control,control,normal,True,Bagaimana penggunaan wulan yang benar?,wulan,21,26,0.9048,,control_false_positive
+490,control,control,lower,True,apa arti kata dian dalam kbbi?,dian,14,18,0.9516,,control_false_positive
+491,control,control,lower,True,bagaimana cara membuat indah?,indah,23,28,0.9061,,control_false_positive
+493,control,control,lower,True,apa perbedaan indah dan eka?,indah,14,19,0.9777,,control_false_positive
+493,control,control,lower,True,apa perbedaan indah dan eka?,eka,24,27,0.9576,,control_false_positive
+495,control,control,lower,True,apakah jaya termasuk kata baku?,jaya,7,11,0.8305,,control_false_positive
+497,control,control,lower,True,mengapa ratna penting dalam bahasa indonesia?,ratna,8,13,0.9313,,control_false_positive
+498,control,control,lower,True,apa sinonim dari kata wulan?,wulan,22,27,0.9835,,control_false_positive
+52,formal,formal,normal,False,Dengan ini kami mengundang H. Edison Putri untuk menghadiri acara tersebut.,H. Edison,27,36,0.9567,Edison Putri,boundary_shift
+79,formal,formal,normal,False,Harap hubungi H. Cinthia Raja untuk mendapatkan informasi lebih lanjut.,H. Cinthia,14,24,0.9646,Cinthia Raja,boundary_shift
+243,mixed,mixed,normal,False,Tolong follow up ke Mitra Oktaviani regarding the pending task. Please also check Lutfan Budi.,Oktaviani regarding,26,45,0.7122,Mitra Oktaviani | Lutfan Budi,boundary_shift
+293,mixed,mixed,normal,False,Tolong follow up ke Mumpuni Simanjuntak regarding the pending task. Please also check Gina Hutapea.,Simanjuntak regarding,28,49,0.8849,Mumpuni Simanjuntak | Gina Hutapea,boundary_shift
+309,lowercase,formal,lower,False,harap hubungi h. prayogo putri untuk mendapatkan informasi lebih lanjut.,h. prayogo,14,24,0.985,prayogo putri,boundary_shift
+323,lowercase,mixed,lower,False,tolong follow up ke kala andriani regarding the pending task. please also check johan hutapea.,andriani regarding,25,43,0.978,kala andriani | johan hutapea,boundary_shift
+376,lowercase,colloquial,lower,False,"si kusuma putri lagi cuti, jadi hubungi yang lain aja.",si kusuma,0,9,0.6947,kusuma putri,boundary_shift
+56,formal,formal,normal,False,Berkas pendaftaran milik Ibu Genta Saptono sudah kami terima dengan lengkap.,Ibu,25,28,0.899,Genta Saptono,common_word
+72,formal,formal,normal,False,Dengan ini kami mengundang Pak Gasti Santoso untuk menghadiri acara tersebut.,Pak,27,30,0.8547,Gasti Santoso,common_word
+226,mixed,mixed,normal,False,We need approval from Ibu Cahyono Setiawan before proceeding with the request.,Ibu,22,25,0.835,Cahyono Setiawan,common_word
+247,mixed,mixed,normal,False,Mohon cc Ibu Lasmanto Widiastuti saat mengirim email ke client.,Ibu,9,12,0.7391,Lasmanto Widiastuti,common_word
+276,mixed,mixed,normal,False,We need approval from Pak Talia Ardianto before proceeding with the request.,Pak,22,25,0.7367,Talia Ardianto,common_word
+295,mixed,mixed,normal,False,"Data milik Bapak Pranata Mangunsong sudah di-update di sistem, please verify. Please also check Ikhsan Dewi.",Bapak,11,16,0.8468,Pranata Mangunsong | Ikhsan Dewi,common_word

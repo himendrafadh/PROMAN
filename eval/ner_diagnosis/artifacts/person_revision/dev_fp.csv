@@ -1,0 +1,145 @@
+id,start,end,value,error_category,score,control,prompt_category,template_id,text,overlapping_counterparts
+3,21,38,H. Vicky Palastri,overlap_boundary,0.9339,False,formal,,Data pegawai bernama H. Vicky Palastri telah diperbarui oleh bagian administrasi.,"[{""start"": 24, ""end"": 38, ""value"": ""Vicky Palastri""}]"
+6,25,31,Asmuni,overlap_boundary,0.9059,False,formal,,Berkas pendaftaran milik Asmuni Dewi sudah kami terima dengan lengkap. Data Cengkir Pratama juga perlu diperiksa.,"[{""start"": 25, ""end"": 36, ""value"": ""Asmuni Dewi""}]"
+6,84,91,Pratama,overlap_boundary,0.8162,False,formal,,Berkas pendaftaran milik Asmuni Dewi sudah kami terima dengan lengkap. Data Cengkir Pratama juga perlu diperiksa.,"[{""start"": 76, ""end"": 91, ""value"": ""Cengkir Pratama""}]"
+21,7,28,Yth. H. Praba Hutapea,overlap_boundary,0.8108,False,formal,,"Kepada Yth. H. Praba Hutapea, mohon hadir pada rapat koordinasi besok.","[{""start"": 15, ""end"": 28, ""value"": ""Praba Hutapea""}]"
+27,10,15,Labuh,overlap_boundary,0.6167,False,formal,,"Atas nama Labuh Hutapea, kami mengajukan permohonan perpanjangan kontrak.","[{""start"": 10, ""end"": 23, ""value"": ""Labuh Hutapea""}]"
+33,21,37,H. Nyana Pranowo,overlap_boundary,0.9515,False,formal,,Data pegawai bernama H. Nyana Pranowo telah diperbarui oleh bagian administrasi. Data Umi Raja juga perlu diperiksa.,"[{""start"": 24, ""end"": 37, ""value"": ""Nyana Pranowo""}]"
+41,12,16,Siti,overlap_boundary,0.9726,False,formal,,"Kepada Yth. Siti Bulan, mohon hadir pada rapat koordinasi besok. Data Yuni Puspita juga perlu diperiksa.","[{""start"": 12, ""end"": 22, ""value"": ""Siti Bulan""}]"
+50,29,46,H. Betania Widodo,overlap_boundary,0.9852,False,formal,,Mohon periksa data atas nama H. Betania Widodo dan konfirmasikan hasilnya.,"[{""start"": 32, ""end"": 46, ""value"": ""Betania Widodo""}]"
+52,27,42,H. Edison Putri,overlap_boundary,0.9567,False,formal,,Dengan ini kami mengundang H. Edison Putri untuk menghadiri acara tersebut.,"[{""start"": 30, ""end"": 42, ""value"": ""Edison Putri""}]"
+54,33,41,Estiawan,overlap_boundary,0.972,False,formal,,Surat kuasa ini diberikan kepada Estiawan Bulan untuk mengurus dokumen perusahaan.,"[{""start"": 33, ""end"": 47, ""value"": ""Estiawan Bulan""}]"
+55,27,45,H. Jumadi Purwanti,overlap_boundary,0.9746,False,formal,,Mohon verifikasi identitas H. Jumadi Purwanti sebelum proses persetujuan dilakukan.,"[{""start"": 30, ""end"": 45, ""value"": ""Jumadi Purwanti""}]"
+56,25,42,Ibu Genta Saptono,overlap_boundary,0.899,False,formal,,Berkas pendaftaran milik Ibu Genta Saptono sudah kami terima dengan lengkap.,"[{""start"": 29, ""end"": 42, ""value"": ""Genta Saptono""}]"
+57,81,87,Latika,overlap_boundary,0.9751,False,formal,,"Atas nama Bu Laila Aryani, kami mengajukan permohonan perpanjangan kontrak. Data Latika Bulan juga perlu diperiksa.","[{""start"": 81, ""end"": 93, ""value"": ""Latika Bulan""}]"
+60,29,37,Cemplunk,overlap_boundary,0.8619,False,formal,,Mohon periksa data atas nama Cemplunk Sari dan konfirmasikan hasilnya.,"[{""start"": 29, ""end"": 42, ""value"": ""Cemplunk Sari""}]"
+69,14,32,H. Jefri Puspasari,overlap_boundary,0.9851,False,formal,,Harap hubungi H. Jefri Puspasari untuk mendapatkan informasi lebih lanjut.,"[{""start"": 17, ""end"": 32, ""value"": ""Jefri Puspasari""}]"
+72,27,44,Pak Gasti Santoso,overlap_boundary,0.8032,False,formal,,Dengan ini kami mengundang Pak Gasti Santoso untuk menghadiri acara tersebut.,"[{""start"": 31, ""end"": 44, ""value"": ""Gasti Santoso""}]"
+75,36,43,Fujiati,overlap_boundary,0.8722,False,formal,,Mohon verifikasi identitas Langgeng Fujiati sebelum proses persetujuan dilakukan.,"[{""start"": 27, ""end"": 43, ""value"": ""Langgeng Fujiati""}]"
+79,14,29,H. Cinthia Raja,overlap_boundary,0.968,False,formal,,Harap hubungi H. Cinthia Raja untuk mendapatkan informasi lebih lanjut.,"[{""start"": 17, ""end"": 29, ""value"": ""Cinthia Raja""}]"
+80,36,40,Budi,overlap_boundary,0.833,False,formal,,Mohon periksa data atas nama Danuja Budi dan konfirmasikan hasilnya.,"[{""start"": 29, ""end"": 40, ""value"": ""Danuja Budi""}]"
+82,40,50,Napitupulu,overlap_boundary,0.5867,False,formal,,Dengan ini kami mengundang Sdr. Ophelia Napitupulu untuk menghadiri acara tersebut.,"[{""start"": 32, ""end"": 50, ""value"": ""Ophelia Napitupulu""}]"
+85,27,33,Abyasa,overlap_boundary,0.6369,False,formal,,Mohon verifikasi identitas Abyasa Rahimah sebelum proses persetujuan dilakukan.,"[{""start"": 27, ""end"": 41, ""value"": ""Abyasa Rahimah""}]"
+90,38,45,Laksita,overlap_boundary,0.9798,False,formal,,Mohon periksa data atas nama Cawisono Laksita dan konfirmasikan hasilnya. Data Cahyo Nasyidah juga perlu diperiksa.,"[{""start"": 29, ""end"": 45, ""value"": ""Cawisono Laksita""}]"
+95,27,36,Ghaliyati,overlap_boundary,0.9765,False,formal,,Mohon verifikasi identitas Ghaliyati Pangestu sebelum proses persetujuan dilakukan.,"[{""start"": 27, ""end"": 45, ""value"": ""Ghaliyati Pangestu""}]"
+96,25,28,Leo,overlap_boundary,0.6677,False,formal,,Berkas pendaftaran milik Leo Wacana sudah kami terima dengan lengkap.,"[{""start"": 25, ""end"": 35, ""value"": ""Leo Wacana""}]"
+105,38,47,Rahmawati,overlap_boundary,0.984,False,colloquial,,"nanti sore kita meeting sama Jagaraga Rahmawati, jangan lupa.","[{""start"": 29, ""end"": 47, ""value"": ""Jagaraga Rahmawati""}]"
+109,8,29,chat Jagapati Hidayat,overlap_boundary,0.815,False,colloquial,,"gw udah chat Jagapati Hidayat, tapi belum dibales.","[{""start"": 13, ""end"": 29, ""value"": ""Jagapati Hidayat""}]"
+110,14,30,si Atma Sitompul,overlap_boundary,0.6028,False,colloquial,,"gw mau tanya, si Atma Sitompul udah kirim laporan belum?","[{""start"": 17, ""end"": 30, ""value"": ""Atma Sitompul""}]"
+111,17,22,Caket,overlap_boundary,0.7171,False,colloquial,,"tolong cek dong, Caket Putra katanya mau ganti jadwal.","[{""start"": 17, ""end"": 28, ""value"": ""Caket Putra""}]"
+114,18,22,Dewi,overlap_boundary,0.5977,False,colloquial,,bisa minta Ikhsan Dewi buat balikin file itu?,"[{""start"": 11, ""end"": 22, ""value"": ""Ikhsan Dewi""}]"
+119,8,28,chat Harjasa Kuswoyo,overlap_boundary,0.9456,False,colloquial,,"gw udah chat Harjasa Kuswoyo, tapi belum dibales.","[{""start"": 13, ""end"": 28, ""value"": ""Harjasa Kuswoyo""}]"
+120,23,30,Wahyuni,overlap_boundary,0.7771,False,colloquial,,"gw mau tanya, si Dagel Wahyuni udah kirim laporan belum?","[{""start"": 17, ""end"": 30, ""value"": ""Dagel Wahyuni""}]"
+126,67,72,Reksa,overlap_boundary,0.9083,False,colloquial,,"si Banawi Dewi lagi cuti, jadi hubungi yang lain aja. Sekalian cek Reksa Sirait juga ya.","[{""start"": 67, ""end"": 79, ""value"": ""Reksa Sirait""}]"
+127,68,73,Harjo,overlap_boundary,0.9381,False,colloquial,,tolong ingetin Darimin Prayoga soal deadline besok ya. Sekalian cek Harjo Nainggolan juga ya.,"[{""start"": 68, ""end"": 84, ""value"": ""Harjo Nainggolan""}]"
+129,8,20,chat Estiono,overlap_boundary,0.6324,False,colloquial,,"gw udah chat Estiono Raja, tapi belum dibales.","[{""start"": 13, ""end"": 25, ""value"": ""Estiono Raja""}]"
+139,0,23,gw udah chat Rama Halim,overlap_boundary,0.8266,False,colloquial,,"gw udah chat Rama Halim, tapi belum dibales.","[{""start"": 13, ""end"": 23, ""value"": ""Rama Halim""}]"
+140,25,29,Maya,overlap_boundary,0.534,False,colloquial,,"gw mau tanya, si Gambira Maya udah kirim laporan belum?","[{""start"": 17, ""end"": 29, ""value"": ""Gambira Maya""}]"
+142,62,69,Suwarno,overlap_boundary,0.9187,False,colloquial,,"eh, kamu udah kontak Purwadi Saptono belum? Sekalian cek Upik Suwarno juga ya.","[{""start"": 57, ""end"": 69, ""value"": ""Upik Suwarno""}]"
+146,8,15,Pratama,overlap_boundary,0.5442,False,colloquial,,"si Lega Pratama lagi cuti, jadi hubungi yang lain aja.","[{""start"": 3, ""end"": 15, ""value"": ""Lega Pratama""}]"
+148,66,72,Lutfan,overlap_boundary,0.9602,False,colloquial,,kayaknya Halima Halim belum baca pesan dari kemarin. Sekalian cek Lutfan Hakim juga ya.,"[{""start"": 66, ""end"": 78, ""value"": ""Lutfan Hakim""}]"
+149,0,32,gw udah chat Baktianto Padmasari,overlap_boundary,0.5694,False,colloquial,,"gw udah chat Baktianto Padmasari, tapi belum dibales. Sekalian cek Xanana Mardhiyah juga ya.","[{""start"": 13, ""end"": 32, ""value"": ""Baktianto Padmasari""}]"
+152,28,39,Nashiruddin,overlap_boundary,0.9793,False,colloquial,,"eh, kamu udah kontak Caraka Nashiruddin belum?","[{""start"": 21, ""end"": 39, ""value"": ""Caraka Nashiruddin""}]"
+159,0,27,gw udah chat Salman Wahyuni,overlap_boundary,0.7293,False,colloquial,,"gw udah chat Salman Wahyuni, tapi belum dibales. Sekalian cek Latika Pratiwi juga ya.","[{""start"": 13, ""end"": 27, ""value"": ""Salman Wahyuni""}]"
+162,21,25,Ulva,overlap_boundary,0.5026,False,colloquial,,"eh, kamu udah kontak Ulva Sihotang belum?","[{""start"": 21, ""end"": 34, ""value"": ""Ulva Sihotang""}]"
+164,65,73,Winarsih,overlap_boundary,0.8766,False,colloquial,,bisa minta Karta Widodo buat balikin file itu? Sekalian cek Eluh Winarsih juga ya.,"[{""start"": 60, ""end"": 73, ""value"": ""Eluh Winarsih""}]"
+168,73,77,Maya,overlap_boundary,0.9213,False,colloquial,,kayaknya Janet Putra belum baca pesan dari kemarin. Sekalian cek Daliono Maya juga ya.,"[{""start"": 65, ""end"": 77, ""value"": ""Daliono Maya""}]"
+169,0,30,gw udah chat Cakrajiya Nasyiah,overlap_boundary,0.8368,False,colloquial,,"gw udah chat Cakrajiya Nasyiah, tapi belum dibales.","[{""start"": 13, ""end"": 30, ""value"": ""Cakrajiya Nasyiah""}]"
+172,27,34,Hidayat,overlap_boundary,0.9261,False,colloquial,,"eh, kamu udah kontak Nalar Hidayat belum?","[{""start"": 21, ""end"": 34, ""value"": ""Nalar Hidayat""}]"
+177,20,29,Puspasari,overlap_boundary,0.9263,False,colloquial,,tolong ingetin Ulya Puspasari soal deadline besok ya.,"[{""start"": 15, ""end"": 29, ""value"": ""Ulya Puspasari""}]"
+179,0,29,gw udah chat Daniswara Mansur,overlap_boundary,0.8381,False,colloquial,,"gw udah chat Daniswara Mansur, tapi belum dibales.","[{""start"": 13, ""end"": 29, ""value"": ""Daniswara Mansur""}]"
+186,0,15,si Imam Siregar,overlap_boundary,0.8095,False,colloquial,,"si Imam Siregar lagi cuti, jadi hubungi yang lain aja.","[{""start"": 3, ""end"": 15, ""value"": ""Imam Siregar""}]"
+189,8,25,chat Jefri Habibi,overlap_boundary,0.859,False,colloquial,,"gw udah chat Jefri Habibi, tapi belum dibales.","[{""start"": 13, ""end"": 25, ""value"": ""Jefri Habibi""}]"
+199,0,32,gw udah chat Cakrawangsa Maryadi,overlap_boundary,0.7088,False,colloquial,,"gw udah chat Cakrawangsa Maryadi, tapi belum dibales. Sekalian cek Hafshah Firgantoro juga ya.","[{""start"": 13, ""end"": 32, ""value"": ""Cakrawangsa Maryadi""}]"
+201,16,22,Lalita,overlap_boundary,0.5035,False,mixed,,Can you ask Pak Lalita Raja to review the document before tomorrow?,"[{""start"": 16, ""end"": 27, ""value"": ""Lalita Raja""}]"
+203,24,44,Satya Budi regarding,overlap_boundary,0.8501,False,mixed,,Tolong follow up ke Pak Satya Budi regarding the pending task.,"[{""start"": 24, ""end"": 34, ""value"": ""Satya Budi""}]"
+207,6,21,cc Imam Zulaika,overlap_boundary,0.7958,False,mixed,,Mohon cc Imam Zulaika saat mengirim email ke client.,"[{""start"": 9, ""end"": 21, ""value"": ""Imam Zulaika""}]"
+213,20,43,Rudi Dongoran regarding,overlap_boundary,0.9547,False,mixed,,Tolong follow up ke Rudi Dongoran regarding the pending task.,"[{""start"": 20, ""end"": 33, ""value"": ""Rudi Dongoran""}]"
+223,24,47,Ivan Dongoran regarding,overlap_boundary,0.9347,False,mixed,,Tolong follow up ke Ibu Ivan Dongoran regarding the pending task.,"[{""start"": 24, ""end"": 37, ""value"": ""Ivan Dongoran""}]"
+227,6,21,cc Nardi Yuniar,overlap_boundary,0.8886,False,mixed,,Mohon cc Nardi Yuniar saat mengirim email ke client.,"[{""start"": 9, ""end"": 21, ""value"": ""Nardi Yuniar""}]"
+232,25,32,Riyanti,overlap_boundary,0.6849,False,mixed,,The request from Darimin Riyanti has been approved by the admin team.,"[{""start"": 17, ""end"": 32, ""value"": ""Darimin Riyanti""}]"
+234,15,20,Nilam,overlap_boundary,0.5602,False,mixed,,Kindly contact Nilam Putra for the next onboarding session. Please also check Calista Latupono.,"[{""start"": 15, ""end"": 26, ""value"": ""Nilam Putra""}]"
+234,86,94,Latupono,overlap_boundary,0.9435,False,mixed,,Kindly contact Nilam Putra for the next onboarding session. Please also check Calista Latupono.,"[{""start"": 78, ""end"": 94, ""value"": ""Calista Latupono""}]"
+243,26,45,Oktaviani regarding,overlap_boundary,0.8164,False,mixed,,Tolong follow up ke Mitra Oktaviani regarding the pending task. Please also check Lutfan Budi.,"[{""start"": 20, ""end"": 35, ""value"": ""Mitra Oktaviani""}]"
+245,11,17,Drajat,overlap_boundary,0.8527,False,mixed,,"Data milik Drajat Bulan sudah di-update di sistem, please verify.","[{""start"": 11, ""end"": 23, ""value"": ""Drajat Bulan""}]"
+249,16,21,Reksa,overlap_boundary,0.8634,False,mixed,,Silakan hubungi Reksa Sihombing if you need further assistance.,"[{""start"": 16, ""end"": 31, ""value"": ""Reksa Sihombing""}]"
+253,26,49,Prabu Wastuti regarding,overlap_boundary,0.9674,False,mixed,,Tolong follow up ke Bapak Prabu Wastuti regarding the pending task.,"[{""start"": 26, ""end"": 39, ""value"": ""Prabu Wastuti""}]"
+261,12,28,Ibu Vera Prabowo,overlap_boundary,0.6098,False,mixed,,Can you ask Ibu Vera Prabowo to review the document before tomorrow?,"[{""start"": 16, ""end"": 28, ""value"": ""Vera Prabowo""}]"
+263,26,49,Gandi Wahyuni regarding,overlap_boundary,0.9583,False,mixed,,Tolong follow up ke Prof. Gandi Wahyuni regarding the pending task.,"[{""start"": 26, ""end"": 39, ""value"": ""Gandi Wahyuni""}]"
+264,18,26,Cawisadi,overlap_boundary,0.5128,False,mixed,,Kindly contact Bu Cawisadi Ratu for the next onboarding session.,"[{""start"": 18, ""end"": 31, ""value"": ""Cawisadi Ratu""}]"
+267,13,20,Sitorus,overlap_boundary,0.5116,False,mixed,,Mohon cc Pia Sitorus saat mengirim email ke client.,"[{""start"": 9, ""end"": 20, ""value"": ""Pia Sitorus""}]"
+268,93,100,Saragih,overlap_boundary,0.8498,False,mixed,,The meeting with Prof. Cengkir Prakasa is scheduled for next Monday. Please also check Vanya Saragih.,"[{""start"": 87, ""end"": 100, ""value"": ""Vanya Saragih""}]"
+269,22,27,Ihsan,overlap_boundary,0.9716,False,mixed,,Silakan hubungi Bapak Ihsan Napitupulu if you need further assistance. Please also check Emil Dongoran.,"[{""start"": 22, ""end"": 38, ""value"": ""Ihsan Napitupulu""}]"
+273,20,42,Radit Usamah regarding,overlap_boundary,0.8768,False,mixed,,Tolong follow up ke Radit Usamah regarding the pending task.,"[{""start"": 20, ""end"": 32, ""value"": ""Radit Usamah""}]"
+277,17,21,Maya,overlap_boundary,0.6459,False,mixed,,Mohon cc Dariati Maya saat mengirim email ke client.,"[{""start"": 9, ""end"": 21, ""value"": ""Dariati Maya""}]"
+278,86,93,Maryati,overlap_boundary,0.9794,False,mixed,,The meeting with Soleh Prasetya is scheduled for next Monday. Please also check Garan Maryati.,"[{""start"": 80, ""end"": 93, ""value"": ""Garan Maryati""}]"
+283,20,41,Ina Riyanti regarding,overlap_boundary,0.7624,False,mixed,,Tolong follow up ke Ina Riyanti regarding the pending task. Please also check Mahesa Handayani.,"[{""start"": 20, ""end"": 31, ""value"": ""Ina Riyanti""}]"
+287,6,19,cc Uda Rajata,overlap_boundary,0.6698,False,mixed,,Mohon cc Uda Rajata saat mengirim email ke client.,"[{""start"": 9, ""end"": 19, ""value"": ""Uda Rajata""}]"
+293,28,49,Simanjuntak regarding,overlap_boundary,0.9249,False,mixed,,Tolong follow up ke Mumpuni Simanjuntak regarding the pending task. Please also check Gina Hutapea.,"[{""start"": 20, ""end"": 39, ""value"": ""Mumpuni Simanjuntak""}]"
+294,83,91,Pradipta,overlap_boundary,0.8999,False,mixed,,Kindly contact Enteng Ratu for the next onboarding session. Please also check Gada Pradipta.,"[{""start"": 78, ""end"": 91, ""value"": ""Gada Pradipta""}]"
+296,93,99,Wasita,overlap_boundary,0.7437,False,mixed,,We need approval from Cagak Maya before proceeding with the request. Please also check Radit Wasita.,"[{""start"": 87, ""end"": 99, ""value"": ""Radit Wasita""}]"
+299,16,22,Hendri,overlap_boundary,0.9742,False,mixed,,Silakan hubungi Hendri Raja if you need further assistance. Please also check Saadat Wibisono.,"[{""start"": 16, ""end"": 27, ""value"": ""Hendri Raja""}]"
+299,85,93,Wibisono,overlap_boundary,0.6738,False,mixed,,Silakan hubungi Hendri Raja if you need further assistance. Please also check Saadat Wibisono.,"[{""start"": 78, ""end"": 93, ""value"": ""Saadat Wibisono""}]"
+306,25,40,h. ayu prasetya,overlap_boundary,0.9383,False,lowercase,,berkas pendaftaran milik h. ayu prasetya sudah kami terima dengan lengkap.,"[{""start"": 28, ""end"": 40, ""value"": ""ayu prasetya""}]"
+307,21,28,fujiati,overlap_boundary,0.599,False,lowercase,,tolong ingetin kenes fujiati soal deadline besok ya.,"[{""start"": 15, ""end"": 28, ""value"": ""kenes fujiati""}]"
+309,14,30,h. prayogo putri,overlap_boundary,0.9852,False,lowercase,,harap hubungi h. prayogo putri untuk mendapatkan informasi lebih lanjut.,"[{""start"": 17, ""end"": 30, ""value"": ""prayogo putri""}]"
+311,93,100,hastuti,overlap_boundary,0.9755,False,lowercase,,can you ask winda waskita to review the document before tomorrow? please also check gamblang hastuti.,"[{""start"": 84, ""end"": 100, ""value"": ""gamblang hastuti""}]"
+317,6,22,cc emong hariyah,overlap_boundary,0.8489,False,lowercase,,mohon cc emong hariyah saat mengirim email ke client.,"[{""start"": 9, ""end"": 22, ""value"": ""emong hariyah""}]"
+319,0,25,gw udah chat karma wibowo,overlap_boundary,0.5588,False,lowercase,,"gw udah chat karma wibowo, tapi belum dibales.","[{""start"": 13, ""end"": 25, ""value"": ""karma wibowo""}]"
+321,7,25,yth. upik simbolon,overlap_boundary,0.7382,False,lowercase,,"kepada yth. upik simbolon, mohon hadir pada rapat koordinasi besok.","[{""start"": 12, ""end"": 25, ""value"": ""upik simbolon""}]"
+323,25,43,andriani regarding,overlap_boundary,0.982,False,lowercase,,tolong follow up ke kala andriani regarding the pending task. please also check johan hutapea.,"[{""start"": 20, ""end"": 33, ""value"": ""kala andriani""}]"
+329,20,28,bajragin,overlap_boundary,0.6935,False,lowercase,,silakan hubungi pak bajragin dabukke if you need further assistance.,"[{""start"": 20, ""end"": 36, ""value"": ""bajragin dabukke""}]"
+334,11,18,warsita,overlap_boundary,0.9883,False,lowercase,,bisa minta warsita winarsih buat balikin file itu?,"[{""start"": 11, ""end"": 27, ""value"": ""warsita winarsih""}]"
+336,32,39,hastuti,overlap_boundary,0.8138,False,lowercase,,berkas pendaftaran milik ibrani hastuti sudah kami terima dengan lengkap.,"[{""start"": 25, ""end"": 39, ""value"": ""ibrani hastuti""}]"
+345,27,46,h. cakrawangsa sari,overlap_boundary,0.8582,False,lowercase,,mohon verifikasi identitas h. cakrawangsa sari sebelum proses persetujuan dilakukan.,"[{""start"": 30, ""end"": 46, ""value"": ""cakrawangsa sari""}]"
+348,36,53,h. damu sihombing,overlap_boundary,0.9934,False,lowercase,,pihak yang bertanggung jawab adalah h. damu sihombing dari divisi operasional.,"[{""start"": 39, ""end"": 53, ""value"": ""damu sihombing""}]"
+349,8,25,chat yani rahimah,overlap_boundary,0.9396,False,lowercase,,"gw udah chat yani rahimah, tapi belum dibales. sekalian cek dimas pratiwi juga ya.","[{""start"": 13, ""end"": 25, ""value"": ""yani rahimah""}]"
+358,74,78,budi,overlap_boundary,0.8298,False,lowercase,,kayaknya rahmi haryanti belum baca pesan dari kemarin. sekalian cek gaduh budi juga ya.,"[{""start"": 68, ""end"": 78, ""value"": ""gaduh budi""}]"
+363,90,94,wadi,overlap_boundary,0.683,False,lowercase,,data pegawai bernama pak genta laksmiwati telah diperbarui oleh bagian administrasi. data wadi fujiati juga perlu diperiksa.,"[{""start"": 90, ""end"": 102, ""value"": ""wadi fujiati""}]"
+367,21,29,setiawan,overlap_boundary,0.974,False,lowercase,,tolong ingetin cawuk setiawan soal deadline besok ya. sekalian cek umay prasasta juga ya.,"[{""start"": 15, ""end"": 29, ""value"": ""cawuk setiawan""}]"
+371,12,29,h. alika simbolon,overlap_boundary,0.9475,False,lowercase,,can you ask h. alika simbolon to review the document before tomorrow?,"[{""start"": 15, ""end"": 29, ""value"": ""alika simbolon""}]"
+376,0,15,si kusuma putri,overlap_boundary,0.6947,False,lowercase,,"si kusuma putri lagi cuti, jadi hubungi yang lain aja.","[{""start"": 3, ""end"": 15, ""value"": ""kusuma putri""}]"
+377,6,17,cc ida sari,overlap_boundary,0.7663,False,lowercase,,mohon cc ida sari saat mengirim email ke client.,"[{""start"": 9, ""end"": 17, ""value"": ""ida sari""}]"
+379,0,29,gw udah chat harjaya hutasoit,overlap_boundary,0.682,False,lowercase,,"gw udah chat harjaya hutasoit, tapi belum dibales.","[{""start"": 13, ""end"": 29, ""value"": ""harjaya hutasoit""}]"
+383,26,47,safina budi regarding,overlap_boundary,0.9768,False,lowercase,,tolong follow up ke prof. safina budi regarding the pending task.,"[{""start"": 26, ""end"": 37, ""value"": ""safina budi""}]"
+385,71,77,lanjar,overlap_boundary,0.6794,False,lowercase,,"nanti sore kita meeting sama anom iswahyudi, jangan lupa. sekalian cek lanjar prasetya juga ya.","[{""start"": 71, ""end"": 86, ""value"": ""lanjar prasetya""}]"
+391,17,22,soleh,overlap_boundary,0.8502,False,lowercase,,"tolong cek dong, soleh raja katanya mau ganti jadwal. sekalian cek humaira maya juga ya.","[{""start"": 17, ""end"": 27, ""value"": ""soleh raja""}]"
+391,67,74,humaira,overlap_boundary,0.6776,False,lowercase,,"tolong cek dong, soleh raja katanya mau ganti jadwal. sekalian cek humaira maya juga ya.","[{""start"": 67, ""end"": 79, ""value"": ""humaira maya""}]"
+399,14,33,h. maria novitasari,overlap_boundary,0.9832,False,lowercase,,harap hubungi h. maria novitasari untuk mendapatkan informasi lebih lanjut. data michelle ratu juga perlu diperiksa.,"[{""start"": 17, ""end"": 33, ""value"": ""maria novitasari""}]"
+41,7,10,Yth,spurious_noncontrol,0.9419,False,formal,,"Kepada Yth. Siti Bulan, mohon hadir pada rapat koordinasi besok. Data Yuni Puspita juga perlu diperiksa.",[]
+61,7,10,Yth,spurious_noncontrol,0.6901,False,formal,,"Kepada Yth. Prof. Bakiono Raja, mohon hadir pada rapat koordinasi besok. Data Darmaji Putra juga perlu diperiksa.",[]
+71,7,10,Yth,spurious_noncontrol,0.5884,False,formal,,"Kepada Yth. Bapak Dartono Zulaika, mohon hadir pada rapat koordinasi besok.",[]
+91,7,10,Yth,spurious_noncontrol,0.8353,False,formal,,"Kepada Yth. Dwi Mahendra, mohon hadir pada rapat koordinasi besok.",[]
+100,0,2,gw,spurious_noncontrol,0.9275,False,colloquial,,"gw mau tanya, si Dimas Dewi udah kirim laporan belum?",[]
+109,0,2,gw,spurious_noncontrol,0.8514,False,colloquial,,"gw udah chat Jagapati Hidayat, tapi belum dibales.",[]
+110,0,2,gw,spurious_noncontrol,0.8459,False,colloquial,,"gw mau tanya, si Atma Sitompul udah kirim laporan belum?",[]
+119,0,2,gw,spurious_noncontrol,0.8792,False,colloquial,,"gw udah chat Harjasa Kuswoyo, tapi belum dibales.",[]
+120,0,2,gw,spurious_noncontrol,0.9257,False,colloquial,,"gw mau tanya, si Dagel Wahyuni udah kirim laporan belum?",[]
+129,0,2,gw,spurious_noncontrol,0.8906,False,colloquial,,"gw udah chat Estiono Raja, tapi belum dibales.",[]
+130,0,2,gw,spurious_noncontrol,0.9374,False,colloquial,,"gw mau tanya, si Surya Sari udah kirim laporan belum? Sekalian cek Ghani Putri juga ya.",[]
+140,0,2,gw,spurious_noncontrol,0.9251,False,colloquial,,"gw mau tanya, si Gambira Maya udah kirim laporan belum?",[]
+150,0,2,gw,spurious_noncontrol,0.9365,False,colloquial,,"gw mau tanya, si Febi Putra udah kirim laporan belum?",[]
+160,0,2,gw,spurious_noncontrol,0.9364,False,colloquial,,"gw mau tanya, si Elisa Sihotang udah kirim laporan belum?",[]
+170,0,2,gw,spurious_noncontrol,0.9385,False,colloquial,,"gw mau tanya, si Irsad Mayasari udah kirim laporan belum?",[]
+180,0,2,gw,spurious_noncontrol,0.9321,False,colloquial,,"gw mau tanya, si Karsana Ratu udah kirim laporan belum?",[]
+189,0,2,gw,spurious_noncontrol,0.8319,False,colloquial,,"gw udah chat Jefri Habibi, tapi belum dibales.",[]
+190,0,2,gw,spurious_noncontrol,0.8858,False,colloquial,,"gw mau tanya, si Cengkal Sari udah kirim laporan belum?",[]
+257,6,11,cc H.,spurious_noncontrol,0.7157,False,mixed,,Mohon cc H. Lulut Suwarno saat mengirim email ke client. Please also check Imam Astuti.,[]
+267,6,8,cc,spurious_noncontrol,0.7191,False,mixed,,Mohon cc Pia Sitorus saat mengirim email ke client.,[]
+290,29,31,Dr,spurious_noncontrol,0.6131,False,mixed,,Please update the record for Dr. Kunthara Farida and send the confirmation email.,[]
+300,29,32,sdr,spurious_noncontrol,0.9518,False,lowercase,,mohon periksa data atas nama sdr. laila damanik dan konfirmasikan hasilnya. data kasiyah wibowo juga perlu diperiksa.,[]
+310,0,2,gw,spurious_noncontrol,0.9377,False,lowercase,,"gw mau tanya, si muni winarsih udah kirim laporan belum?",[]
+340,0,2,gw,spurious_noncontrol,0.8979,False,lowercase,,"gw mau tanya, si gamanto saragih udah kirim laporan belum?",[]
+347,6,8,cc,spurious_noncontrol,0.6416,False,lowercase,,mohon cc jayeng bulan saat mengirim email ke client.,[]
+349,0,2,gw,spurious_noncontrol,0.8845,False,lowercase,,"gw udah chat yani rahimah, tapi belum dibales. sekalian cek dimas pratiwi juga ya.",[]
+351,7,10,yth,spurious_noncontrol,0.9359,False,lowercase,,"kepada yth. ibu farah putra, mohon hadir pada rapat koordinasi besok. data sabri wijayanti juga perlu diperiksa.",[]
+370,0,2,gw,spurious_noncontrol,0.9597,False,lowercase,,"gw mau tanya, si muni dabukke udah kirim laporan belum?",[]
+381,7,10,yth,spurious_noncontrol,0.8361,False,lowercase,,"kepada yth. ibu aisyah ratu, mohon hadir pada rapat koordinasi besok.",[]
+443,14,19,fajar,spurious_control,0.9849,True,control,,Apa perbedaan fajar dan rizki?,[]
+443,24,29,rizki,spurious_control,0.9764,True,control,,Apa perbedaan fajar dan rizki?,[]
+444,28,32,jaya,spurious_control,0.559,True,control,,Di mana saya bisa menemukan jaya?,[]
+449,21,26,wulan,spurious_control,0.9048,True,control,,Bagaimana penggunaan wulan yang benar?,[]
+491,23,28,indah,spurious_control,0.9061,True,control,,bagaimana cara membuat indah?,[]
+493,14,19,indah,spurious_control,0.9777,True,control,,apa perbedaan indah dan eka?,[]
+493,24,27,eka,spurious_control,0.9576,True,control,,apa perbedaan indah dan eka?,[]
+494,28,32,jaya,spurious_control,0.559,True,control,,di mana saya bisa menemukan jaya?,[]

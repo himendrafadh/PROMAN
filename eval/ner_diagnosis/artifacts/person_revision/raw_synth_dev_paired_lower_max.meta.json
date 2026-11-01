@@ -1,0 +1,6 @@
+{
+  "input_sha256": "ab14a4de12b4bf8d8797c9bb8e0cfdb554bc4b4730c5102434a5dbcf76d63e46",
+  "count": 300,
+  "strategy": "max",
+  "model": "cahya/bert-base-indonesian-NER"
+}

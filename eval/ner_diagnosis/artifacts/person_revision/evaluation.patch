@@ -1,0 +1,2874 @@
+diff --git a/.gitignore b/.gitignore
+index a7696c5..8ef7729 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -83,6 +83,10 @@ logs/
+ output/
+ outputs/
+ reports/
++!/reports/
++/reports/*
++!/reports/synthetic_person_report.md
++!/reports/synthetic_person_diagnosis.md
+ 
+ # ==========================================
+ # IDEs & Editors
+--- /dev/null
++++ b/eval/ner_diagnosis/diagnose_synth_dev.py
+@@ -0,0 +1,359 @@
++"""Offline diagnosis of existing synthetic and DEV artifacts; never load a model.
++
++Run from the repository root: .venv/Scripts/python.exe eval/ner_diagnosis/diagnose_synth_dev.py
++Only the two explicitly named diagnosis outputs are written. No TEST input is opened.
++"""
++from __future__ import annotations
++
++import ast
++import csv
++import hashlib
++import json
++from collections import Counter
++from pathlib import Path
++from types import SimpleNamespace
++
++ROOT = Path(__file__).resolve().parents[2]
++ART = ROOT / "eval" / "ner_diagnosis" / "artifacts"
++OUTPUT = ART / "synth_dev_diagnosis.json"
++REPORT = ROOT / "reports" / "synthetic_person_diagnosis.md"
++INPUTS = [
++    ART / "synthetic_person_predictions.jsonl",
++    ART / "synthetic_person_prompts.jsonl",
++    ART / "synthetic_person_fn.csv",
++    ART / "synthetic_person_fp.csv",
++    ART / "synthetic_person_metrics.json",
++    ART / "final_dev_predictions.jsonl",
++    ART / "final_dev_fn.csv",
++    ART / "final_dev_fp.csv",
++    ROOT / "eval" / "ner_diagnosis" / "legacy_person_postprocessing.py",
++    ROOT / "eval" / "ner_diagnosis" / "synthetic_person_eval.py",
++    ROOT / "eval" / "ner_diagnosis" / "common.py",
++]
++
++
++def read_jsonl(path):
++    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
++
++
++def read_csv(path):
++    with path.open(encoding="utf-8", newline="") as handle:
++        return list(csv.DictReader(handle))
++
++
++def constants(tree, names):
++    """Accept only literal values or the existing set('literal'.split()) form."""
++    result = {}
++    for node in tree.body:
++        if not isinstance(node, ast.Assign) or len(node.targets) != 1:
++            continue
++        target = node.targets[0]
++        if not isinstance(target, ast.Name) or target.id not in names:
++            continue
++        value = node.value
++        if (isinstance(value, ast.Call) and isinstance(value.func, ast.Name)
++                and value.func.id == "set" and len(value.args) == 1
++                and not value.keywords):
++            split = value.args[0]
++            if not (isinstance(split, ast.Call) and isinstance(split.func, ast.Attribute)
++                    and split.func.attr == "split" and isinstance(split.func.value, ast.Constant)
++                    and isinstance(split.func.value.value, str) and not split.args and not split.keywords):
++                raise ValueError("Unsupported constant expression")
++            result[target.id] = set(split.func.value.value.split())
++        else:
++            result[target.id] = ast.literal_eval(value)
++    if set(result) != set(names):
++        raise ValueError(f"Missing constants: {set(names) - set(result)}")
++    return result
++
++
++def load_rules():
++    path = INPUTS[8]
++    tree = ast.parse(path.read_text(encoding="utf-8"))
++    words = constants(tree, {"COMMON_WORDS", "ORG_TOKENS", "TITLE_WORDS"})
++    selected = [node for node in tree.body if isinstance(node, ast.FunctionDef)
++                and node.name in {"_clean_token", "_trim_result"}]
++    if len(selected) != 2:
++        raise ValueError("Expected two pure trimming functions")
++    # Execute only the two reviewed pure functions, not any module-level imports.
++    module = ast.Module(body=[ast.ImportFrom(module="__future__", names=[ast.alias(name="annotations")], level=0), *selected], type_ignores=[])
++    namespace = {**words, "RecognizerResult": SimpleNamespace}
++    exec(compile(ast.fix_missing_locations(module), str(path), "exec"), namespace)
++    return words, namespace["_trim_result"]
++
++
++def intersects(a, b):
++    return min(a["end"], b["end"]) > max(a["start"], b["start"])
++
++
++def key(span):
++    return span["start"], span["end"]
++
++
++def clean(value):
++    return value.strip(".,;:!?()[]{}\"'").lower()
++
++
++def main():
++    hashes = {str(p.relative_to(ROOT)).replace("\\", "/"): hashlib.sha256(p.read_bytes()).hexdigest() for p in INPUTS}
++    records = read_jsonl(INPUTS[0])
++    prompts = read_jsonl(INPUTS[1])
++    fn, fp = read_csv(INPUTS[2]), read_csv(INPUTS[3])
++    metrics = json.loads(INPUTS[4].read_text(encoding="utf-8"))
++    dev = read_jsonl(INPUTS[5])
++    dev_fn, dev_fp = read_csv(INPUTS[6]), read_csv(INPUTS[7])
++    words, trim = load_rules()
++    generator_tree = ast.parse(INPUTS[9].read_text(encoding="utf-8"))
++    generator = constants(generator_tree, {"TITLES", "COMMON_LAST_NAMES", "THRESHOLD"})
++    threshold = metrics["threshold"]
++    discrepancies = []
++    checks = []
++
++    def check(name, observed, expected):
++        item = {"check": name, "observed": observed, "expected": expected, "ok": observed == expected}
++        checks.append(item)
++        if not item["ok"]:
++            discrepancies.append(item)
++
++    by_id = {r["id"]: r for r in records}
++    check("unique prediction IDs", len(by_id), len(records))
++    check("prompt/prediction base records", [{k: r.get(k) for k in p} for p, r in zip(prompts, records)], prompts)
++    # Do not embed the entire prompt list in the audit summary.
++    checks[-1] = {"check": checks[-1]["check"], "ok": checks[-1]["ok"]}
++    check("prompt count", len(prompts), len(records))
++    invalid = []
++    for r in records:
++        for field in ("gold_person", "raw_all", "pred_all", "pred_person", "strict_fn_items", "strict_fp_items"):
++            for s in r[field]:
++                if not (0 <= s["start"] < s["end"] <= len(r["text"]) and r["text"][s["start"]:s["end"]] == s["value"]):
++                    invalid.append([r["id"], field, s])
++        check_person = [s for s in r["pred_all"] if s["entity_type"] == "PERSON"]
++        if check_person != r["pred_person"]:
++            invalid.append([r["id"], "pred_person differs from pred_all"])
++    check("invalid synthetic spans / PERSON list", invalid, [])
++    counts = {"total": len(records), "non_control": sum(not r["control"] for r in records),
++              "control": sum(r["control"] for r in records),
++              "gold_person": sum(len(r["gold_person"]) for r in records)}
++    check("metrics counts", counts, metrics["counts"])
++    strict = Counter()
++    for r in records:
++        gold_keys, pred_keys = Counter(map(key, r["gold_person"])), Counter(map(key, r["pred_person"]))
++        tp = sum((gold_keys & pred_keys).values())
++        strict.update(tp=tp, fp=len(r["pred_person"]) - tp, fn=len(r["gold_person"]) - tp)
++    check("strict totals", dict(strict), {k: metrics["overall"]["strict"][k] for k in ("tp", "fp", "fn")})
++    for label, rows in (("fn", fn), ("fp", fp)):
++        check(f"{label} CSV category counts", dict(Counter(x["error_category"] for x in rows)), metrics[f"{label}_categories"])
++        csv_keys = Counter((int(x["id"]), int(x[f"{'gold' if label == 'fn' else 'pred'}_start"]), int(x[f"{'gold' if label == 'fn' else 'pred'}_end"])) for x in rows)
++        artifact_keys = Counter((r["id"], s["start"], s["end"]) for r in records for s in r[f"strict_{label}_items"])
++        check(f"{label} CSV span identities", csv_keys == artifact_keys, True)
++        check(f"{label} CSV total", len(rows), strict[label])
++    check("source threshold", generator["THRESHOLD"], threshold)
++
++    trailing, split = [], []
++    split_by_label = Counter()
++    trailing_labeled = {(int(x["id"]), int(x["gold_start"]), int(x["gold_end"])) for x in fn if x["error_category"] == "trailing_common_strip"}
++    labels = {(int(x["id"]), int(x["gold_start"]), int(x["gold_end"])): x["error_category"] for x in fn}
++    verified_trailing_keys = set()
++    for r in sorted(records, key=lambda x: x["id"]):
++        raw_person = [s for s in r["raw_all"] if s["entity_type"] == "PERSON"]
++        for g in sorted(r["gold_person"], key=key):
++            identity = (r["id"], *key(g))
++            base = {"id": r["id"], "category": r["category"], "text": r["text"], "gold": g,
++                    "post_pred_person": r["pred_person"], "legacy_fn_category": labels.get(identity)}
++            evidence = []
++            for raw in raw_person:
++                if raw["score"] < threshold or not (raw["start"] <= g["start"] and raw["end"] >= g["end"]):
++                    continue
++                for out in trim(r["text"], SimpleNamespace(**raw)):
++                    post = next((p for p in r["pred_person"] if key(p) == (out.start, out.end)), None)
++                    if post is None or not (g["start"] <= post["start"] < post["end"] < g["end"] <= raw["end"]):
++                        continue
++                    removed = r["text"][post["end"]:g["end"]]
++                    tokens = [clean(t) for t in removed.split()]
++                    if tokens and all(t in words["COMMON_WORDS"] for t in tokens):
++                        evidence.append({"raw_person": raw, "post_pred": post,
++                                         "removed_gold_suffix": {"start": post["end"], "end": g["end"], "value": removed},
++                                         "score_delta_raw_post": post["score"] - raw["score"]})
++            if evidence:
++                trailing.append({**base, "evidence": evidence})
++                verified_trailing_keys.add(identity)
++            hits = sorted([s for s in raw_person if intersects(s, g)], key=key)
++            # Two distinct, non-overlapping raw PERSON pieces; no full-name raw PERSON.
++            pairs = [[a, b] for i, a in enumerate(hits) for b in hits[i + 1:]
++                     if a["end"] <= b["start"] and key(a) != key(b)]
++            full_raw = any(s["start"] <= g["start"] and s["end"] >= g["end"] for s in hits)
++            if pairs and not full_raw:
++                split.append({**base, "raw_person_intersections": hits, "raw_pairs": pairs,
++                              "all_raw_scores_at_threshold": all(s["score"] >= threshold for s in hits),
++                              "gaps": [r["text"][a["end"]:b["start"]] for a, b in pairs]})
++                split_by_label[labels.get(identity, "not_strict_fn")] += 1
++
++    unverified_trailing = []
++    for identity in sorted(trailing_labeled - verified_trailing_keys):
++        rid, start, end = identity
++        r = by_id[rid]
++        gold = next(g for g in r["gold_person"] if key(g) == (start, end))
++        raw_hits = [s for s in r["raw_all"] if s["entity_type"] == "PERSON" and intersects(s, gold)]
++        full_raw = [s for s in raw_hits if s["start"] <= start and s["end"] >= end]
++        reason = ("no_raw_PERSON_covering_full_gold" if not full_raw else
++                  "full_raw_below_threshold" if all(s["score"] < threshold for s in full_raw) else
++                  "replay_does_not_prove_common_gold_suffix_removal")
++        unverified_trailing.append({"id": rid, "text": r["text"], "gold": gold,
++                                    "raw_person_intersections": raw_hits,
++                                    "post_pred_person": r["pred_person"], "reason": reason})
++    verified_split_keys = {(x["id"], *key(x["gold"])) for x in split}
++    unverified_legacy_split = [list(identity) for identity, label in sorted(labels.items())
++                               if label == "model_split_name" and identity not in verified_split_keys]
++
++    controls = [r for r in records if r["control"]]
++    changed = []
++    for r in controls:
++        if r["masked_text"] == r["text"]:
++            continue
++        types = {s["entity_type"] for s in r["pred_all"]}
++        category = "both" if "PERSON" in types and types - {"PERSON"} else "PERSON only" if "PERSON" in types else "other only" if types else "unattributed"
++        changed.append({"id": r["id"], "text": r["text"], "masked_text": r["masked_text"],
++                        "pred_all": r["pred_all"], "category": category, "control_subtype": r["control_subtype"]})
++    changed_categories = {k: sum(x["category"] == k for x in changed) for k in ("PERSON only", "other only", "both", "unattributed")}
++    person_changed = sum(x["category"] in {"PERSON only", "both"} for x in changed)
++    check("changed controls with PERSON vs K4", person_changed, metrics["k4"]["control_changed_due_to_person"])
++    check("requested 11 changed controls (all types)", len(changed), 11)
++    check("legacy model_split_name FN count", sum(x["error_category"] == "model_split_name" for x in fn), metrics["model_split_name_count"])
++    check("legacy postprocess_strip_count is label count, not causal proof", len(trailing_labeled), metrics["postprocess_strip_count"])
++
++    # DEV-only gold artifact: never read the combined corpus or a split containing TEST.
++    dev_context = {}
++    for row in dev_fn + dev_fp:
++        dev_context[int(row["id"])] = row["text"]
++    title_examples, suffix_examples, outside_titles = [], [], []
++    title_words = words["TITLE_WORDS"] | {"h", "hj", "haji", "hajjah"}
++    # Academic/generational suffix probes are observations, not an invented annotation rule.
++    suffix_probes = {"sh", "skom", "ssi", "spd", "se", "st", "msi", "mm", "mkom", "msc", "phd", "jr", "sr"}
++    dev_values = []
++    for r in dev:
++        text = dev_context.get(r["id"])
++        for g in r["gold_person"]:
++            dev_values.append(g["value"])
++            item = {"id": r["id"], "gold": g}
++            if text is not None:
++                item["text"] = text
++                item["context_offsets_verified"] = text[g["start"]:g["end"]] == g["value"]
++            tokens = g["value"].split()
++            if clean(tokens[0]) in title_words:
++                title_examples.append(item)
++            if tokens[-1].lower().strip(",;:").replace(".", "") in suffix_probes:
++                suffix_examples.append(item)
++            if text is not None and text[g["start"]:g["end"]] == g["value"]:
++                before = text[:g["start"]].split()
++                if before and clean(before[-1]) in title_words:
++                    outside_titles.append({**item, "preceding_title_outside_gold": before[-1]})
++    synthetic_titles = [r for r in records if not r["control"] and r["title"]]
++    title_flag_mismatches = [r["id"] for r in synthetic_titles
++                            if r["title_supported"] != (clean(r["title"]) in words["TITLE_WORDS"])]
++    policy = {"synthetic_title_counts": dict(Counter(r["title"] for r in synthetic_titles)),
++              "synthetic_title_prompts": len(synthetic_titles),
++              "synthetic_title_supported_punctuation_mismatch_ids": title_flag_mismatches,
++              "synthetic_common_endings": dict(Counter(g["value"].split()[-1].lower() for r in records for g in r["gold_person"] if clean(g["value"].split()[-1]) in words["COMMON_WORDS"])),
++              "dev_records": len(dev), "dev_gold_count": len(dev_values),
++              "dev_title_in_gold": title_examples, "dev_title_outside_gold_available_context": outside_titles,
++              "dev_suffix_probe_matches": suffix_examples, "dev_context_records_available": len(dev_context),
++              "dev_all_gold_values": dev_values,
++              "source_locations": {"generator": "synthetic_person_eval.py:204-241,244-290", "bio_gold": "common.py:98-143", "trimming": "legacy_person_postprocessing.py:77-84"}}
++    summary = {"counts": counts, "strict": dict(strict), "legacy_fn_categories": metrics["fn_categories"],
++               "legacy_fp_categories": metrics["fp_categories"],
++               "verified_trailing_gold_cases": len(trailing), "legacy_trailing_not_verified": sorted(trailing_labeled - verified_trailing_keys),
++               "verified_trailing_not_legacy_labeled": sorted(verified_trailing_keys - trailing_labeled),
++               "verified_split_gold_cases": len(split), "verified_split_by_legacy_fn_category": dict(split_by_label),
++               "changed_controls": len(changed), "changed_control_categories": changed_categories,
++               "control_person_spans": sum(len(r["pred_person"]) for r in controls),
++               "example_limit": 25, "trailing_examples_exported": min(25, len(trailing)), "split_examples_exported": min(25, len(split))}
++    payload = {"scope": "existing synthetic artifacts and DEV only; no backend/model imports, no TEST access",
++               "input_sha256": hashes, "summary": summary, "audit_checks": checks, "artifact_discrepancies": discrepancies,
++               "gold_policy_evidence": policy, "trailing_common_examples": trailing[:25], "model_split_examples": split[:25],
++               "all_changed_controls": changed,
++               "legacy_trailing_without_causal_proof": unverified_trailing,
++               "legacy_model_split_without_two_raw_spans": unverified_legacy_split,
++               "all_verified_trailing_keys": [[x["id"], *key(x["gold"])] for x in trailing],
++               "all_verified_split_keys": [[x["id"], *key(x["gold"])] for x in split]}
++
++    def span(s):
++        score = f"; score={s['score']!r}" if "score" in s else ""
++        return f"{s.get('entity_type', 'PERSON')} [{s['start']},{s['end']}) {json.dumps(s['value'], ensure_ascii=False)}{score}"
++
++    lines = ["# Diagnosis PERSON sintetis dan kebijakan gold DEV", "",
++             "## Ruang lingkup dan reproduksi", "",
++             "Diagnosis offline dari artefak yang sudah ada. Tidak menjalankan generator, model, backend, evaluasi baru, atau mengakses SYNTH-TEST/IndoNLU TEST. Korpus gabungan dan artefak TEST tidak dibuka. Tidak ada perubahan backend atau artefak masukan.", "",
++             "Jalankan dari root proyek pada Windows:", "", "```text",
++             ".venv/Scripts/python.exe eval/ner_diagnosis/diagnose_synth_dev.py", "```", "",
++             "Skrip hanya menggunakan pustaka standar. Konstanta dan dua fungsi trimming murni diambil melalui AST; `synthetic_person_eval`, `main`, dan `person_postprocessing` tidak diimpor. Replay trimming menguji mekanisme pada raw tersimpan, bukan rerun inference. Hash SHA-256 seluruh input tersimpan di JSON dan diperiksa lagi sebelum penulisan.", "",
++             "Baseline menggunakan snapshot arsip `eval/ner_diagnosis/legacy_person_postprocessing.py`, bukan backend aktif `person_postprocessing.py`. Snapshot pra-perubahan ini mereproduksi diagnosis sebelumnya setelah backend berubah, menggunakan cache sintetis dan DEV asli yang sama; backend final tetap dibekukan dan tidak dimuat atau diubah.", "",
++             "Offset adalah indeks karakter Python pada teks asli, berbasis nol dengan batas akhir eksklusif `[start,end)`. Skor raw tidak dibulatkan; skor post adalah nilai yang disimpan artefak (umumnya empat desimal).", "",
++             "## Hitungan dan audit", "",
++             f"- Prompt: {counts['total']}; nonkontrol: {counts['non_control']}; kontrol: {counts['control']}; gold PERSON: {counts['gold_person']}.",
++             f"- Strict dihitung ulang: TP {strict['tp']}, FP {strict['fp']}, FN {strict['fn']}.",
++             f"- CSV FN: {len(fn)}; CSV FP: {len(fp)}. Ketidaksesuaian audit artefak: {len(discrepancies)}.",
++             f"- Label lama FN: `{json.dumps(metrics['fn_categories'], ensure_ascii=False)}`.",
++             f"- Label lama FP: `{json.dumps(metrics['fp_categories'], ensure_ascii=False)}`.", "",
++             "### Perbedaan label heuristik vs bukti raw", "",
++             f"- `postprocess_strip_count={metrics['postprocess_strip_count']}` adalah jumlah label FN trailing; terbukti replay raw-ke-post memotong suffix gold COMMON_WORDS: **{len(trailing)} gold**. Label trailing tanpa bukti tersebut: {len(trailing_labeled - verified_trailing_keys)}; bukti di luar label trailing: {len(verified_trailing_keys - trailing_labeled)}.",
++             f"- `model_split_name_count={metrics['model_split_name_count']}` adalah jumlah label FN subset-span, bukan jumlah nama dengan dua span raw. Dua span PERSON raw berbeda dan tidak overlap yang sama-sama mengiris satu gold, tanpa raw PERSON penuh: **{len(split)} gold**. Distribusi label lama: `{dict(split_by_label)}`.",
++             f"- Dari {metrics['model_split_name_count']} FN berlabel model_split_name, {split_by_label['model_split_name']} memenuhi bukti dua span raw dan {len(unverified_legacy_split)} tidak. Daftar ID/offset yang tidak terverifikasi tersedia di JSON.",
++             "- Label `model_split_name` lama juga dapat berarti hanya satu bagian nama terdeteksi; skor di bawah threshold dan trimming dapat membuat distribusi raw berbeda dari post. Split yang terbukti tetap tidak otomatis berarti kedua bagian lolos threshold.",
++             "- Satu gold adalah satu kasus; nama berbeda dalam prompt yang sama dihitung terpisah. Contoh dipilih deterministik menurut ID dan offset, bukan menurut skor atau keberhasilan.", "",
++             "## Kebijakan gold: gelar dan suffix", "",
++             "### Sintetis: aturan generator yang eksplisit", "",
++             "`make_name` menyusun tepat `fake.first_name() + ' ' + (COMMON_LAST_NAMES atau fake.last_name())`; bukan `fake.name()`. Gelar terpisah dipilih dari " + repr(generator["TITLES"]) + ". `attach_gold(text, names)` mencari nama lengkap saja dengan batas kata dan memasukkan seluruh karakter nama, tidak memasukkan `{title}` di depannya. Lowercase mengubah teks dan nama sebelum gold dibentuk.", "",
++             "Tidak ada generator suffix akademik atau aturan membuang suffix gelar dari nama. Token akhir nama yang kebetulan kata umum tetap bagian gold, bukan suffix yang boleh dihapus. Daftar common last names eksplisit: " + repr(generator["COMMON_LAST_NAMES"]) + ". Dengan demikian Putri/Putra/Raja/Ratu/Bulan yang dihasilkan sebagai nama belakang harus dipertahankan; Sari/Dewi/Budi/Maya tidak otomatis termasuk COMMON_WORDS hanya karena berada di daftar generator.", "",
++             f"- Prompt bergelar: {len(synthetic_titles)}; distribusi: `{policy['synthetic_title_counts']}`.",
++             f"- Akhiran gold yang benar-benar masuk COMMON_WORDS: `{policy['synthetic_common_endings']}`.",
++             f"- Metadata `title_supported` membandingkan `title.strip().lower()` tanpa menghapus titik, sedangkan trimmer menghapus tanda baca. Ada **{len(title_flag_mismatches)}** flag berbeda dari dukungan trimmer yang dinormalisasi; ID lengkap di JSON. Ini ketidakkonsistenan metadata, bukan perubahan gold. `H.` sendiri tidak ada dalam TITLE_WORDS pada snapshot baseline.", "",
++             "Trimmer menghapus TITLE_WORDS di kiri, lalu ORG_TOKENS dan COMMON_WORDS di kanan selama tersisa lebih dari satu token. Tidak memeriksa apakah kata terakhir merupakan komponen nama yang sah. Bukti trailing di bawah mensyaratkan raw meliputi gold, skor raw >= threshold, replay menghasilkan offset post yang ada di artefak, dan suffix gold yang hilang seluruhnya COMMON_WORDS. Selisih kecil skor raw/post dapat berasal dari pembulatan; bukan alasan mengubah threshold.", "",
++             "### DEV: kebijakan BIO, bukan asumsi normalisasi gelar", "",
++             f"Artefak `final_dev_predictions.jsonl` berisi {len(dev)} kalimat DEV dengan {len(dev_values)} gold PERSON. `common.extract_spans` mengikuti B-PPL/I-PPL (termasuk orphan I) dan batas token; tidak menerapkan penghapusan gelar atau suffix. Gold persis mengikuti anotasi BIO, sehingga kebijakan sintetis 'gelar selalu di luar gold' tidak boleh digeneralisasi ke DEV.", "",
++             f"Pencarian token awal gelar (TITLE_WORDS ditambah h/hj/haji/hajjah) menemukan {len(title_examples)} gold yang mengandung gelar awal. Konteks teks hanya tersedia dari CSV kesalahan DEV ({len(dev_context)} ID), bukan seluruh DEV. Contoh di luar gold berikut terbatas pada konteks itu, dan hanya diterima bila offset cocok.", ""]
++    lines += ["### Rincian label trailing yang tidak terbukti", ""]
++    for item in unverified_trailing:
++        lines.append(f"- Label trailing belum terbukti sebagai trimming: ID {item['id']}, gold {span(item['gold'])}; alasan `{item['reason']}`; raw PERSON yang beririsan: {'; '.join(span(s) for s in item['raw_person_intersections']) or '(kosong)'}. Bukti lengkap ada di JSON.")
++    lines += ["", "### Bukti gelar dan suffix DEV", ""]
++    for item in title_examples:
++        lines.append(f"- Gelar di dalam gold: ID {item['id']}, {span(item['gold'])}.")
++    for item in outside_titles:
++        lines.append(f"- Gelar di luar gold: ID {item['id']}, sebelum gold `{item['preceding_title_outside_gold']}`, {span(item['gold'])}; teks: {json.dumps(item['text'], ensure_ascii=False)}.")
++    lines += ["", f"Probe suffix akademik/generasional eksplisit {sorted(suffix_probes)} menemukan {len(suffix_examples)} gold dengan token akhir tersebut. Ini bukan bukti suffix selalu dikeluarkan: generator sintetis tidak menyediakannya dan cakupan DEV terbatas. Tidak ada dasar untuk mengarang kebijakan global 'hapus semua gelar/suffix'; aturan yang dapat dipastikan adalah span BIO apa adanya. Seluruh nilai gold DEV dan hasil probe tersedia di JSON.", "",
++              "## Contoh trailing-common trimming terverifikasi", "",
++              f"Diminta 25; tersedia {len(trailing)} kasus yang memenuhi bukti; ditampilkan {min(25, len(trailing))}. Jika kurang dari 25, tidak ditambah contoh dari label heuristik saja.", ""]
++    for i, item in enumerate(trailing[:25], 1):
++        lines += [f"### T{i:02d} — ID {item['id']} ({item['category']})", "", f"- Teks asli: {json.dumps(item['text'], ensure_ascii=False)}", f"- Gold: {span(item['gold'])}"]
++        for ev in item["evidence"]:
++            lines += [f"- Raw PERSON: {span(ev['raw_person'])}", f"- Post pred hasil replay dan artefak: {span(ev['post_pred'])}", f"- Suffix gold terhapus: {span(ev['removed_gold_suffix'])}"]
++        lines.append("")
++    lines += ["## Contoh nama terpecah menjadi dua span raw PERSON", "",
++              f"Diminta 25; tersedia {len(split)} gold yang memenuhi kriteria raw; ditampilkan {min(25, len(split))}. Bila kurang, tidak menganggap satu span parsial sebagai dua span.", ""]
++    for i, item in enumerate(split[:25], 1):
++        lines += [f"### S{i:02d} — ID {item['id']} ({item['category']})", "", f"- Teks asli: {json.dumps(item['text'], ensure_ascii=False)}", f"- Gold: {span(item['gold'])}"]
++        lines += [f"- Raw: {span(s)}; lolos threshold {threshold}: {s['score'] >= threshold}" for s in item["raw_person_intersections"]]
++        lines += [f"- Post PERSON: {'; '.join(span(s) for s in item['post_pred_person']) or '(kosong)'}", f"- Label FN lama: `{item['legacy_fn_category']}`; gap raw: `{item['gaps']}`.", ""]
++    lines += ["## Seluruh kontrol yang berubah", "",
++              f"Dari {len(controls)} kontrol, {len(changed)} berubah ({len(changed) / len(controls):.1%}). Kategori berdasarkan tipe pada `pred_all`: **PERSON only={changed_categories['PERSON only']}; other only={changed_categories['other only']}; both={changed_categories['both']}**. Span PERSON pada kontrol: {summary['control_person_spans']}. K4 artefak menghitung kontrol dengan PERSON dan teks berubah, bukan semua tipe; pada data ini hitungannya dibandingkan langsung di audit. Kategori menunjukkan asosiasi dengan entitas tersimpan, bukan eksperimen kausal penghilangan tiap entitas.", ""]
++    for item in changed:
++        lines += [f"### Kontrol ID {item['id']} — {item['category']}", "", f"- Teks: {json.dumps(item['text'], ensure_ascii=False)}", f"- Masked: {json.dumps(item['masked_text'], ensure_ascii=False)}", f"- Subtipe: `{item['control_subtype']}`; gold PERSON kosong."]
++        lines += [f"- pred_all: {span(s)}" for s in item["pred_all"]]
++        lines.append("")
++    lines += ["## Kesimpulan dan keterbatasan", "",
++              "Pemotongan common-ending dan fragmentasi model harus dipisahkan berdasarkan raw, bukan nama kategori lama saja. Kontrol kata umum menguji makna leksikal, bukan nama orang; PERSON di kontrol itu adalah FP walau skornya tinggi. Kebijakan gold sintetis mengecualikan title template namun mempertahankan seluruh nama; DEV tidak menormalisasi title/suffix di luar anotasi BIO. Diagnosis ini tidak mengubah aturan, threshold, backend, atau artefak evaluasi.", "",
++              "Raw dan post berasal dari dua pemanggilan berbeda pada evaluasi lama. Replay fungsi trimming membuktikan mekanisme yang konsisten dengan artefak tersimpan, bukan tracing internal pemanggilan backend saat itu. Pemeriksaan hash membuktikan input tidak berubah selama diagnosis. Artefak TEST dan korpus gabungan tidak diperlukan atau dibuka.", "",
++              "### Ketidaksesuaian audit", "", json.dumps(discrepancies, ensure_ascii=False, indent=2) if discrepancies else "Tidak ditemukan ketidaksesuaian hitungan/identitas span pada audit yang dijalankan. Perbedaan definisi label, metadata gelar, dan keterbatasan bukti telah dijelaskan di atas.", ""]
++    for p in INPUTS:
++        if hashlib.sha256(p.read_bytes()).hexdigest() != hashes[str(p.relative_to(ROOT)).replace("\\", "/")]:
++            raise RuntimeError(f"Input changed during diagnosis: {p}")
++    if not REPORT.parent.is_dir():
++        raise RuntimeError("Expected verified reports directory")
++    OUTPUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
++    REPORT.write_text("\n".join(lines), encoding="utf-8")
++    print(json.dumps({"summary": summary, "artifact_discrepancies": discrepancies,
++                      "dev_title_in_gold": title_examples, "dev_suffix_probe_matches": suffix_examples,
++                      "outputs": [str(OUTPUT.relative_to(ROOT)), str(REPORT.relative_to(ROOT))]}, ensure_ascii=False, indent=2))
++
++
++if __name__ == "__main__":
++    main()
+--- /dev/null
++++ b/eval/ner_diagnosis/freeze_synth_test.py
+@@ -0,0 +1,465 @@
++from __future__ import annotations
++
++import ast
++import hashlib
++import json
++import random
++import string
++from collections import Counter
++from contextlib import ExitStack
++from importlib.metadata import version
++from pathlib import Path
++
++from faker import Faker
++
++SEED = 20261101
++N_PER_CATEGORY = 100
++CATEGORIES = ("formal", "colloquial", "mixed", "lowercase", "control")
++DIAG = Path(__file__).resolve().parent
++ROOT = DIAG.parents[1]
++ARTIFACTS = DIAG / "artifacts"
++FROZEN = ARTIFACTS / "synth_test_frozen.jsonl"
++MANIFEST = ARTIFACTS / "synth_test_manifest.json"
++OLD_SOURCE = DIAG / "synthetic_person_eval.py"
++TITLE_PROBABILITIES = {"formal": 0.45, "colloquial": 0.0, "mixed": 0.25}
++
++FORMAL_TEMPLATES = [
++    "Notulen sidang mencatat {title}{name} sebagai penyampai usulan pertama.{extra}",
++    "Penyerahan sertifikat kepada {title}{name} akan dilaksanakan setelah sesi penutupan.{extra}",
++    "Panitia menetapkan {title}{name} sebagai narahubung kegiatan pelatihan.{extra}",
++    "Dalam daftar kehadiran, {title}{name} tercatat mengikuti seluruh sesi.{extra}",
++    "Permintaan akses laboratorium untuk {title}{name} menunggu pengesahan sekretariat.{extra}",
++    "Salinan keputusan bagi {title}{name} tersedia di loket pelayanan.{extra}",
++    "Pada agenda berikutnya, {title}{name} dijadwalkan memaparkan hasil kunjungan.{extra}",
++    "Tanda terima perlengkapan telah diserahkan langsung kepada {title}{name}.{extra}",
++    "Sekretariat menyediakan ruang konsultasi bagi {title}{name} pada sesi kedua.{extra}",
++    "Pelaksanaan serah terima inventaris akan disaksikan oleh {title}{name}.{extra}",
++]
++COLLOQUIAL_TEMPLATES = [
++    "barusan {name} ngajak patungan buat beli kado, kamu ikut nggak?{extra}",
++    "titip bilang ke {name}, kuncinya ada di laci sebelah kiri ya.{extra}",
++    "wah, {name} ternyata udah nyiapin camilan buat perjalanan kita.{extra}",
++    "besok jemput {name} di halte depan kampus aja, jangan di gerbang.{extra}",
++    "aku pinjem payung punya {name} dulu soalnya hujannya deres banget.{extra}",
++    "kalau {name} nanyain kabel charger, bilang ada di tasku ya.{extra}",
++    "yuk bantuin {name} beresin meja abis acara nanti.{extra}",
++    "tadi {name} cerita kalau sepedanya baru selesai diservis.{extra}",
++    "jangan lupa sisain kursi buat {name}, dia masih di jalan.{extra}",
++    "boleh titip bekal ke {name} nggak, kulkasku lagi penuh nih.{extra}",
++]
++MIXED_TEMPLATES = [
++    "For the workshop recap, {title}{name} akan membagikan catatan diskusinya.{extra}",
++    "Tambahkan {title}{name} ke waiting list untuk sesi hands-on berikutnya.{extra}",
++    "The equipment handover untuk {title}{name} berlangsung setelah lunch break.{extra}",
++    "Di halaman acknowledgments, mention kontribusi {title}{name} pada pilot project.{extra}",
++    "Reserve a visitor badge buat {title}{name} di reception desk lantai dasar.{extra}",
++    "Untuk sesi lightning talk, {title}{name} mendapat slot sebelum coffee break.{extra}",
++    "Assign {title}{name} sebagai moderator di breakout room nomor dua.{extra}",
++    "The travel itinerary milik {title}{name} mencakup transit selama dua jam.{extra}",
++    "Masukkan {title}{name} dalam speaker lineup setelah opening remarks.{extra}",
++    "Before the rehearsal starts, antarkan {title}{name} ke backstage area.{extra}",
++]
++EXTRA_TEMPLATES = {
++    "formal": " Tembusan agenda yang sama ditujukan kepada {name2}.",
++    "colloquial": " Oh iya, {name2} juga pengen ikutan ngobrol.",
++    "mixed": " Add {name2} juga ke participant roster.",
++}
++GENERIC_CONTROL_TEMPLATES = [
++    "Susun panduan pencadangan otomatis untuk {sistem} {waktu}.",
++    "Berapa kapasitas penyimpanan yang diperlukan {sistem} untuk {dokumen}?",
++    "Uraikan risiko membuka {dokumen} dari {sistem} melalui jaringan publik.",
++    "Tuliskan urutan pemulihan {sistem} setelah listrik padam {waktu}.",
++    "Adakah batas ukuran unggahan {dokumen} pada {sistem}?",
++    "Buat daftar pemeriksaan enkripsi {dokumen} sebelum diunggah ke {sistem}.",
++    "Sebutkan indikator kesehatan {sistem} yang perlu dipantau {waktu}.",
++    "Bandingkan penyimpanan lokal dan cloud untuk {dokumen} pada {sistem}.",
++    "Rancang penamaan folder agar {dokumen} pada {sistem} mudah ditelusuri.",
++    "Terangkan dampak zona waktu pada pencatatan log {sistem} {waktu}.",
++]
++ENTITY_CONTROL_TEMPLATES = [
++    "Bandingkan opsi konektivitas {org} untuk cabang di {kota}.",
++    "Tampilkan daftar kanal resmi {org} yang melayani wilayah {kota}.",
++    "Uraikan persyaratan migrasi arsip ke layanan {org} {waktu}.",
++    "Carikan informasi akses transportasi menuju fasilitas {org} di {kota}.",
++    "Ringkas pengumuman kebijakan privasi terbaru dari {org}.",
++    "Susun pertanyaan tentang ketersediaan jaringan {org} di {kota}.",
++    "Bandingkan cakupan layanan {org} di {kota} dengan wilayah lain.",
++    "Terangkan prosedur pendaftaran akun institusi melalui {org}.",
++    "Rangkum pilihan koneksi cadangan untuk layanan {org} {waktu}.",
++    "Cari ketentuan aksesibilitas fasilitas {org} di {kota}.",
++]
++COMMON_CONTROL_TEMPLATES = [
++    "Kelompokkan kata {word} berdasarkan jumlah suku katanya.",
++    "Tuliskan kata {word} dengan pemisahan huruf memakai tanda hubung.",
++    "Bandingkan jumlah huruf pada kata {word} dan {word2}.",
++    "Tentukan vokal yang muncul dalam kata {word}.",
++    "Susun latihan ejaan yang memakai kosakata {word}.",
++    "Cari rima untuk kata {word} dalam latihan puisi.",
++    "Urutkan kata {word} dan {word2} menurut abjad.",
++    "Jelaskan perubahan makna kata {word} jika diberi imbuhan.",
++    "Beri penjelasan tentang kelas kata untuk kosakata {word}.",
++    "Hitung kemunculan konsonan pada kata {word} dan {word2}.",
++]
++
++
++def canonical(text: str) -> str:
++    return " ".join(text.casefold().split())
++
++
++def old_literals() -> dict:
++    # Parse literal assignments only; never execute the evaluator or its imports.
++    tree = ast.parse(OLD_SOURCE.read_text(encoding="utf-8"))
++    wanted = {
++        "COMMON_LAST_NAMES", "TITLES", "SYSTEMS", "TIMES", "DOCUMENTS",
++        "ORGS", "CITIES", "COMMON_WORDS_CONTROL",
++    }
++    values = {}
++    templates = []
++    for node in tree.body:
++        if not isinstance(node, ast.Assign):
++            continue
++        for target in node.targets:
++            if not isinstance(target, ast.Name):
++                continue
++            name = target.id
++            if name in wanted or name.endswith("_TEMPLATES"):
++                value = ast.literal_eval(node.value)
++                if name in wanted:
++                    values[name] = value
++                else:
++                    templates.extend(value.values() if isinstance(value, dict) else value)
++    assert set(values) == wanted, "Missing DEV sampling definitions"
++    assert len(templates) == 73, "Unexpected DEV template definitions"
++    values["old_templates"] = templates
++    return values
++
++
++def template_definitions() -> dict[str, str]:
++    groups = {
++        "formal": FORMAL_TEMPLATES,
++        "colloquial": COLLOQUIAL_TEMPLATES,
++        "mixed": MIXED_TEMPLATES,
++        "control_safe_generic": GENERIC_CONTROL_TEMPLATES,
++        "control_non_person_entity": ENTITY_CONTROL_TEMPLATES,
++        "control_common_word": COMMON_CONTROL_TEMPLATES,
++    }
++    result = {
++        f"synth_test_{group}_{index:02d}": template
++        for group, templates in groups.items()
++        for index, template in enumerate(templates, 1)
++    }
++    result.update({
++        f"synth_test_extra_{group}": template
++        for group, template in EXTRA_TEMPLATES.items()
++    })
++    return result
++
++
++def load_dev_texts() -> tuple[set[str], list[dict]]:
++    # SYNTH-DEV prompts are the frozen output of the old synthetic generator.
++    # Prediction artifacts contain entity results, not source prompt text.
++    paths = [ARTIFACTS / "synthetic_person_prompts.jsonl"]
++    texts = set()
++    sources = []
++    for path in paths:
++        assert path.is_file(), "Required DEV source is missing"
++        digest = hashlib.sha256()
++        count = 0
++        with path.open("rb") as handle:
++            for line in handle:
++                digest.update(line)
++                if not line.strip():
++                    continue
++                item = json.loads(line)
++                assert isinstance(item.get("text"), str), "DEV text schema mismatch"
++                texts.add(canonical(item["text"]))
++                count += 1
++        assert count > 0, "Empty DEV source"
++        sources.append({
++            "path": path.relative_to(ROOT).as_posix(),
++            "rows": count,
++            "sha256": digest.hexdigest(),
++        })
++    return texts, sources
++
++
++def render(template: str, values: dict[str, str]) -> tuple[str, list[dict]]:
++    text = ""
++    gold = []
++    for literal, field, spec, conversion in string.Formatter().parse(template):
++        text += literal
++        if field is None:
++            continue
++        assert not spec and conversion is None, "Unsupported template formatting"
++        value = values[field]
++        start = len(text)
++        text += value
++        if field in {"name", "name2"}:
++            gold.append({
++                "entity_type": "PERSON", "start": start,
++                "end": len(text), "value": value,
++            })
++    return text, gold
++
++
++def generate(pools: dict, dev_texts: set[str]) -> tuple[list[dict], dict]:
++    rng = random.Random(SEED)
++    fake = Faker("id_ID")
++    fake.seed_instance(SEED)
++    records = []
++    seen = set()
++    stats = Counter()
++    families = {
++        "formal": FORMAL_TEMPLATES,
++        "colloquial": COLLOQUIAL_TEMPLATES,
++        "mixed": MIXED_TEMPLATES,
++    }
++
++    def make_name() -> tuple[str, bool]:
++        common = rng.random() < 0.30
++        first = fake.first_name()
++        last = rng.choice(pools["COMMON_LAST_NAMES"]) if common else fake.last_name()
++        return f"{first} {last}", common
++
++    for category in CATEGORIES:
++        for index in range(N_PER_CATEGORY):
++            accepted = False
++            for _attempt in range(5000):
++                lower = category == "lowercase" or (category == "control" and index >= 50)
++                local_stats = Counter()
++                if category != "control":
++                    family = tuple(families)[index % 3] if category == "lowercase" else category
++                    templates = families[family]
++                    template_index = index % len(templates)
++                    template_id = f"synth_test_{family}_{template_index + 1:02d}"
++                    template = templates[template_index]
++                    name, common = make_name()
++                    names = [name]
++                    local_stats["sampled_common_last_names"] += int(common)
++                    if rng.random() < 0.30:
++                        for _ in range(5000):
++                            name2, common2 = make_name()
++                            if name2.casefold() != name.casefold():
++                                break
++                        else:
++                            raise RuntimeError("Unique second name unavailable")
++                        names.append(name2)
++                        local_stats["sampled_common_last_names"] += int(common2)
++                    title = (
++                        "" if rng.random() >= TITLE_PROBABILITIES[family]
++                        else rng.choice(pools["TITLES"])
++                    )
++                    extra_id = f"synth_test_extra_{family}" if len(names) == 2 else None
++                    full_template = template.replace(
++                        "{extra}", EXTRA_TEMPLATES[family] if extra_id else ""
++                    )
++                    values = {
++                        "title": title, "name": names[0],
++                        "name2": names[1] if extra_id else "",
++                    }
++                    if lower:
++                        full_template = full_template.lower()
++                        values = {key: value.lower() for key, value in values.items()}
++                    text, gold = render(full_template, values)
++                    assert len(gold) == len(names), "Unexpected span count"
++                    assert all(
++                        text[s["start"]:s["end"]] == s["value"] for s in gold
++                    ), "Invalid gold offsets"
++                    local_stats["names"] = len(names)
++                    local_stats["second_name_prompts"] = int(len(names) == 2)
++                    local_stats[f"titles_{family}"] = int(bool(title))
++                    local_stats[f"prompts_{family}"] = 1
++                    item = {
++                        "template_type": family, "title": title.strip(),
++                        "template_id": template_id, "extra_template_id": extra_id,
++                    }
++                else:
++                    local = index % 50
++                    if local < 30:
++                        subtype, templates = "safe_generic", GENERIC_CONTROL_TEMPLATES
++                    elif local < 40:
++                        subtype, templates = "non_person_entity", ENTITY_CONTROL_TEMPLATES
++                    else:
++                        subtype, templates = "common_word", COMMON_CONTROL_TEMPLATES
++                    template_index = local % len(templates)
++                    template_id = f"synth_test_control_{subtype}_{template_index + 1:02d}"
++                    if subtype == "safe_generic":
++                        values = {
++                            "sistem": rng.choice(pools["SYSTEMS"]),
++                            "waktu": rng.choice(pools["TIMES"]),
++                            "dokumen": rng.choice(pools["DOCUMENTS"]),
++                        }
++                    elif subtype == "non_person_entity":
++                        values = {
++                            "org": rng.choice(pools["ORGS"]),
++                            "kota": rng.choice(pools["CITIES"]),
++                            "waktu": rng.choice(pools["TIMES"]),
++                        }
++                    else:
++                        word = rng.choice(pools["COMMON_WORDS_CONTROL"])
++                        values = {
++                            "word": word,
++                            "word2": rng.choice([
++                                w for w in pools["COMMON_WORDS_CONTROL"] if w != word
++                            ]),
++                        }
++                    text = templates[template_index].format(**values)
++                    if lower:
++                        text = text.lower()
++                    gold = []
++                    item = {
++                        "template_type": "control", "template_id": template_id,
++                        "extra_template_id": None, "control_subtype": subtype, "title": "",
++                    }
++                # DEV collisions fail instead of being hidden by resampling.
++                key = canonical(text)
++                assert key not in dev_texts, "SYNTH-TEST collides with DEV"
++                if key in seen:
++                    continue
++                seen.add(key)
++                item.update({
++                    "id": f"synth_test_{len(records):04d}", "category": category,
++                    "case": "lower" if lower else "normal", "text": text,
++                    "gold_person": gold, "control": category == "control",
++                })
++                records.append(item)
++                stats.update(local_stats)
++                accepted = True
++                break
++            assert accepted, "Unique prompt generation exhausted"
++    assert len(records) == len(seen) == 500, "Incorrect unique row count"
++    assert Counter(r["category"] for r in records) == Counter({
++        c: 100 for c in CATEGORIES
++    }), "Category mismatch"
++    assert not (seen & dev_texts), "DEV text overlap"
++    controls = [r for r in records if r["control"]]
++    assert Counter(r["control_subtype"] for r in controls) == Counter({
++        "safe_generic": 60, "non_person_entity": 20, "common_word": 20
++    }), "Control mix mismatch"
++    assert sum(r["case"] == "lower" for r in controls) == 50, "Control casing mismatch"
++    for subtype, total in (("safe_generic", 60), ("non_person_entity", 20), ("common_word", 20)):
++        assert sum(
++            r["case"] == "lower" for r in controls if r["control_subtype"] == subtype
++        ) == total // 2, "Control subtype casing mismatch"
++    return records, dict(stats)
++
++
++def main() -> None:
++    if not __debug__:
++        raise RuntimeError("Assertions must be enabled")
++    if FROZEN.exists() or MANIFEST.exists():
++        raise FileExistsError("Refusing to overwrite frozen artifacts")
++    pools = old_literals()
++    definitions = template_definitions()
++    new_templates = {canonical(t) for t in definitions.values()}
++    old_templates = {canonical(t) for t in pools["old_templates"]}
++    assert len(definitions) == len(new_templates) == 63, "Duplicate new template definitions"
++    assert new_templates.isdisjoint(old_templates), "Template overlap with DEV"
++    dev_texts, dev_sources = load_dev_texts()
++    records, realized = generate(pools, dev_texts)
++    used_ids = {r["template_id"] for r in records} | {
++        r["extra_template_id"] for r in records if r["extra_template_id"]
++    }
++    assert used_ids == set(definitions), "Unused or unknown template IDs"
++    payload = b"".join(
++        (json.dumps(r, ensure_ascii=False, separators=(",", ":")) + "\n").encode("utf-8")
++        for r in records
++    )
++    digest = hashlib.sha256(payload).hexdigest()
++    counts = dict(Counter(r["category"] for r in records))
++    manifest = {
++        "dataset": "SYNTH-TEST", "seed": SEED, "rows": len(records),
++        "file": FROZEN.relative_to(ROOT).as_posix(), "sha256": digest,
++        "encoding": "UTF-8", "newline": "LF",
++        "faker_version": version("Faker"), "faker_locale": "id_ID",
++        "category_counts": counts,
++        "control_counts": dict(Counter(
++            r["control_subtype"] for r in records if r["control"]
++        )),
++        "control_case_counts": dict(Counter(
++            r["case"] for r in records if r["control"]
++        )),
++        "sampling_policy": {
++            "name": "Faker id_ID first_name plus one last component; no fabricated suffixes",
++            "common_last_probability_per_name": 0.30,
++            "common_last_sampling": "Uniform choice from DEV COMMON_LAST_NAMES, otherwise Faker last_name",
++            "second_name_probability": 0.30,
++            "title_probabilities": TITLE_PROBABILITIES,
++            "lowercase_template_cycle": ["formal", "colloquial", "mixed"],
++            "control_mix_per_50": {
++                "safe_generic": 30, "non_person_entity": 10, "common_word": 10,
++            },
++            "control_lowercase": "Last 50 rows, with equal casing split within every subtype",
++            "randomness": "random.Random(seed) and isolated Faker.seed_instance(seed); retry internal duplicate text only",
++        },
++        "sampling_pools": {
++            key: value for key, value in pools.items() if key != "old_templates"
++        },
++        "realized_sampling_counts": realized,
++        "ids": [r["id"] for r in records],
++        "template_ids": list(definitions),
++        "template_definitions": definitions,
++        "record_templates": [{
++            "id": r["id"], "template_id": r["template_id"],
++            "extra_template_id": r["extra_template_id"],
++        } for r in records],
++        "gold_policy": (
++            "PERSON spans cover exactly each inserted generated first_name + space + last component. "
++            "Added titles and surrounding punctuation are excluded. Offsets are Python Unicode "
++            "character indices, start inclusive and end exclusive, in the final cased text. "
++            "Lowercase rows have lowercase span values. Controls have no PERSON spans; "
++            "organizations, locations, and metalinguistic common words are not PERSON."
++        ),
++        "checks": {
++            "templates_disjoint_from_dev_ast": True,
++            "old_template_count": len(old_templates), "new_template_count": len(definitions),
++            "unique_texts": len(records), "dev_text_collisions": 0,
++            "comparison": "Unicode casefold and whitespace normalization",
++            "dev_unique_texts_checked": len(dev_texts), "dev_sources": dev_sources,
++            "evaluation_run": False, "frozen_outputs_read_back": False,
++        },
++        "generator_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
++        "old_generator_sha256": hashlib.sha256(OLD_SOURCE.read_bytes()).hexdigest(),
++    }
++    manifest_bytes = (json.dumps(manifest, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
++    # Reserve both exclusively before writing; remove only this run's files on failure.
++    created = []
++    try:
++        with ExitStack() as stack:
++            frozen_handle = stack.enter_context(FROZEN.open("xb"))
++            created.append(FROZEN)
++            manifest_handle = stack.enter_context(MANIFEST.open("xb"))
++            created.append(MANIFEST)
++            written = frozen_handle.write(payload)
++            if written != len(payload):
++                raise OSError("Incomplete frozen write")
++            written = manifest_handle.write(manifest_bytes)
++            if written != len(manifest_bytes):
++                raise OSError("Incomplete manifest write")
++    except BaseException:
++        for path in created:
++            path.unlink(missing_ok=True)
++        raise
++    print(json.dumps({
++        "counts": {
++            "total": len(records), **counts,
++            "control_generic": 60, "control_nonperson": 20, "control_common": 20,
++            "control_lowercase": 50, "new_templates": len(definitions),
++            "template_collisions": 0, "dev_text_collisions": 0,
++        },
++        "sha256": digest,
++        "paths": [
++            Path(__file__).relative_to(ROOT).as_posix(), manifest["file"],
++            MANIFEST.relative_to(ROOT).as_posix(),
++        ],
++    }, indent=2))
++
++
++if __name__ == "__main__":
++    try:
++        main()
++    except Exception as exc:
++        # Do not expose generated text or labels through exception messages.
++        raise SystemExit(
++            "Freeze failed (" + type(exc).__name__ + "); no generated data displayed."
++        ) from None
+--- /dev/null
++++ b/eval/ner_diagnosis/legacy_person_postprocessing.py
+@@ -0,0 +1,130 @@
++from __future__ import annotations
++
++from typing import Iterable
++
++from presidio_analyzer import RecognizerResult
++
++TITLE_WORDS = set(
++    """
++    mayjen mayor jenderal jendral letjen irjen komjen brigjen brigadir
++    akbp akp kompol kombes kombespol aiptu iptu ipda bripka briptu
++    serma serka kopda praka kapolri kapolres kapolda kapolsek
++    pol polisi polda polres drs dra dr prof kh ustadz ustad ustadzah
++    presiden wapres menteri menko ketua wakil direktur dirjen sekretaris
++    anggota koordinator bendahara bapak ibu pak bu mas mbak saudara tuan nyonya
++    sdr tn ny manajer pelatih kapten komandan panglima kepala kabid kasat kanit
++    tim kuasa hukum personal
++    """.split()
++)
++
++COMMON_WORDS = set(
++    """
++    saya kami kita anda kamu dia mereka ia aku engkau kalian bapak ibu pak bu mas mbak saudara tuan nyonya
++    presiden wakil menteri ketua anggota direktur jenderal jendral polisi guru dokter perawat artis aktor aktris
++    pemain pelatih kiper penjaga penyerang gelandang bek kapten manajer
++    orang warga masyarakat rakyat anak istri suami putra putri ayah kakak adik teman
++    raja ratu pangeran tuhan allah nabi rasul
++    kota kabupaten provinsi negara pulau sungai gunung
++    hari bulan tahun minggu jam
++    optimis pesimis yakin ragu mengatakan menyatakan ujar kata jelas tegas
++    baru lama besar kecil tinggi rendah baik buruk salah benar masih akan
++    telah sudah belum bisa dapat harus ingin mau tidak bukan juga saja lagi
++    pula sangat lebih paling seperti sebagai dalam luar atas bawah depan
++    belakang kiri kanan sini sana situ ini itu tersebut mantan almarhum mendiang
++    """.split()
++)
++
++ORG_TOKENS = set(
++    """
++    pt cv tbk walhi kpk pki dpr mpr polri tni pssi fifa pbb who unicef imf
++    bank persija persib psms giias teamster kompas detik detikcom tempo
++    liputan6 blibli microsoft google twitter facebook
++    """.split()
++)
++
++
++def _clean_token(token: str) -> str:
++    return token.strip(".,;:!?()[]{}\"'")
++
++
++def _trim_result(
++    text: str,
++    result: RecognizerResult,
++) -> list[RecognizerResult]:
++    start = result.start
++    end = result.end
++    value = text[start:end]
++    if not value:
++        return []
++
++    pieces = [value]
++    if " - " in value:
++        pieces = [piece for piece in value.split(" - ") if piece.strip()]
++
++    output: list[RecognizerResult] = []
++    search_from = 0
++    for piece in pieces:
++        index = value.find(piece, search_from)
++        if index < 0:
++            index = value.find(piece)
++        if index < 0:
++            continue
++        search_from = index + len(piece)
++        piece_start = start + index
++        tokens = piece.split(" ")
++        original_tokens = list(tokens)
++
++        while len(tokens) > 1 and _clean_token(tokens[0]).lower() in TITLE_WORDS:
++            tokens = tokens[1:]
++
++        while len(tokens) > 1 and _clean_token(tokens[-1]).lower() in ORG_TOKENS:
++            tokens = tokens[:-1]
++
++        while len(tokens) > 1 and _clean_token(tokens[-1]).lower() in COMMON_WORDS:
++            tokens = tokens[:-1]
++
++        if not tokens or tokens == original_tokens:
++            new_start = piece_start
++            new_end = piece_start + len(piece)
++        else:
++            new_value = " ".join(tokens)
++            relative = piece.find(new_value)
++            if relative < 0:
++                new_start = piece_start
++                new_end = piece_start + len(piece)
++            else:
++                new_start = piece_start + relative
++                new_end = new_start + len(new_value)
++
++        output.append(
++            RecognizerResult(
++                entity_type="PERSON",
++                start=new_start,
++                end=new_end,
++                score=result.score,
++            )
++        )
++    return output
++
++
++def postprocess_person_results(
++    results: Iterable[RecognizerResult],
++    text: str,
++    score_threshold: float,
++) -> list[RecognizerResult]:
++    output: list[RecognizerResult] = []
++    person_best: dict[tuple[int, int], RecognizerResult] = {}
++    for result in results:
++        if result.entity_type != "PERSON":
++            output.append(result)
++            continue
++        if result.score < score_threshold:
++            continue
++        for trimmed in _trim_result(text, result):
++            key = (trimmed.start, trimmed.end)
++            current = person_best.get(key)
++            if current is None or trimmed.score > current.score:
++                person_best[key] = trimmed
++    output.extend(person_best.values())
++    output.sort(key=lambda item: (item.start, item.end, item.entity_type))
++    return output
+--- /dev/null
++++ b/eval/ner_diagnosis/person_dev_experiments.py
+@@ -0,0 +1,254 @@
++"""DEV-only ablations. No held-out inference; final evaluation has a separate entrypoint."""
++from __future__ import annotations
++
++import argparse
++import hashlib
++import json
++import os
++from pathlib import Path
++import sys
++import time
++
++ROOT = Path(__file__).resolve().parents[2]
++sys.path[:0] = [str(ROOT), str(Path(__file__).resolve().parent)]
++ART = ROOT / 'eval/ner_diagnosis/artifacts'
++OUT = ART / 'person_revision'
++# Force offline, including main's model initialization; no silent network downloads.
++os.environ['HF_HUB_OFFLINE'] = '1'
++os.environ['TRANSFORMERS_OFFLINE'] = '1'
++import torch
++torch.set_num_threads(2)
++from presidio_analyzer import RecognizerResult
++from person_metrics import evaluate, match_entities
++import legacy_person_postprocessing as legacy
++import person_postprocessing as revised
++
++
++def read_jsonl(path):
++    return [json.loads(line) for line in path.read_text(encoding='utf-8').splitlines() if line]
++
++
++def write_json(path, value):
++    path.write_text(json.dumps(value, ensure_ascii=False, indent=2), encoding='utf-8')
++
++
++def sha(path):
++    return hashlib.sha256(path.read_bytes()).hexdigest()
++
++
++def selected_indonlu_dev():
++    """Read only selected source blocks into records; never parse TEST annotations.
++
++    The historical file name contains 'test', but the saved split assigns source
++    IDs to experimental DEV/TEST. We do not load or evaluate TEST IDs.
++    """
++    ids = set(json.loads((ART / 'split_dev_test.json').read_text())['dev_ids'])
++    cache = {r['id']: r for r in read_jsonl(ART / 'dev_predictions_cahya_bert_simple.jsonl')}
++    assert ids == set(cache)
++    records, block, source_id = [], [], 0
++    def append_selected():
++        if source_id not in ids:
++            return
++        tokens = [line.split('\t')[0] for line in block]
++        text = ' '.join(tokens)
++        offsets, cursor = [], 0
++        for token in tokens:
++            offsets.append((cursor, cursor + len(token)))
++            cursor += len(token) + 1
++        row = dict(cache[source_id], text=text, offsets=offsets, control=False)
++        for g in row['gold_person']:
++            assert text[g['start']:g['end']] == g['value']
++        records.append(row)
++    with (ROOT / 'eval/ner_diagnosis/data/nerp_test_preprocess.txt').open(encoding='utf-8') as f:
++        for line in f:
++            if line.strip():
++                block.append(line.rstrip('\n'))
++            elif block:
++                append_selected()
++                source_id += 1
++                block = []
++        if block:
++            append_selected()
++    assert {r['id'] for r in records} == ids
++    return records
++
++
++def to_results(spans):
++    return [RecognizerResult(entity_type=s['entity_type'], start=s['start'], end=s['end'], score=s['score']) for s in spans]
++
++
++def serialize(results, text):
++    return [dict(entity_type=r.entity_type, start=r.start, end=r.end, score=float(r.score), value=text[r.start:r.end]) for r in results]
++
++
++def post(records, config, api):
++    output = []
++    for row in records:
++        raw = row.get('raw_all', row.get('pred_all', []))
++        # Historical synthetic raw_all contains non-target NLP labels; API masks
++        # only ENTITY_TYPES. IndoNLU guard measures PERSON only.
++        raw = [p for p in raw if p['entity_type'] in api.ENTITY_TYPES]
++        started = time.perf_counter()
++        if config['legacy']:
++            results = legacy.postprocess_person_results(to_results(raw), row['text'], config['threshold'])
++        else:
++            results = revised.postprocess_person_results(
++                to_results(raw), row['text'], config['threshold'],
++                merge_adjacent=config['merge_adjacent'],
++                filter_lexical_mentions=config['filter_lexical_mentions'],
++            )
++        results = api._clean_analysis_results(results, row['text'])
++        elapsed = (time.perf_counter() - started) * 1000
++        output.append(dict(row, pred_all=serialize(results, row['text']), postprocess_ms=elapsed))
++    return output
++
++
++def acceptable(metrics, reference):
++    return (metrics['strict']['f1'] >= reference['strict']['f1'] - .0100000001
++            and metrics['partial']['f1'] >= reference['partial']['f1'] - .0050000001)
++
++
++def split_count(records, key='pred_all'):
++    count = 0
++    for r in records:
++        persons = [s for s in r.get(key, []) if s['entity_type'] == 'PERSON']
++        for g in r['gold_person']:
++            spans = [p for p in persons if max(g['start'],p['start']) < min(g['end'],p['end'])]
++            if any(p['start'] <= g['start'] and p['end'] >= g['end'] for p in spans):
++                continue
++            if any(a['end'] <= b['start'] for a in spans for b in spans if a is not b):
++                count += 1
++    return count
++
++
++def infer(records, strategy, api, name):
++    cache = OUT / f'raw_{name}_{strategy}.jsonl'
++    input_hash = hashlib.sha256(json.dumps([(r['id'],r['text']) for r in records],ensure_ascii=False).encode()).hexdigest()
++    meta = cache.with_suffix('.meta.json')
++    if cache.exists():
++        assert json.loads(meta.read_text())['input_sha256'] == input_hash
++        return read_jsonl(cache)
++    pipe = api.nlp_engine.nlp['id'].get_pipe('hf_token_pipe').hf_pipeline
++    from transformers.pipelines.token_classification import AggregationStrategy
++    pipe._postprocess_params['aggregation_strategy'] = AggregationStrategy[strategy.upper()]
++    api.analyzer.analyze(text='Andi bertemu Siti.', language='id', entities=api.ENTITY_TYPES, score_threshold=0.0)
++    output = []
++    with cache.open('x', encoding='utf-8') as handle:
++        for i,r in enumerate(records):
++            started = time.perf_counter()
++            raw = api.analyzer.analyze(text=r['text'], language='id', entities=api.ENTITY_TYPES, score_threshold=0.0)
++            row = dict(r, raw_all=serialize(raw, r['text']), inference_ms=(time.perf_counter()-started)*1000)
++            output.append(row)
++            handle.write(json.dumps(row,ensure_ascii=False)+'\n')
++            if (i+1)%100 == 0:
++                print(f'{name}/{strategy}: {i+1}/{len(records)}',flush=True)
++    write_json(meta, dict(input_sha256=input_hash, count=len(output), strategy=strategy, model=api.PERSON_ENGINE))
++    return output
++
++
++def main():
++    parser = argparse.ArgumentParser()
++    parser.add_argument('--cached-only', action='store_true', help='Ablations only; no final config freeze')
++    args = parser.parse_args()
++    OUT.mkdir(exist_ok=True)
++    if (OUT/'synth_test_run_started.json').exists() or (OUT/'final_config.json').exists() and 'source_hashes' in json.loads((OUT/'final_config.json').read_text(encoding='utf-8')):
++        raise RuntimeError('Final configuration frozen; further DEV tuning is prohibited')
++    import main as api
++    assert api.PERSON_ENGINE == api.PERSON_MODEL, 'Fallback prohibited for evaluation'
++    synth = read_jsonl(ART/'synthetic_person_predictions.jsonl')
++    assert len(synth) == 500
++    indo = selected_indonlu_dev()
++    config = dict(legacy=True, threshold=.64, merge_adjacent=False, filter_lexical_mentions=False, aggregation_strategy='simple')
++    baseline_s = evaluate(post(synth, config, api))
++    baseline_i = evaluate(post(indo, config, api))
++    # Recorded API predictions have rounded scores; use them for the old-result comparison.
++    historical_s = evaluate(synth)
++    table = []
++    def measure(label, candidate, sraw=synth, iraw=indo, force=False):
++        nonlocal config
++        sp = post(sraw, candidate, api)
++        ip = post(iraw, candidate, api)
++        sm, im = evaluate(sp), evaluate(ip)
++        previous = table[-1]['accepted_indonlu'] if table else baseline_i
++        accepted = acceptable(im, baseline_i) and acceptable(im, previous)
++        row = dict(step=label, config=candidate.copy(), synthetic=sm, indonlu=im,
++                   raw_split_names=split_count(sraw, 'raw_all' if 'raw_all' in sraw[0] else 'pred_all'),
++                   post_split_names=split_count(sp), accepted=accepted,
++                   accepted_indonlu=im if accepted else previous)
++        table.append(row)
++        if accepted:
++            config = candidate.copy()
++        print(json.dumps(dict(step=label,accepted=accepted,synth_strict=sm['strict']['f1'],synth_partial=sm['partial']['f1'],K4=sm['k4'],indo_strict=im['strict']['f1'],indo_partial=im['partial']['f1'])),flush=True)
++        return row
++    measure('baseline', config)
++    measure('a_remove_trailing_common_limit_org',dict(config,legacy=False))
++    measure('b_merge_single_space',dict(config,merge_adjacent=True))
++    structural = config.copy()
++    strategy_rows = [dict(strategy='simple', synthetic=table[-1]['synthetic'], indonlu=table[-1]['indonlu'],
++                          raw_split_names=table[-1]['raw_split_names'],post_split_names=table[-1]['post_split_names'],eligible=True)]
++    raw_by_strategy = {'simple': (synth,indo)}
++    if not args.cached_only:
++        for strategy in ('first','average','max'):
++            ss = infer(synth,strategy,api,'synth_dev')
++            ii = infer(indo,strategy,api,'indonlu_dev')
++            raw_by_strategy[strategy] = (ss,ii)
++            sm = evaluate(post(ss,structural,api)); im = evaluate(post(ii,structural,api))
++            row = dict(strategy=strategy, synthetic=sm,indonlu=im,
++                       raw_split_names=split_count(ss,'raw_all'),post_split_names=split_count(post(ss,structural,api)),
++                       eligible=acceptable(im,baseline_i) and acceptable(im,table[-1]['accepted_indonlu']))
++            strategy_rows.append(row)
++            print('AGGREGATION',strategy,sm['strict']['f1'],sm['partial']['f1'],row['eligible'],flush=True)
++        eligible = [r for r in strategy_rows if r['eligible']]
++        # Fixed DEV selection criterion, no TEST input: partial F1, strict F1, simplicity.
++        best = max(eligible,key=lambda r:(r['synthetic']['partial']['f1'],r['synthetic']['strict']['f1'],r['strategy']=='simple'))
++        config = dict(structural,aggregation_strategy=best['strategy'])
++        chosen_s, chosen_i = raw_by_strategy[best['strategy']]
++        measure('c_aggregation_'+best['strategy'],config,chosen_s,chosen_i)
++    else:
++        chosen_s, chosen_i = synth,indo
++    measure('e_lexical_context',dict(config,filter_lexical_mentions=True),chosen_s,chosen_i)
++    sweep = []
++    guard_before_sweep = table[-1]['accepted_indonlu']
++    for k in range(40,86,5):
++        candidate = dict(config,threshold=k/100)
++        sm = evaluate(post(chosen_s,candidate,api)); im = evaluate(post(chosen_i,candidate,api))
++        sweep.append(dict(threshold=k/100,synthetic=sm,indonlu=im,eligible=acceptable(im,baseline_i) and acceptable(im,guard_before_sweep)))
++    eligible = [r for r in sweep if r['eligible']]
++    # Require guard and prefer meeting both project targets; if none, maximize partial F1 honestly.
++    targets = [r for r in eligible if r['synthetic']['partial']['recall'] >= .85 and r['synthetic']['k4']['total_rate'] <= .05]
++    best = max(targets or eligible,key=lambda r:(r['synthetic']['partial']['f1'],r['synthetic']['strict']['f1'],-abs(r['threshold']-.64)))
++    measure('f_threshold_sweep',dict(config,threshold=best['threshold']),chosen_s,chosen_i)
++    final_s, final_i = post(chosen_s,config,api), post(chosen_i,config,api)
++    cases = {case:evaluate([r for r in final_s if r['case']==case and not r['control']]) for case in ('normal','lower')}
++    paired = None
++    if not args.cached_only:
++        # Case-only intervention on every originally normal DEV prompt; ASCII Faker
++        # names preserve character length and gold offsets. No gold-dependent rescue.
++        originals = [r for r in chosen_s if r['case']=='normal' and not r['control']]
++        lower = []
++        for r in originals:
++            text = r['text'].lower()
++            assert len(text)==len(r['text'])
++            gold = [dict(g,value=text[g['start']:g['end']]) for g in r['gold_person']]
++            lower.append(dict(r,text=text,gold_person=gold))
++        lower_raw = infer(lower,config['aggregation_strategy'],api,'synth_dev_paired_lower')
++        paired = dict(normal=evaluate(post(originals,config,api)),lowercase=evaluate(post(lower_raw,config,api)))
++    # Production timing measured end-to-end separately; old cached timing is not
++    # silently compared to replay-only postprocessing latency.
++    payload = dict(baseline_historical=historical_s,baseline_indonlu=baseline_i,steps=table,
++                   aggregation=strategy_rows,sweep=sweep,final_config=config,
++                   final_synthetic=evaluate(final_s),final_indonlu=evaluate(final_i),by_case=cases,paired_case=paired,
++                   hashes={'synth_dev':sha(ART/'synthetic_person_prompts.jsonl'),'indonlu_split':sha(ART/'split_dev_test.json')})
++    write_json(OUT/'dev_experiments.json',payload)
++    for name,records in [('synth_dev_final',final_s),('indonlu_dev_final',final_i)]:
++        (OUT/f'{name}.jsonl').write_text(''.join(json.dumps(r,ensure_ascii=False)+'\n' for r in records),encoding='utf-8')
++    if not args.cached_only:
++        frozen = dict(config=config,selection='DEV only: guard cumulative+incremental; prefer partial R>=.85 and K4 total<=.05; maximize partial F1, strict F1',
++                      synth_test_sha256=json.loads((ART/'synth_test_manifest.json').read_text(encoding='utf-8')).get('sha256'),
++                      dev_results_sha256=sha(OUT/'dev_experiments.json'))
++        write_json(OUT/'final_config.json',frozen)
++    print('DEV results written; held-out not opened or inferred.',flush=True)
++
++
++if __name__ == '__main__':
++    main()
+--- /dev/null
++++ b/eval/ner_diagnosis/person_final_evaluation.py
+@@ -0,0 +1,121 @@
++"""Freeze production hashes, measure DEV latency, then run SYNTH-TEST once.
++
++Never calls the DEV tuner and has no IndoNLU TEST mode. A persistent exclusive
++marker is created BEFORE any held-out prompt is opened or inference is run.
++Failed/interrupted runs cannot be silently retried. Metrics/report generation
++can be repeated on saved predictions without another model invocation.
++"""
++from __future__ import annotations
++
++import argparse
++import hashlib
++import json
++import os
++from pathlib import Path
++import sys
++import time
++
++ROOT = Path(__file__).resolve().parents[2]
++sys.path[:0] = [str(ROOT), str(Path(__file__).resolve().parent)]
++ART = ROOT / 'eval/ner_diagnosis/artifacts'
++OUT = ART / 'person_revision'
++os.environ['HF_HUB_OFFLINE'] = '1'
++os.environ['TRANSFORMERS_OFFLINE'] = '1'
++from person_metrics import evaluate
++
++
++def sha(path):
++    return hashlib.sha256(path.read_bytes()).hexdigest()
++
++
++def read_json(path):
++    return json.loads(path.read_text(encoding='utf-8'))
++
++
++def write_json(path, value, exclusive=False):
++    with path.open('x' if exclusive else 'w', encoding='utf-8') as handle:
++        json.dump(value, handle, ensure_ascii=False, indent=2)
++
++
++def source_hashes():
++    paths = ['main.py','person_postprocessing.py','eval/ner_diagnosis/person_metrics.py',
++             'eval/ner_diagnosis/person_final_evaluation.py']
++    return {p:sha(ROOT/p) for p in paths}
++
++
++def main():
++    parser = argparse.ArgumentParser()
++    parser.add_argument('mode', choices=['freeze','latency-dev','test'])
++    args = parser.parse_args()
++    frozen_path = OUT/'final_config.json'
++    frozen = read_json(frozen_path)
++    marker = OUT/'synth_test_run_started.json'
++    if args.mode == 'freeze':
++        if marker.exists() or 'source_hashes' in frozen:
++            raise RuntimeError('Already frozen or TEST started; refusing to overwrite')
++        frozen['source_hashes'] = source_hashes()
++        frozen['test_manifest_sha256'] = sha(ART/'synth_test_manifest.json')
++        frozen['environment'] = {'torch_threads':2,'offline':True}
++        write_json(frozen_path,frozen)
++        print('Production configuration and source hashes frozen. TEST not opened.')
++        return
++    assert frozen['source_hashes']==source_hashes(), 'Frozen code changed'
++    assert frozen['test_manifest_sha256']==sha(ART/'synth_test_manifest.json')
++    assert frozen['synth_test_sha256']==read_json(ART/'synth_test_manifest.json')['sha256']
++    assert sha(OUT/'dev_experiments.json')==frozen['dev_results_sha256']
++    import torch
++    torch.set_num_threads(frozen['environment']['torch_threads'])
++    import main as api
++    c = frozen['config']
++    assert not c['legacy']
++    assert api.PERSON_ENGINE == api.PERSON_MODEL, 'Fallback prohibited'
++    assert api.PERSON_AGGREGATION_STRATEGY==c['aggregation_strategy']
++    assert api.PERSON_SCORE_THRESHOLD==c['threshold']
++    assert api.PERSON_MERGE_ADJACENT==c['merge_adjacent']
++    assert api.PERSON_FILTER_LEXICAL_MENTIONS==c['filter_lexical_mentions']
++    api.sanitize_prompt(api.PromptRequest(text='Andi bertemu Siti.'))
++    if args.mode == 'test':
++        write_json(marker,dict(status='started',final_config_sha256=sha(frozen_path),
++                              test_sha256=frozen['synth_test_sha256'],started_unix=time.time()),exclusive=True)
++        source = ART/'synth_test_frozen.jsonl'
++        assert sha(source)==frozen['synth_test_sha256']
++        name='synth_test'
++    else:
++        if marker.exists():
++            raise RuntimeError('DEV rerun forbidden after TEST started')
++        source=ART/'synthetic_person_prompts.jsonl'
++        name='synth_dev_live'
++    prediction_path=OUT/f'{name}_predictions.jsonl'
++    records=[]
++    # Open output exclusively too: never overwrite a previous final run.
++    with prediction_path.open('x',encoding='utf-8') as handle, source.open(encoding='utf-8') as inputs:
++        for line in inputs:
++            prompt=json.loads(line)
++            start=time.perf_counter()
++            response=api.sanitize_prompt(api.PromptRequest(text=prompt['text']))
++            latency=(time.perf_counter()-start)*1000
++            preds=[dict(entity_type=e.entity_type,start=e.start,end=e.end,score=e.score,
++                        value=prompt['text'][e.start:e.end]) for e in response.extracted_entities]
++            record=dict(prompt,pred_all=preds,latency_ms=latency,masked_text=response.masked_text)
++            assert (record['masked_text']!=record['text'])==bool(preds)
++            records.append(record)
++            handle.write(json.dumps(record,ensure_ascii=False)+'\n')
++            handle.flush()
++            if len(records)%100==0:
++                print(f'{name}: {len(records)}/500',flush=True)
++    assert len(records)==500
++    summary=evaluate(records)
++    summary['audit']={'prediction_sha256':sha(prediction_path),'final_config_sha256':sha(frozen_path),
++                      'input_sha256':sha(source),'inference_passes':1,'warmup_included':False,
++                      'timing_scope':'sanitize_prompt: model + all recognizers + postprocess + anonymizer + response',
++                      'environment':dict(torch_version=torch.__version__,threads=torch.get_num_threads(),device='cpu')}
++    write_json(OUT/f'{name}_metrics.json',summary,exclusive=True)
++    if args.mode=='test':
++        write_json(OUT/'synth_test_run_completed.json',dict(status='completed',count=500,
++                   prediction_sha256=sha(prediction_path),metrics_sha256=sha(OUT/'synth_test_metrics.json'),
++                   final_config_sha256=sha(frozen_path),completed_unix=time.time()),exclusive=True)
++    print(json.dumps(summary,ensure_ascii=False),flush=True)
++
++
++if __name__=='__main__':
++    main()
+--- /dev/null
++++ b/eval/ner_diagnosis/person_metrics.py
+@@ -0,0 +1,255 @@
++"""Offline, offset-based PERSON metrics; no models, datasets, or file I/O.
++
++Records contain text, gold_person and pred_all, with optional control (default
++False), latency_ms and offsets (token [start, end] pairs). Spans are mappings
++with half-open Python character offsets start/end and entity_type; an omitted
++entity_type means PERSON. Only PERSON spans enter detection metrics. pred_all
++must already contain only accepted masking/privacy types, as selected by the
++caller: this module neither guesses an allowlist nor applies score thresholds.
++
++strict matches exact character boundaries. partial matches positive character
++overlap, never values/substrings at other positions. Both use one-to-one maximum
++cardinality bipartite matching. token is MICRO TOKEN MEMBERSHIP, not an entity
++metric: union the token indices intersected by PERSON spans on each side.
++token_entity instead matches entities one-to-one when their nonempty sets of
++intersected token indices are exactly equal. Tokens use supplied offsets when
++present (even an empty list), otherwise Unicode regex words/punctuation
++(``\\w+|[^\\w\\s]``). Whitespace is not a default token.
++
++fragment_leakage counts gold entities with at least one lexical token containing
++>=3 Unicode letters and at least one character of that token outside the UNION
++of pred_all spans. Lexical tokens are taken from the gold substring, independently
++of supplied evaluation token offsets; punctuation and titles outside gold do not
++count. A partly covered token or a fully missed eligible entity leaks. total is
++all gold PERSON entities, including those with no eligible tokens (which cannot
++leak). fragment_leakage_person_only applies the same rule to PERSON coverage.
++
++K4 counts control prompts, not spans: person includes PERSON-only and both-type
++prompts; total includes any pred_all; other_only excludes PERSON; both requires
++PERSON and another type. Thus person - both, other_only, both are disjoint and
++sum to total. Rates divide by control_total. No masked-text heuristic is used.
++
++All detection P/R/F1 and leakage rates have percentile 95% intervals (low/high),
++resampling whole records/prompts with replacement, seed 42, n_boot=1000 by default.
++Counts are micro-aggregated anew in every replicate; entities/tokens are never
++sampled independently. Zero denominators and empty-input CIs are zero. Timing
++uses only supplied non-None latencies, already in milliseconds; absent timing
++is zero. Percentiles use NumPy's default linear interpolation.
++"""
++from __future__ import annotations
++
++import re
++from collections import deque
++from numbers import Integral
++from typing import Any, Iterable, Mapping, Sequence
++
++import numpy as np
++
++Span = Mapping[str, Any]
++_WORD_PUNCT = re.compile(r"\w+|[^\w\s]", re.UNICODE)
++_MODES = ("strict", "partial", "token_entity")
++_METRICS = ("strict", "partial", "token", "token_entity")
++
++
++def _is_person(span: Span) -> bool:
++    return span.get("entity_type", "PERSON") == "PERSON"
++
++
++def _validate_pair(start: int, end: int, length: int | None = None) -> None:
++    if (not isinstance(start, Integral) or not isinstance(end, Integral)
++            or not 0 <= start < end or (length is not None and end > length)):
++        raise ValueError("Offsets must be integer half-open spans within the text")
++
++
++def _overlaps(a: Sequence[int], b: Sequence[int]) -> bool:
++    return max(a[0], b[0]) < min(a[1], b[1])
++
++
++def _token_indices(span: Span, offsets: Sequence[Sequence[int]]) -> frozenset[int]:
++    bounds = (span["start"], span["end"])
++    return frozenset(i for i, pair in enumerate(offsets) if _overlaps(bounds, pair))
++
++
++def match_entities(
++    gold: Iterable[Span], pred: Iterable[Span], mode: str = "strict",
++    offsets: Sequence[Sequence[int]] | None = None,
++) -> tuple[list[tuple[Span, Span]], list[Span], list[Span]]:
++    """Return original PERSON objects, preserving input order within each result.
++
++    Duplicate spans remain distinct entities. token_entity requires explicit
++    offsets because this function has no text from which to derive tokens.
++    """
++    if mode not in _MODES:
++        raise ValueError(f"Unknown entity matching mode: {mode}")
++    if mode == "token_entity" and offsets is None:
++        raise ValueError("token_entity requires token offsets")
++    gold = [s for s in gold if _is_person(s)]
++    pred = [s for s in pred if _is_person(s)]
++    for span in gold + pred:
++        _validate_pair(span["start"], span["end"])
++    if offsets is not None:
++        for start, end in offsets:
++            _validate_pair(start, end)
++
++    gold_keys = ([_token_indices(s, offsets) for s in gold]
++                 if mode == "token_entity" else [(s["start"], s["end"]) for s in gold])
++    pred_keys = ([_token_indices(s, offsets) for s in pred]
++                 if mode == "token_entity" else [(s["start"], s["end"]) for s in pred])
++    edges = []
++    for g in gold_keys:
++        edges.append([j for j, p in enumerate(pred_keys)
++                      if (_overlaps(g, p) if mode == "partial" else bool(g) and g == p)])
++
++    # Augmenting paths can reassign earlier matches; a greedy overlap choice
++    # can otherwise reduce cardinality. Iteration avoids recursion depth limits.
++    gold_match = [-1] * len(gold)
++    pred_match = [-1] * len(pred)
++    for root in range(len(gold)):
++        queue = deque([root])
++        seen_gold = {root}
++        parent_pred: dict[int, int] = {}
++        free = -1
++        while queue and free == -1:
++            i = queue.popleft()
++            for j in edges[i]:
++                if j in parent_pred:
++                    continue
++                parent_pred[j] = i
++                owner = pred_match[j]
++                if owner == -1:
++                    free = j
++                    break
++                if owner not in seen_gold:
++                    seen_gold.add(owner)
++                    queue.append(owner)
++        while free != -1:
++            i = parent_pred[free]
++            previous = gold_match[i]
++            gold_match[i] = free
++            pred_match[free] = i
++            free = previous
++
++    return (
++        [(g, pred[gold_match[i]]) for i, g in enumerate(gold) if gold_match[i] != -1],
++        [g for i, g in enumerate(gold) if gold_match[i] == -1],
++        [p for j, p in enumerate(pred) if pred_match[j] == -1],
++    )
++
++
++def _union(spans: Iterable[Span]) -> list[tuple[int, int]]:
++    merged: list[tuple[int, int]] = []
++    for start, end in sorted((s["start"], s["end"]) for s in spans):
++        if merged and start <= merged[-1][1]:
++            merged[-1] = (merged[-1][0], max(end, merged[-1][1]))
++        else:
++            merged.append((start, end))
++    return merged
++
++
++def _leaked(text: str, gold: Sequence[Span], predictions: Sequence[Span]) -> int:
++    coverage = _union(predictions)
++    leaked = 0
++    for span in gold:
++        for token in _WORD_PUNCT.finditer(text[span["start"]:span["end"]]):
++            if sum(char.isalpha() for char in token.group()) < 3:
++                continue
++            start, end = span["start"] + token.start(), span["start"] + token.end()
++            if not any(left <= start and end <= right for left, right in coverage):
++                leaked += 1
++                break
++    return leaked
++
++
++def _prf(counts: np.ndarray) -> np.ndarray:
++    tp, fp, fn = np.moveaxis(np.asarray(counts, dtype=float), -1, 0)
++    denominators = np.stack((tp + fp, tp + fn, 2 * tp + fp + fn), axis=-1)
++    numerators = np.stack((tp, tp, 2 * tp), axis=-1)
++    return np.divide(numerators, denominators, out=np.zeros_like(numerators),
++                     where=denominators != 0)
++
++
++def _interval(values: np.ndarray) -> dict[str, float]:
++    low, high = np.percentile(values, [2.5, 97.5])
++    return {"low": float(low), "high": float(high)}
++
++
++def evaluate(records: Iterable[Mapping[str, Any]], n_boot: int = 1000) -> dict[str, Any]:
++    """Evaluate in-memory prompts without mutating inputs or reading any data."""
++    if not isinstance(n_boot, Integral) or isinstance(n_boot, bool) or n_boot <= 0:
++        raise ValueError("n_boot must be a positive integer")
++    records = list(records)
++    # Four detection triples, then (leaked, total) for each coverage definition.
++    rows = np.zeros((len(records), 16), dtype=np.int64)
++    k4 = dict(control_total=0, person=0, total=0, other_only=0, both=0)
++    latencies = []
++    for i, record in enumerate(records):
++        text = record["text"]
++        gold = [s for s in record["gold_person"] if _is_person(s)]
++        pred_all = list(record["pred_all"])
++        pred_person = [s for s in pred_all if _is_person(s)]
++        for span in gold + pred_all:
++            _validate_pair(span["start"], span["end"], len(text))
++        offsets = record.get("offsets")
++        if offsets is None:
++            offsets = [m.span() for m in _WORD_PUNCT.finditer(text)]
++        else:
++            offsets = list(offsets)
++        for start, end in offsets:
++            _validate_pair(start, end, len(text))
++
++        for j, mode in enumerate(_METRICS):
++            if mode == "token":
++                g = set().union(*(_token_indices(s, offsets) for s in gold))
++                p = set().union(*(_token_indices(s, offsets) for s in pred_person))
++                counts = (len(g & p), len(p - g), len(g - p))
++            else:
++                matched, missed, extra = match_entities(gold, pred_person, mode, offsets)
++                counts = (len(matched), len(extra), len(missed))
++            rows[i, 3 * j:3 * j + 3] = counts
++        rows[i, 12:] = (_leaked(text, gold, pred_all), len(gold),
++                        _leaked(text, gold, pred_person), len(gold))
++
++        if record.get("control", False):
++            person = bool(pred_person)
++            other = any(not _is_person(s) for s in pred_all)
++            k4["control_total"] += 1
++            k4["person"] += int(person)
++            k4["total"] += int(bool(pred_all))
++            k4["other_only"] += int(other and not person)
++            k4["both"] += int(person and other)
++        latency = record.get("latency_ms")
++        if latency is not None:
++            latency = float(latency)
++            if not np.isfinite(latency) or latency < 0:
++                raise ValueError("latency_ms must be finite and nonnegative")
++            latencies.append(latency)
++
++    totals = rows.sum(axis=0)
++    samples = np.zeros((n_boot, 16), dtype=np.int64)
++    if records:
++        rng = np.random.default_rng(42)
++        for b in range(n_boot):
++            indices = rng.integers(0, len(records), len(records))
++            samples[b] = rows[indices].sum(axis=0)
++    result: dict[str, Any] = {}
++    for j, mode in enumerate(_METRICS):
++        counts = totals[3 * j:3 * j + 3]
++        scores = _prf(counts)
++        boot = _prf(samples[:, 3 * j:3 * j + 3])
++        result[mode] = {**dict(zip(("tp", "fp", "fn"), map(int, counts))),
++                        **dict(zip(("precision", "recall", "f1"), map(float, scores))),
++                        "bootstrap_95": {name: _interval(boot[:, k])
++                                         for k, name in enumerate(("precision", "recall", "f1"))}}
++    for name, j in (("fragment_leakage", 12), ("fragment_leakage_person_only", 14)):
++        leaked, total = map(int, totals[j:j + 2])
++        rates = np.divide(samples[:, j], samples[:, j + 1],
++                          out=np.zeros(n_boot), where=samples[:, j + 1] != 0)
++        result[name] = {"leaked": leaked, "total": total,
++                        "rate": leaked / total if total else 0.0,
++                        "bootstrap_95": _interval(rates)}
++    controls = k4["control_total"]
++    result["k4"] = {**k4, "person_rate": k4["person"] / controls if controls else 0.0,
++                    "total_rate": k4["total"] / controls if controls else 0.0}
++    result["timing"] = {"median_ms": float(np.median(latencies)) if latencies else 0.0,
++                        "p95_ms": float(np.percentile(latencies, 95)) if latencies else 0.0}
++    return result
+--- /dev/null
++++ b/eval/ner_diagnosis/test_person_metrics.py
+@@ -0,0 +1,255 @@
++"""In-memory synthetic unit tests only; never open an evaluation dataset."""
++from __future__ import annotations
++
++import copy
++import itertools
++import unittest
++
++import numpy as np
++
++from person_metrics import evaluate, match_entities
++
++
++def span(start, end, entity_type="PERSON", **extra):
++    return {"start": start, "end": end, "entity_type": entity_type, **extra}
++
++
++def record(text, gold=(), pred=(), **extra):
++    return {"text": text, "gold_person": list(gold), "pred_all": list(pred), **extra}
++
++
++class MatchingTests(unittest.TestCase):
++    def test_same_value_at_different_positions_is_not_a_match(self):
++        gold = span(0, 3, value="Ana")
++        pred = span(4, 7, value="Ana")
++        for mode in ("strict", "partial", "token_entity"):
++            with self.subTest(mode=mode):
++                self.assertEqual(match_entities([gold], [pred], mode, [(0, 3), (4, 7)]),
++                                 ([], [gold], [pred]))
++
++    def test_substring_elsewhere_and_touching_boundaries_do_not_match(self):
++        for pred in (span(10, 13, value="Ana"), span(3, 6, value="Ana")):
++            self.assertEqual(match_entities([span(0, 3, value="Ana")], [pred], "partial")[0], [])
++
++    def test_strict_uses_offsets_not_values(self):
++        gold, pred = span(0, 3, value="ignored"), span(0, 3, value="different")
++        self.assertEqual(match_entities([gold], [pred])[0], [(gold, pred)])
++
++    def test_partial_reassigns_to_maximize_cardinality(self):
++        gold = [span(0, 6), span(6, 9)]
++        pred = [span(0, 9), span(0, 2)]
++        matched, missed, extra = match_entities(gold, pred, "partial")
++        self.assertEqual(matched, [(gold[0], pred[1]), (gold[1], pred[0])])
++        self.assertEqual((missed, extra), ([], []))
++        for gs in itertools.permutations(gold):
++            for ps in itertools.permutations(pred):
++                self.assertEqual(len(match_entities(gs, ps, "partial")[0]), 2)
++
++    def test_partial_cardinality_agrees_with_exhaustive_small_graphs(self):
++        intervals = [(0, 2), (1, 4), (3, 5), (5, 7)]
++        for gold_bounds in itertools.combinations(intervals, 3):
++            for pred_bounds in itertools.combinations(intervals, 3):
++                gold = [span(*bounds) for bounds in gold_bounds]
++                pred = [span(*bounds) for bounds in pred_bounds]
++                expected = max(sum(max(g[0], p[0]) < min(g[1], p[1])
++                                   for g, p in zip(gold_bounds, permutation))
++                               for permutation in itertools.permutations(pred_bounds))
++                self.assertEqual(len(match_entities(gold, pred, "partial")[0]), expected)
++
++    def test_duplicates_are_distinct_and_objects_are_preserved(self):
++        gold = [span(0, 3), span(0, 3), span(5, 8)]
++        pred = [span(0, 3), span(5, 8), span(5, 8)]
++        for mode in ("strict", "partial", "token_entity"):
++            matched, missed, extra = match_entities(gold, pred, mode, [(0, 3), (5, 8)])
++            self.assertEqual(len(matched), 2)
++            self.assertIs(matched[0][0], gold[0])
++            self.assertIs(missed[0], gold[1])
++            self.assertIs(extra[0], pred[2])
++
++    def test_only_person_spans_are_matched(self):
++        gold = [span(0, 3), span(4, 7, "LOCATION")]
++        pred = [span(0, 3, "ORGANIZATION"), span(4, 7)]
++        self.assertEqual(match_entities(gold, pred), ([], [gold[0]], [pred[1]]))
++
++    def test_token_entity_requires_equal_nonempty_token_sets(self):
++        offsets = [(0, 4), (5, 8)]
++        gold, pred = span(0, 4), span(1, 3)
++        self.assertEqual(match_entities([gold], [pred], "strict")[0], [])
++        self.assertEqual(match_entities([gold], [pred], "token_entity", offsets)[0],
++                         [(gold, pred)])
++        self.assertEqual(match_entities([span(0, 8)], [pred], "token_entity", offsets)[0], [])
++        self.assertEqual(match_entities([span(4, 5)], [span(4, 5)], "token_entity", offsets)[0], [])
++        self.assertEqual(match_entities([gold], [pred], "token_entity", [])[0], [])
++
++    def test_invalid_mode_and_missing_token_offsets(self):
++        with self.assertRaises(ValueError):
++            match_entities([], [], "token")
++        with self.assertRaises(ValueError):
++            match_entities([], [], "token_entity")
++
++
++class EvaluationTests(unittest.TestCase):
++    def test_token_membership_is_not_entity_matching(self):
++        result = evaluate([record("Ana Budi", [span(0, 8)], [span(0, 3), span(4, 8)])])
++        self.assertEqual([result["token"][k] for k in ("tp", "fp", "fn")], [2, 0, 0])
++        self.assertEqual([result["token_entity"][k] for k in ("tp", "fp", "fn")], [0, 2, 1])
++        self.assertEqual([result["partial"][k] for k in ("tp", "fp", "fn")], [1, 1, 0])
++        self.assertEqual([result["strict"][k] for k in ("tp", "fp", "fn")], [0, 2, 1])
++        self.assertEqual(result["fragment_leakage"]["leaked"], 0)
++
++    def test_micro_counts_not_mean_of_prompt_scores(self):
++        result = evaluate([record("Ana", [span(0, 3)], [span(0, 3)]),
++                           record("Budi Eka", [span(0, 4), span(5, 8)], [])])
++        for mode in ("strict", "partial", "token", "token_entity"):
++            self.assertEqual([result[mode][k] for k in ("tp", "fp", "fn")], [1, 0, 2])
++            self.assertEqual(result[mode]["precision"], 1.0)
++            self.assertEqual(result[mode]["recall"], 1 / 3)
++            self.assertEqual(result[mode]["f1"], 0.5)
++
++    def test_unicode_word_and_punctuation_tokens(self):
++        result = evaluate([record("Éva, 李小龙!", [span(0, 3), span(5, 8)],
++                                  [span(0, 4), span(5, 8)])])
++        self.assertEqual([result["token"][k] for k in ("tp", "fp", "fn")], [2, 1, 0])
++
++    def test_supplied_offsets_override_default_tokenization(self):
++        item = record("Ana-Budi", [span(0, 8)], [span(0, 3)], offsets=[[0, 8]])
++        result = evaluate([item])
++        self.assertEqual(result["token"]["f1"], 1.0)
++        self.assertEqual(result["token_entity"]["f1"], 1.0)
++        self.assertEqual(result["strict"]["f1"], 0.0)
++        # Supplied membership tokens do not redefine lexical leakage tokens.
++        self.assertEqual(result["fragment_leakage"]["leaked"], 1)
++        item["offsets"] = []
++        result = evaluate([item])
++        self.assertEqual([result["token"][k] for k in ("tp", "fp", "fn")], [0, 0, 0])
++        self.assertEqual(result["token_entity"]["tp"], 0)
++
++    def test_token_membership_deduplicates_overlapping_entities(self):
++        result = evaluate([record("Ana", [span(0, 3), span(0, 3)],
++                                  [span(0, 3), span(1, 3)])])
++        self.assertEqual(result["token"]["tp"], 1)
++        self.assertEqual(result["token_entity"]["tp"], 2)
++
++    def test_all_type_union_coverage_including_adjacent_and_overlapping_spans(self):
++        for predictions in ([span(0, 2), span(2, 4, "LOCATION")],
++                            [span(0, 3), span(2, 4, "ORGANIZATION")]):
++            result = evaluate([record("Budi", [span(0, 4)], predictions)])
++            self.assertEqual(result["fragment_leakage"]["leaked"], 0)
++            self.assertEqual(result["fragment_leakage_person_only"]["leaked"], 1)
++
++    def test_partially_uncovered_token_and_union_gap_leak(self):
++        for predictions in ([span(0, 3)], [span(0, 2), span(3, 4)]):
++            result = evaluate([record("Budi", [span(0, 4)], predictions)])
++            self.assertEqual(result["fragment_leakage"]["leaked"], 1)
++            self.assertEqual(result["fragment_leakage"]["rate"], 1.0)
++
++    def test_three_unicode_letters_not_three_characters(self):
++        for text, expected in (("Li", 0), ("A12", 0), ("Éva", 1), ("李小龙", 1),
++                               ("a_b", 0), ("a_b_c", 1), ("12345", 0), ("李小", 0)):
++            with self.subTest(text=text):
++                result = evaluate([record(text, [span(0, len(text))])], n_boot=10)
++                self.assertEqual(result["fragment_leakage"]["total"], 1)
++                self.assertEqual(result["fragment_leakage"]["leaked"], expected)
++
++    def test_fully_missed_entities_count_once_each(self):
++        result = evaluate([record("Ana Budi Eka", [span(0, 8), span(9, 12)])])
++        self.assertEqual(result["fragment_leakage"]["leaked"], 2)
++        self.assertEqual(result["fragment_leakage"]["total"], 2)
++
++    def test_titles_and_punctuation_outside_gold_and_inside_punctuation(self):
++        result = evaluate([record("Prof. Ana!", [span(6, 9)], [span(6, 9)])])
++        self.assertEqual(result["fragment_leakage"]["leaked"], 0)
++        result = evaluate([record("Ana!", [span(0, 4)], [span(0, 3)])])
++        self.assertEqual(result["fragment_leakage"]["leaked"], 0)
++
++    def test_k4_all_types_and_disjoint_categories_use_actual_predictions(self):
++        records = [record("Ana", pred=pred, control=True, masked_text="Ana",
++                          pred_person=[], raw_all=[span(0, 3)])
++                   for pred in ([], [span(0, 3)], [span(0, 3, "LOCATION")],
++                                [span(0, 3), span(0, 3, "ORGANIZATION")])]
++        records.append(record("Ana", pred=[span(0, 3)], control=False))
++        result = evaluate(records)["k4"]
++        self.assertEqual(result, {"control_total": 4, "person": 2, "total": 3,
++                                  "other_only": 1, "both": 1,
++                                  "person_rate": 0.5, "total_rate": 0.75})
++        self.assertEqual(result["total"], result["person"] - result["both"]
++                         + result["other_only"] + result["both"])
++
++    def test_timing_is_already_milliseconds_and_ignores_missing(self):
++        result = evaluate([record("", latency_ms=10), record("", latency_ms=30),
++                           record("", latency_ms=None), record("")])
++        self.assertEqual(result["timing"], {"median_ms": 20.0, "p95_ms": 29.0})
++
++    def test_bootstrap_is_deterministic_prompt_cluster_percentile(self):
++        records = [record("Ana Budi", [span(0, 3), span(4, 8)], [span(0, 3), span(4, 8)]),
++                   record("Eka", [span(0, 3)]),
++                   record("Dian", pred=[span(0, 4)])]
++        saved = copy.deepcopy(records)
++        result = evaluate(records)
++        self.assertEqual(result, evaluate(iter(records)))
++        self.assertEqual(records, saved)
++        rng = np.random.default_rng(42)
++        counts = np.array([[2, 0, 0], [0, 0, 1], [0, 1, 0]])
++        leaks = np.array([[0, 2], [1, 1], [0, 0]])
++        expected = {"precision": [], "recall": [], "f1": [], "leakage": []}
++        for _ in range(1000):
++            idx = rng.integers(0, 3, 3)
++            tp, fp, fn = counts[idx].sum(axis=0)
++            expected["precision"].append(tp / (tp + fp) if tp + fp else 0.0)
++            expected["recall"].append(tp / (tp + fn) if tp + fn else 0.0)
++            expected["f1"].append(2 * tp / (2 * tp + fp + fn) if 2 * tp + fp + fn else 0.0)
++            leaked, total = leaks[idx].sum(axis=0)
++            expected["leakage"].append(leaked / total if total else 0.0)
++        for mode in ("strict", "partial", "token", "token_entity"):
++            for metric in ("precision", "recall", "f1"):
++                low, high = np.percentile(expected[metric], [2.5, 97.5])
++                self.assertEqual(result[mode]["bootstrap_95"][metric],
++                                 {"low": low, "high": high})
++        low, high = np.percentile(expected["leakage"], [2.5, 97.5])
++        for name in ("fragment_leakage", "fragment_leakage_person_only"):
++            self.assertEqual(result[name]["bootstrap_95"], {"low": low, "high": high})
++
++    def test_single_prompt_confidence_intervals_are_point_values(self):
++        result = evaluate([record("Ana Budi", [span(0, 8)], [span(0, 3)])], n_boot=31)
++        for mode in ("strict", "partial", "token", "token_entity"):
++            for metric in ("precision", "recall", "f1"):
++                value = result[mode][metric]
++                self.assertEqual(result[mode]["bootstrap_95"][metric],
++                                 {"low": value, "high": value})
++        self.assertEqual(result["fragment_leakage"]["bootstrap_95"], {"low": 1.0, "high": 1.0})
++
++    def test_empty_input_and_empty_prompt_are_zero(self):
++        for records in ([], [record("")]):
++            result = evaluate(records)
++            for mode in ("strict", "partial", "token", "token_entity"):
++                for metric in ("tp", "fp", "fn", "precision", "recall", "f1"):
++                    self.assertEqual(result[mode][metric], 0)
++                for ci in result[mode]["bootstrap_95"].values():
++                    self.assertEqual(ci, {"low": 0.0, "high": 0.0})
++            self.assertEqual(result["fragment_leakage"]["rate"], 0.0)
++            self.assertEqual(result["fragment_leakage"]["bootstrap_95"], {"low": 0.0, "high": 0.0})
++            self.assertEqual(result["k4"]["total_rate"], 0.0)
++            self.assertEqual(result["timing"], {"median_ms": 0.0, "p95_ms": 0.0})
++
++    def test_untyped_spans_are_person(self):
++        result = evaluate([record("Ana", [{"start": 0, "end": 3}], [{"start": 0, "end": 3}])])
++        self.assertEqual(result["strict"]["tp"], 1)
++
++    def test_invalid_bootstrap_counts(self):
++        for count in (0, -1, 1.5, True):
++            with self.assertRaises(ValueError):
++                evaluate([], n_boot=count)
++
++    def test_invalid_spans_offsets_and_latencies(self):
++        for bad in (span(-1, 2), span(0, 4), span(1, 1), span(0.5, 2)):
++            with self.assertRaises(ValueError):
++                evaluate([record("Ana", [bad])])
++        with self.assertRaises(ValueError):
++            evaluate([record("Ana", offsets=[(0, 4)])])
++        for latency in (-1, float("nan"), float("inf")):
++            with self.assertRaises(ValueError):
++                evaluate([record("", latency_ms=latency)])
++
++
++if __name__ == "__main__":
++    unittest.main()
+--- /dev/null
++++ b/eval/ner_diagnosis/test_person_postprocessing.py
+@@ -0,0 +1,255 @@
++"""Synthetic postprocessor tests; no application import or model loading."""
++from __future__ import annotations
++
++import itertools
++from pathlib import Path
++import sys
++import unittest
++
++from presidio_analyzer import RecognizerResult
++
++# Support both unittest discovery and direct execution from this directory.
++sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
++from person_postprocessing import postprocess_person_results
++
++
++def span(text, value, score=0.9, entity_type="PERSON", start=0):
++    offset = text.index(value, start)
++    return RecognizerResult(
++        entity_type=entity_type, start=offset, end=offset + len(value), score=score
++    )
++
++
++def signature(results):
++    return [(r.entity_type, r.start, r.end, r.score) for r in results]
++
++
++class PersonPostprocessingTests(unittest.TestCase):
++    def assertResults(self, actual, expected):
++        self.assertEqual(signature(actual), signature(expected))
++
++    def test_common_suffix_names_remain_unchanged(self):
++        for name in ("Anisa Putri", "Andi Raja", "Sari Bulan"):
++            with self.subTest(name=name):
++                text = f"Saya bertemu {name} kemarin."
++                original = span(text, name)
++                self.assertResults(
++                    postprocess_person_results([original], text, 0.5), [original]
++                )
++
++    def test_only_legal_organization_suffixes_are_trimmed(self):
++        for suffix in ("pt", "cv", "tbk", "inc", "PT", "CV.", "Tbk", "Inc."):
++            with self.subTest(suffix=suffix):
++                text = f"Saya bertemu Andi {suffix} kemarin."
++                original = span(text, f"Andi {suffix}", 0.83)
++                self.assertResults(
++                    postprocess_person_results([original], text, 0.5),
++                    [span(text, "Andi", 0.83)],
++                )
++
++    def test_company_and_product_names_are_not_org_suffixes(self):
++        for suffix in ("Google", "google", "Microsoft", "Apple", "OpenAI"):
++            with self.subTest(suffix=suffix):
++                text = f"Andi {suffix}"
++                original = span(text, text)
++                self.assertResults(
++                    postprocess_person_results([original], text, 0.5), [original]
++                )
++
++    def test_legal_org_tokens_inside_a_name_are_not_removed(self):
++        text = "Andi Inc Putri"
++        original = span(text, text)
++        self.assertResults(
++            postprocess_person_results([original], text, 0.5), [original]
++        )
++
++    def test_exact_single_space_merges_with_minimum_score(self):
++        text = "Nama: Andi Putri."
++        for scores in ((0.91, 0.72), (0.72, 0.91)):
++            with self.subTest(scores=scores):
++                results = [span(text, "Andi", scores[0]), span(text, "Putri", scores[1])]
++                self.assertResults(
++                    postprocess_person_results(reversed(results), text, 0.5),
++                    [span(text, "Andi Putri", 0.72)],
++                )
++
++    def test_each_person_must_pass_threshold_before_merge(self):
++        text = "Andi Putri"
++        for scores, surviving_name in (((0.49, 0.95), "Putri"),
++                                       ((0.95, 0.49), "Andi")):
++            with self.subTest(scores=scores):
++                results = [span(text, "Andi", scores[0]), span(text, "Putri", scores[1])]
++                self.assertResults(
++                    postprocess_person_results(results, text, 0.5),
++                    [span(text, surviving_name, 0.95)],
++                )
++        self.assertEqual(
++            postprocess_person_results(
++                [span(text, "Andi", 0.49), span(text, "Putri", 0.49)], text, 0.5
++            ),
++            [],
++        )
++
++    def test_threshold_is_inclusive_for_both_merge_candidates(self):
++        text = "Andi Putri"
++        self.assertResults(
++            postprocess_person_results(
++                [span(text, "Andi", 0.5), span(text, "Putri", 0.8)], text, 0.5
++            ),
++            [span(text, text, 0.5)],
++        )
++
++    def test_merge_can_be_disabled(self):
++        text = "Andi Putri"
++        results = [span(text, "Andi", 0.8), span(text, "Putri", 0.7)]
++        self.assertResults(
++            postprocess_person_results(results, text, 0.5, merge_adjacent=False),
++            results,
++        )
++
++    def test_non_single_space_and_conjunction_gaps_do_not_merge(self):
++        for gap in ("  ", "\n", "\r\n", "\t", ",", ", ", " dan ", " and ",
++                    " atau ", " or ", " & "):
++            with self.subTest(gap=repr(gap)):
++                text = f"Andi{gap}Putri"
++                results = [span(text, "Andi"), span(text, "Putri")]
++                self.assertResults(
++                    postprocess_person_results(results, text, 0.5), results
++                )
++
++    def test_conjunction_as_person_span_does_not_merge_with_neighbors(self):
++        for conjunction in ("dan", "atau", "&", "and", "or", "DAN", "ATAU", "AND", "OR"):
++            with self.subTest(conjunction=conjunction):
++                text = f"Andi {conjunction} Putri"
++                results = [span(text, "Andi"), span(text, conjunction), span(text, "Putri")]
++                self.assertResults(
++                    postprocess_person_results(results, text, 0.5), results
++                )
++
++    def test_punctuation_inside_span_boundary_prevents_merge(self):
++        for left, right in (("Andi,", "Putri"), ("Andi", "(Putri)")):
++            with self.subTest(left=left, right=right):
++                text = f"{left} {right}"
++                results = [span(text, left), span(text, right)]
++                self.assertResults(
++                    postprocess_person_results(results, text, 0.5), results
++                )
++
++    def test_nonperson_results_preserve_identity_offsets_score_and_metadata(self):
++        text = "arti Jakarta, Google Inc., Andi Putri"
++        location = span(text, "Jakarta", 0.01, "LOCATION")
++        organization = span(text, "Google Inc.", 0.02, "ORGANIZATION")
++        location.recognition_metadata = {"source": "synthetic-location"}
++        organization.recognition_metadata = {"source": "synthetic-organization"}
++        results = [span(text, "Putri", 0.7), organization,
++                   span(text, "Andi", 0.8), location]
++        actual = postprocess_person_results(results, text, 0.5)
++        self.assertResults(actual, [location, organization, span(text, "Andi Putri", 0.7)])
++        self.assertIs(actual[0], location)
++        self.assertIs(actual[1], organization)
++        self.assertEqual(actual[0].recognition_metadata, {"source": "synthetic-location"})
++        self.assertEqual(actual[1].recognition_metadata, {"source": "synthetic-organization"})
++
++    def test_lexical_filter_removes_only_governed_term_in_same_sentence(self):
++        phrases = (
++            "arti andi", "makna dari andi", "sinonim kata andi", "antonim andi",
++            "definisi dari kata andi", "ejaan andi",
++            "andi termasuk kata baku", "andi penting dalam bahasa Indonesia",
++            "andi digunakan dalam bahasa Indonesia",
++        )
++        for phrase in phrases:
++            with self.subTest(phrase=phrase):
++                text = f"Budi membahas {phrase} bersama Sari."
++                results = [span(text, "Budi"), span(text, "andi"), span(text, "Sari")]
++                self.assertResults(
++                    postprocess_person_results(results, text, 0.5),
++                    [results[0], results[2]],
++                )
++
++    def test_bare_kata_name_attribution_is_preserved(self):
++        for name in ("andi", "Andi"):
++            for template in ("kata {}", '"Saya setuju," kata {}.'):
++                with self.subTest(name=name, template=template):
++                    text = template.format(name)
++                    original = span(text, name)
++                    self.assertResults(
++                        postprocess_person_results([original], text, 0.5), [original]
++                    )
++
++    def test_explicit_lexical_kata_context_suppresses_only_governed_term(self):
++        for phrase in ("arti kata andi", "dengan kata andi"):
++            with self.subTest(phrase=phrase):
++                text = f"Budi membahas {phrase} bersama Sari."
++                results = [span(text, "Budi"), span(text, "andi"), span(text, "Sari")]
++                self.assertResults(
++                    postprocess_person_results(results, text, 0.5),
++                    [results[0], results[2]],
++                )
++
++    def test_lexical_filter_uses_occurrence_offsets_not_term_value(self):
++        text = "Andi membahas arti Andi bersama Andi."
++        first = span(text, "Andi")
++        governed = span(text, "Andi", start=first.end)
++        last = span(text, "Andi", start=governed.end)
++        self.assertResults(
++            postprocess_person_results([last, governed, first], text, 0.5),
++            [first, last],
++        )
++
++    def test_lexical_filter_can_be_disabled(self):
++        text = "Budi membahas arti andi."
++        results = [span(text, "Budi"), span(text, "andi")]
++        self.assertResults(
++            postprocess_person_results(results, text, 0.5, filter_lexical_mentions=False),
++            results,
++        )
++
++    def test_lowercase_names_in_personal_contexts_are_not_blacklisted(self):
++        for name in ("andi", "budi", "optimis", "raja", "putri", "bulan"):
++            for template in ("Nama saya {}.", "Saya bertemu {} kemarin."):
++                with self.subTest(name=name, template=template):
++                    text = template.format(name)
++                    original = span(text, name)
++                    self.assertResults(
++                        postprocess_person_results([original], text, 0.5), [original]
++                    )
++
++    def test_dedup_keeps_best_score_and_is_input_order_independent(self):
++        text = "Andi, Putri"
++        results = [span(text, "Andi", 0.6), span(text, "Andi", 0.95),
++                   span(text, "Putri", 0.8), span(text, "Putri", 0.8)]
++        expected = [span(text, "Andi", 0.95), span(text, "Putri", 0.8)]
++        for permutation in itertools.permutations(results):
++            with self.subTest(order=signature(permutation)):
++                self.assertResults(
++                    postprocess_person_results(iter(permutation), text, 0.5), expected
++                )
++
++    def test_dedup_after_trimming_happens_before_merging(self):
++        text = "Pak Andi Putri"
++        results = [span(text, "Pak Andi", 0.9), span(text, "Andi", 0.6),
++                   span(text, "Putri", 0.8)]
++        for permutation in itertools.permutations(results):
++            with self.subTest(order=signature(permutation)):
++                self.assertResults(
++                    postprocess_person_results(permutation, text, 0.5),
++                    [span(text, "Andi Putri", 0.8)],
++                )
++
++    def test_equal_offsets_of_different_entity_types_are_preserved_and_sorted(self):
++        text = "Andi"
++        person = span(text, text, 0.8)
++        organization = span(text, text, 0.1, "ORGANIZATION")
++        location = span(text, text, 0.2, "LOCATION")
++        for permutation in itertools.permutations([person, organization, location]):
++            self.assertResults(
++                postprocess_person_results(permutation, text, 0.5),
++                [location, organization, person],
++            )
++
++    def test_empty_input(self):
++        self.assertEqual(postprocess_person_results(iter(()), "", 0.5), [])
++
++
++if __name__ == "__main__":
++    unittest.main()
+--- /dev/null
++++ b/eval/ner_diagnosis/write_person_revision_report.py
+@@ -0,0 +1,738 @@
++"""Render saved PERSON results only; never infer, tune, or rerun evaluate().
++
++Run from the project root:
++    .venv/Scripts/python.exe eval/ner_diagnosis/write_person_revision_report.py
++
++No held-out source is ever opened. Even saved TEST predictions are inaccessible
++until the completion marker exists and its hashes have been verified. All inputs
++are validated before writing the report and the four explicitly allowed CSVs.
++Only the Python standard library is used; backend/model modules are not imported.
++"""
++from __future__ import annotations
++
++import argparse
++from collections import Counter, defaultdict, deque
++import csv
++import hashlib
++import io
++import json
++import os
++from pathlib import Path
++import sys
++
++ROOT = Path(__file__).resolve().parents[2]
++ART = ROOT / "eval/ner_diagnosis/artifacts"
++OUT = ART / "person_revision"
++REPORT = ROOT / "reports/synthetic_person_report.md"
++DIAGNOSIS = ROOT / "reports/synthetic_person_diagnosis.md"
++MODES = ("strict", "partial", "token_entity", "token")
++INPUT_HASHES: dict[Path, str] = {}
++
++
++def digest(data: bytes) -> str:
++    return hashlib.sha256(data).hexdigest()
++
++
++def read_bytes(path: Path) -> bytes:
++    data = path.read_bytes()
++    value = digest(data)
++    previous = INPUT_HASHES.setdefault(path, value)
++    if previous != value:
++        raise ValueError(f"Input changed during report generation: {path.name}")
++    return data
++
++
++def load(path: Path):
++    return json.loads(read_bytes(path).decode("utf-8"))
++
++
++def jsonl(path: Path) -> list[dict]:
++    return [json.loads(line) for line in read_bytes(path).decode("utf-8").splitlines() if line.strip()]
++
++
++def require(condition: bool, message: str) -> None:
++    if not condition:
++        raise ValueError(message)
++
++
++def check_hash(path: Path, expected: str) -> None:
++    require(digest(read_bytes(path)) == expected, f"SHA-256 mismatch: {path.name}")
++
++
++def cell(value) -> str:
++    return str(value).replace("|", "\\|").replace("\r", " ").replace("\n", " ")
++
++
++def table(headers, rows) -> str:
++    return "\n".join([
++        "| " + " | ".join(map(cell, headers)) + " |",
++        "| " + " | ".join("---" for _ in headers) + " |",
++        *("| " + " | ".join(map(cell, row)) + " |" for row in rows),
++    ])
++
++
++def pct(value) -> str:
++    return f"{100 * value:.2f}%"
++
++
++def delta(value, reference) -> str:
++    return f"{100 * (value - reference):+.2f}"
++
++
++def yes(value) -> str:
++    return "YA" if value else "TIDAK"
++
++
++def prf(metric) -> str:
++    return " / ".join(pct(metric[key]) for key in ("precision", "recall", "f1"))
++
++
++def guard(candidate, reference) -> bool:
++    return (candidate["strict"]["f1"] >= reference["strict"]["f1"] - .0100000001
++            and candidate["partial"]["f1"] >= reference["partial"]["f1"] - .0050000001)
++
++
++def targets(metrics) -> str:
++    return f"R≥85: {yes(metrics['partial']['recall'] >= .85)}; K4≤5: {yes(metrics['k4']['total_rate'] <= .05)}"
++
++
++def validate_metrics(metrics: dict) -> None:
++    for mode in MODES:
++        row = metrics[mode]
++        for key in ("tp", "fp", "fn"):
++            require(isinstance(row[key], int) and row[key] >= 0, f"Invalid count: {mode}/{key}")
++        for key in ("precision", "recall", "f1"):
++            ci = row["bootstrap_95"][key]
++            require(0 <= row[key] <= 1 and 0 <= ci["low"] <= ci["high"] <= 1,
++                    f"Invalid score/CI: {mode}/{key}")
++    k = metrics["k4"]
++    require(k["person"] + k["other_only"] == k["total"], "K4 total mismatch")
++    require(0 <= k["both"] <= k["person"] <= k["total"] <= k["control_total"], "Invalid K4 counts")
++    for name in ("fragment_leakage", "fragment_leakage_person_only"):
++        row = metrics[name]
++        require(0 <= row["leaked"] <= row["total"], "Invalid leakage count")
++        require(row["total"] == metrics["strict"]["tp"] + metrics["strict"]["fn"],
++                "Leakage denominator must include all gold PERSON")
++
++
++def person(spans) -> list[dict]:
++    return [s for s in spans if s.get("entity_type", "PERSON") == "PERSON"]
++
++
++def overlap(a, b) -> bool:
++    return max(a["start"], b["start"]) < min(a["end"], b["end"])
++
++
++def split_gold(gold, predictions) -> bool:
++    parts = [p for p in predictions if overlap(gold, p)]
++    if any(p["start"] <= gold["start"] and p["end"] >= gold["end"] for p in parts):
++        return False
++    return any(a["end"] <= b["start"] for a in parts for b in parts if a is not b)
++
++
++def id_key(value):
++    return (0, value) if isinstance(value, int) else (1, str(value))
++
++
++def errors(records: list[dict], metrics: dict) -> dict[str, list[dict]]:
++    """Exact equivalence-class matching; duplicates consume separate partners.
++
++    This is the maximum-cardinality strict match, not greedy partial matching.
++    Labels below are retrospective descriptions only, never rule inputs.
++    """
++    result: dict[str, list[dict]] = {"fp": [], "fn": []}
++    for record in records:
++        text = record["text"]
++        gold, pred = person(record["gold_person"]), person(record["pred_all"])
++        bins = defaultdict(deque)
++        for i, p in enumerate(pred):
++            bins[p["start"], p["end"]].append(i)
++        used, missed = set(), []
++        for g in gold:
++            queue = bins[g["start"], g["end"]]
++            if queue:
++                used.add(queue.popleft())
++            else:
++                missed.append(g)
++        for kind, spans, counterparts in (("fn", missed, pred),
++                                           ("fp", [p for i, p in enumerate(pred) if i not in used], gold)):
++            for span in spans:
++                intersect = [s for s in counterparts if overlap(span, s)]
++                if kind == "fp" and record.get("control", False):
++                    category = "spurious_control"
++                elif kind == "fn" and split_gold(span, pred):
++                    category = "split"
++                elif kind == "fp" and any(split_gold(g, pred) for g in intersect):
++                    category = "split"
++                elif intersect:
++                    category = "overlap_boundary"
++                else:
++                    category = "unmatched" if kind == "fn" else "spurious_noncontrol"
++                result[kind].append(dict(
++                    id=record["id"], start=span["start"], end=span["end"],
++                    value=text[span["start"]:span["end"]], error_category=category,
++                    score=span.get("score", ""), control=record.get("control", False),
++                    prompt_category=record.get("category", ""),
++                    template_id=record.get("template_id", ""), text=text,
++                    overlapping_counterparts=json.dumps([
++                        dict(start=s["start"], end=s["end"], value=text[s["start"]:s["end"]])
++                        for s in intersect], ensure_ascii=False),
++                ))
++    for kind, items in result.items():
++        require(len(items) == metrics["strict"][kind], f"Strict {kind} audit differs from saved metrics")
++        counts = Counter(r["error_category"] for r in items)
++        items.sort(key=lambda r: (-counts[r["error_category"]], r["error_category"],
++                                 id_key(r["id"]), r["start"], r["end"]))
++    return result
++
++
++def csv_text(rows: list[dict]) -> str:
++    fields = ("id", "start", "end", "value", "error_category", "score", "control",
++              "prompt_category", "template_id", "text", "overlapping_counterparts")
++    output = io.StringIO(newline="")
++    writer = csv.DictWriter(output, fieldnames=fields, lineterminator="\n")
++    writer.writeheader()
++    writer.writerows(rows)
++    return output.getvalue()
++
++
++def validate_records(records, metrics, manifest=None) -> None:
++    require(len(records) == 500, "Expected 500 final prompts")
++    ids = [r["id"] for r in records]
++    require(len(set(ids)) == len(ids), "Duplicate prompt IDs")
++    if manifest is not None:
++        require(set(ids) == set(manifest["ids"]), "TEST IDs differ from manifest")
++        require(Counter(r["category"] for r in records) == manifest["category_counts"],
++                "TEST category counts differ from manifest")
++    for r in records:
++        for s in r["gold_person"] + r["pred_all"]:
++            require(isinstance(s["start"], int) and isinstance(s["end"], int)
++                    and 0 <= s["start"] < s["end"] <= len(r["text"]), "Invalid final offsets")
++            if "value" in s:
++                require(s["value"] == r["text"][s["start"]:s["end"]], "Span value/offset mismatch")
++    require(sum(len(person(r["gold_person"])) for r in records)
++            == metrics["strict"]["tp"] + metrics["strict"]["fn"], "Final gold count mismatch")
++    controls = [r for r in records if r.get("control", False)]
++    k = metrics["k4"]
++    require(len(controls) == k["control_total"], "Final control count mismatch")
++    observed = Counter()
++    for r in controls:
++        p = bool(person(r["pred_all"]))
++        other = any(s.get("entity_type", "PERSON") != "PERSON" for s in r["pred_all"])
++        observed.update(person=int(p), total=int(bool(r["pred_all"])),
++                        other_only=int(other and not p), both=int(p and other))
++    require(all(observed[key] == k[key] for key in observed), "Final K4 audit mismatch")
++
++
++def tokenizer_evidence(explicit: Path | None) -> str:
++    """Read cached configuration JSON only, never load/download a tokenizer."""
++    paths = []
++    if explicit is not None:
++        paths.append(explicit)
++    else:
++        roots = [Path.home() / ".cache/huggingface/hub"]
++        for name in ("HF_HUB_CACHE", "HUGGINGFACE_HUB_CACHE"):
++            if os.environ.get(name):
++                roots.append(Path(os.environ[name]))
++        for name in ("HF_HOME", "XDG_CACHE_HOME"):
++            if os.environ.get(name):
++                base = Path(os.environ[name])
++                roots.append(base / ("hub" if name == "HF_HOME" else "huggingface/hub"))
++        for root in roots:
++            paths.extend(sorted(root.glob(
++                "models--cahya--bert-base-indonesian-NER/snapshots/*/tokenizer_config.json")))
++    evidence = []
++    for path in dict.fromkeys(paths):
++        config = load(path)
++        if "do_lower_case" in config:
++            evidence.append((path, config["do_lower_case"], digest(read_bytes(path))))
++    if evidence:
++        flags = {flag for _, flag, _ in evidence}
++        return "\n".join([
++            "Konfigurasi tokenizer cache diperiksa tanpa memuat model:",
++            table(["Konfigurasi", "do_lower_case", "SHA-256"],
++                  [(p.as_posix(), str(flag).lower(), sha) for p, flag, sha in evidence]),
++            ("`do_lower_case=true`: tokenizer BERT menormalisasi huruf menjadi lowercase. "
++             "Ini memverifikasi perilaku tokenizer, bukan sekadar menyimpulkan dari nama model."
++             if flags == {True} else
++             "Konfigurasi cache tidak seragam/menyatakan lowercase nonaktif; jangan mengasumsikan model uncased. "
++             "Cache saja tidak membuktikan snapshot mana yang dipakai jika audit run tidak merekam revisinya."),
++            "Snapshot cache belum tentu snapshot run apabila revisi model tidak dicatat dalam audit; "
++            "hasil identik tetap merupakan observasi berpasangan, bukan bukti kausal independen.",
++        ])
++    return ("Konfigurasi tokenizer tidak tersedia pada cache yang ditemukan. Perilaku uncased "
++            "hanya merupakan inferensi yang konsisten dengan hasil berpasangan identik, bukan verifikasi "
++            "`do_lower_case`. Artefak environment saja tidak cukup menetapkan atribut tokenizer.")
++
++
++def metric_table(named_metrics) -> str:
++    rows = []
++    for name, metrics in named_metrics:
++        for mode in MODES:
++            m = metrics[mode]
++            cells = []
++            for key in ("precision", "recall", "f1"):
++                ci = m["bootstrap_95"][key]
++                cells.append(f"{pct(m[key])} [{pct(ci['low'])}, {pct(ci['high'])}]")
++            rows.append([name, mode, m["tp"], m["fp"], m["fn"], *cells])
++    return table(["Set", "Metrik", "TP", "FP", "FN", "P [CI95]", "R [CI95]", "F1 [CI95]"], rows)
++
++
++def ablation_table(data) -> str:
++    baseline = data["steps"][0]
++    previous_s, previous_i = baseline["synthetic"], data["baseline_indonlu"]
++    rows = []
++    for row in data["steps"]:
++        s, i = row["synthetic"], row["indonlu"]
++        accepted = guard(i, data["baseline_indonlu"]) and guard(i, previous_i)
++        require(accepted == row["accepted"], "Saved DEV acceptance inconsistent with guard")
++        for name, value, initial, previous in (
++                ("SYNTH-DEV", s, baseline["synthetic"], previous_s),
++                ("IndoNLU DEV", i, data["baseline_indonlu"], previous_i)):
++            rows.append([row["step"], name, pct(value["strict"]["f1"]),
++                         delta(value["strict"]["f1"], previous["strict"]["f1"]),
++                         delta(value["strict"]["f1"], initial["strict"]["f1"]),
++                         pct(value["partial"]["f1"]),
++                         delta(value["partial"]["f1"], previous["partial"]["f1"]),
++                         delta(value["partial"]["f1"], initial["partial"]["f1"]), yes(accepted)])
++        if accepted:
++            previous_s, previous_i = s, i
++    return table(["Langkah", "Set", "Strict F1", "Δ ink. pp", "Δ kum. pp",
++                  "Partial F1", "Δ ink. pp", "Δ kum. pp", "Lolos guard Indo"], rows)
++
++
++def maximum_overlap_count(gold, predictions) -> int:
++    """Posthoc subgroup tally only: augmenting paths, not greedy overlaps."""
++    owners = {}
++
++    def augment(index, seen):
++        for j, prediction in enumerate(predictions):
++            if j in seen or not overlap(gold[index], prediction):
++                continue
++            seen.add(j)
++            if j not in owners or augment(owners[j], seen):
++                owners[j] = index
++                return True
++        return False
++
++    return sum(augment(i, set()) for i in range(len(gold)))
++
++
++def count_scores(tp, fp, fn) -> dict:
++    return dict(precision=tp / (tp + fp) if tp + fp else 0.0,
++                recall=tp / (tp + fn) if tp + fn else 0.0,
++                f1=2 * tp / (2 * tp + fp + fn) if 2 * tp + fp + fn else 0.0)
++
++
++def test_posthoc(records, metrics, manifest) -> str:
++    """Describe fixed saved TEST outputs; no evaluate(), bootstrap, or tuning."""
++    groups = defaultdict(list)
++    for record in records:
++        groups[record["category"]].append(record)
++    rows, totals = [], Counter()
++    for category in manifest["category_counts"]:
++        group = groups[category]
++        gold_count = pred_count = exact = partial = 0
++        for record in group:
++            gold, pred = person(record["gold_person"]), person(record["pred_all"])
++            gold_count += len(gold)
++            pred_count += len(pred)
++            g = Counter((s["start"], s["end"]) for s in gold)
++            p = Counter((s["start"], s["end"]) for s in pred)
++            exact += sum((g & p).values())
++            partial += maximum_overlap_count(gold, pred)
++        values = {}
++        for mode, tp in (("strict", exact), ("partial", partial)):
++            fp, fn = pred_count - tp, gold_count - tp
++            values[mode] = (f"{tp}/{fp}/{fn}", prf(count_scores(tp, fp, fn)))
++            for key, value in (("tp", tp), ("fp", fp), ("fn", fn)):
++                totals[mode, key] += value
++        rows.append([category, len(group), gold_count, pred_count,
++                     *values["strict"], *values["partial"]])
++    for (mode, key), value in totals.items():
++        require(value == metrics[mode][key], f"TEST category {mode}/{key} does not reconcile")
++    sections = [
++        "### TEST per kategori — agregasi posthoc prediksi final\n",
++        "Tabel ini hanya mengelompokkan output final yang sudah dibekukan; tidak ada inference, "
++        "pemanggilan ulang evaluator final, bootstrap baru, pemilihan konfigurasi, atau tuning TEST. "
++        "Strict memakai exact offsets; partial memakai augmenting paths untuk maximum-cardinality "
++        "overlap satu-ke-satu. Jumlah TP/FP/FN antar kategori diverifikasi sama dengan metrik "
++        "agregat tersimpan. CI95 hanya tersedia pada tabel agregat di atas, bukan diestimasi ulang "
++        "untuk subkelompok ini. `control` tidak memiliki gold; R/F1 nol mengikuti konvensi penyebut "
++        "nol, bukan bukti recall pada tugas PERSON.\n",
++        table(["Kategori TEST", "Prompt", "Gold", "Pred PERSON", "Strict TP/FP/FN",
++               "Strict P/R/F1", "Partial TP/FP/FN", "Partial P/R/F1"], rows),
++        "### K4 TEST: kategori penyebab teramati (posthoc, bukan aturan)\n",
++        "Penyebab di sini adalah **asosiasi deskriptif** subtipe/template dan tipe span yang "
++        "tersimpan, bukan pembuktian kausal dengan ablation baru. False positive pada konteks "
++        "metalinguistik menunjukkan penggunaan kata umum yang dilabeli PERSON; konteks tersebut "
++        "tidak otomatis tercakup oleh pola governed lexical final yang sempit. Tidak memakai nama "
++        "kontrol sebagai blacklist dan **tidak memperluas aturan setelah melihat TEST**.\n",
++    ]
++    controls = [r for r in records if r.get("control", False)]
++    affected = [r for r in controls if r["pred_all"]]
++    require(len(affected) == metrics["k4"]["total"], "Posthoc K4 total mismatch")
++    subtype_rows = []
++    for subtype in manifest["control_counts"]:
++        group = [r for r in controls if r["control_subtype"] == subtype]
++        require(len(group) == manifest["control_counts"][subtype], "Control subtype denominator mismatch")
++        affected_group = [r for r in group if r["pred_all"]]
++        p = sum(bool(person(r["pred_all"])) for r in group)
++        both = sum(bool(person(r["pred_all"])) and any(
++            s.get("entity_type", "PERSON") != "PERSON" for s in r["pred_all"]) for r in group)
++        other = len(affected_group) - p
++        cause = {"common_word": "Kata umum dalam konteks metalinguistik dilabeli PERSON",
++                 "non_person_entity": "Kontrol entitas non-PERSON",
++                 "safe_generic": "Kontrol generik aman"}.get(subtype, subtype)
++        subtype_rows.append([subtype, cause, len(group), p, len(affected_group), other, both,
++                             sum(len(person(r["pred_all"])) for r in group),
++                             pct(len(affected_group) / len(group)) if group else "0.00%"])
++    sections.append(table(["Subtipe", "Kategori deskriptif", "Kontrol", "PERSON", "Total",
++                           "Other-only", "Both", "Span PERSON", "Total rate dalam subtipe"], subtype_rows))
++    sections.append(table(["Casing kontrol TEST", "Kontrol", "Terkena K4", "Rate"], [
++        [case, len(group), sum(bool(r["pred_all"]) for r in group),
++         pct(sum(bool(r["pred_all"]) for r in group) / len(group)) if group else "0.00%"]
++        for case in sorted({r["case"] for r in controls})
++        for group in [[r for r in controls if r["case"] == case]]]))
++    sections.append(f"K4 total: **{len(affected)}/{len(controls)} prompt**, dengan "
++                    f"**{sum(len(person(r['pred_all'])) for r in affected)} span PERSON**. "
++                    "Satu prompt dengan dua span tetap satu kasus K4. Perbedaan casing di sini "
++                    "bukan intervensi paired: isi/nama sampel berbeda. Seluruh kasus K4 final berikut "
++                    "ditampilkan agar penyebab deskriptif dapat diaudit tanpa merancang aturan baru.\n")
++    sections.append(table(["ID", "Subtipe", "Template", "Teks", "Prediksi final"], [
++        [r["id"], r["control_subtype"], r["template_id"], r["text"],
++         json.dumps(r["pred_all"], ensure_ascii=False)]
++        for r in sorted(affected, key=lambda r: id_key(r["id"]))]))
++    return "\n\n".join(sections)
++
++
++def render(data, rejected, frozen, manifest, marker, dev, test,
++           error_sets, tokenizer, diagnosis, posthoc) -> str:
++    sections = ["# Laporan revisi deteksi PERSON sintetis\n",
++        "## Ringkasan dan batas eksperimen\n",
++        "Laporan ini dirender dari metrik/prediksi tersimpan, tanpa inference, tuning, perubahan backend, "
++        "atau pemanggilan ulang evaluator final. Pemilihan konfigurasi hanya memakai DEV. "
++        "SYNTH-TEST adalah held-out sintetis; **bukan IndoNLU TEST**. Kategori kesalahan dan nama "
++        "di tabel hanya digunakan untuk diagnosis retrospektif, bukan sebagai input aturan.\n",
++        f"Konfigurasi final: `{json.dumps(frozen['config'], sort_keys=True)}`. "
++        f"Kriteria pemilihan tersimpan: {frozen['selection']}.\n",
++        table(["Set final live", "Strict F1", "Partial recall", "Partial F1", "K4 total", "Target"],
++              [(name, pct(m["strict"]["f1"]), pct(m["partial"]["recall"]),
++                pct(m["partial"]["f1"]), pct(m["k4"]["total_rate"]), targets(m))
++               for name, m in (("SYNTH-DEV", dev), ("SYNTH-TEST", test))]),
++        "Target proyek adalah partial recall ≥85% **dan** K4 total ≤5%. Status di atas "
++        "dilaporkan apa adanya: perbaikan F1 tidak boleh dianggap mencapai target yang masih gagal.\n",
++        "## Definisi metrik dan ketidakpastian\n",
++        "- Offset adalah indeks karakter Unicode Python `[start,end)`, bukan byte/subword. "
++        "Detection metrics hanya untuk PERSON. P=TP/(TP+FP), R=TP/(TP+FN), F1=2TP/(2TP+FP+FN); "
++        "penyebut nol menghasilkan nol.\n"
++        "- **Strict**: one-to-one exact character offsets, maximum cardinality; duplikat tetap entitas terpisah.\n"
++        "- **Partial**: maximum-cardinality bipartite matching one-to-one dengan overlap offset positif. "
++        "Bukan greedy matching, bukan kecocokan string di lokasi lain, dan **bukan fallback substring "
++        "`common.py` lama**. Skor lama yang dihitung dengan definisi berbeda tidak dipertukarkan.\n"
++        "- **token_entity**: pencocokan entitas one-to-one jika himpunan indeks token yang diiris "
++        "masing-masing span sama persis dan tidak kosong. Ini bukan sekadar berbagi satu token.\n"
++        "- **token**: micro token membership, union indeks token PERSON gold vs prediksi; "
++        "irisan=TP, pred−gold=FP, gold−pred=FN. Bukan metrik entitas. Offset token tersimpan dipakai "
++        "bila tersedia; jika tidak, tokenisasi regex Unicode `\\w+|[^\\w\\s]`, tanpa token whitespace.\n"
++        "- **Bootstrap CI95**: 1000 resampling prompt utuh dengan replacement, seed 42, "
++        "percentile 2.5/97.5 (interpolasi linear). TP/FP/FN micro dihitung ulang per replika, "
++        "bukan sampling entitas/token. Semua P/R/F1 strict, partial, token_entity, token serta leakage "
++        "memakai CI tersimpan dari `person_metrics.evaluate`; writer tidak menghitung ulang evaluator. "
++        "CI marginal bukan uji signifikansi berpasangan atas selisih konfigurasi.\n"
++        "- **Fragment leakage**: suatu gold bocor bila setidaknya satu token leksikal gold berisi "
++        "≥3 huruf Unicode dan ada karakter token itu tidak tertutup **union pred_all**. Token tertutup "
++        "sebagian tetap bocor. Penyebut **seluruh gold PERSON**, termasuk gold tanpa token eligible "
++        "(yang tidak bisa bocor). `person_only` memakai union PERSON saja dan dilaporkan terpisah.\n"
++        "- **K4** per prompt kontrol: person mencakup PERSON-only dan both; total mencakup "
++        "semua pred_all; other_only tanpa PERSON; both memuat PERSON dan tipe lain. "
++        "`person − both + other_only + both = total`; bukan jumlah span atau tebakan dari masked_text.\n",
++        "## DEV: ablation incremental dan cumulative\n",
++        "Semua Δ dalam percentage points (pp). Δ incremental dibanding konfigurasi **terakhir diterima**, "
++        "Δ cumulative terhadap baseline replay pada tabel, bukan baseline API historis yang membulatkan skor. "
++        "Guard berlaku pada IndoNLU DEV: penurunan strict F1 ≤1 pp dan partial F1 ≤0.5 pp, "
++        "baik terhadap baseline **maupun** langkah terakhir diterima. Tidak ada batas guard "
++        "Indo yang diam-diam diterapkan sebagai jaminan pada SYNTH.\n",
++        ablation_table(data),
++        "### Baseline historis vs baseline replay\n",
++        metric_table([("SYNTH historis (skor tersimpan)", data["baseline_historical"]),
++                      ("SYNTH replay baseline", data["steps"][0]["synthetic"]),
++                      ("IndoNLU DEV baseline", data["baseline_indonlu"])]),
++        "Replay memakai raw tanpa pembulatan sedangkan prediksi historis menyimpan skor post yang "
++        "dibulatkan. Jangan menyebut kedua baseline identik tanpa memeriksa angkanya.\n",
++        "### Eksperimen broad lexical yang ditolak\n",
++        "Aturan broad yang mengenali `kata NAME` tanpa governing metalinguistic context ditolak: "
++        "frasa jurnalistik seperti **`kata NAME`** berarti atribusi ujaran orang, bukan pembahasan kata. "
++        "Menyaringnya menghilangkan PERSON sah dan melanggar guard IndoNLU DEV. "
++        "Eksperimen tersimpan di [rejected_broad_lexical_experiment.json]"
++        "(../eval/ner_diagnosis/artifacts/person_revision/rejected_broad_lexical_experiment.json).\n",
++        ablation_table(rejected),
++        "Aturan lexical final hanya mengecualikan span term yang **secara gramatikal governed**: "
++        "`arti/makna/sinonim/antonim/definisi/ejaan [dari] [kata] TERM`, `dengan kata TERM`, "
++        "`termasuk kata baku`, `TERM termasuk kata baku`, atau `TERM penting/digunakan dalam bahasa`. "
++        "Pengecualian hanya di dalam captured term, bukan seluruh kalimat. Tidak ada daftar nama kontrol "
++        "atau whitelist nama orang/perusahaan. Nama lain di kalimat tetap dilindungi. "
++        "Revisi lain menghapus trimming trailing COMMON_WORDS, membatasi marker organisasi "
++        "ke `pt/cv/tbk/inc`, dan menggabungkan PERSON yang dipisahkan tepat satu spasi dengan "
++        "batas tanda baca/konjungsi; kedua span harus lolos threshold sendiri-sendiri.\n",
++        "## Aggregation dan alignment\n",
++    ]
++    agg_rows = []
++    for row in data["aggregation"]:
++        for name, key in (("SYNTH-DEV", "synthetic"), ("IndoNLU DEV", "indonlu")):
++            agg_rows.append([row["strategy"], name, prf(row[key]["strict"]),
++                             prf(row[key]["partial"]),
++                             row["raw_split_names"] if key == "synthetic" else "—",
++                             row["post_split_names"] if key == "synthetic" else "—", yes(row["eligible"])])
++    sections.extend([
++        table(["Strategi", "Set", "Strict P/R/F1", "Partial P/R/F1", "raw_split", "post_split",
++               "Eligible Indo"], agg_rows),
++        "`raw_split`/`post_split` menghitung gold yang diiris ≥2 span PERSON terpisah tanpa "
++        "span yang meliputi gold penuh; bukan jumlah semua subword tokenizer. "
++        "Pada artefak DEV, **max: 4 vs simple: 30 raw split**: konsisten dengan lebih sedikit "
++        "fragmentasi akibat agregasi subword, bukan bukti bahwa seluruh error batas selesai. "
++        "Split post bisa nol karena merge sementara nama masih terlewat atau batasnya salah. "
++        "Warning strict alignment dari pipeline perlu dibaca sebagai peringatan pemetaan token/karakter: "
++        "skor strict sensitif terhadap offset gelar, tanda baca, dan BIO. Writer tidak menjalankan pipeline "
++        "dan tidak menghitung/mengarang jumlah warning. Partial dan token metrics tidak menggantikan "
++        "kebutuhan strict alignment yang benar.\n",
++        "## Kurva threshold DEV (0.40–0.85, langkah 0.05)\n",
++    ])
++    require([r["threshold"] for r in data["sweep"]] == [k / 100 for k in range(40, 86, 5)],
++            "Threshold sweep incomplete")
++    rows = []
++    for row in data["sweep"]:
++        s, i = row["synthetic"], row["indonlu"]
++        rows.append([f"{row['threshold']:.2f}", prf(s["strict"]), prf(s["partial"]),
++                     f"{s['k4']['person']}/{s['k4']['control_total']}", pct(s["k4"]["total_rate"]),
++                     prf(i["strict"]), prf(i["partial"]), yes(row["eligible"]), targets(s)])
++    sections.extend([
++        table(["Threshold", "SYNTH strict P/R/F1", "SYNTH partial P/R/F1", "K4 person", "K4 total",
++               "Indo strict P/R/F1", "Indo partial P/R/F1", "Eligible Indo", "Target SYNTH"], rows),
++        "Kurva ini hanya DEV, bukan TEST. Eligibility bukan berarti memenuhi kedua target. "
++        "Seleksi mendahulukan kandidat eligible yang mencapai kedua target; bila tidak ada, "
++        "maksimalkan partial F1 lalu strict F1 sesuai kriteria tersimpan, tanpa memoles kegagalan.\n",
++        "## Casing: perbandingan paired dan observasional\n",
++        tokenizer,
++    ])
++    paired = data.get("paired_case")
++    if paired:
++        sections.append(metric_table([(f"Paired DEV {name}", m) for name, m in paired.items()]))
++        identical = all(paired["normal"][mode][key] == paired["lowercase"][mode][key]
++                        for mode in MODES for key in ("tp", "fp", "fn", "precision", "recall", "f1"))
++        sections.append(f"Skor/count keempat metrik paired identik: **{yes(identical)}**. "
++                        "Paired mengubah casing saja pada prompt normal nonkontrol yang sama; "
++                        "offset tetap karena panjang teks dipastikan sama. Identik pada metrik agregat "
++                        "tidak otomatis membuktikan setiap prediksi individual identik.\n")
++    else:
++        sections.append("Artefak paired tidak tersedia; tidak mengarang hasil paired.\n")
++    sections.extend([
++        table(["Casing DEV asli (bukan paired)", "Strict P/R/F1", "Partial P/R/F1"],
++              [(name, prf(m["strict"]), prf(m["partial"])) for name, m in data["by_case"].items()]),
++        "Kelompok casing asli berisi prompt/nama berbeda, sehingga selisih antarkelompok "
++        "tidak boleh diatribusikan hanya ke kapitalisasi.\n",
++        "## Metrik final dan CI95\n",
++        metric_table([("SYNTH-DEV live API", dev), ("SYNTH-TEST live API", test),
++                      ("SYNTH-DEV final replay (bukan live timing)", data["final_synthetic"]),
++                      ("IndoNLU DEV final replay", data["final_indonlu"])]),
++        posthoc,
++        "### Leakage dan K4 final\n",
++    ])
++    rows = []
++    for name, m in (("SYNTH-DEV", dev), ("SYNTH-TEST", test), ("IndoNLU DEV", data["final_indonlu"])):
++        for key in ("fragment_leakage", "fragment_leakage_person_only"):
++            r = m[key]
++            rows.append([name, key, f"{r['leaked']}/{r['total']}", pct(r["rate"]),
++                         f"[{pct(r['bootstrap_95']['low'])}, {pct(r['bootstrap_95']['high'])}]"])
++    sections.append(table(["Set", "Coverage", "Bocor/semua gold", "Rate", "CI95"], rows))
++    sections.append(table(["Set", "Kontrol", "PERSON (incl both)", "Total", "Other-only", "Both",
++                           "PERSON rate", "Total rate"],
++                          [(name, m["k4"]["control_total"], m["k4"]["person"], m["k4"]["total"],
++                            m["k4"]["other_only"], m["k4"]["both"], pct(m["k4"]["person_rate"]),
++                            pct(m["k4"]["total_rate"])) for name, m in (("DEV", dev), ("TEST", test))]))
++    sections.extend([
++        "### Latensi API live, warmup dikecualikan\n",
++        table(["Sumber", "Median ms", "p95 ms", "Environment/audit"],
++              [(name, f"{m['timing']['median_ms']:.3f}", f"{m['timing']['p95_ms']:.3f}",
++                json.dumps(m["audit"], ensure_ascii=False, sort_keys=True))
++               for name, m in (("DEV live", dev), ("TEST live", test))]),
++        f"Latensi historis cache: median {data['baseline_historical']['timing']['median_ms']:.3f} ms, "
++        f"p95 {data['baseline_historical']['timing']['p95_ms']:.3f} ms. "
++        "Angka historis **bukan controlled speed comparison** terhadap live: jumlah thread "
++        "dan kondisi runtime berbeda/tidak direkam seragam. Tidak menghitung klaim speedup. "
++        "`postprocess_ms` replay dan timing analyzer-only tidak disamakan dengan end-to-end. "
++        "Live mengukur pemanggilan fungsi API `sanitize_prompt` (model, semua recognizer, "
++        "postprocess, anonymizer, response), **bukan HTTP/network latency**. Satu warmup terpisah "
++        "dilakukan sebelum loop dan tidak masuk statistik; audit `warmup_included=false` diperiksa.\n",
++        "## Integritas holdout, ID, template, dan seed\n",
++        "Sumber held-out `synth_test_frozen.jsonl` tidak dibuka oleh writer, bahkan untuk hashing. "
++        "Hash sumber dibaca dari manifest dan dicocokkan dengan audit final. "
++        "[Manifest lengkap](../eval/ner_diagnosis/artifacts/synth_test_manifest.json) memuat "
++        "seluruh 500 `ids`, `template_ids`, `record_templates` (mapping ID→template), "
++        "sampling pools, definisi template, dan pemeriksaan disjointness. Tidak perlu memadatkan "
++        "500 ID ke tabel yang sulit diaudit.\n",
++        table(["Atribut", "Nilai"], [
++            ("Seed DEV historis", "42 (synthetic_person_metrics.json)"),
++            ("Seed SYNTH-TEST", manifest["seed"]), ("Seed bootstrap", 42),
++            ("Prompt TEST", manifest["rows"]), ("Jumlah template TEST", len(manifest["template_definitions"])),
++            ("SHA-256 input TEST (manifest)", manifest["sha256"]),
++            ("SHA-256 manifest", digest(read_bytes(ART / "synth_test_manifest.json"))),
++            ("Generator SHA-256", manifest["generator_sha256"]),
++            ("Generator lama SHA-256", manifest["old_generator_sha256"]),
++            ("Faker versi/locale", f"{manifest['faker_version']} / {manifest['faker_locale']}"),
++            ("Kategori", json.dumps(manifest["category_counts"], sort_keys=True)),
++            ("Subtipe kontrol", json.dumps(manifest["control_counts"], sort_keys=True)),
++            ("Sampling terealisasi", json.dumps(manifest["realized_sampling_counts"], sort_keys=True)),
++            ("Pemeriksaan pembekuan", json.dumps(manifest["checks"], sort_keys=True)),
++        ]),
++        "Flag `evaluation_run=false` pada manifest merupakan keadaan **saat pembekuan**, "
++        "bukan penyangkalan terhadap run final yang kemudian selesai.\n",
++        "Marker integritas once-only: `synth_test_run_started.json` dibuat eksklusif sebelum "
++        "held-out dibuka oleh evaluator; `synth_test_run_completed.json` menyatakan selesai. "
++        "Writer memverifikasi status/count, hash config, hash prediksi/metrik, audit satu inference pass, "
++        "hash manifest dan DEV, ID final, serta warmup. Marker melindungi entrypoint evaluator resmi; "
++        "bukan bukti kriptografis bahwa tidak pernah ada eksekusi di luar prosedur tersebut.\n",
++        "```json\n" + json.dumps(marker, ensure_ascii=False, indent=2) + "\n```",
++        "### Source hashes yang dibekukan sebelum run final\n",
++        table(["Source", "SHA-256 frozen"], sorted(frozen["source_hashes"].items())),
++        "Source hashes di atas merupakan provenance run pada final_config, bukan klaim bahwa "
++        "writer telah mengeksekusi atau mengubah source tersebut.\n",
++        "### Definisi semua template TEST (tanpa teks instansiasi held-out)\n",
++        table(["Template ID", "Definisi"], sorted(manifest["template_definitions"].items())),
++        "## Audit error strict final live\n",
++        "FP/FN berasal dari exact one-to-one offsets, bukan field `strict_fp_items`/`pred_person` "
++        "historis yang mungkin terbawa di record replay. Hanya `gold_person` dan **pred_all final live** "
++        "dipakai. Satu boundary mismatch dapat menghasilkan satu FP dan satu FN. "
++        "`split` berarti ≥2 bagian terpisah mengiris gold tanpa prediksi penuh; `overlap_boundary` "
++        "berarti overlap tetapi tidak cocok exact (termasuk duplikat exact yang kehabisan pasangan); "
++        "`unmatched` FN tidak memiliki overlap PERSON; `spurious_control` dan "
++        "`spurious_noncontrol` membedakan FP kontrol dan nonkontrol tanpa overlap. "
++        "Kategori hanya diagnosis berbasis offset, bukan klaim sebab model/trimming tanpa bukti raw. "
++        "Urutan: frekuensi kategori menurun, tie nama kategori alfabetis, lalu ID dan offset menaik. "
++        "CSV berisi **semua** error; masing-masing tabel menampilkan maksimal 30, tanpa contoh rekaan.\n",
++    ])
++    for split in ("dev", "test"):
++        for kind in ("fp", "fn"):
++            rows = error_sets[split][kind]
++            counts = Counter(r["error_category"] for r in rows)
++            sections.extend([
++                f"### {split.upper()} {kind.upper()} — {len(rows)} aktual, {min(30, len(rows))} ditampilkan\n",
++                ("Jumlah kurang dari 30; semua kasus aktual ditampilkan.\n" if len(rows) < 30 else ""),
++                table(["Kategori", "Jumlah"], sorted(counts.items(), key=lambda x: (-x[1], x[0]))),
++                f"[CSV lengkap {split}_{kind}.csv](../eval/ner_diagnosis/artifacts/person_revision/{split}_{kind}.csv)",
++                table(["ID", "Offset", "Span error", "Kategori", "Skor", "Overlap counterpart", "Teks prompt"],
++                      [(r["id"], f"[{r['start']},{r['end']})", r["value"], r["error_category"],
++                        r["score"], r["overlapping_counterparts"], r["text"]) for r in rows[:30]]),
++            ])
++    sections.extend([
++        "## Reproduksi tanpa menjalankan ulang evaluasi final\n",
++        "Dari root proyek, setelah seluruh artefak final tersedia:\n",
++        "```text\n.venv/Scripts/python.exe eval/ner_diagnosis/write_person_revision_report.py\n```",
++        "Opsional `--tokenizer-config PATH` menunjuk `tokenizer_config.json` cache untuk mencatat "
++        "`do_lower_case`; tidak mengunduh atau memuat model. Writer hanya menulis laporan ini dan "
++        "`eval/ner_diagnosis/artifacts/person_revision/{dev,test}_{fp,fn}.csv`. "
++        "Tidak menjalankan `person_final_evaluation.py` lagi. Perintah/provenance tahap sebelumnya "
++        "(dokumentasi saja, **jangan rerun setelah freeze/TEST**):\n",
++        "```text\n"
++        ".venv/Scripts/python.exe eval/ner_diagnosis/diagnose_synth_dev.py\n"
++        ".venv/Scripts/python.exe eval/ner_diagnosis/person_dev_experiments.py\n"
++        ".venv/Scripts/python.exe eval/ner_diagnosis/person_final_evaluation.py freeze\n"
++        ".venv/Scripts/python.exe eval/ner_diagnosis/person_final_evaluation.py latency-dev\n"
++        ".venv/Scripts/python.exe eval/ner_diagnosis/person_final_evaluation.py test\n```",
++        "Tidak ada perintah IndoNLU TEST. Nama sumber historis "
++        "`eval/ner_diagnosis/data/nerp_test_preprocess.txt` tidak berarti eksperimen menggunakan "
++        "IndoNLU TEST: loader memakai hanya `dev_ids` tersimpan pada "
++        "`eval/ner_diagnosis/artifacts/split_dev_test.json`, dicocokkan dengan "
++        "`dev_predictions_cahya_bert_simple.jsonl`. Writer tidak membuka korpus tersebut. "
++        "Backend diff/patch dihasilkan terpisah oleh proses induk, bukan oleh writer.\n",
++        "### Provenance input laporan\n",
++        table(["Input", "SHA-256"], [(p.relative_to(ROOT).as_posix() if p.is_relative_to(ROOT)
++                                               else p.as_posix(), sha)
++                                              for p, sha in sorted(INPUT_HASHES.items(), key=lambda x: str(x[0]))]),
++        "## Diagnosis DEV asli — konten lengkap\n",
++        "Bagian berikut menyertakan **seluruh** `reports/synthetic_person_diagnosis.md`, "
++        "termasuk 25 contoh trailing, 25 split, 11 kontrol, kebijakan gold, dan batas buktinya. "
++        "Angka di dalam diagnosis adalah baseline historis, bukan metrik final di atas. "
++        "Keterangan tidak mengakses TEST pada dokumen itu berlaku pada pekerjaan diagnosis aslinya.\n",
++        diagnosis,
++    ])
++    return "\n\n".join(sections).rstrip() + "\n"
++
++
++def main() -> int:
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--tokenizer-config", type=Path, help="Cached tokenizer_config.json; read JSON only")
++    args = parser.parse_args()
++    completion = OUT / "synth_test_run_completed.json"
++    # This is intentionally before any TEST predictions/metrics are read or hashed.
++    if not completion.is_file():
++        print("Menunggu synth_test_run_completed.json; tidak membaca prediksi TEST atau menulis output.",
++              file=sys.stderr)
++        return 2
++    marker = load(completion)
++    require(marker["status"] == "completed" and marker["count"] == 500, "Incomplete TEST marker")
++    required = [OUT / name for name in (
++        "synth_test_run_started.json", "synth_dev_live_predictions.jsonl", "synth_dev_live_metrics.json",
++        "synth_test_predictions.jsonl", "synth_test_metrics.json", "dev_experiments.json",
++        "rejected_broad_lexical_experiment.json", "final_config.json")]
++    require(all(p.is_file() for p in required), "Final artifacts incomplete; no outputs written")
++    frozen = load(OUT / "final_config.json")
++    check_hash(OUT / "final_config.json", marker["final_config_sha256"])
++    check_hash(OUT / "synth_test_metrics.json", marker["metrics_sha256"])
++    check_hash(OUT / "synth_test_predictions.jsonl", marker["prediction_sha256"])
++    started = load(OUT / "synth_test_run_started.json")
++    require(started["status"] == "started", "Invalid start marker")
++    require(started["final_config_sha256"] == marker["final_config_sha256"], "Run config mismatch")
++    require(started["started_unix"] <= marker["completed_unix"], "Invalid marker chronology")
++    manifest = load(ART / "synth_test_manifest.json")
++    require(manifest["rows"] == 500 and len(manifest["ids"]) == 500, "Invalid TEST manifest")
++    require(started["test_sha256"] == frozen["synth_test_sha256"] == manifest["sha256"],
++            "Frozen TEST hash mismatch")
++    check_hash(ART / "synth_test_manifest.json", frozen["test_manifest_sha256"])
++    check_hash(OUT / "dev_experiments.json", frozen["dev_results_sha256"])
++    data = load(OUT / "dev_experiments.json")
++    rejected = load(OUT / "rejected_broad_lexical_experiment.json")
++    require(data["final_config"] == frozen["config"], "DEV/frozen config mismatch")
++    dev, test = (load(OUT / name) for name in ("synth_dev_live_metrics.json", "synth_test_metrics.json"))
++    for name, metrics, input_hash in (("synth_dev_live", dev, data["hashes"]["synth_dev"]),
++                                      ("synth_test", test, manifest["sha256"])):
++        validate_metrics(metrics)
++        audit = metrics["audit"]
++        require(audit["final_config_sha256"] == marker["final_config_sha256"], "Final audit config mismatch")
++        require(audit["input_sha256"] == input_hash, "Final audit input hash mismatch")
++        require(audit["inference_passes"] == 1 and audit["warmup_included"] is False,
++                "Expected single pass and excluded warmup")
++        check_hash(OUT / f"{name}_predictions.jsonl", audit["prediction_sha256"])
++    # Safe now: the completed marker and saved prediction hashes have been checked.
++    dev_records = jsonl(OUT / "synth_dev_live_predictions.jsonl")
++    test_records = jsonl(OUT / "synth_test_predictions.jsonl")
++    validate_records(dev_records, dev)
++    validate_records(test_records, test, manifest)
++    error_sets = {"dev": errors(dev_records, dev), "test": errors(test_records, test)}
++    tokenizer = tokenizer_evidence(args.tokenizer_config)
++    diagnosis = read_bytes(DIAGNOSIS).decode("utf-8").replace("\r\n", "\n")
++    historical = load(ART / "synthetic_person_metrics.json")
++    require(historical["seed"] == 42, "Historical DEV seed changed")
++    posthoc = test_posthoc(test_records, test, manifest)
++    content = render(data, rejected, frozen, manifest, marker, dev, test,
++                     error_sets, tokenizer, diagnosis, posthoc)
++    # Catch concurrent evaluator writes before touching any allowed output.
++    for path, expected in INPUT_HASHES.items():
++        require(digest(path.read_bytes()) == expected, f"Input changed: {path.name}")
++    for split in ("dev", "test"):
++        for kind in ("fp", "fn"):
++            (OUT / f"{split}_{kind}.csv").write_text(
++                csv_text(error_sets[split][kind]), encoding="utf-8", newline="\n")
++    REPORT.write_text(content, encoding="utf-8", newline="\n")
++    print("Laporan dan empat CSV error ditulis; tidak ada inference/evaluasi ulang.")
++    print(f"DEV: {len(error_sets['dev']['fp'])} FP, {len(error_sets['dev']['fn'])} FN; "
++          f"TEST: {len(error_sets['test']['fp'])} FP, {len(error_sets['test']['fn'])} FN")
++    return 0
++
++
++if __name__ == "__main__":
++    try:
++        raise SystemExit(main())
++    except (OSError, ValueError, KeyError, TypeError) as exc:
++        print(f"Laporan tidak dibuat: {exc}", file=sys.stderr)
++        raise SystemExit(2)

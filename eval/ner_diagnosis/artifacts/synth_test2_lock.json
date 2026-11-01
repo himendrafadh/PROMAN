@@ -1,0 +1,30 @@
+{
+  "frozen_sha256": "ec88547e510997214b0957e66cd0d52331ebc121c57582ca72824a52b75be63e",
+  "manifest_sha256": "63a7fc61e4a13ecc0f47b09bc2c9152a3ffb3d28d1d431b93afaad7d7acdf625",
+  "generator_sha256": "93a8527ceeb0bef902a9e039c7f34404a2f3d5b48f8c5748368d5a981ef3319d",
+  "seed": 20270214,
+  "checks": {
+    "hash_matches_manifest": true,
+    "rows": true,
+    "category_counts": true,
+    "unique_ids": true,
+    "gold_offsets_ok": true,
+    "controls_have_no_gold": true,
+    "noncontrols_have_gold": true,
+    "name_token_lengths": {
+      "1": 89,
+      "2": 402,
+      "3": 70
+    },
+    "text_collisions_dev": 0,
+    "text_collisions_test1": 0,
+    "duplicate_texts_within": 0,
+    "template_count": 75,
+    "template_collisions_with_dev_or_test1": 0,
+    "every_template_used": true,
+    "templates_unused": [],
+    "backend_sources_unchanged": true,
+    "no_test2_prediction_artifacts": true
+  },
+  "status": "frozen_not_run"
+}

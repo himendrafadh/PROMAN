@@ -1,0 +1,4588 @@
+{
+  "scope": "existing synthetic artifacts and DEV only; no backend/model imports, no TEST access",
+  "input_sha256": {
+    "eval/ner_diagnosis/artifacts/synthetic_person_predictions.jsonl": "3041656a8f578d5601dcffb5c149f2875052e077a6788179d3485e68314c038c",
+    "eval/ner_diagnosis/artifacts/synthetic_person_prompts.jsonl": "b066b403b4479c1a915222ff4a445f28a66870180398e7f1a7c69544d33e3526",
+    "eval/ner_diagnosis/artifacts/synthetic_person_fn.csv": "073eb2841f4500993a4f6352641f5ed442bb80a24570bf2dc883dd7af8f3955f",
+    "eval/ner_diagnosis/artifacts/synthetic_person_fp.csv": "b71da4b2285b738b0e51ef190a5a230cbd1115b044ec95a5a4589deeb61d42ed",
+    "eval/ner_diagnosis/artifacts/synthetic_person_metrics.json": "8554558e3bf62d57b8ab9b74585d52e368c8baae7ba9b9ac69899c18888a924c",
+    "eval/ner_diagnosis/artifacts/final_dev_predictions.jsonl": "c6ac8fe15b0ffbeb62802c9667debc0670d3d5e173f16ea7ddffe71d0fc6c52b",
+    "eval/ner_diagnosis/artifacts/final_dev_fn.csv": "840bf381be28bcc31de4afaa69ddbce0515969ba4f6083dba184620855ccf0a6",
+    "eval/ner_diagnosis/artifacts/final_dev_fp.csv": "b228e1133a03eeced7f6c11917454063097ec4f0255290d4f57f0275d9544d71",
+    "eval/ner_diagnosis/legacy_person_postprocessing.py": "17e7903c9711aaf09f3a83c724f2eda42a3b7a83ddd09a8140841c4d743a41e7",
+    "eval/ner_diagnosis/synthetic_person_eval.py": "d118da0b744df6181f180d64e322d3f470c0b59a3841c261620d4e82e92df91a",
+    "eval/ner_diagnosis/common.py": "6a2187f08ee63ed72215771a8225de7fd3e4c63636cf1ce3ec39162d59d9de91"
+  },
+  "summary": {
+    "counts": {
+      "total": 500,
+      "non_control": 400,
+      "control": 100,
+      "gold_person": 508
+    },
+    "strict": {
+      "tp": 251,
+      "fp": 205,
+      "fn": 257
+    },
+    "legacy_fn_categories": {
+      "not_detected": 35,
+      "trailing_common_strip": 43,
+      "boundary_too_long": 36,
+      "model_split_name": 53,
+      "below_threshold": 53,
+      "detected_other_type": 30,
+      "boundary_shift": 7
+    },
+    "legacy_fp_categories": {
+      "trailing_common_strip": 43,
+      "boundary_too_long": 36,
+      "model_split_name": 61,
+      "no_gold_entity": 38,
+      "boundary_shift": 7,
+      "common_word": 6,
+      "control_false_positive": 14
+    },
+    "verified_trailing_gold_cases": 34,
+    "legacy_trailing_not_verified": [
+      [
+        41,
+        12,
+        22
+      ],
+      [
+        54,
+        33,
+        47
+      ],
+      [
+        57,
+        81,
+        93
+      ],
+      [
+        77,
+        81,
+        93
+      ],
+      [
+        111,
+        17,
+        28
+      ],
+      [
+        130,
+        67,
+        78
+      ],
+      [
+        245,
+        11,
+        23
+      ],
+      [
+        299,
+        16,
+        27
+      ],
+      [
+        391,
+        17,
+        27
+      ]
+    ],
+    "verified_trailing_not_legacy_labeled": [],
+    "verified_split_gold_cases": 30,
+    "verified_split_by_legacy_fn_category": {
+      "model_split_name": 22,
+      "below_threshold": 6,
+      "trailing_common_strip": 2
+    },
+    "changed_controls": 11,
+    "changed_control_categories": {
+      "PERSON only": 11,
+      "other only": 0,
+      "both": 0,
+      "unattributed": 0
+    },
+    "control_person_spans": 14,
+    "example_limit": 25,
+    "trailing_examples_exported": 25,
+    "split_examples_exported": 25
+  },
+  "audit_checks": [
+    {
+      "check": "unique prediction IDs",
+      "observed": 500,
+      "expected": 500,
+      "ok": true
+    },
+    {
+      "check": "prompt/prediction base records",
+      "ok": true
+    },
+    {
+      "check": "prompt count",
+      "observed": 500,
+      "expected": 500,
+      "ok": true
+    },
+    {
+      "check": "invalid synthetic spans / PERSON list",
+      "observed": [],
+      "expected": [],
+      "ok": true
+    },
+    {
+      "check": "metrics counts",
+      "observed": {
+        "total": 500,
+        "non_control": 400,
+        "control": 100,
+        "gold_person": 508
+      },
+      "expected": {
+        "total": 500,
+        "non_control": 400,
+        "control": 100,
+        "gold_person": 508
+      },
+      "ok": true
+    },
+    {
+      "check": "strict totals",
+      "observed": {
+        "tp": 251,
+        "fp": 205,
+        "fn": 257
+      },
+      "expected": {
+        "tp": 251,
+        "fp": 205,
+        "fn": 257
+      },
+      "ok": true
+    },
+    {
+      "check": "fn CSV category counts",
+      "observed": {
+        "model_split_name": 53,
+        "below_threshold": 53,
+        "trailing_common_strip": 43,
+        "boundary_too_long": 36,
+        "not_detected": 35,
+        "detected_other_type": 30,
+        "boundary_shift": 7
+      },
+      "expected": {
+        "not_detected": 35,
+        "trailing_common_strip": 43,
+        "boundary_too_long": 36,
+        "model_split_name": 53,
+        "below_threshold": 53,
+        "detected_other_type": 30,
+        "boundary_shift": 7
+      },
+      "ok": true
+    },
+    {
+      "check": "fn CSV span identities",
+      "observed": true,
+      "expected": true,
+      "ok": true
+    },
+    {
+      "check": "fn CSV total",
+      "observed": 257,
+      "expected": 257,
+      "ok": true
+    },
+    {
+      "check": "fp CSV category counts",
+      "observed": {
+        "model_split_name": 61,
+        "trailing_common_strip": 43,
+        "no_gold_entity": 38,
+        "boundary_too_long": 36,
+        "control_false_positive": 14,
+        "boundary_shift": 7,
+        "common_word": 6
+      },
+      "expected": {
+        "trailing_common_strip": 43,
+        "boundary_too_long": 36,
+        "model_split_name": 61,
+        "no_gold_entity": 38,
+        "boundary_shift": 7,
+        "common_word": 6,
+        "control_false_positive": 14
+      },
+      "ok": true
+    },
+    {
+      "check": "fp CSV span identities",
+      "observed": true,
+      "expected": true,
+      "ok": true
+    },
+    {
+      "check": "fp CSV total",
+      "observed": 205,
+      "expected": 205,
+      "ok": true
+    },
+    {
+      "check": "source threshold",
+      "observed": 0.64,
+      "expected": 0.64,
+      "ok": true
+    },
+    {
+      "check": "changed controls with PERSON vs K4",
+      "observed": 11,
+      "expected": 11,
+      "ok": true
+    },
+    {
+      "check": "requested 11 changed controls (all types)",
+      "observed": 11,
+      "expected": 11,
+      "ok": true
+    },
+    {
+      "check": "legacy model_split_name FN count",
+      "observed": 53,
+      "expected": 53,
+      "ok": true
+    },
+    {
+      "check": "legacy postprocess_strip_count is label count, not causal proof",
+      "observed": 43,
+      "expected": 43,
+      "ok": true
+    }
+  ],
+  "artifact_discrepancies": [],
+  "gold_policy_evidence": {
+    "synthetic_title_counts": {
+      "Ibu": 16,
+      "Sdr.": 10,
+      "Bu": 15,
+      "H.": 16,
+      "Pak": 21,
+      "Prof.": 17,
+      "Bapak": 13,
+      "Dr.": 6
+    },
+    "synthetic_title_prompts": 114,
+    "synthetic_title_supported_punctuation_mismatch_ids": [
+      1,
+      5,
+      23,
+      31,
+      35,
+      37,
+      45,
+      58,
+      61,
+      68,
+      81,
+      82,
+      89,
+      97,
+      200,
+      219,
+      225,
+      228,
+      230,
+      259,
+      263,
+      268,
+      284,
+      286,
+      290,
+      300,
+      312,
+      324,
+      353,
+      365,
+      383,
+      392,
+      396
+    ],
+    "synthetic_common_endings": {
+      "bulan": 14,
+      "raja": 13,
+      "putri": 16,
+      "putra": 21,
+      "ratu": 15
+    },
+    "dev_records": 417,
+    "dev_gold_count": 324,
+    "dev_title_in_gold": [
+      {
+        "id": 342,
+        "gold": {
+          "label": "PPL",
+          "entity_type": "PERSON",
+          "token_start": 11,
+          "token_end": 14,
+          "start": 60,
+          "end": 83,
+          "value": "hj. samijem darmo putro",
+          "token_value": "hj. samijem darmo putro",
+          "orphan_i": false
+        }
+      }
+    ],
+    "dev_title_outside_gold_available_context": [
+      {
+        "id": 115,
+        "gold": {
+          "label": "PPL",
+          "entity_type": "PERSON",
+          "token_start": 18,
+          "token_end": 19,
+          "start": 147,
+          "end": 159,
+          "value": "hamid karzai",
+          "token_value": "hamid karzai",
+          "orphan_i": false
+        },
+        "text": "isaf memiliki sekitar 130 tentara di afghanistan untuk memerangi kelompok pejuang taliban yang memimpin pemberontakan terhadap pemerintah presiden hamid karzai dan sekutu barat - nya .",
+        "context_offsets_verified": true,
+        "preceding_title_outside_gold": "presiden"
+      },
+      {
+        "id": 198,
+        "gold": {
+          "label": "PPL",
+          "entity_type": "PERSON",
+          "token_start": 1,
+          "token_end": 1,
+          "start": 6,
+          "end": 7,
+          "value": "o",
+          "token_value": "o",
+          "orphan_i": false
+        },
+        "text": "bapak o ' reilly mengatakan kelompok melakukan penyelidikan warga kota dalam unjuk rasa pada keterlibatan pine gap dalam perang yang sedang berlangsung di irak setelah kelompok itu menolak masuk nya pejabat kementrian pertahanan robert hill .",
+        "context_offsets_verified": true,
+        "preceding_title_outside_gold": "bapak"
+      },
+      {
+        "id": 364,
+        "gold": {
+          "label": "PPL",
+          "entity_type": "PERSON",
+          "token_start": 14,
+          "token_end": 14,
+          "start": 80,
+          "end": 83,
+          "value": "man",
+          "token_value": "man",
+          "orphan_i": false
+        },
+        "text": "\" jaksa memakai dua pasal, \" katanya achmad sumarjoko , anggota tim kuasa hukum man , kepada detikcom usai sidang .",
+        "context_offsets_verified": true,
+        "preceding_title_outside_gold": "hukum"
+      },
+      {
+        "id": 438,
+        "gold": {
+          "label": "PPL",
+          "entity_type": "PERSON",
+          "token_start": 15,
+          "token_end": 15,
+          "start": 73,
+          "end": 81,
+          "value": "teamster",
+          "token_value": "teamster",
+          "orphan_i": false
+        },
+        "text": "\" saya kandidat yang tinggal di sini dengan akar di sini . \" kuasa hukum teamster berasal dari edmonton , namun tinggal di sekitar vancouver sejak tahun 1991 .",
+        "context_offsets_verified": true,
+        "preceding_title_outside_gold": "hukum"
+      },
+      {
+        "id": 470,
+        "gold": {
+          "label": "PPL",
+          "entity_type": "PERSON",
+          "token_start": 1,
+          "token_end": 1,
+          "start": 6,
+          "end": 9,
+          "value": "law",
+          "token_value": "law",
+          "orphan_i": false
+        },
+        "text": "bapak law dan empat anggota ditangkap , sebelumnya merupakan perisai manusia donna mulhearn , 37 tahun ( ditangkap sebagai sandera oleh kaum militan di fallujah di irak tahun lalu ) dibebaskan .",
+        "context_offsets_verified": true,
+        "preceding_title_outside_gold": "bapak"
+      },
+      {
+        "id": 528,
+        "gold": {
+          "label": "PPL",
+          "entity_type": "PERSON",
+          "token_start": 43,
+          "token_end": 43,
+          "start": 253,
+          "end": 256,
+          "value": "axl",
+          "token_value": "axl",
+          "orphan_i": false
+        },
+        "text": "slash , mckagan , clarke , adler , dan sorum tampil membawakan lagu mr. brownstone , sweet child o mine , dan paradise city dalam acara tersebut didukung myles kennedy sebagai vokalis . 2014 craig duswalt yang kala itu bertugas sebagai manajer personal axl menyebut bahwa reuni gnr kemungkinan terjadi pada 2016 .",
+        "context_offsets_verified": true,
+        "preceding_title_outside_gold": "personal"
+      },
+      {
+        "id": 821,
+        "gold": {
+          "label": "PPL",
+          "entity_type": "PERSON",
+          "token_start": 34,
+          "token_end": 34,
+          "start": 192,
+          "end": 195,
+          "value": "sri",
+          "token_value": "sri",
+          "orphan_i": false
+        },
+        "text": "\" tapi jangan salah , hubungan kami dengan beliau ( sri mulyani ) sangat dekat . tapi , konsepnya beda dengan kami , konsep pemerintahan yang sekarang , kelanjutan dari apa yang dijalankan bu sri saat beliau menjabat menteri keuangan , \" tegasnya .",
+        "context_offsets_verified": true,
+        "preceding_title_outside_gold": "bu"
+      }
+    ],
+    "dev_suffix_probe_matches": [],
+    "dev_context_records_available": 47,
+    "dev_all_gold_values": [
+      "yesmil",
+      "mourinho",
+      "bhima yudhistira adhinegara",
+      "saiful mujani",
+      "djadjang nurdjaman",
+      "eminem",
+      "arifin c. noer",
+      "nugroho notosutanto",
+      "soeharto",
+      "tyson",
+      "lewis",
+      "lennox",
+      "tyson",
+      "mohammad masykur",
+      "manuel pocchetino",
+      "diego simeone",
+      "sudirman",
+      "kylie jenner",
+      "event diskon",
+      "mary magdalene",
+      "siti zubaida",
+      "murli deora",
+      "kalla",
+      "sutiyoso",
+      "kathleen kennedy",
+      "aburizal",
+      "iman",
+      "bambang",
+      "kurosawa",
+      "bath",
+      "floyd",
+      "mayweather",
+      "de la hoya",
+      "hamzah",
+      "nurokhman",
+      "arief hidayatullah",
+      "agus yudhoyono",
+      "saan",
+      "bobby",
+      "psms",
+      "bambang",
+      "asean",
+      "nurul",
+      "johan",
+      "eka dharma",
+      "hamid karzai",
+      "makelar",
+      "joko widodo",
+      "manuel pellegrini",
+      "edwin",
+      "nurhayati",
+      "sby",
+      "angga dwimas sasongko",
+      "giias",
+      "mardani",
+      "adnan buyung nasution",
+      "maudy koesnaedi",
+      "nadine chandrawinata",
+      "pidi",
+      "ajeng kf",
+      "wayne rooney",
+      "arie",
+      "aburizal",
+      "rully",
+      "rully",
+      "oneill",
+      "dolly",
+      "zaini abdullah",
+      "muzakir manaf",
+      "m akbar",
+      "doni",
+      "bambang dwiyanto",
+      "bambang",
+      "lukman abbas",
+      "kahar muzakir</person>.",
+      "setya",
+      "kahar",
+      "rusli zainal",
+      "usher",
+      "stevie wonder",
+      "michael jordan",
+      "olga syahputra",
+      "o",
+      "reilly",
+      "hengki haryadi",
+      "hussein",
+      "william p sabandar",
+      "dono boestami",
+      "zahid ahmed",
+      "kylian mbappe",
+      "tb",
+      "denny indrayana",
+      "denny",
+      "ali",
+      "jarman.",
+      "guruh soekarnoputra",
+      "roni harahap",
+      "iwan hasan",
+      "keenan nasution",
+      "marcel",
+      "indra lesmana",
+      "ubiet",
+      "kompyang raka",
+      "rick wakeman",
+      "lana del rey",
+      "narto",
+      "sanny parengkuan",
+      "argo yuwono",
+      "ks",
+      "dunn",
+      "akira kurosawa",
+      "kato zhang zhengfeng",
+      "donald trump",
+      "ldquo",
+      "sby",
+      "sby",
+      "nurhayati",
+      "erykah badu",
+      "joko anwar",
+      "ahmad mubarok",
+      "jafar",
+      "nazaruddin",
+      "josh weisberg",
+      "nelson tampubolon",
+      "nelson",
+      "saddam hussein",
+      "voronin",
+      "k. nasution",
+      "marini",
+      "warhol",
+      "made sutrisna",
+      "gayus",
+      "toronto star",
+      "arie rompas",
+      "afandy",
+      "nordin",
+      "mariaty niun",
+      "faturokhman",
+      "herlina",
+      "kartika sari",
+      "holyfield",
+      "hj. samijem darmo putro",
+      "tukiman darmowijono",
+      "siyono",
+      "badrodin haiti",
+      "agnes gonxha bojaxhiu",
+      "yusmada faizal",
+      "rukijo",
+      "prasetyo boeditjahjono",
+      "achmad sumarjoko",
+      "man",
+      "rhoma irama",
+      "tedjo edy purdijatno",
+      "ita purnamasari",
+      "langham",
+      "lewis",
+      "eric bailly",
+      "davy",
+      "irgan",
+      "luthfi",
+      "raisa andriana",
+      "ruhut",
+      "beyonce",
+      "jay z",
+      "blue ivy",
+      "pudji hartanto iskandar",
+      "santana slopes",
+      "sampaio",
+      "teamster",
+      "priyo",
+      "yusril",
+      "asif",
+      "tjahjo kumolo",
+      "foke",
+      "poerwadarminta",
+      "budi",
+      "budi",
+      "dream",
+      "erez sasson",
+      "trump",
+      "law",
+      "rusli",
+      "suryadharma ali",
+      "suharso manoarfa",
+      "djarot saiful hidayat",
+      "prasetyo",
+      "vera febyanthy",
+      "rustriningsih",
+      "freddy latumahina",
+      "margarito",
+      "boll",
+      "imam sugianto",
+      "akil mochtar",
+      "susi tur andayani",
+      "slash",
+      "mckagan",
+      "clarke",
+      "adler",
+      "sorum",
+      "myles kennedy",
+      "craig duswalt",
+      "axl",
+      "saan",
+      "ahok",
+      "harun",
+      "ant",
+      "ol",
+      "budi santoso",
+      "johan",
+      "ian paisley",
+      "ahok",
+      "erwin",
+      "jay",
+      "erwin",
+      "raisa",
+      "tulus",
+      "judika",
+      "nowela",
+      "leonardo dicaprio",
+      "yuddy",
+      "jokowi",
+      "jk",
+      "ery basworo",
+      "sutan bhatoegana",
+      "jakarta",
+      "delp",
+      "tom scholz",
+      "tom hanks",
+      "siri ian mckellen",
+      "prabowo",
+      "hatta",
+      "budi",
+      "siswono",
+      "ahmad riyadi",
+      "joko widodo",
+      "jokowi",
+      "mardani",
+      "hermawan",
+      "wa ode nurhayati",
+      "ahok",
+      "max",
+      "marzuki",
+      "mohamad adib",
+      "carol goodrich",
+      "alexander rusli",
+      "gaga",
+      "xabi alonso",
+      "karim benzema",
+      "kaka",
+      "cristiano ronaldo",
+      "sutan",
+      "lutfi",
+      "salomon rayek",
+      "joko widodo",
+      "basuki tjahaya purnama",
+      "ahok",
+      "aguero",
+      "pellegrini",
+      "joe hart",
+      "dj koh",
+      "bevan baas",
+      "nanu mulyono",
+      "kasino hadiwibowo",
+      "wahjoe sardono",
+      "mahfud",
+      "rusdy mastura",
+      "jt",
+      "basaria",
+      "ray rangkuti",
+      "rhoma irama",
+      "ahmad doli kurnia",
+      "aji",
+      "aji",
+      "tito",
+      "bahrun",
+      "muhammad bahrun naim anggih tamtomo",
+      "gigi hadid",
+      "giuliana rancic",
+      "gigi hadid",
+      "brcye scarlett",
+      "marini",
+      "zoe lofgren",
+      "conyers",
+      "lukman",
+      "sby",
+      "angel correa",
+      "antoine griezmann",
+      "ahmad heryawan",
+      "david fincher",
+      "james cameron",
+      "prakosa",
+      "steve kerr",
+      "arie",
+      "anies",
+      "anies baswedan",
+      "rosiana silalahi",
+      "mekar satria utama",
+      "turner",
+      "henry",
+      "sby",
+      "ilyas",
+      "lei jun",
+      "mustafa kamal",
+      "jokowi",
+      "zaenal",
+      "anis",
+      "supriyadi w. eddyono",
+      "p. chidambaram",
+      "zulkarnain",
+      "adnan pandu praja",
+      "siap-siap ketagihan",
+      "pukaii",
+      "fedi nuril",
+      "yusril",
+      "frengky rusli",
+      "sri mulyani",
+      "sri",
+      "jung ji hoon",
+      "rain",
+      "kim tae hee",
+      "sam smith",
+      "mary j. blige",
+      "bush",
+      "saddam husein"
+    ],
+    "source_locations": {
+      "generator": "synthetic_person_eval.py:204-241,244-290",
+      "bio_gold": "common.py:98-143",
+      "trimming": "legacy_person_postprocessing.py:77-84"
+    }
+  },
+  "trailing_common_examples": [
+    {
+      "id": 2,
+      "category": "formal",
+      "text": "Dengan ini kami mengundang Bu Ivan Raja untuk menghadiri acara tersebut. Data Estiawan Jailani juga perlu diperiksa.",
+      "gold": {
+        "entity_type": "PERSON",
+        "start": 30,
+        "end": 39,
+        "value": "Ivan Raja"
+      },
+      "post_pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 30,
+          "end": 34,
+          "score": 0.9831,
+          "value": "Ivan"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 78,
+          "end": 94,
+          "score": 0.9096,
+          "value": "Estiawan Jailani"
+        }
+      ],
+      "legacy_fn_category": "trailing_common_strip",
+      "evidence": [
+        {
+          "raw_person": {
+            "entity_type": "PERSON",
+            "start": 27,
+            "end": 39,
+            "score": 0.9831061363220215,
+            "value": "Bu Ivan Raja"
+          },
+          "post_pred": {
+            "entity_type": "PERSON",
+            "start": 30,
+            "end": 34,
+            "score": 0.9831,
+            "value": "Ivan"
+          },
+          "removed_gold_suffix": {
+            "start": 34,
+            "end": 39,
+            "value": " Raja"
+          },
+          "score_delta_raw_post": -6.1363220215104874e-06
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "category": "formal",
+      "text": "Dengan ini kami mengundang Pak Indah Putri untuk menghadiri acara tersebut.",
+      "gold": {
+        "entity_type": "PERSON",
+        "start": 31,
+        "end": 42,
+        "value": "Indah Putri"
+      },
+      "post_pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 31,
+          "end": 36,
+          "score": 0.6919,
+          "value": "Indah"
+        }
+      ],
+      "legacy_fn_category": "trailing_common_strip",
+      "evidence": [
+        {
+          "raw_person": {
+            "entity_type": "PERSON",
+            "start": 27,
+            "end": 42,
+            "score": 0.6918706297874451,
+            "value": "Pak Indah Putri"
+          },
+          "post_pred": {
+            "entity_type": "PERSON",
+            "start": 31,
+            "end": 36,
+            "score": 0.6919,
+            "value": "Indah"
+          },
+          "removed_gold_suffix": {
+            "start": 36,
+            "end": 42,
+            "value": " Putri"
+          },
+          "score_delta_raw_post": 2.937021255489114e-05
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "category": "formal",
+      "text": "Harap hubungi Damar Putra untuk mendapatkan informasi lebih lanjut.",
+      "gold": {
+        "entity_type": "PERSON",
+        "start": 14,
+        "end": 25,
+        "value": "Damar Putra"
+      },
+      "post_pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 14,
+          "end": 19,
+          "score": 0.9616,
+          "value": "Damar"
+        }
+      ],
+      "legacy_fn_category": "trailing_common_strip",
+      "evidence": [
+        {
+          "raw_person": {
+            "entity_type": "PERSON",
+            "start": 14,
+            "end": 25,
+            "score": 0.9615732431411743,
+            "value": "Damar Putra"
+          },
+          "post_pred": {
+            "entity_type": "PERSON",
+            "start": 14,
+            "end": 19,
+            "score": 0.9616,
+            "value": "Damar"
+          },
+          "removed_gold_suffix": {
+            "start": 19,
+            "end": 25,
+            "value": " Putra"
+          },
+          "score_delta_raw_post": 2.6756858825693897e-05
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "category": "formal",
+      "text": "Data pegawai bernama H. Nyana Pranowo telah diperbarui oleh bagian administrasi. Data Umi Raja juga perlu diperiksa.",
+      "gold": {
+        "entity_type": "PERSON",
+        "start": 86,
+        "end": 94,
+        "value": "Umi Raja"
+      },
+      "post_pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 21,
+          "end": 37,
+          "score": 0.9311,
+          "value": "H. Nyana Pranowo"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 86,
+          "end": 89,
+          "score": 0.9787,
+          "value": "Umi"
+        }
+      ],
+      "legacy_fn_category": "trailing_common_strip",
+      "evidence": [
+        {
+          "raw_person": {
+            "entity_type": "PERSON",
+            "start": 86,
+            "end": 94,
+            "score": 0.9786747694015503,
+            "value": "Umi Raja"
+          },
+          "post_pred": {
+            "entity_type": "PERSON",
+            "start": 86,
+            "end": 89,
+            "score": 0.9787,
+            "value": "Umi"
+          },
+          "removed_gold_suffix": {
+            "start": 89,
+            "end": 94,
+            "value": " Raja"
+          },
+          "score_delta_raw_post": 2.523059844972142e-05
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "category": "formal",
+      "text": "Harap hubungi Bu Gamanto Putri untuk mendapatkan informasi lebih lanjut.",
+      "gold": {
+        "entity_type": "PERSON",
+        "start": 17,
+        "end": 30,
+        "value": "Gamanto Putri"
+      },
+      "post_pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 17,
+          "end": 24,
+          "score": 0.9428,
+          "value": "Gamanto"
+        }
+      ],
+      "legacy_fn_category": "trailing_common_strip",
+      "evidence": [
+        {
+          "raw_person": {
+            "entity_type": "PERSON",
+            "start": 14,
+            "end": 30,
+            "score": 0.9427638053894043,
+            "value": "Bu Gamanto Putri"
+          },
+          "post_pred": {
+            "entity_type": "PERSON",
+            "start": 17,
+            "end": 24,
+            "score": 0.9428,
+            "value": "Gamanto"
+          },
+          "removed_gold_suffix": {
+            "start": 24,
+            "end": 30,
+            "value": " Putri"
+          },
+          "score_delta_raw_post": 3.6194610595674526e-05
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "category": "formal",
+      "text": "Mohon periksa data atas nama Wahyu Putri dan konfirmasikan hasilnya. Data Prabu Saputra juga perlu diperiksa.",
+      "gold": {
+        "entity_type": "PERSON",
+        "start": 29,
+        "end": 40,
+        "value": "Wahyu Putri"
+      },
+      "post_pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 29,
+          "end": 34,
+          "score": 0.9875,
+          "value": "Wahyu"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 74,
+          "end": 87,
+          "score": 0.9839,
+          "value": "Prabu Saputra"
+        }
+      ],
+      "legacy_fn_category": "trailing_common_strip",
+      "evidence": [
+        {
+          "raw_person": {
+            "entity_type": "PERSON",
+            "start": 29,
+            "end": 40,
+            "score": 0.9874624609947205,
+            "value": "Wahyu Putri"
+          },
+          "post_pred": {
+            "entity_type": "PERSON",
+            "start": 29,
+            "end": 34,
+            "score": 0.9875,
+            "value": "Wahyu"
+          },
+          "removed_gold_suffix": {
+            "start": 34,
+            "end": 40,
+            "value": " Putri"
+          },
+          "score_delta_raw_post": 3.7539005279585425e-05
+        }
+      ]
+    },
+    {
+      "id": 61,
+      "category": "formal",
+      "text": "Kepada Yth. Prof. Bakiono Raja, mohon hadir pada rapat koordinasi besok. Data Darmaji Putra juga perlu diperiksa.",
+      "gold": {
+        "entity_type": "PERSON",
+        "start": 18,
+        "end": 30,
+        "value": "Bakiono Raja"
+      },
+      "post_pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 7,
+          "end": 10,
+          "score": 0.6901,
+          "value": "Yth"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 18,
+          "end": 25,
+          "score": 0.8523,
+          "value": "Bakiono"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 78,
+          "end": 85,
+          "score": 0.9728,
+          "value": "Darmaji"
+        }
+      ],
+      "legacy_fn_category": "trailing_common_strip",
+      "evidence": [
+        {
+          "raw_person": {
+            "entity_type": "PERSON",
+            "start": 12,
+            "end": 30,
+            "score": 0.8522520065307617,
+            "value": "Prof. Bakiono Raja"
+          },
+          "post_pred": {
+            "entity_type": "PERSON",
+            "start": 18,
+            "end": 25,
+            "score": 0.8523,
+            "value": "Bakiono"
+          },
+          "removed_gold_suffix": {
+            "start": 25,
+            "end": 30,
+            "value": " Raja"
+          },
+          "score_delta_raw_post": 4.799346923822778e-05
+        }
+      ]
+    },
+    {
+      "id": 61,
+      "category": "formal",
+      "text": "Kepada Yth. Prof. Bakiono Raja, mohon hadir pada rapat koordinasi besok. Data Darmaji Putra juga perlu diperiksa.",
+      "gold": {
+        "entity_type": "PERSON",
+        "start": 78,
+        "end": 91,
+        "value": "Darmaji Putra"
+      },
+      "post_pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 7,
+          "end": 10,
+          "score": 0.6901,
+          "value": "Yth"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 18,
+          "end": 25,
+          "score": 0.8523,
+          "value": "Bakiono"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 78,
+          "end": 85,
+          "score": 0.9728,
+          "value": "Darmaji"
+        }
+      ],
+      "legacy_fn_category": "trailing_common_strip",
+      "evidence": [
+        {
+          "raw_person": {
+            "entity_type": "PERSON",
+            "start": 78,
+            "end": 91,
+            "score": 0.972835123538971,
+            "value": "Darmaji Putra"
+          },
+          "post_pred": {
+            "entity_type": "PERSON",
+            "start": 78,
+            "end": 85,
+            "score": 0.9728,
+            "value": "Darmaji"
+          },
+          "removed_gold_suffix": {
+            "start": 85,
+            "end": 91,
+            "value": " Putra"
+          },
+          "score_delta_raw_post": -3.512353897094922e-05
+        }
+      ]
+    },
+    {
+      "id": 66,
+      "category": "formal",
+      "text": "Berkas pendaftaran milik Mutia Putra sudah kami terima dengan lengkap.",
+      "gold": {
+        "entity_type": "PERSON",
+        "start": 25,
+        "end": 36,
+        "value": "Mutia Putra"
+      },
+      "post_pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 25,
+          "end": 30,
+          "score": 0.8524,
+          "value": "Mutia"
+        }
+      ],
+      "legacy_fn_category": "trailing_common_strip",
+      "evidence": [
+        {
+          "raw_person": {
+            "entity_type": "PERSON",
+            "start": 25,
+            "end": 36,
+            "score": 0.8524432182312012,
+            "value": "Mutia Putra"
+          },
+          "post_pred": {
+            "entity_type": "PERSON",
+            "start": 25,
+            "end": 30,
+            "score": 0.8524,
+            "value": "Mutia"
+          },
+          "removed_gold_suffix": {
+            "start": 30,
+            "end": 36,
+            "value": " Putra"
+          },
+          "score_delta_raw_post": -4.3218231201125334e-05
+        }
+      ]
+    },
+    {
+      "id": 67,
+      "category": "formal",
+      "text": "Atas nama Bapak Waluyo Putra, kami mengajukan permohonan perpanjangan kontrak.",
+      "gold": {
+        "entity_type": "PERSON",
+        "start": 16,
+        "end": 28,
+        "value": "Waluyo Putra"
+      },
+      "post_pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 16,
+          "end": 22,
+          "score": 0.8976,
+          "value": "Waluyo"
+        }
+      ],
+      "legacy_fn_category": "trailing_common_strip",
+      "evidence": [
+        {
+          "raw_person": {
+            "entity_type": "PERSON",
+            "start": 16,
+            "end": 28,
+            "score": 0.8975778818130493,
+            "value": "Waluyo Putra"
+          },
+          "post_pred": {
+            "entity_type": "PERSON",
+            "start": 16,
+            "end": 22,
+            "score": 0.8976,
+            "value": "Waluyo"
+          },
+          "removed_gold_suffix": {
+            "start": 22,
+            "end": 28,
+            "value": " Putra"
+          },
+          "score_delta_raw_post": 2.2118186950637053e-05
+        }
+      ]
+    },
+    {
+      "id": 84,
+      "category": "formal",
+      "text": "Surat kuasa ini diberikan kepada Ibu Gaman Putra untuk mengurus dokumen perusahaan. Data Ghaliyati Nuraini juga perlu diperiksa.",
+      "gold": {
+        "entity_type": "PERSON",
+        "start": 37,
+        "end": 48,
+        "value": "Gaman Putra"
+      },
+      "post_pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 37,
+          "end": 42,
+          "score": 0.9122,
+          "value": "Gaman"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 89,
+          "end": 106,
+          "score": 0.9872,
+          "value": "Ghaliyati Nuraini"
+        }
+      ],
+      "legacy_fn_category": "trailing_common_strip",
+      "evidence": [
+        {
+          "raw_person": {
+            "entity_type": "PERSON",
+            "start": 33,
+            "end": 48,
+            "score": 0.9122006893157959,
+            "value": "Ibu Gaman Putra"
+          },
+          "post_pred": {
+            "entity_type": "PERSON",
+            "start": 37,
+            "end": 42,
+            "score": 0.9122,
+            "value": "Gaman"
+          },
+          "removed_gold_suffix": {
+            "start": 42,
+            "end": 48,
+            "value": " Putra"
+          },
+          "score_delta_raw_post": -6.893157958876017e-07
+        }
+      ]
+    },
+    {
+      "id": 94,
+      "category": "formal",
+      "text": "Surat kuasa ini diberikan kepada Najwa Putra untuk mengurus dokumen perusahaan. Data Slamet Prabowo juga perlu diperiksa.",
+      "gold": {
+        "entity_type": "PERSON",
+        "start": 33,
+        "end": 44,
+        "value": "Najwa Putra"
+      },
+      "post_pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 33,
+          "end": 38,
+          "score": 0.9716,
+          "value": "Najwa"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 85,
+          "end": 99,
+          "score": 0.9957,
+          "value": "Slamet Prabowo"
+        }
+      ],
+      "legacy_fn_category": "trailing_common_strip",
+      "evidence": [
+        {
+          "raw_person": {
+            "entity_type": "PERSON",
+            "start": 33,
+            "end": 44,
+            "score": 0.9716483950614929,
+            "value": "Najwa Putra"
+          },
+          "post_pred": {
+            "entity_type": "PERSON",
+            "start": 33,
+            "end": 38,
+            "score": 0.9716,
+            "value": "Najwa"
+          },
+          "removed_gold_suffix": {
+            "start": 38,
+            "end": 44,
+            "value": " Putra"
+          },
+          "score_delta_raw_post": -4.839506149290074e-05
+        }
+      ]
+    },
+    {
+      "id": 99,
+      "category": "formal",
+      "text": "Harap hubungi Taufik Putri untuk mendapatkan informasi lebih lanjut. Data Dina Hartati juga perlu diperiksa.",
+      "gold": {
+        "entity_type": "PERSON",
+        "start": 14,
+        "end": 26,
+        "value": "Taufik Putri"
+      },
+      "post_pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 14,
+          "end": 20,
+          "score": 0.989,
+          "value": "Taufik"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 74,
+          "end": 86,
+          "score": 0.9684,
+          "value": "Dina Hartati"
+        }
+      ],
+      "legacy_fn_category": "trailing_common_strip",
+      "evidence": [
+        {
+          "raw_person": {
+            "entity_type": "PERSON",
+            "start": 14,
+            "end": 26,
+            "score": 0.9890484809875488,
+            "value": "Taufik Putri"
+          },
+          "post_pred": {
+            "entity_type": "PERSON",
+            "start": 14,
+            "end": 20,
+            "score": 0.989,
+            "value": "Taufik"
+          },
+          "removed_gold_suffix": {
+            "start": 20,
+            "end": 26,
+            "value": " Putri"
+          },
+          "score_delta_raw_post": -4.8480987548837895e-05
+        }
+      ]
+    },
+    {
+      "id": 131,
+      "category": "colloquial",
+      "text": "tolong cek dong, Kalim Hariyah katanya mau ganti jadwal. Sekalian cek Jamil Ratu juga ya.",
+      "gold": {
+        "entity_type": "PERSON",
+        "start": 70,
+        "end": 80,
+        "value": "Jamil Ratu"
+      },
+      "post_pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 70,
+          "end": 75,
+          "score": 0.7398,
+          "value": "Jamil"
+        }
+      ],
+      "legacy_fn_category": "trailing_common_strip",
+      "evidence": [
+        {
+          "raw_person": {
+            "entity_type": "PERSON",
+            "start": 70,
+            "end": 80,
+            "score": 0.7397525310516357,
+            "value": "Jamil Ratu"
+          },
+          "post_pred": {
+            "entity_type": "PERSON",
+            "start": 70,
+            "end": 75,
+            "score": 0.7398,
+            "value": "Jamil"
+          },
+          "removed_gold_suffix": {
+            "start": 75,
+            "end": 80,
+            "value": " Ratu"
+          },
+          "score_delta_raw_post": 4.746894836427096e-05
+        }
+      ]
+    },
+    {
+      "id": 161,
+      "category": "colloquial",
+      "text": "tolong cek dong, Karman Putra katanya mau ganti jadwal.",
+      "gold": {
+        "entity_type": "PERSON",
+        "start": 17,
+        "end": 29,
+        "value": "Karman Putra"
+      },
+      "post_pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 17,
+          "end": 23,
+          "score": 0.8852,
+          "value": "Karman"
+        }
+      ],
+      "legacy_fn_category": "trailing_common_strip",
+      "evidence": [
+        {
+          "raw_person": {
+            "entity_type": "PERSON",
+            "start": 17,
+            "end": 29,
+            "score": 0.8852376937866211,
+            "value": "Karman Putra"
+          },
+          "post_pred": {
+            "entity_type": "PERSON",
+            "start": 17,
+            "end": 23,
+            "score": 0.8852,
+            "value": "Karman"
+          },
+          "removed_gold_suffix": {
+            "start": 23,
+            "end": 29,
+            "value": " Putra"
+          },
+          "score_delta_raw_post": -3.7693786621106895e-05
+        }
+      ]
+    },
+    {
+      "id": 168,
+      "category": "colloquial",
+      "text": "kayaknya Janet Putra belum baca pesan dari kemarin. Sekalian cek Daliono Maya juga ya.",
+      "gold": {
+        "entity_type": "PERSON",
+        "start": 9,
+        "end": 20,
+        "value": "Janet Putra"
+      },
+      "post_pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 9,
+          "end": 14,
+          "score": 0.9692,
+          "value": "Janet"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 73,
+          "end": 77,
+          "score": 0.9213,
+          "value": "Maya"
+        }
+      ],
+      "legacy_fn_category": "trailing_common_strip",
+      "evidence": [
+        {
+          "raw_person": {
+            "entity_type": "PERSON",
+            "start": 9,
+            "end": 20,
+            "score": 0.9691680669784546,
+            "value": "Janet Putra"
+          },
+          "post_pred": {
+            "entity_type": "PERSON",
+            "start": 9,
+            "end": 14,
+            "score": 0.9692,
+            "value": "Janet"
+          },
+          "removed_gold_suffix": {
+            "start": 14,
+            "end": 20,
+            "value": " Putra"
+          },
+          "score_delta_raw_post": 3.1933021545360596e-05
+        }
+      ]
+    },
+    {
+      "id": 175,
+      "category": "colloquial",
+      "text": "nanti sore kita meeting sama Lukita Suryatmi, jangan lupa. Sekalian cek Silvia Putra juga ya.",
+      "gold": {
+        "entity_type": "PERSON",
+        "start": 72,
+        "end": 84,
+        "value": "Silvia Putra"
+      },
+      "post_pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 29,
+          "end": 44,
+          "score": 0.9718,
+          "value": "Lukita Suryatmi"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 72,
+          "end": 78,
+          "score": 0.9551,
+          "value": "Silvia"
+        }
+      ],
+      "legacy_fn_category": "trailing_common_strip",
+      "evidence": [
+        {
+          "raw_person": {
+            "entity_type": "PERSON",
+            "start": 72,
+            "end": 84,
+            "score": 0.9550685882568359,
+            "value": "Silvia Putra"
+          },
+          "post_pred": {
+            "entity_type": "PERSON",
+            "start": 72,
+            "end": 78,
+            "score": 0.9551,
+            "value": "Silvia"
+          },
+          "removed_gold_suffix": {
+            "start": 78,
+            "end": 84,
+            "value": " Putra"
+          },
+          "score_delta_raw_post": 3.141174316401152e-05
+        }
+      ]
+    },
+    {
+      "id": 191,
+      "category": "colloquial",
+      "text": "tolong cek dong, Rachel Ratu katanya mau ganti jadwal.",
+      "gold": {
+        "entity_type": "PERSON",
+        "start": 17,
+        "end": 28,
+        "value": "Rachel Ratu"
+      },
+      "post_pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 17,
+          "end": 23,
+          "score": 0.9869,
+          "value": "Rachel"
+        }
+      ],
+      "legacy_fn_category": "trailing_common_strip",
+      "evidence": [
+        {
+          "raw_person": {
+            "entity_type": "PERSON",
+            "start": 17,
+            "end": 28,
+            "score": 0.9868778586387634,
+            "value": "Rachel Ratu"
+          },
+          "post_pred": {
+            "entity_type": "PERSON",
+            "start": 17,
+            "end": 23,
+            "score": 0.9869,
+            "value": "Rachel"
+          },
+          "removed_gold_suffix": {
+            "start": 23,
+            "end": 28,
+            "value": " Ratu"
+          },
+          "score_delta_raw_post": 2.2141361236571733e-05
+        }
+      ]
+    },
+    {
+      "id": 225,
+      "category": "mixed",
+      "text": "Data milik Sdr. Raditya Putri sudah di-update di sistem, please verify. Please also check Maryadi Setiawan.",
+      "gold": {
+        "entity_type": "PERSON",
+        "start": 16,
+        "end": 29,
+        "value": "Raditya Putri"
+      },
+      "post_pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 16,
+          "end": 23,
+          "score": 0.9526,
+          "value": "Raditya"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 90,
+          "end": 106,
+          "score": 0.8898,
+          "value": "Maryadi Setiawan"
+        }
+      ],
+      "legacy_fn_category": "trailing_common_strip",
+      "evidence": [
+        {
+          "raw_person": {
+            "entity_type": "PERSON",
+            "start": 16,
+            "end": 29,
+            "score": 0.9525706171989441,
+            "value": "Raditya Putri"
+          },
+          "post_pred": {
+            "entity_type": "PERSON",
+            "start": 16,
+            "end": 23,
+            "score": 0.9526,
+            "value": "Raditya"
+          },
+          "removed_gold_suffix": {
+            "start": 23,
+            "end": 29,
+            "value": " Putri"
+          },
+          "score_delta_raw_post": 2.9382801055910512e-05
+        }
+      ]
+    },
+    {
+      "id": 235,
+      "category": "mixed",
+      "text": "Data milik Prasetya Putri sudah di-update di sistem, please verify.",
+      "gold": {
+        "entity_type": "PERSON",
+        "start": 11,
+        "end": 25,
+        "value": "Prasetya Putri"
+      },
+      "post_pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 11,
+          "end": 19,
+          "score": 0.9617,
+          "value": "Prasetya"
+        }
+      ],
+      "legacy_fn_category": "trailing_common_strip",
+      "evidence": [
+        {
+          "raw_person": {
+            "entity_type": "PERSON",
+            "start": 11,
+            "end": 25,
+            "score": 0.9617082476615906,
+            "value": "Prasetya Putri"
+          },
+          "post_pred": {
+            "entity_type": "PERSON",
+            "start": 11,
+            "end": 19,
+            "score": 0.9617,
+            "value": "Prasetya"
+          },
+          "removed_gold_suffix": {
+            "start": 19,
+            "end": 25,
+            "value": " Putri"
+          },
+          "score_delta_raw_post": -8.247661590576882e-06
+        }
+      ]
+    },
+    {
+      "id": 237,
+      "category": "mixed",
+      "text": "Mohon cc Kacung Sari saat mengirim email ke client. Please also check Bakidin Putra.",
+      "gold": {
+        "entity_type": "PERSON",
+        "start": 70,
+        "end": 83,
+        "value": "Bakidin Putra"
+      },
+      "post_pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 70,
+          "end": 77,
+          "score": 0.7742,
+          "value": "Bakidin"
+        }
+      ],
+      "legacy_fn_category": "trailing_common_strip",
+      "evidence": [
+        {
+          "raw_person": {
+            "entity_type": "PERSON",
+            "start": 70,
+            "end": 83,
+            "score": 0.7741637229919434,
+            "value": "Bakidin Putra"
+          },
+          "post_pred": {
+            "entity_type": "PERSON",
+            "start": 70,
+            "end": 77,
+            "score": 0.7742,
+            "value": "Bakidin"
+          },
+          "removed_gold_suffix": {
+            "start": 77,
+            "end": 83,
+            "value": " Putra"
+          },
+          "score_delta_raw_post": 3.6277008056639914e-05
+        }
+      ]
+    },
+    {
+      "id": 288,
+      "category": "mixed",
+      "text": "The meeting with Jumari Uyainah is scheduled for next Monday. Please also check Kadir Putra.",
+      "gold": {
+        "entity_type": "PERSON",
+        "start": 80,
+        "end": 91,
+        "value": "Kadir Putra"
+      },
+      "post_pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 17,
+          "end": 31,
+          "score": 0.9163,
+          "value": "Jumari Uyainah"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 80,
+          "end": 85,
+          "score": 0.7971,
+          "value": "Kadir"
+        }
+      ],
+      "legacy_fn_category": "trailing_common_strip",
+      "evidence": [
+        {
+          "raw_person": {
+            "entity_type": "PERSON",
+            "start": 80,
+            "end": 91,
+            "score": 0.79705810546875,
+            "value": "Kadir Putra"
+          },
+          "post_pred": {
+            "entity_type": "PERSON",
+            "start": 80,
+            "end": 85,
+            "score": 0.7971,
+            "value": "Kadir"
+          },
+          "removed_gold_suffix": {
+            "start": 85,
+            "end": 91,
+            "value": " Putra"
+          },
+          "score_delta_raw_post": 4.189453125003073e-05
+        }
+      ]
+    },
+    {
+      "id": 302,
+      "category": "lowercase",
+      "text": "the request from pak adinata putri has been approved by the admin team. please also check niyaga salahudin.",
+      "gold": {
+        "entity_type": "PERSON",
+        "start": 21,
+        "end": 34,
+        "value": "adinata putri"
+      },
+      "post_pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 21,
+          "end": 28,
+          "score": 0.8591,
+          "value": "adinata"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 90,
+          "end": 96,
+          "score": 0.8741,
+          "value": "niyaga"
+        }
+      ],
+      "legacy_fn_category": "trailing_common_strip",
+      "evidence": [
+        {
+          "raw_person": {
+            "entity_type": "PERSON",
+            "start": 21,
+            "end": 34,
+            "score": 0.8590713739395142,
+            "value": "adinata putri"
+          },
+          "post_pred": {
+            "entity_type": "PERSON",
+            "start": 21,
+            "end": 28,
+            "score": 0.8591,
+            "value": "adinata"
+          },
+          "removed_gold_suffix": {
+            "start": 28,
+            "end": 34,
+            "value": " putri"
+          },
+          "score_delta_raw_post": 2.862606048581462e-05
+        }
+      ]
+    },
+    {
+      "id": 315,
+      "category": "lowercase",
+      "text": "mohon verifikasi identitas pak tantri dongoran sebelum proses persetujuan dilakukan. data caturangga putra juga perlu diperiksa.",
+      "gold": {
+        "entity_type": "PERSON",
+        "start": 90,
+        "end": 106,
+        "value": "caturangga putra"
+      },
+      "post_pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 90,
+          "end": 100,
+          "score": 0.6938,
+          "value": "caturangga"
+        }
+      ],
+      "legacy_fn_category": "trailing_common_strip",
+      "evidence": [
+        {
+          "raw_person": {
+            "entity_type": "PERSON",
+            "start": 90,
+            "end": 106,
+            "score": 0.6937616467475891,
+            "value": "caturangga putra"
+          },
+          "post_pred": {
+            "entity_type": "PERSON",
+            "start": 90,
+            "end": 100,
+            "score": 0.6938,
+            "value": "caturangga"
+          },
+          "removed_gold_suffix": {
+            "start": 100,
+            "end": 106,
+            "value": " putra"
+          },
+          "score_delta_raw_post": 3.835325241086096e-05
+        }
+      ]
+    },
+    {
+      "id": 328,
+      "category": "lowercase",
+      "text": "kayaknya shania putri belum baca pesan dari kemarin.",
+      "gold": {
+        "entity_type": "PERSON",
+        "start": 9,
+        "end": 21,
+        "value": "shania putri"
+      },
+      "post_pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 9,
+          "end": 15,
+          "score": 0.956,
+          "value": "shania"
+        }
+      ],
+      "legacy_fn_category": "trailing_common_strip",
+      "evidence": [
+        {
+          "raw_person": {
+            "entity_type": "PERSON",
+            "start": 9,
+            "end": 21,
+            "score": 0.9560248255729675,
+            "value": "shania putri"
+          },
+          "post_pred": {
+            "entity_type": "PERSON",
+            "start": 9,
+            "end": 15,
+            "score": 0.956,
+            "value": "shania"
+          },
+          "removed_gold_suffix": {
+            "start": 15,
+            "end": 21,
+            "value": " putri"
+          },
+          "score_delta_raw_post": -2.4825572967568377e-05
+        }
+      ]
+    }
+  ],
+  "model_split_examples": [
+    {
+      "id": 6,
+      "category": "formal",
+      "text": "Berkas pendaftaran milik Asmuni Dewi sudah kami terima dengan lengkap. Data Cengkir Pratama juga perlu diperiksa.",
+      "gold": {
+        "entity_type": "PERSON",
+        "start": 76,
+        "end": 91,
+        "value": "Cengkir Pratama"
+      },
+      "post_pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 25,
+          "end": 31,
+          "score": 0.9059,
+          "value": "Asmuni"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 76,
+          "end": 83,
+          "score": 0.6426,
+          "value": "Cengkir"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 84,
+          "end": 91,
+          "score": 0.8162,
+          "value": "Pratama"
+        }
+      ],
+      "legacy_fn_category": "model_split_name",
+      "raw_person_intersections": [
+        {
+          "entity_type": "PERSON",
+          "start": 76,
+          "end": 83,
+          "score": 0.6425966024398804,
+          "value": "Cengkir"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 84,
+          "end": 91,
+          "score": 0.8161602020263672,
+          "value": "Pratama"
+        }
+      ],
+      "raw_pairs": [
+        [
+          {
+            "entity_type": "PERSON",
+            "start": 76,
+            "end": 83,
+            "score": 0.6425966024398804,
+            "value": "Cengkir"
+          },
+          {
+            "entity_type": "PERSON",
+            "start": 84,
+            "end": 91,
+            "score": 0.8161602020263672,
+            "value": "Pratama"
+          }
+        ]
+      ],
+      "all_raw_scores_at_threshold": true,
+      "gaps": [
+        " "
+      ]
+    },
+    {
+      "id": 23,
+      "category": "formal",
+      "text": "Data pegawai bernama Sdr. Langgeng Utami telah diperbarui oleh bagian administrasi.",
+      "gold": {
+        "entity_type": "PERSON",
+        "start": 26,
+        "end": 40,
+        "value": "Langgeng Utami"
+      },
+      "post_pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 26,
+          "end": 34,
+          "score": 0.8762,
+          "value": "Langgeng"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 35,
+          "end": 40,
+          "score": 0.9081,
+          "value": "Utami"
+        }
+      ],
+      "legacy_fn_category": "model_split_name",
+      "raw_person_intersections": [
+        {
+          "entity_type": "PERSON",
+          "start": 26,
+          "end": 34,
+          "score": 0.8762004375457764,
+          "value": "Langgeng"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 35,
+          "end": 40,
+          "score": 0.908111572265625,
+          "value": "Utami"
+        }
+      ],
+      "raw_pairs": [
+        [
+          {
+            "entity_type": "PERSON",
+            "start": 26,
+            "end": 34,
+            "score": 0.8762004375457764,
+            "value": "Langgeng"
+          },
+          {
+            "entity_type": "PERSON",
+            "start": 35,
+            "end": 40,
+            "score": 0.908111572265625,
+            "value": "Utami"
+          }
+        ]
+      ],
+      "all_raw_scores_at_threshold": true,
+      "gaps": [
+        " "
+      ]
+    },
+    {
+      "id": 36,
+      "category": "formal",
+      "text": "Berkas pendaftaran milik Cakrabirawa Sudiati sudah kami terima dengan lengkap.",
+      "gold": {
+        "entity_type": "PERSON",
+        "start": 25,
+        "end": 44,
+        "value": "Cakrabirawa Sudiati"
+      },
+      "post_pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 37,
+          "end": 44,
+          "score": 0.7485,
+          "value": "Sudiati"
+        }
+      ],
+      "legacy_fn_category": "model_split_name",
+      "raw_person_intersections": [
+        {
+          "entity_type": "PERSON",
+          "start": 25,
+          "end": 36,
+          "score": 0.5830454230308533,
+          "value": "Cakrabirawa"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 37,
+          "end": 44,
+          "score": 0.7484833598136902,
+          "value": "Sudiati"
+        }
+      ],
+      "raw_pairs": [
+        [
+          {
+            "entity_type": "PERSON",
+            "start": 25,
+            "end": 36,
+            "score": 0.5830454230308533,
+            "value": "Cakrabirawa"
+          },
+          {
+            "entity_type": "PERSON",
+            "start": 37,
+            "end": 44,
+            "score": 0.7484833598136902,
+            "value": "Sudiati"
+          }
+        ]
+      ],
+      "all_raw_scores_at_threshold": false,
+      "gaps": [
+        " "
+      ]
+    },
+    {
+      "id": 59,
+      "category": "formal",
+      "text": "Harap hubungi Enteng Sari untuk mendapatkan informasi lebih lanjut. Data Cici Lailasari juga perlu diperiksa.",
+      "gold": {
+        "entity_type": "PERSON",
+        "start": 73,
+        "end": 87,
+        "value": "Cici Lailasari"
+      },
+      "post_pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 14,
+          "end": 25,
+          "score": 0.831,
+          "value": "Enteng Sari"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 78,
+          "end": 87,
+          "score": 0.7729,
+          "value": "Lailasari"
+        }
+      ],
+      "legacy_fn_category": "model_split_name",
+      "raw_person_intersections": [
+        {
+          "entity_type": "PERSON",
+          "start": 73,
+          "end": 77,
+          "score": 0.6206247210502625,
+          "value": "Cici"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 78,
+          "end": 87,
+          "score": 0.7729241251945496,
+          "value": "Lailasari"
+        }
+      ],
+      "raw_pairs": [
+        [
+          {
+            "entity_type": "PERSON",
+            "start": 73,
+            "end": 77,
+            "score": 0.6206247210502625,
+            "value": "Cici"
+          },
+          {
+            "entity_type": "PERSON",
+            "start": 78,
+            "end": 87,
+            "score": 0.7729241251945496,
+            "value": "Lailasari"
+          }
+        ]
+      ],
+      "all_raw_scores_at_threshold": false,
+      "gaps": [
+        " "
+      ]
+    },
+    {
+      "id": 85,
+      "category": "formal",
+      "text": "Mohon verifikasi identitas Abyasa Rahimah sebelum proses persetujuan dilakukan.",
+      "gold": {
+        "entity_type": "PERSON",
+        "start": 27,
+        "end": 41,
+        "value": "Abyasa Rahimah"
+      },
+      "post_pred_person": [],
+      "legacy_fn_category": "below_threshold",
+      "raw_person_intersections": [
+        {
+          "entity_type": "PERSON",
+          "start": 27,
+          "end": 33,
+          "score": 0.6369445323944092,
+          "value": "Abyasa"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 34,
+          "end": 41,
+          "score": 0.32764509320259094,
+          "value": "Rahimah"
+        }
+      ],
+      "raw_pairs": [
+        [
+          {
+            "entity_type": "PERSON",
+            "start": 27,
+            "end": 33,
+            "score": 0.6369445323944092,
+            "value": "Abyasa"
+          },
+          {
+            "entity_type": "PERSON",
+            "start": 34,
+            "end": 41,
+            "score": 0.32764509320259094,
+            "value": "Rahimah"
+          }
+        ]
+      ],
+      "all_raw_scores_at_threshold": false,
+      "gaps": [
+        " "
+      ]
+    },
+    {
+      "id": 88,
+      "category": "formal",
+      "text": "Pihak yang bertanggung jawab adalah Luwes Permadi dari divisi operasional.",
+      "gold": {
+        "entity_type": "PERSON",
+        "start": 36,
+        "end": 49,
+        "value": "Luwes Permadi"
+      },
+      "post_pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 36,
+          "end": 41,
+          "score": 0.8546,
+          "value": "Luwes"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 42,
+          "end": 49,
+          "score": 0.7416,
+          "value": "Permadi"
+        }
+      ],
+      "legacy_fn_category": "model_split_name",
+      "raw_person_intersections": [
+        {
+          "entity_type": "PERSON",
+          "start": 36,
+          "end": 41,
+          "score": 0.8546125292778015,
+          "value": "Luwes"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 42,
+          "end": 49,
+          "score": 0.7416368722915649,
+          "value": "Permadi"
+        }
+      ],
+      "raw_pairs": [
+        [
+          {
+            "entity_type": "PERSON",
+            "start": 36,
+            "end": 41,
+            "score": 0.8546125292778015,
+            "value": "Luwes"
+          },
+          {
+            "entity_type": "PERSON",
+            "start": 42,
+            "end": 49,
+            "score": 0.7416368722915649,
+            "value": "Permadi"
+          }
+        ]
+      ],
+      "all_raw_scores_at_threshold": true,
+      "gaps": [
+        " "
+      ]
+    },
+    {
+      "id": 111,
+      "category": "colloquial",
+      "text": "tolong cek dong, Caket Putra katanya mau ganti jadwal.",
+      "gold": {
+        "entity_type": "PERSON",
+        "start": 17,
+        "end": 28,
+        "value": "Caket Putra"
+      },
+      "post_pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 17,
+          "end": 22,
+          "score": 0.7171,
+          "value": "Caket"
+        }
+      ],
+      "legacy_fn_category": "trailing_common_strip",
+      "raw_person_intersections": [
+        {
+          "entity_type": "PERSON",
+          "start": 17,
+          "end": 22,
+          "score": 0.7170942425727844,
+          "value": "Caket"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 23,
+          "end": 28,
+          "score": 0.4632013440132141,
+          "value": "Putra"
+        }
+      ],
+      "raw_pairs": [
+        [
+          {
+            "entity_type": "PERSON",
+            "start": 17,
+            "end": 22,
+            "score": 0.7170942425727844,
+            "value": "Caket"
+          },
+          {
+            "entity_type": "PERSON",
+            "start": 23,
+            "end": 28,
+            "score": 0.4632013440132141,
+            "value": "Putra"
+          }
+        ]
+      ],
+      "all_raw_scores_at_threshold": false,
+      "gaps": [
+        " "
+      ]
+    },
+    {
+      "id": 114,
+      "category": "colloquial",
+      "text": "bisa minta Ikhsan Dewi buat balikin file itu?",
+      "gold": {
+        "entity_type": "PERSON",
+        "start": 11,
+        "end": 22,
+        "value": "Ikhsan Dewi"
+      },
+      "post_pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 11,
+          "end": 17,
+          "score": 0.7179,
+          "value": "Ikhsan"
+        }
+      ],
+      "legacy_fn_category": "model_split_name",
+      "raw_person_intersections": [
+        {
+          "entity_type": "PERSON",
+          "start": 11,
+          "end": 17,
+          "score": 0.7179432511329651,
+          "value": "Ikhsan"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 18,
+          "end": 22,
+          "score": 0.5976893901824951,
+          "value": "Dewi"
+        }
+      ],
+      "raw_pairs": [
+        [
+          {
+            "entity_type": "PERSON",
+            "start": 11,
+            "end": 17,
+            "score": 0.7179432511329651,
+            "value": "Ikhsan"
+          },
+          {
+            "entity_type": "PERSON",
+            "start": 18,
+            "end": 22,
+            "score": 0.5976893901824951,
+            "value": "Dewi"
+          }
+        ]
+      ],
+      "all_raw_scores_at_threshold": false,
+      "gaps": [
+        " "
+      ]
+    },
+    {
+      "id": 117,
+      "category": "colloquial",
+      "text": "tolong ingetin Kamila Permata soal deadline besok ya. Sekalian cek Warsita Prasasta juga ya.",
+      "gold": {
+        "entity_type": "PERSON",
+        "start": 67,
+        "end": 83,
+        "value": "Warsita Prasasta"
+      },
+      "post_pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 15,
+          "end": 29,
+          "score": 0.6835,
+          "value": "Kamila Permata"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 67,
+          "end": 74,
+          "score": 0.8595,
+          "value": "Warsita"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 75,
+          "end": 83,
+          "score": 0.7378,
+          "value": "Prasasta"
+        }
+      ],
+      "legacy_fn_category": "model_split_name",
+      "raw_person_intersections": [
+        {
+          "entity_type": "PERSON",
+          "start": 67,
+          "end": 74,
+          "score": 0.8595037460327148,
+          "value": "Warsita"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 75,
+          "end": 83,
+          "score": 0.7377831935882568,
+          "value": "Prasasta"
+        }
+      ],
+      "raw_pairs": [
+        [
+          {
+            "entity_type": "PERSON",
+            "start": 67,
+            "end": 74,
+            "score": 0.8595037460327148,
+            "value": "Warsita"
+          },
+          {
+            "entity_type": "PERSON",
+            "start": 75,
+            "end": 83,
+            "score": 0.7377831935882568,
+            "value": "Prasasta"
+          }
+        ]
+      ],
+      "all_raw_scores_at_threshold": true,
+      "gaps": [
+        " "
+      ]
+    },
+    {
+      "id": 123,
+      "category": "colloquial",
+      "text": "aku tadi ketemu Warji Habibi di kantin, dia nitip pesan.",
+      "gold": {
+        "entity_type": "PERSON",
+        "start": 16,
+        "end": 28,
+        "value": "Warji Habibi"
+      },
+      "post_pred_person": [],
+      "legacy_fn_category": "below_threshold",
+      "raw_person_intersections": [
+        {
+          "entity_type": "PERSON",
+          "start": 16,
+          "end": 21,
+          "score": 0.5227813720703125,
+          "value": "Warji"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 22,
+          "end": 28,
+          "score": 0.40803205966949463,
+          "value": "Habibi"
+        }
+      ],
+      "raw_pairs": [
+        [
+          {
+            "entity_type": "PERSON",
+            "start": 16,
+            "end": 21,
+            "score": 0.5227813720703125,
+            "value": "Warji"
+          },
+          {
+            "entity_type": "PERSON",
+            "start": 22,
+            "end": 28,
+            "score": 0.40803205966949463,
+            "value": "Habibi"
+          }
+        ]
+      ],
+      "all_raw_scores_at_threshold": false,
+      "gaps": [
+        " "
+      ]
+    },
+    {
+      "id": 124,
+      "category": "colloquial",
+      "text": "bisa minta Vanesa Yolanda buat balikin file itu?",
+      "gold": {
+        "entity_type": "PERSON",
+        "start": 11,
+        "end": 25,
+        "value": "Vanesa Yolanda"
+      },
+      "post_pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 11,
+          "end": 17,
+          "score": 0.6672,
+          "value": "Vanesa"
+        }
+      ],
+      "legacy_fn_category": "model_split_name",
+      "raw_person_intersections": [
+        {
+          "entity_type": "PERSON",
+          "start": 11,
+          "end": 17,
+          "score": 0.6672165989875793,
+          "value": "Vanesa"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 18,
+          "end": 25,
+          "score": 0.5039872527122498,
+          "value": "Yolanda"
+        }
+      ],
+      "raw_pairs": [
+        [
+          {
+            "entity_type": "PERSON",
+            "start": 11,
+            "end": 17,
+            "score": 0.6672165989875793,
+            "value": "Vanesa"
+          },
+          {
+            "entity_type": "PERSON",
+            "start": 18,
+            "end": 25,
+            "score": 0.5039872527122498,
+            "value": "Yolanda"
+          }
+        ]
+      ],
+      "all_raw_scores_at_threshold": false,
+      "gaps": [
+        " "
+      ]
+    },
+    {
+      "id": 130,
+      "category": "colloquial",
+      "text": "gw mau tanya, si Surya Sari udah kirim laporan belum? Sekalian cek Ghani Putri juga ya.",
+      "gold": {
+        "entity_type": "PERSON",
+        "start": 67,
+        "end": 78,
+        "value": "Ghani Putri"
+      },
+      "post_pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 0,
+          "end": 2,
+          "score": 0.9374,
+          "value": "gw"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 17,
+          "end": 27,
+          "score": 0.6789,
+          "value": "Surya Sari"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 67,
+          "end": 72,
+          "score": 0.6757,
+          "value": "Ghani"
+        }
+      ],
+      "legacy_fn_category": "trailing_common_strip",
+      "raw_person_intersections": [
+        {
+          "entity_type": "PERSON",
+          "start": 67,
+          "end": 72,
+          "score": 0.6756724119186401,
+          "value": "Ghani"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 73,
+          "end": 78,
+          "score": 0.47839367389678955,
+          "value": "Putri"
+        }
+      ],
+      "raw_pairs": [
+        [
+          {
+            "entity_type": "PERSON",
+            "start": 67,
+            "end": 72,
+            "score": 0.6756724119186401,
+            "value": "Ghani"
+          },
+          {
+            "entity_type": "PERSON",
+            "start": 73,
+            "end": 78,
+            "score": 0.47839367389678955,
+            "value": "Putri"
+          }
+        ]
+      ],
+      "all_raw_scores_at_threshold": false,
+      "gaps": [
+        " "
+      ]
+    },
+    {
+      "id": 132,
+      "category": "colloquial",
+      "text": "eh, kamu udah kontak Cakrawangsa Handayani belum? Sekalian cek Humaira Januar juga ya.",
+      "gold": {
+        "entity_type": "PERSON",
+        "start": 63,
+        "end": 77,
+        "value": "Humaira Januar"
+      },
+      "post_pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 63,
+          "end": 70,
+          "score": 0.7371,
+          "value": "Humaira"
+        }
+      ],
+      "legacy_fn_category": "model_split_name",
+      "raw_person_intersections": [
+        {
+          "entity_type": "PERSON",
+          "start": 63,
+          "end": 70,
+          "score": 0.737120509147644,
+          "value": "Humaira"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 71,
+          "end": 77,
+          "score": 0.5681003332138062,
+          "value": "Januar"
+        }
+      ],
+      "raw_pairs": [
+        [
+          {
+            "entity_type": "PERSON",
+            "start": 63,
+            "end": 70,
+            "score": 0.737120509147644,
+            "value": "Humaira"
+          },
+          {
+            "entity_type": "PERSON",
+            "start": 71,
+            "end": 77,
+            "score": 0.5681003332138062,
+            "value": "Januar"
+          }
+        ]
+      ],
+      "all_raw_scores_at_threshold": false,
+      "gaps": [
+        " "
+      ]
+    },
+    {
+      "id": 152,
+      "category": "colloquial",
+      "text": "eh, kamu udah kontak Caraka Nashiruddin belum?",
+      "gold": {
+        "entity_type": "PERSON",
+        "start": 21,
+        "end": 39,
+        "value": "Caraka Nashiruddin"
+      },
+      "post_pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 21,
+          "end": 27,
+          "score": 0.7614,
+          "value": "Caraka"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 28,
+          "end": 39,
+          "score": 0.8614,
+          "value": "Nashiruddin"
+        }
+      ],
+      "legacy_fn_category": "model_split_name",
+      "raw_person_intersections": [
+        {
+          "entity_type": "PERSON",
+          "start": 21,
+          "end": 27,
+          "score": 0.7614477276802063,
+          "value": "Caraka"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 28,
+          "end": 39,
+          "score": 0.8613832592964172,
+          "value": "Nashiruddin"
+        }
+      ],
+      "raw_pairs": [
+        [
+          {
+            "entity_type": "PERSON",
+            "start": 21,
+            "end": 27,
+            "score": 0.7614477276802063,
+            "value": "Caraka"
+          },
+          {
+            "entity_type": "PERSON",
+            "start": 28,
+            "end": 39,
+            "score": 0.8613832592964172,
+            "value": "Nashiruddin"
+          }
+        ]
+      ],
+      "all_raw_scores_at_threshold": true,
+      "gaps": [
+        " "
+      ]
+    },
+    {
+      "id": 154,
+      "category": "colloquial",
+      "text": "bisa minta Cahya Wulandari buat balikin file itu? Sekalian cek Jarwadi Bulan juga ya.",
+      "gold": {
+        "entity_type": "PERSON",
+        "start": 11,
+        "end": 26,
+        "value": "Cahya Wulandari"
+      },
+      "post_pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 11,
+          "end": 16,
+          "score": 0.8523,
+          "value": "Cahya"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 17,
+          "end": 26,
+          "score": 0.803,
+          "value": "Wulandari"
+        }
+      ],
+      "legacy_fn_category": "model_split_name",
+      "raw_person_intersections": [
+        {
+          "entity_type": "PERSON",
+          "start": 11,
+          "end": 16,
+          "score": 0.8522786498069763,
+          "value": "Cahya"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 17,
+          "end": 26,
+          "score": 0.8030206561088562,
+          "value": "Wulandari"
+        }
+      ],
+      "raw_pairs": [
+        [
+          {
+            "entity_type": "PERSON",
+            "start": 11,
+            "end": 16,
+            "score": 0.8522786498069763,
+            "value": "Cahya"
+          },
+          {
+            "entity_type": "PERSON",
+            "start": 17,
+            "end": 26,
+            "score": 0.8030206561088562,
+            "value": "Wulandari"
+          }
+        ]
+      ],
+      "all_raw_scores_at_threshold": true,
+      "gaps": [
+        " "
+      ]
+    },
+    {
+      "id": 199,
+      "category": "colloquial",
+      "text": "gw udah chat Cakrawangsa Maryadi, tapi belum dibales. Sekalian cek Hafshah Firgantoro juga ya.",
+      "gold": {
+        "entity_type": "PERSON",
+        "start": 13,
+        "end": 32,
+        "value": "Cakrawangsa Maryadi"
+      },
+      "post_pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 0,
+          "end": 7,
+          "score": 0.717,
+          "value": "gw udah"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 25,
+          "end": 32,
+          "score": 0.8784,
+          "value": "Maryadi"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 67,
+          "end": 85,
+          "score": 0.9505,
+          "value": "Hafshah Firgantoro"
+        }
+      ],
+      "legacy_fn_category": "model_split_name",
+      "raw_person_intersections": [
+        {
+          "entity_type": "PERSON",
+          "start": 8,
+          "end": 24,
+          "score": 0.5836808681488037,
+          "value": "chat Cakrawangsa"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 25,
+          "end": 32,
+          "score": 0.8784184455871582,
+          "value": "Maryadi"
+        }
+      ],
+      "raw_pairs": [
+        [
+          {
+            "entity_type": "PERSON",
+            "start": 8,
+            "end": 24,
+            "score": 0.5836808681488037,
+            "value": "chat Cakrawangsa"
+          },
+          {
+            "entity_type": "PERSON",
+            "start": 25,
+            "end": 32,
+            "score": 0.8784184455871582,
+            "value": "Maryadi"
+          }
+        ]
+      ],
+      "all_raw_scores_at_threshold": false,
+      "gaps": [
+        " "
+      ]
+    },
+    {
+      "id": 210,
+      "category": "mixed",
+      "text": "Please update the record for Nugraha Purwanti and send the confirmation email.",
+      "gold": {
+        "entity_type": "PERSON",
+        "start": 29,
+        "end": 45,
+        "value": "Nugraha Purwanti"
+      },
+      "post_pred_person": [],
+      "legacy_fn_category": "below_threshold",
+      "raw_person_intersections": [
+        {
+          "entity_type": "PERSON",
+          "start": 29,
+          "end": 36,
+          "score": 0.6066919565200806,
+          "value": "Nugraha"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 37,
+          "end": 45,
+          "score": 0.4910377860069275,
+          "value": "Purwanti"
+        }
+      ],
+      "raw_pairs": [
+        [
+          {
+            "entity_type": "PERSON",
+            "start": 29,
+            "end": 36,
+            "score": 0.6066919565200806,
+            "value": "Nugraha"
+          },
+          {
+            "entity_type": "PERSON",
+            "start": 37,
+            "end": 45,
+            "score": 0.4910377860069275,
+            "value": "Purwanti"
+          }
+        ]
+      ],
+      "all_raw_scores_at_threshold": false,
+      "gaps": [
+        " "
+      ]
+    },
+    {
+      "id": 220,
+      "category": "mixed",
+      "text": "Please update the record for Wage Prasetya and send the confirmation email.",
+      "gold": {
+        "entity_type": "PERSON",
+        "start": 29,
+        "end": 42,
+        "value": "Wage Prasetya"
+      },
+      "post_pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 34,
+          "end": 42,
+          "score": 0.7644,
+          "value": "Prasetya"
+        }
+      ],
+      "legacy_fn_category": "model_split_name",
+      "raw_person_intersections": [
+        {
+          "entity_type": "PERSON",
+          "start": 29,
+          "end": 33,
+          "score": 0.5492638349533081,
+          "value": "Wage"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 34,
+          "end": 42,
+          "score": 0.7644451856613159,
+          "value": "Prasetya"
+        }
+      ],
+      "raw_pairs": [
+        [
+          {
+            "entity_type": "PERSON",
+            "start": 29,
+            "end": 33,
+            "score": 0.5492638349533081,
+            "value": "Wage"
+          },
+          {
+            "entity_type": "PERSON",
+            "start": 34,
+            "end": 42,
+            "score": 0.7644451856613159,
+            "value": "Prasetya"
+          }
+        ]
+      ],
+      "all_raw_scores_at_threshold": false,
+      "gaps": [
+        " "
+      ]
+    },
+    {
+      "id": 229,
+      "category": "mixed",
+      "text": "Silakan hubungi Winda Nasyiah if you need further assistance.",
+      "gold": {
+        "entity_type": "PERSON",
+        "start": 16,
+        "end": 29,
+        "value": "Winda Nasyiah"
+      },
+      "post_pred_person": [],
+      "legacy_fn_category": "below_threshold",
+      "raw_person_intersections": [
+        {
+          "entity_type": "PERSON",
+          "start": 16,
+          "end": 21,
+          "score": 0.48413750529289246,
+          "value": "Winda"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 22,
+          "end": 29,
+          "score": 0.5375369787216187,
+          "value": "Nasyiah"
+        }
+      ],
+      "raw_pairs": [
+        [
+          {
+            "entity_type": "PERSON",
+            "start": 16,
+            "end": 21,
+            "score": 0.48413750529289246,
+            "value": "Winda"
+          },
+          {
+            "entity_type": "PERSON",
+            "start": 22,
+            "end": 29,
+            "score": 0.5375369787216187,
+            "value": "Nasyiah"
+          }
+        ]
+      ],
+      "all_raw_scores_at_threshold": false,
+      "gaps": [
+        " "
+      ]
+    },
+    {
+      "id": 234,
+      "category": "mixed",
+      "text": "Kindly contact Nilam Putra for the next onboarding session. Please also check Calista Latupono.",
+      "gold": {
+        "entity_type": "PERSON",
+        "start": 78,
+        "end": 94,
+        "value": "Calista Latupono"
+      },
+      "post_pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 86,
+          "end": 94,
+          "score": 0.8689,
+          "value": "Latupono"
+        }
+      ],
+      "legacy_fn_category": "model_split_name",
+      "raw_person_intersections": [
+        {
+          "entity_type": "PERSON",
+          "start": 78,
+          "end": 85,
+          "score": 0.368994802236557,
+          "value": "Calista"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 86,
+          "end": 94,
+          "score": 0.868897020816803,
+          "value": "Latupono"
+        }
+      ],
+      "raw_pairs": [
+        [
+          {
+            "entity_type": "PERSON",
+            "start": 78,
+            "end": 85,
+            "score": 0.368994802236557,
+            "value": "Calista"
+          },
+          {
+            "entity_type": "PERSON",
+            "start": 86,
+            "end": 94,
+            "score": 0.868897020816803,
+            "value": "Latupono"
+          }
+        ]
+      ],
+      "all_raw_scores_at_threshold": false,
+      "gaps": [
+        " "
+      ]
+    },
+    {
+      "id": 255,
+      "category": "mixed",
+      "text": "Data milik Jelita Maya sudah di-update di sistem, please verify. Please also check Luhung Waskita.",
+      "gold": {
+        "entity_type": "PERSON",
+        "start": 83,
+        "end": 97,
+        "value": "Luhung Waskita"
+      },
+      "post_pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 11,
+          "end": 22,
+          "score": 0.8379,
+          "value": "Jelita Maya"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 90,
+          "end": 97,
+          "score": 0.6448,
+          "value": "Waskita"
+        }
+      ],
+      "legacy_fn_category": "model_split_name",
+      "raw_person_intersections": [
+        {
+          "entity_type": "PERSON",
+          "start": 83,
+          "end": 89,
+          "score": 0.628380537033081,
+          "value": "Luhung"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 90,
+          "end": 97,
+          "score": 0.6447826027870178,
+          "value": "Waskita"
+        }
+      ],
+      "raw_pairs": [
+        [
+          {
+            "entity_type": "PERSON",
+            "start": 83,
+            "end": 89,
+            "score": 0.628380537033081,
+            "value": "Luhung"
+          },
+          {
+            "entity_type": "PERSON",
+            "start": 90,
+            "end": 97,
+            "score": 0.6447826027870178,
+            "value": "Waskita"
+          }
+        ]
+      ],
+      "all_raw_scores_at_threshold": false,
+      "gaps": [
+        " "
+      ]
+    },
+    {
+      "id": 277,
+      "category": "mixed",
+      "text": "Mohon cc Dariati Maya saat mengirim email ke client.",
+      "gold": {
+        "entity_type": "PERSON",
+        "start": 9,
+        "end": 21,
+        "value": "Dariati Maya"
+      },
+      "post_pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 9,
+          "end": 16,
+          "score": 0.7334,
+          "value": "Dariati"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 17,
+          "end": 21,
+          "score": 0.6459,
+          "value": "Maya"
+        }
+      ],
+      "legacy_fn_category": "model_split_name",
+      "raw_person_intersections": [
+        {
+          "entity_type": "PERSON",
+          "start": 9,
+          "end": 16,
+          "score": 0.7333768010139465,
+          "value": "Dariati"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 17,
+          "end": 21,
+          "score": 0.6458903551101685,
+          "value": "Maya"
+        }
+      ],
+      "raw_pairs": [
+        [
+          {
+            "entity_type": "PERSON",
+            "start": 9,
+            "end": 16,
+            "score": 0.7333768010139465,
+            "value": "Dariati"
+          },
+          {
+            "entity_type": "PERSON",
+            "start": 17,
+            "end": 21,
+            "score": 0.6458903551101685,
+            "value": "Maya"
+          }
+        ]
+      ],
+      "all_raw_scores_at_threshold": true,
+      "gaps": [
+        " "
+      ]
+    },
+    {
+      "id": 295,
+      "category": "mixed",
+      "text": "Data milik Bapak Pranata Mangunsong sudah di-update di sistem, please verify. Please also check Ikhsan Dewi.",
+      "gold": {
+        "entity_type": "PERSON",
+        "start": 96,
+        "end": 107,
+        "value": "Ikhsan Dewi"
+      },
+      "post_pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 11,
+          "end": 16,
+          "score": 0.8468,
+          "value": "Bapak"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 17,
+          "end": 35,
+          "score": 0.8589,
+          "value": "Pranata Mangunsong"
+        }
+      ],
+      "legacy_fn_category": "below_threshold",
+      "raw_person_intersections": [
+        {
+          "entity_type": "PERSON",
+          "start": 96,
+          "end": 102,
+          "score": 0.5125826001167297,
+          "value": "Ikhsan"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 103,
+          "end": 107,
+          "score": 0.4572054445743561,
+          "value": "Dewi"
+        }
+      ],
+      "raw_pairs": [
+        [
+          {
+            "entity_type": "PERSON",
+            "start": 96,
+            "end": 102,
+            "score": 0.5125826001167297,
+            "value": "Ikhsan"
+          },
+          {
+            "entity_type": "PERSON",
+            "start": 103,
+            "end": 107,
+            "score": 0.4572054445743561,
+            "value": "Dewi"
+          }
+        ]
+      ],
+      "all_raw_scores_at_threshold": false,
+      "gaps": [
+        " "
+      ]
+    },
+    {
+      "id": 296,
+      "category": "mixed",
+      "text": "We need approval from Cagak Maya before proceeding with the request. Please also check Radit Wasita.",
+      "gold": {
+        "entity_type": "PERSON",
+        "start": 22,
+        "end": 32,
+        "value": "Cagak Maya"
+      },
+      "post_pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 93,
+          "end": 99,
+          "score": 0.6543,
+          "value": "Wasita"
+        }
+      ],
+      "legacy_fn_category": "below_threshold",
+      "raw_person_intersections": [
+        {
+          "entity_type": "PERSON",
+          "start": 22,
+          "end": 27,
+          "score": 0.3912823796272278,
+          "value": "Cagak"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 28,
+          "end": 32,
+          "score": 0.43295085430145264,
+          "value": "Maya"
+        }
+      ],
+      "raw_pairs": [
+        [
+          {
+            "entity_type": "PERSON",
+            "start": 22,
+            "end": 27,
+            "score": 0.3912823796272278,
+            "value": "Cagak"
+          },
+          {
+            "entity_type": "PERSON",
+            "start": 28,
+            "end": 32,
+            "score": 0.43295085430145264,
+            "value": "Maya"
+          }
+        ]
+      ],
+      "all_raw_scores_at_threshold": false,
+      "gaps": [
+        " "
+      ]
+    },
+    {
+      "id": 296,
+      "category": "mixed",
+      "text": "We need approval from Cagak Maya before proceeding with the request. Please also check Radit Wasita.",
+      "gold": {
+        "entity_type": "PERSON",
+        "start": 87,
+        "end": 99,
+        "value": "Radit Wasita"
+      },
+      "post_pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 93,
+          "end": 99,
+          "score": 0.6543,
+          "value": "Wasita"
+        }
+      ],
+      "legacy_fn_category": "model_split_name",
+      "raw_person_intersections": [
+        {
+          "entity_type": "PERSON",
+          "start": 87,
+          "end": 92,
+          "score": 0.4393024742603302,
+          "value": "Radit"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 93,
+          "end": 99,
+          "score": 0.6542510986328125,
+          "value": "Wasita"
+        }
+      ],
+      "raw_pairs": [
+        [
+          {
+            "entity_type": "PERSON",
+            "start": 87,
+            "end": 92,
+            "score": 0.4393024742603302,
+            "value": "Radit"
+          },
+          {
+            "entity_type": "PERSON",
+            "start": 93,
+            "end": 99,
+            "score": 0.6542510986328125,
+            "value": "Wasita"
+          }
+        ]
+      ],
+      "all_raw_scores_at_threshold": false,
+      "gaps": [
+        " "
+      ]
+    }
+  ],
+  "all_changed_controls": [
+    {
+      "id": 440,
+      "text": "Apa arti kata eka dalam KBBI?",
+      "masked_text": "Apa arti kata [PERSON] dalam KBBI?",
+      "pred_all": [
+        {
+          "entity_type": "PERSON",
+          "start": 14,
+          "end": 17,
+          "score": 0.9707,
+          "value": "eka"
+        }
+      ],
+      "category": "PERSON only",
+      "control_subtype": "common_word"
+    },
+    {
+      "id": 443,
+      "text": "Apa perbedaan fajar dan rizki?",
+      "masked_text": "Apa perbedaan [PERSON] dan [PERSON]?",
+      "pred_all": [
+        {
+          "entity_type": "PERSON",
+          "start": 14,
+          "end": 19,
+          "score": 0.9849,
+          "value": "fajar"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 24,
+          "end": 29,
+          "score": 0.9658,
+          "value": "rizki"
+        }
+      ],
+      "category": "PERSON only",
+      "control_subtype": "common_word"
+    },
+    {
+      "id": 445,
+      "text": "Apakah budi termasuk kata baku?",
+      "masked_text": "Apakah [PERSON] termasuk kata [PERSON]?",
+      "pred_all": [
+        {
+          "entity_type": "PERSON",
+          "start": 7,
+          "end": 11,
+          "score": 0.9897,
+          "value": "budi"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 26,
+          "end": 30,
+          "score": 0.693,
+          "value": "baku"
+        }
+      ],
+      "category": "PERSON only",
+      "control_subtype": "common_word"
+    },
+    {
+      "id": 446,
+      "text": "Tolong buatkan contoh kalimat dengan kata ayu.",
+      "masked_text": "Tolong buatkan contoh kalimat dengan kata [PERSON].",
+      "pred_all": [
+        {
+          "entity_type": "PERSON",
+          "start": 42,
+          "end": 45,
+          "score": 0.9817,
+          "value": "ayu"
+        }
+      ],
+      "category": "PERSON only",
+      "control_subtype": "common_word"
+    },
+    {
+      "id": 449,
+      "text": "Bagaimana penggunaan wulan yang benar?",
+      "masked_text": "Bagaimana penggunaan [PERSON] yang benar?",
+      "pred_all": [
+        {
+          "entity_type": "PERSON",
+          "start": 21,
+          "end": 26,
+          "score": 0.9048,
+          "value": "wulan"
+        }
+      ],
+      "category": "PERSON only",
+      "control_subtype": "common_word"
+    },
+    {
+      "id": 490,
+      "text": "apa arti kata dian dalam kbbi?",
+      "masked_text": "apa arti kata [PERSON] dalam kbbi?",
+      "pred_all": [
+        {
+          "entity_type": "PERSON",
+          "start": 14,
+          "end": 18,
+          "score": 0.9516,
+          "value": "dian"
+        }
+      ],
+      "category": "PERSON only",
+      "control_subtype": "common_word"
+    },
+    {
+      "id": 491,
+      "text": "bagaimana cara membuat indah?",
+      "masked_text": "bagaimana cara membuat [PERSON]?",
+      "pred_all": [
+        {
+          "entity_type": "PERSON",
+          "start": 23,
+          "end": 28,
+          "score": 0.9061,
+          "value": "indah"
+        }
+      ],
+      "category": "PERSON only",
+      "control_subtype": "common_word"
+    },
+    {
+      "id": 493,
+      "text": "apa perbedaan indah dan eka?",
+      "masked_text": "apa perbedaan [PERSON] dan [PERSON]?",
+      "pred_all": [
+        {
+          "entity_type": "PERSON",
+          "start": 14,
+          "end": 19,
+          "score": 0.9777,
+          "value": "indah"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 24,
+          "end": 27,
+          "score": 0.9576,
+          "value": "eka"
+        }
+      ],
+      "category": "PERSON only",
+      "control_subtype": "common_word"
+    },
+    {
+      "id": 495,
+      "text": "apakah jaya termasuk kata baku?",
+      "masked_text": "apakah [PERSON] termasuk kata baku?",
+      "pred_all": [
+        {
+          "entity_type": "PERSON",
+          "start": 7,
+          "end": 11,
+          "score": 0.8305,
+          "value": "jaya"
+        }
+      ],
+      "category": "PERSON only",
+      "control_subtype": "common_word"
+    },
+    {
+      "id": 497,
+      "text": "mengapa ratna penting dalam bahasa indonesia?",
+      "masked_text": "mengapa [PERSON] penting dalam bahasa indonesia?",
+      "pred_all": [
+        {
+          "entity_type": "PERSON",
+          "start": 8,
+          "end": 13,
+          "score": 0.9313,
+          "value": "ratna"
+        }
+      ],
+      "category": "PERSON only",
+      "control_subtype": "common_word"
+    },
+    {
+      "id": 498,
+      "text": "apa sinonim dari kata wulan?",
+      "masked_text": "apa sinonim dari kata [PERSON]?",
+      "pred_all": [
+        {
+          "entity_type": "PERSON",
+          "start": 22,
+          "end": 27,
+          "score": 0.9835,
+          "value": "wulan"
+        }
+      ],
+      "category": "PERSON only",
+      "control_subtype": "common_word"
+    }
+  ],
+  "legacy_trailing_without_causal_proof": [
+    {
+      "id": 41,
+      "text": "Kepada Yth. Siti Bulan, mohon hadir pada rapat koordinasi besok. Data Yuni Puspita juga perlu diperiksa.",
+      "gold": {
+        "entity_type": "PERSON",
+        "start": 12,
+        "end": 22,
+        "value": "Siti Bulan"
+      },
+      "raw_person_intersections": [
+        {
+          "entity_type": "PERSON",
+          "start": 12,
+          "end": 16,
+          "score": 0.9726347327232361,
+          "value": "Siti"
+        }
+      ],
+      "post_pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 7,
+          "end": 10,
+          "score": 0.9419,
+          "value": "Yth"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 12,
+          "end": 16,
+          "score": 0.9726,
+          "value": "Siti"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 70,
+          "end": 82,
+          "score": 0.981,
+          "value": "Yuni Puspita"
+        }
+      ],
+      "reason": "no_raw_PERSON_covering_full_gold"
+    },
+    {
+      "id": 54,
+      "text": "Surat kuasa ini diberikan kepada Estiawan Bulan untuk mengurus dokumen perusahaan.",
+      "gold": {
+        "entity_type": "PERSON",
+        "start": 33,
+        "end": 47,
+        "value": "Estiawan Bulan"
+      },
+      "raw_person_intersections": [
+        {
+          "entity_type": "PERSON",
+          "start": 33,
+          "end": 41,
+          "score": 0.7915140390396118,
+          "value": "Estiawan"
+        }
+      ],
+      "post_pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 33,
+          "end": 41,
+          "score": 0.7915,
+          "value": "Estiawan"
+        }
+      ],
+      "reason": "no_raw_PERSON_covering_full_gold"
+    },
+    {
+      "id": 57,
+      "text": "Atas nama Bu Laila Aryani, kami mengajukan permohonan perpanjangan kontrak. Data Latika Bulan juga perlu diperiksa.",
+      "gold": {
+        "entity_type": "PERSON",
+        "start": 81,
+        "end": 93,
+        "value": "Latika Bulan"
+      },
+      "raw_person_intersections": [
+        {
+          "entity_type": "PERSON",
+          "start": 81,
+          "end": 87,
+          "score": 0.9566261768341064,
+          "value": "Latika"
+        }
+      ],
+      "post_pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 13,
+          "end": 25,
+          "score": 0.9872,
+          "value": "Laila Aryani"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 81,
+          "end": 87,
+          "score": 0.9566,
+          "value": "Latika"
+        }
+      ],
+      "reason": "no_raw_PERSON_covering_full_gold"
+    },
+    {
+      "id": 77,
+      "text": "Atas nama Adiarja Saptono, kami mengajukan permohonan perpanjangan kontrak. Data Belinda Ratu juga perlu diperiksa.",
+      "gold": {
+        "entity_type": "PERSON",
+        "start": 81,
+        "end": 93,
+        "value": "Belinda Ratu"
+      },
+      "raw_person_intersections": [
+        {
+          "entity_type": "PERSON",
+          "start": 81,
+          "end": 88,
+          "score": 0.6544299721717834,
+          "value": "Belinda"
+        }
+      ],
+      "post_pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 10,
+          "end": 25,
+          "score": 0.9567,
+          "value": "Adiarja Saptono"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 81,
+          "end": 88,
+          "score": 0.6544,
+          "value": "Belinda"
+        }
+      ],
+      "reason": "no_raw_PERSON_covering_full_gold"
+    },
+    {
+      "id": 111,
+      "text": "tolong cek dong, Caket Putra katanya mau ganti jadwal.",
+      "gold": {
+        "entity_type": "PERSON",
+        "start": 17,
+        "end": 28,
+        "value": "Caket Putra"
+      },
+      "raw_person_intersections": [
+        {
+          "entity_type": "PERSON",
+          "start": 17,
+          "end": 22,
+          "score": 0.7170942425727844,
+          "value": "Caket"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 23,
+          "end": 28,
+          "score": 0.4632013440132141,
+          "value": "Putra"
+        }
+      ],
+      "post_pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 17,
+          "end": 22,
+          "score": 0.7171,
+          "value": "Caket"
+        }
+      ],
+      "reason": "no_raw_PERSON_covering_full_gold"
+    },
+    {
+      "id": 130,
+      "text": "gw mau tanya, si Surya Sari udah kirim laporan belum? Sekalian cek Ghani Putri juga ya.",
+      "gold": {
+        "entity_type": "PERSON",
+        "start": 67,
+        "end": 78,
+        "value": "Ghani Putri"
+      },
+      "raw_person_intersections": [
+        {
+          "entity_type": "PERSON",
+          "start": 67,
+          "end": 72,
+          "score": 0.6756724119186401,
+          "value": "Ghani"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 73,
+          "end": 78,
+          "score": 0.47839367389678955,
+          "value": "Putri"
+        }
+      ],
+      "post_pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 0,
+          "end": 2,
+          "score": 0.9374,
+          "value": "gw"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 17,
+          "end": 27,
+          "score": 0.6789,
+          "value": "Surya Sari"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 67,
+          "end": 72,
+          "score": 0.6757,
+          "value": "Ghani"
+        }
+      ],
+      "reason": "no_raw_PERSON_covering_full_gold"
+    },
+    {
+      "id": 245,
+      "text": "Data milik Drajat Bulan sudah di-update di sistem, please verify.",
+      "gold": {
+        "entity_type": "PERSON",
+        "start": 11,
+        "end": 23,
+        "value": "Drajat Bulan"
+      },
+      "raw_person_intersections": [
+        {
+          "entity_type": "PERSON",
+          "start": 11,
+          "end": 17,
+          "score": 0.7874605655670166,
+          "value": "Drajat"
+        }
+      ],
+      "post_pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 11,
+          "end": 17,
+          "score": 0.7875,
+          "value": "Drajat"
+        }
+      ],
+      "reason": "no_raw_PERSON_covering_full_gold"
+    },
+    {
+      "id": 299,
+      "text": "Silakan hubungi Hendri Raja if you need further assistance. Please also check Saadat Wibisono.",
+      "gold": {
+        "entity_type": "PERSON",
+        "start": 16,
+        "end": 27,
+        "value": "Hendri Raja"
+      },
+      "raw_person_intersections": [
+        {
+          "entity_type": "PERSON",
+          "start": 16,
+          "end": 22,
+          "score": 0.9238944053649902,
+          "value": "Hendri"
+        }
+      ],
+      "post_pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 16,
+          "end": 22,
+          "score": 0.9239,
+          "value": "Hendri"
+        }
+      ],
+      "reason": "no_raw_PERSON_covering_full_gold"
+    },
+    {
+      "id": 391,
+      "text": "tolong cek dong, soleh raja katanya mau ganti jadwal. sekalian cek humaira maya juga ya.",
+      "gold": {
+        "entity_type": "PERSON",
+        "start": 17,
+        "end": 27,
+        "value": "soleh raja"
+      },
+      "raw_person_intersections": [
+        {
+          "entity_type": "PERSON",
+          "start": 17,
+          "end": 22,
+          "score": 0.8501640558242798,
+          "value": "soleh"
+        }
+      ],
+      "post_pred_person": [
+        {
+          "entity_type": "PERSON",
+          "start": 17,
+          "end": 22,
+          "score": 0.8502,
+          "value": "soleh"
+        },
+        {
+          "entity_type": "PERSON",
+          "start": 67,
+          "end": 74,
+          "score": 0.6776,
+          "value": "humaira"
+        }
+      ],
+      "reason": "no_raw_PERSON_covering_full_gold"
+    }
+  ],
+  "legacy_model_split_without_two_raw_spans": [
+    [
+      6,
+      25,
+      36
+    ],
+    [
+      34,
+      33,
+      48
+    ],
+    [
+      75,
+      27,
+      43
+    ],
+    [
+      80,
+      29,
+      40
+    ],
+    [
+      90,
+      29,
+      45
+    ],
+    [
+      95,
+      27,
+      45
+    ],
+    [
+      96,
+      25,
+      35
+    ],
+    [
+      105,
+      29,
+      47
+    ],
+    [
+      126,
+      67,
+      79
+    ],
+    [
+      142,
+      57,
+      69
+    ],
+    [
+      148,
+      66,
+      78
+    ],
+    [
+      164,
+      60,
+      73
+    ],
+    [
+      168,
+      65,
+      77
+    ],
+    [
+      172,
+      21,
+      34
+    ],
+    [
+      177,
+      15,
+      29
+    ],
+    [
+      209,
+      16,
+      30
+    ],
+    [
+      218,
+      17,
+      29
+    ],
+    [
+      249,
+      16,
+      31
+    ],
+    [
+      278,
+      80,
+      93
+    ],
+    [
+      283,
+      78,
+      94
+    ],
+    [
+      294,
+      78,
+      91
+    ],
+    [
+      300,
+      81,
+      95
+    ],
+    [
+      302,
+      90,
+      106
+    ],
+    [
+      311,
+      84,
+      100
+    ],
+    [
+      336,
+      25,
+      39
+    ],
+    [
+      344,
+      15,
+      27
+    ],
+    [
+      358,
+      68,
+      78
+    ],
+    [
+      363,
+      90,
+      102
+    ],
+    [
+      367,
+      15,
+      29
+    ],
+    [
+      390,
+      29,
+      44
+    ],
+    [
+      397,
+      15,
+      28
+    ]
+  ],
+  "all_verified_trailing_keys": [
+    [
+      2,
+      30,
+      39
+    ],
+    [
+      22,
+      31,
+      42
+    ],
+    [
+      29,
+      14,
+      25
+    ],
+    [
+      33,
+      86,
+      94
+    ],
+    [
+      39,
+      17,
+      30
+    ],
+    [
+      40,
+      29,
+      40
+    ],
+    [
+      61,
+      18,
+      30
+    ],
+    [
+      61,
+      78,
+      91
+    ],
+    [
+      66,
+      25,
+      36
+    ],
+    [
+      67,
+      16,
+      28
+    ],
+    [
+      84,
+      37,
+      48
+    ],
+    [
+      94,
+      33,
+      44
+    ],
+    [
+      99,
+      14,
+      26
+    ],
+    [
+      131,
+      70,
+      80
+    ],
+    [
+      161,
+      17,
+      29
+    ],
+    [
+      168,
+      9,
+      20
+    ],
+    [
+      175,
+      72,
+      84
+    ],
+    [
+      191,
+      17,
+      28
+    ],
+    [
+      225,
+      16,
+      29
+    ],
+    [
+      235,
+      11,
+      25
+    ],
+    [
+      237,
+      70,
+      83
+    ],
+    [
+      288,
+      80,
+      91
+    ],
+    [
+      302,
+      21,
+      34
+    ],
+    [
+      315,
+      90,
+      106
+    ],
+    [
+      328,
+      9,
+      21
+    ],
+    [
+      342,
+      33,
+      42
+    ],
+    [
+      344,
+      79,
+      89
+    ],
+    [
+      351,
+      16,
+      27
+    ],
+    [
+      354,
+      33,
+      45
+    ],
+    [
+      357,
+      10,
+      21
+    ],
+    [
+      364,
+      11,
+      22
+    ],
+    [
+      369,
+      74,
+      84
+    ],
+    [
+      381,
+      16,
+      27
+    ],
+    [
+      399,
+      81,
+      94
+    ]
+  ],
+  "all_verified_split_keys": [
+    [
+      6,
+      76,
+      91
+    ],
+    [
+      23,
+      26,
+      40
+    ],
+    [
+      36,
+      25,
+      44
+    ],
+    [
+      59,
+      73,
+      87
+    ],
+    [
+      85,
+      27,
+      41
+    ],
+    [
+      88,
+      36,
+      49
+    ],
+    [
+      111,
+      17,
+      28
+    ],
+    [
+      114,
+      11,
+      22
+    ],
+    [
+      117,
+      67,
+      83
+    ],
+    [
+      123,
+      16,
+      28
+    ],
+    [
+      124,
+      11,
+      25
+    ],
+    [
+      130,
+      67,
+      78
+    ],
+    [
+      132,
+      63,
+      77
+    ],
+    [
+      152,
+      21,
+      39
+    ],
+    [
+      154,
+      11,
+      26
+    ],
+    [
+      199,
+      13,
+      32
+    ],
+    [
+      210,
+      29,
+      45
+    ],
+    [
+      220,
+      29,
+      42
+    ],
+    [
+      229,
+      16,
+      29
+    ],
+    [
+      234,
+      78,
+      94
+    ],
+    [
+      255,
+      83,
+      97
+    ],
+    [
+      277,
+      9,
+      21
+    ],
+    [
+      295,
+      96,
+      107
+    ],
+    [
+      296,
+      22,
+      32
+    ],
+    [
+      296,
+      87,
+      99
+    ],
+    [
+      343,
+      16,
+      31
+    ],
+    [
+      352,
+      21,
+      34
+    ],
+    [
+      359,
+      20,
+      29
+    ],
+    [
+      385,
+      71,
+      86
+    ],
+    [
+      391,
+      67,
+      79
+    ]
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "status": "completed",
+  "count": 500,
+  "prediction_sha256": "f31c847695a49fd187a5e63da1ac5cd0232a8d712427c14454e840af3d7f1093",
+  "metrics_sha256": "13eebe393c908dea835f88a4ec0082277042f4b1776fc3a8a291da0daa0acff5",
+  "final_config_sha256": "0b613224d8120a7cc82b2d6103965d8872c15b25ed37bebdce5e57e557885036",
+  "completed_unix": 1793508555.8119133
+}

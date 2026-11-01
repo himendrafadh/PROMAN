@@ -1,0 +1,258 @@
+id,category,template_type,case,control,text,gold_value,gold_start,gold_end,error_category
+6,formal,formal,normal,False,Berkas pendaftaran milik Asmuni Dewi sudah kami terima dengan lengkap. Data Cengkir Pratama juga perlu diperiksa.,Asmuni Dewi,25,36,model_split_name
+6,formal,formal,normal,False,Berkas pendaftaran milik Asmuni Dewi sudah kami terima dengan lengkap. Data Cengkir Pratama juga perlu diperiksa.,Cengkir Pratama,76,91,model_split_name
+8,formal,formal,normal,False,Pihak yang bertanggung jawab adalah Natalia Dongoran dari divisi operasional.,Natalia Dongoran,36,52,below_threshold
+17,formal,formal,normal,False,"Atas nama Ibu Dagel Putri, kami mengajukan permohonan perpanjangan kontrak.",Dagel Putri,14,25,below_threshold
+23,formal,formal,normal,False,Data pegawai bernama Sdr. Langgeng Utami telah diperbarui oleh bagian administrasi.,Langgeng Utami,26,40,model_split_name
+27,formal,formal,normal,False,"Atas nama Labuh Hutapea, kami mengajukan permohonan perpanjangan kontrak.",Labuh Hutapea,10,23,below_threshold
+34,formal,formal,normal,False,Surat kuasa ini diberikan kepada Kasusra Zulaika untuk mengurus dokumen perusahaan.,Kasusra Zulaika,33,48,model_split_name
+36,formal,formal,normal,False,Berkas pendaftaran milik Cakrabirawa Sudiati sudah kami terima dengan lengkap.,Cakrabirawa Sudiati,25,44,model_split_name
+59,formal,formal,normal,False,Harap hubungi Enteng Sari untuk mendapatkan informasi lebih lanjut. Data Cici Lailasari juga perlu diperiksa.,Cici Lailasari,73,87,model_split_name
+60,formal,formal,normal,False,Mohon periksa data atas nama Cemplunk Sari dan konfirmasikan hasilnya.,Cemplunk Sari,29,42,below_threshold
+75,formal,formal,normal,False,Mohon verifikasi identitas Langgeng Fujiati sebelum proses persetujuan dilakukan.,Langgeng Fujiati,27,43,model_split_name
+80,formal,formal,normal,False,Mohon periksa data atas nama Danuja Budi dan konfirmasikan hasilnya.,Danuja Budi,29,40,model_split_name
+82,formal,formal,normal,False,Dengan ini kami mengundang Sdr. Ophelia Napitupulu untuk menghadiri acara tersebut.,Ophelia Napitupulu,32,50,below_threshold
+85,formal,formal,normal,False,Mohon verifikasi identitas Abyasa Rahimah sebelum proses persetujuan dilakukan.,Abyasa Rahimah,27,41,below_threshold
+88,formal,formal,normal,False,Pihak yang bertanggung jawab adalah Luwes Permadi dari divisi operasional.,Luwes Permadi,36,49,model_split_name
+90,formal,formal,normal,False,Mohon periksa data atas nama Cawisono Laksita dan konfirmasikan hasilnya. Data Cahyo Nasyidah juga perlu diperiksa.,Cawisono Laksita,29,45,model_split_name
+95,formal,formal,normal,False,Mohon verifikasi identitas Ghaliyati Pangestu sebelum proses persetujuan dilakukan.,Ghaliyati Pangestu,27,45,model_split_name
+96,formal,formal,normal,False,Berkas pendaftaran milik Leo Wacana sudah kami terima dengan lengkap.,Leo Wacana,25,35,model_split_name
+105,colloquial,colloquial,normal,False,"nanti sore kita meeting sama Jagaraga Rahmawati, jangan lupa.",Jagaraga Rahmawati,29,47,model_split_name
+114,colloquial,colloquial,normal,False,bisa minta Ikhsan Dewi buat balikin file itu?,Ikhsan Dewi,11,22,model_split_name
+116,colloquial,colloquial,normal,False,"si Eman Dewi lagi cuti, jadi hubungi yang lain aja.",Eman Dewi,3,12,below_threshold
+117,colloquial,colloquial,normal,False,tolong ingetin Kamila Permata soal deadline besok ya. Sekalian cek Warsita Prasasta juga ya.,Warsita Prasasta,67,83,model_split_name
+120,colloquial,colloquial,normal,False,"gw mau tanya, si Dagel Wahyuni udah kirim laporan belum?",Dagel Wahyuni,17,30,below_threshold
+123,colloquial,colloquial,normal,False,"aku tadi ketemu Warji Habibi di kantin, dia nitip pesan.",Warji Habibi,16,28,below_threshold
+124,colloquial,colloquial,normal,False,bisa minta Vanesa Yolanda buat balikin file itu?,Vanesa Yolanda,11,25,model_split_name
+126,colloquial,colloquial,normal,False,"si Banawi Dewi lagi cuti, jadi hubungi yang lain aja. Sekalian cek Reksa Sirait juga ya.",Reksa Sirait,67,79,model_split_name
+127,colloquial,colloquial,normal,False,tolong ingetin Darimin Prayoga soal deadline besok ya. Sekalian cek Harjo Nainggolan juga ya.,Harjo Nainggolan,68,84,below_threshold
+129,colloquial,colloquial,normal,False,"gw udah chat Estiono Raja, tapi belum dibales.",Estiono Raja,13,25,below_threshold
+132,colloquial,colloquial,normal,False,"eh, kamu udah kontak Cakrawangsa Handayani belum? Sekalian cek Humaira Januar juga ya.",Humaira Januar,63,77,model_split_name
+133,colloquial,colloquial,normal,False,"aku tadi ketemu Baktianto Sari di kantin, dia nitip pesan. Sekalian cek Shania Namaga juga ya.",Baktianto Sari,16,30,below_threshold
+140,colloquial,colloquial,normal,False,"gw mau tanya, si Gambira Maya udah kirim laporan belum?",Gambira Maya,17,29,below_threshold
+142,colloquial,colloquial,normal,False,"eh, kamu udah kontak Purwadi Saptono belum? Sekalian cek Upik Suwarno juga ya.",Upik Suwarno,57,69,model_split_name
+145,colloquial,colloquial,normal,False,"nanti sore kita meeting sama Galak Nainggolan, jangan lupa.",Galak Nainggolan,29,45,below_threshold
+146,colloquial,colloquial,normal,False,"si Lega Pratama lagi cuti, jadi hubungi yang lain aja.",Lega Pratama,3,15,below_threshold
+148,colloquial,colloquial,normal,False,kayaknya Halima Halim belum baca pesan dari kemarin. Sekalian cek Lutfan Hakim juga ya.,Lutfan Hakim,66,78,model_split_name
+150,colloquial,colloquial,normal,False,"gw mau tanya, si Febi Putra udah kirim laporan belum?",Febi Putra,17,27,below_threshold
+152,colloquial,colloquial,normal,False,"eh, kamu udah kontak Caraka Nashiruddin belum?",Caraka Nashiruddin,21,39,model_split_name
+154,colloquial,colloquial,normal,False,bisa minta Cahya Wulandari buat balikin file itu? Sekalian cek Jarwadi Bulan juga ya.,Cahya Wulandari,11,26,model_split_name
+154,colloquial,colloquial,normal,False,bisa minta Cahya Wulandari buat balikin file itu? Sekalian cek Jarwadi Bulan juga ya.,Jarwadi Bulan,63,76,below_threshold
+156,colloquial,colloquial,normal,False,"si Kamaria Prayoga lagi cuti, jadi hubungi yang lain aja.",Kamaria Prayoga,3,18,below_threshold
+157,colloquial,colloquial,normal,False,tolong ingetin Kiandra Riyanti soal deadline besok ya. Sekalian cek Bahuwirya Raja juga ya.,Kiandra Riyanti,15,30,below_threshold
+160,colloquial,colloquial,normal,False,"gw mau tanya, si Elisa Sihotang udah kirim laporan belum?",Elisa Sihotang,17,31,below_threshold
+162,colloquial,colloquial,normal,False,"eh, kamu udah kontak Ulva Sihotang belum?",Ulva Sihotang,21,34,below_threshold
+164,colloquial,colloquial,normal,False,bisa minta Karta Widodo buat balikin file itu? Sekalian cek Eluh Winarsih juga ya.,Eluh Winarsih,60,73,model_split_name
+168,colloquial,colloquial,normal,False,kayaknya Janet Putra belum baca pesan dari kemarin. Sekalian cek Daliono Maya juga ya.,Daliono Maya,65,77,model_split_name
+172,colloquial,colloquial,normal,False,"eh, kamu udah kontak Nalar Hidayat belum?",Nalar Hidayat,21,34,model_split_name
+177,colloquial,colloquial,normal,False,tolong ingetin Ulya Puspasari soal deadline besok ya.,Ulya Puspasari,15,29,model_split_name
+199,colloquial,colloquial,normal,False,"gw udah chat Cakrawangsa Maryadi, tapi belum dibales. Sekalian cek Hafshah Firgantoro juga ya.",Cakrawangsa Maryadi,13,32,model_split_name
+201,mixed,mixed,normal,False,Can you ask Pak Lalita Raja to review the document before tomorrow?,Lalita Raja,16,27,below_threshold
+209,mixed,mixed,normal,False,Silakan hubungi Unjani Jailani if you need further assistance.,Unjani Jailani,16,30,model_split_name
+210,mixed,mixed,normal,False,Please update the record for Nugraha Purwanti and send the confirmation email.,Nugraha Purwanti,29,45,below_threshold
+218,mixed,mixed,normal,False,The meeting with Darijan Budi is scheduled for next Monday.,Darijan Budi,17,29,model_split_name
+220,mixed,mixed,normal,False,Please update the record for Wage Prasetya and send the confirmation email.,Wage Prasetya,29,42,model_split_name
+224,mixed,mixed,normal,False,Kindly contact Titin Nababan for the next onboarding session.,Titin Nababan,15,28,below_threshold
+228,mixed,mixed,normal,False,The meeting with Dr. Cici Wacana is scheduled for next Monday.,Cici Wacana,21,32,below_threshold
+229,mixed,mixed,normal,False,Silakan hubungi Winda Nasyiah if you need further assistance.,Winda Nasyiah,16,29,below_threshold
+230,mixed,mixed,normal,False,Please update the record for Prof. Mujur Dabukke and send the confirmation email. Please also check Daru Rajata.,Daru Rajata,100,111,below_threshold
+234,mixed,mixed,normal,False,Kindly contact Nilam Putra for the next onboarding session. Please also check Calista Latupono.,Nilam Putra,15,26,below_threshold
+234,mixed,mixed,normal,False,Kindly contact Nilam Putra for the next onboarding session. Please also check Calista Latupono.,Calista Latupono,78,94,model_split_name
+236,mixed,mixed,normal,False,We need approval from Keisha Nainggolan before proceeding with the request.,Keisha Nainggolan,22,39,below_threshold
+246,mixed,mixed,normal,False,We need approval from Limar Mayasari before proceeding with the request.,Limar Mayasari,22,36,below_threshold
+249,mixed,mixed,normal,False,Silakan hubungi Reksa Sihombing if you need further assistance.,Reksa Sihombing,16,31,model_split_name
+255,mixed,mixed,normal,False,"Data milik Jelita Maya sudah di-update di sistem, please verify. Please also check Luhung Waskita.",Luhung Waskita,83,97,model_split_name
+259,mixed,mixed,normal,False,Silakan hubungi Prof. Shakila Sinaga if you need further assistance. Please also check Wadi Handayani.,Wadi Handayani,87,101,below_threshold
+264,mixed,mixed,normal,False,Kindly contact Bu Cawisadi Ratu for the next onboarding session.,Cawisadi Ratu,18,31,below_threshold
+267,mixed,mixed,normal,False,Mohon cc Pia Sitorus saat mengirim email ke client.,Pia Sitorus,9,20,below_threshold
+268,mixed,mixed,normal,False,The meeting with Prof. Cengkir Prakasa is scheduled for next Monday. Please also check Vanya Saragih.,Vanya Saragih,87,100,below_threshold
+274,mixed,mixed,normal,False,Kindly contact Kasiyah Nababan for the next onboarding session. Please also check Zamira Winarno.,Kasiyah Nababan,15,30,below_threshold
+275,mixed,mixed,normal,False,"Data milik Alika Wacana sudah di-update di sistem, please verify. Please also check Jinawi Maulana.",Jinawi Maulana,84,98,below_threshold
+277,mixed,mixed,normal,False,Mohon cc Dariati Maya saat mengirim email ke client.,Dariati Maya,9,21,model_split_name
+278,mixed,mixed,normal,False,The meeting with Soleh Prasetya is scheduled for next Monday. Please also check Garan Maryati.,Garan Maryati,80,93,model_split_name
+280,mixed,mixed,normal,False,Please update the record for Dimaz Hasanah and send the confirmation email.,Dimaz Hasanah,29,42,below_threshold
+281,mixed,mixed,normal,False,Can you ask Emas Hariyah to review the document before tomorrow?,Emas Hariyah,12,24,below_threshold
+283,mixed,mixed,normal,False,Tolong follow up ke Ina Riyanti regarding the pending task. Please also check Mahesa Handayani.,Mahesa Handayani,78,94,model_split_name
+287,mixed,mixed,normal,False,Mohon cc Uda Rajata saat mengirim email ke client.,Uda Rajata,9,19,below_threshold
+294,mixed,mixed,normal,False,Kindly contact Enteng Ratu for the next onboarding session. Please also check Gada Pradipta.,Gada Pradipta,78,91,model_split_name
+295,mixed,mixed,normal,False,"Data milik Bapak Pranata Mangunsong sudah di-update di sistem, please verify. Please also check Ikhsan Dewi.",Ikhsan Dewi,96,107,below_threshold
+296,mixed,mixed,normal,False,We need approval from Cagak Maya before proceeding with the request. Please also check Radit Wasita.,Cagak Maya,22,32,below_threshold
+296,mixed,mixed,normal,False,We need approval from Cagak Maya before proceeding with the request. Please also check Radit Wasita.,Radit Wasita,87,99,model_split_name
+299,mixed,mixed,normal,False,Silakan hubungi Hendri Raja if you need further assistance. Please also check Saadat Wibisono.,Saadat Wibisono,78,93,below_threshold
+300,lowercase,formal,lower,False,mohon periksa data atas nama sdr. laila damanik dan konfirmasikan hasilnya. data kasiyah wibowo juga perlu diperiksa.,kasiyah wibowo,81,95,model_split_name
+302,lowercase,mixed,lower,False,the request from pak adinata putri has been approved by the admin team. please also check niyaga salahudin.,niyaga salahudin,90,106,model_split_name
+307,lowercase,colloquial,lower,False,tolong ingetin kenes fujiati soal deadline besok ya.,kenes fujiati,15,28,below_threshold
+311,lowercase,mixed,lower,False,can you ask winda waskita to review the document before tomorrow? please also check gamblang hastuti.,winda waskita,12,25,below_threshold
+311,lowercase,mixed,lower,False,can you ask winda waskita to review the document before tomorrow? please also check gamblang hastuti.,gamblang hastuti,84,100,model_split_name
+314,lowercase,mixed,lower,False,kindly contact jane sari for the next onboarding session.,jane sari,15,24,below_threshold
+315,lowercase,formal,lower,False,mohon verifikasi identitas pak tantri dongoran sebelum proses persetujuan dilakukan. data caturangga putra juga perlu diperiksa.,tantri dongoran,31,46,below_threshold
+329,lowercase,mixed,lower,False,silakan hubungi pak bajragin dabukke if you need further assistance.,bajragin dabukke,20,36,below_threshold
+333,lowercase,formal,lower,False,data pegawai bernama pak jati sari telah diperbarui oleh bagian administrasi. data dono dewi juga perlu diperiksa.,jati sari,25,34,below_threshold
+336,lowercase,formal,lower,False,berkas pendaftaran milik ibrani hastuti sudah kami terima dengan lengkap.,ibrani hastuti,25,39,model_split_name
+340,lowercase,colloquial,lower,False,"gw mau tanya, si gamanto saragih udah kirim laporan belum?",gamanto saragih,17,32,below_threshold
+341,lowercase,mixed,lower,False,can you ask pak darijan prastuti to review the document before tomorrow? please also check aslijan budi.,darijan prastuti,16,32,below_threshold
+343,lowercase,colloquial,lower,False,"aku tadi ketemu kasiyah wastuti di kantin, dia nitip pesan.",kasiyah wastuti,16,31,model_split_name
+344,lowercase,mixed,lower,False,kindly contact pardi widodo for the next onboarding session. please also check hasta ratu.,pardi widodo,15,27,model_split_name
+352,lowercase,colloquial,lower,False,"eh, kamu udah kontak opung hidayat belum?",opung hidayat,21,34,model_split_name
+355,lowercase,colloquial,lower,False,"nanti sore kita meeting sama saadat lestari, jangan lupa.",saadat lestari,29,43,below_threshold
+358,lowercase,colloquial,lower,False,kayaknya rahmi haryanti belum baca pesan dari kemarin. sekalian cek gaduh budi juga ya.,gaduh budi,68,78,model_split_name
+359,lowercase,mixed,lower,False,silakan hubungi ibu tedi budi if you need further assistance.,tedi budi,20,29,model_split_name
+363,lowercase,formal,lower,False,data pegawai bernama pak genta laksmiwati telah diperbarui oleh bagian administrasi. data wadi fujiati juga perlu diperiksa.,wadi fujiati,90,102,model_split_name
+367,lowercase,colloquial,lower,False,tolong ingetin cawuk setiawan soal deadline besok ya. sekalian cek umay prasasta juga ya.,cawuk setiawan,15,29,model_split_name
+385,lowercase,colloquial,lower,False,"nanti sore kita meeting sama anom iswahyudi, jangan lupa. sekalian cek lanjar prasetya juga ya.",lanjar prasetya,71,86,model_split_name
+390,lowercase,formal,lower,False,mohon periksa data atas nama febi situmorang dan konfirmasikan hasilnya.,febi situmorang,29,44,model_split_name
+391,lowercase,colloquial,lower,False,"tolong cek dong, soleh raja katanya mau ganti jadwal. sekalian cek humaira maya juga ya.",humaira maya,67,79,model_split_name
+392,lowercase,mixed,lower,False,the request from dr. mitra thamrin has been approved by the admin team. please also check umaya budi.,mitra thamrin,21,34,below_threshold
+395,lowercase,mixed,lower,False,"data milik dimas nababan sudah di-update di sistem, please verify. please also check laswi lazuardi.",laswi lazuardi,85,99,below_threshold
+397,lowercase,colloquial,lower,False,tolong ingetin harjo pratama soal deadline besok ya.,harjo pratama,15,28,model_split_name
+2,formal,formal,normal,False,Dengan ini kami mengundang Bu Ivan Raja untuk menghadiri acara tersebut. Data Estiawan Jailani juga perlu diperiksa.,Ivan Raja,30,39,trailing_common_strip
+22,formal,formal,normal,False,Dengan ini kami mengundang Pak Indah Putri untuk menghadiri acara tersebut.,Indah Putri,31,42,trailing_common_strip
+29,formal,formal,normal,False,Harap hubungi Damar Putra untuk mendapatkan informasi lebih lanjut.,Damar Putra,14,25,trailing_common_strip
+33,formal,formal,normal,False,Data pegawai bernama H. Nyana Pranowo telah diperbarui oleh bagian administrasi. Data Umi Raja juga perlu diperiksa.,Umi Raja,86,94,trailing_common_strip
+39,formal,formal,normal,False,Harap hubungi Bu Gamanto Putri untuk mendapatkan informasi lebih lanjut.,Gamanto Putri,17,30,trailing_common_strip
+40,formal,formal,normal,False,Mohon periksa data atas nama Wahyu Putri dan konfirmasikan hasilnya. Data Prabu Saputra juga perlu diperiksa.,Wahyu Putri,29,40,trailing_common_strip
+41,formal,formal,normal,False,"Kepada Yth. Siti Bulan, mohon hadir pada rapat koordinasi besok. Data Yuni Puspita juga perlu diperiksa.",Siti Bulan,12,22,trailing_common_strip
+54,formal,formal,normal,False,Surat kuasa ini diberikan kepada Estiawan Bulan untuk mengurus dokumen perusahaan.,Estiawan Bulan,33,47,trailing_common_strip
+57,formal,formal,normal,False,"Atas nama Bu Laila Aryani, kami mengajukan permohonan perpanjangan kontrak. Data Latika Bulan juga perlu diperiksa.",Latika Bulan,81,93,trailing_common_strip
+61,formal,formal,normal,False,"Kepada Yth. Prof. Bakiono Raja, mohon hadir pada rapat koordinasi besok. Data Darmaji Putra juga perlu diperiksa.",Bakiono Raja,18,30,trailing_common_strip
+61,formal,formal,normal,False,"Kepada Yth. Prof. Bakiono Raja, mohon hadir pada rapat koordinasi besok. Data Darmaji Putra juga perlu diperiksa.",Darmaji Putra,78,91,trailing_common_strip
+66,formal,formal,normal,False,Berkas pendaftaran milik Mutia Putra sudah kami terima dengan lengkap.,Mutia Putra,25,36,trailing_common_strip
+67,formal,formal,normal,False,"Atas nama Bapak Waluyo Putra, kami mengajukan permohonan perpanjangan kontrak.",Waluyo Putra,16,28,trailing_common_strip
+77,formal,formal,normal,False,"Atas nama Adiarja Saptono, kami mengajukan permohonan perpanjangan kontrak. Data Belinda Ratu juga perlu diperiksa.",Belinda Ratu,81,93,trailing_common_strip
+84,formal,formal,normal,False,Surat kuasa ini diberikan kepada Ibu Gaman Putra untuk mengurus dokumen perusahaan. Data Ghaliyati Nuraini juga perlu diperiksa.,Gaman Putra,37,48,trailing_common_strip
+94,formal,formal,normal,False,Surat kuasa ini diberikan kepada Najwa Putra untuk mengurus dokumen perusahaan. Data Slamet Prabowo juga perlu diperiksa.,Najwa Putra,33,44,trailing_common_strip
+99,formal,formal,normal,False,Harap hubungi Taufik Putri untuk mendapatkan informasi lebih lanjut. Data Dina Hartati juga perlu diperiksa.,Taufik Putri,14,26,trailing_common_strip
+111,colloquial,colloquial,normal,False,"tolong cek dong, Caket Putra katanya mau ganti jadwal.",Caket Putra,17,28,trailing_common_strip
+130,colloquial,colloquial,normal,False,"gw mau tanya, si Surya Sari udah kirim laporan belum? Sekalian cek Ghani Putri juga ya.",Ghani Putri,67,78,trailing_common_strip
+131,colloquial,colloquial,normal,False,"tolong cek dong, Kalim Hariyah katanya mau ganti jadwal. Sekalian cek Jamil Ratu juga ya.",Jamil Ratu,70,80,trailing_common_strip
+161,colloquial,colloquial,normal,False,"tolong cek dong, Karman Putra katanya mau ganti jadwal.",Karman Putra,17,29,trailing_common_strip
+168,colloquial,colloquial,normal,False,kayaknya Janet Putra belum baca pesan dari kemarin. Sekalian cek Daliono Maya juga ya.,Janet Putra,9,20,trailing_common_strip
+175,colloquial,colloquial,normal,False,"nanti sore kita meeting sama Lukita Suryatmi, jangan lupa. Sekalian cek Silvia Putra juga ya.",Silvia Putra,72,84,trailing_common_strip
+191,colloquial,colloquial,normal,False,"tolong cek dong, Rachel Ratu katanya mau ganti jadwal.",Rachel Ratu,17,28,trailing_common_strip
+225,mixed,mixed,normal,False,"Data milik Sdr. Raditya Putri sudah di-update di sistem, please verify. Please also check Maryadi Setiawan.",Raditya Putri,16,29,trailing_common_strip
+235,mixed,mixed,normal,False,"Data milik Prasetya Putri sudah di-update di sistem, please verify.",Prasetya Putri,11,25,trailing_common_strip
+237,mixed,mixed,normal,False,Mohon cc Kacung Sari saat mengirim email ke client. Please also check Bakidin Putra.,Bakidin Putra,70,83,trailing_common_strip
+245,mixed,mixed,normal,False,"Data milik Drajat Bulan sudah di-update di sistem, please verify.",Drajat Bulan,11,23,trailing_common_strip
+288,mixed,mixed,normal,False,The meeting with Jumari Uyainah is scheduled for next Monday. Please also check Kadir Putra.,Kadir Putra,80,91,trailing_common_strip
+299,mixed,mixed,normal,False,Silakan hubungi Hendri Raja if you need further assistance. Please also check Saadat Wibisono.,Hendri Raja,16,27,trailing_common_strip
+302,lowercase,mixed,lower,False,the request from pak adinata putri has been approved by the admin team. please also check niyaga salahudin.,adinata putri,21,34,trailing_common_strip
+315,lowercase,formal,lower,False,mohon verifikasi identitas pak tantri dongoran sebelum proses persetujuan dilakukan. data caturangga putra juga perlu diperiksa.,caturangga putra,90,106,trailing_common_strip
+328,lowercase,colloquial,lower,False,kayaknya shania putri belum baca pesan dari kemarin.,shania putri,9,21,trailing_common_strip
+342,lowercase,formal,lower,False,dengan ini kami mengundang bapak leo putra untuk menghadiri acara tersebut.,leo putra,33,42,trailing_common_strip
+344,lowercase,mixed,lower,False,kindly contact pardi widodo for the next onboarding session. please also check hasta ratu.,hasta ratu,79,89,trailing_common_strip
+351,lowercase,formal,lower,False,"kepada yth. ibu farah putra, mohon hadir pada rapat koordinasi besok. data sabri wijayanti juga perlu diperiksa.",farah putra,16,27,trailing_common_strip
+354,lowercase,formal,lower,False,surat kuasa ini diberikan kepada ajiono bulan untuk mengurus dokumen perusahaan.,ajiono bulan,33,45,trailing_common_strip
+357,lowercase,formal,lower,False,"atas nama nyoman raja, kami mengajukan permohonan perpanjangan kontrak.",nyoman raja,10,21,trailing_common_strip
+364,lowercase,colloquial,lower,False,bisa minta maida putri buat balikin file itu?,maida putri,11,22,trailing_common_strip
+369,lowercase,formal,lower,False,harap hubungi oni winarsih untuk mendapatkan informasi lebih lanjut. data prabu raja juga perlu diperiksa.,prabu raja,74,84,trailing_common_strip
+381,lowercase,formal,lower,False,"kepada yth. ibu aisyah ratu, mohon hadir pada rapat koordinasi besok.",aisyah ratu,16,27,trailing_common_strip
+391,lowercase,colloquial,lower,False,"tolong cek dong, soleh raja katanya mau ganti jadwal. sekalian cek humaira maya juga ya.",soleh raja,17,27,trailing_common_strip
+399,lowercase,formal,lower,False,harap hubungi h. maria novitasari untuk mendapatkan informasi lebih lanjut. data michelle ratu juga perlu diperiksa.,michelle ratu,81,94,trailing_common_strip
+3,formal,formal,normal,False,Data pegawai bernama H. Vicky Palastri telah diperbarui oleh bagian administrasi.,Vicky Palastri,24,38,boundary_too_long
+21,formal,formal,normal,False,"Kepada Yth. H. Praba Hutapea, mohon hadir pada rapat koordinasi besok.",Praba Hutapea,15,28,boundary_too_long
+33,formal,formal,normal,False,Data pegawai bernama H. Nyana Pranowo telah diperbarui oleh bagian administrasi. Data Umi Raja juga perlu diperiksa.,Nyana Pranowo,24,37,boundary_too_long
+50,formal,formal,normal,False,Mohon periksa data atas nama H. Betania Widodo dan konfirmasikan hasilnya.,Betania Widodo,32,46,boundary_too_long
+55,formal,formal,normal,False,Mohon verifikasi identitas H. Jumadi Purwanti sebelum proses persetujuan dilakukan.,Jumadi Purwanti,30,45,boundary_too_long
+69,formal,formal,normal,False,Harap hubungi H. Jefri Puspasari untuk mendapatkan informasi lebih lanjut.,Jefri Puspasari,17,32,boundary_too_long
+109,colloquial,colloquial,normal,False,"gw udah chat Jagapati Hidayat, tapi belum dibales.",Jagapati Hidayat,13,29,boundary_too_long
+110,colloquial,colloquial,normal,False,"gw mau tanya, si Atma Sitompul udah kirim laporan belum?",Atma Sitompul,17,30,boundary_too_long
+119,colloquial,colloquial,normal,False,"gw udah chat Harjasa Kuswoyo, tapi belum dibales.",Harjasa Kuswoyo,13,28,boundary_too_long
+139,colloquial,colloquial,normal,False,"gw udah chat Rama Halim, tapi belum dibales.",Rama Halim,13,23,boundary_too_long
+149,colloquial,colloquial,normal,False,"gw udah chat Baktianto Padmasari, tapi belum dibales. Sekalian cek Xanana Mardhiyah juga ya.",Baktianto Padmasari,13,32,boundary_too_long
+159,colloquial,colloquial,normal,False,"gw udah chat Salman Wahyuni, tapi belum dibales. Sekalian cek Latika Pratiwi juga ya.",Salman Wahyuni,13,27,boundary_too_long
+169,colloquial,colloquial,normal,False,"gw udah chat Cakrajiya Nasyiah, tapi belum dibales.",Cakrajiya Nasyiah,13,30,boundary_too_long
+179,colloquial,colloquial,normal,False,"gw udah chat Daniswara Mansur, tapi belum dibales.",Daniswara Mansur,13,29,boundary_too_long
+186,colloquial,colloquial,normal,False,"si Imam Siregar lagi cuti, jadi hubungi yang lain aja.",Imam Siregar,3,15,boundary_too_long
+189,colloquial,colloquial,normal,False,"gw udah chat Jefri Habibi, tapi belum dibales.",Jefri Habibi,13,25,boundary_too_long
+203,mixed,mixed,normal,False,Tolong follow up ke Pak Satya Budi regarding the pending task.,Satya Budi,24,34,boundary_too_long
+207,mixed,mixed,normal,False,Mohon cc Imam Zulaika saat mengirim email ke client.,Imam Zulaika,9,21,boundary_too_long
+213,mixed,mixed,normal,False,Tolong follow up ke Rudi Dongoran regarding the pending task.,Rudi Dongoran,20,33,boundary_too_long
+223,mixed,mixed,normal,False,Tolong follow up ke Ibu Ivan Dongoran regarding the pending task.,Ivan Dongoran,24,37,boundary_too_long
+253,mixed,mixed,normal,False,Tolong follow up ke Bapak Prabu Wastuti regarding the pending task.,Prabu Wastuti,26,39,boundary_too_long
+263,mixed,mixed,normal,False,Tolong follow up ke Prof. Gandi Wahyuni regarding the pending task.,Gandi Wahyuni,26,39,boundary_too_long
+273,mixed,mixed,normal,False,Tolong follow up ke Radit Usamah regarding the pending task.,Radit Usamah,20,32,boundary_too_long
+283,mixed,mixed,normal,False,Tolong follow up ke Ina Riyanti regarding the pending task. Please also check Mahesa Handayani.,Ina Riyanti,20,31,boundary_too_long
+306,lowercase,formal,lower,False,berkas pendaftaran milik h. ayu prasetya sudah kami terima dengan lengkap.,ayu prasetya,28,40,boundary_too_long
+317,lowercase,mixed,lower,False,mohon cc emong hariyah saat mengirim email ke client.,emong hariyah,9,22,boundary_too_long
+319,lowercase,colloquial,lower,False,"gw udah chat karma wibowo, tapi belum dibales.",karma wibowo,13,25,boundary_too_long
+321,lowercase,formal,lower,False,"kepada yth. upik simbolon, mohon hadir pada rapat koordinasi besok.",upik simbolon,12,25,boundary_too_long
+345,lowercase,formal,lower,False,mohon verifikasi identitas h. cakrawangsa sari sebelum proses persetujuan dilakukan.,cakrawangsa sari,30,46,boundary_too_long
+348,lowercase,formal,lower,False,pihak yang bertanggung jawab adalah h. damu sihombing dari divisi operasional.,damu sihombing,39,53,boundary_too_long
+349,lowercase,colloquial,lower,False,"gw udah chat yani rahimah, tapi belum dibales. sekalian cek dimas pratiwi juga ya.",yani rahimah,13,25,boundary_too_long
+371,lowercase,mixed,lower,False,can you ask h. alika simbolon to review the document before tomorrow?,alika simbolon,15,29,boundary_too_long
+377,lowercase,mixed,lower,False,mohon cc ida sari saat mengirim email ke client.,ida sari,9,17,boundary_too_long
+379,lowercase,colloquial,lower,False,"gw udah chat harjaya hutasoit, tapi belum dibales.",harjaya hutasoit,13,29,boundary_too_long
+383,lowercase,mixed,lower,False,tolong follow up ke prof. safina budi regarding the pending task.,safina budi,26,37,boundary_too_long
+399,lowercase,formal,lower,False,harap hubungi h. maria novitasari untuk mendapatkan informasi lebih lanjut. data michelle ratu juga perlu diperiksa.,maria novitasari,17,33,boundary_too_long
+0,formal,formal,normal,False,Mohon periksa data atas nama Ibu Sari Kusumo dan konfirmasikan hasilnya. Data Asirwanda Bulan juga perlu diperiksa.,Asirwanda Bulan,78,93,not_detected
+65,formal,formal,normal,False,Mohon verifikasi identitas Cagak Ratu sebelum proses persetujuan dilakukan. Data Prasetya Wibowo juga perlu diperiksa.,Cagak Ratu,27,37,not_detected
+98,formal,formal,normal,False,Pihak yang bertanggung jawab adalah Bu Pangeran Bulan dari divisi operasional.,Pangeran Bulan,39,53,not_detected
+102,colloquial,colloquial,normal,False,"eh, kamu udah kontak Cagak Putri belum?",Cagak Putri,21,32,not_detected
+112,colloquial,colloquial,normal,False,"eh, kamu udah kontak Dian Prakasa belum? Sekalian cek Kalim Putra juga ya.",Dian Prakasa,21,33,not_detected
+112,colloquial,colloquial,normal,False,"eh, kamu udah kontak Dian Prakasa belum? Sekalian cek Kalim Putra juga ya.",Kalim Putra,54,65,not_detected
+126,colloquial,colloquial,normal,False,"si Banawi Dewi lagi cuti, jadi hubungi yang lain aja. Sekalian cek Reksa Sirait juga ya.",Banawi Dewi,3,14,not_detected
+131,colloquial,colloquial,normal,False,"tolong cek dong, Kalim Hariyah katanya mau ganti jadwal. Sekalian cek Jamil Ratu juga ya.",Kalim Hariyah,17,30,not_detected
+134,colloquial,colloquial,normal,False,bisa minta Among Ratu buat balikin file itu?,Among Ratu,11,21,not_detected
+136,colloquial,colloquial,normal,False,"si Jasmani Marbun lagi cuti, jadi hubungi yang lain aja.",Jasmani Marbun,3,17,not_detected
+151,colloquial,colloquial,normal,False,"tolong cek dong, Galih Hakim katanya mau ganti jadwal. Sekalian cek Ciaobella Bulan juga ya.",Galih Hakim,17,28,not_detected
+151,colloquial,colloquial,normal,False,"tolong cek dong, Galih Hakim katanya mau ganti jadwal. Sekalian cek Ciaobella Bulan juga ya.",Ciaobella Bulan,68,83,not_detected
+157,colloquial,colloquial,normal,False,tolong ingetin Kiandra Riyanti soal deadline besok ya. Sekalian cek Bahuwirya Raja juga ya.,Bahuwirya Raja,68,82,not_detected
+166,colloquial,colloquial,normal,False,"si Vinsen Sihotang lagi cuti, jadi hubungi yang lain aja. Sekalian cek Cakrabuana Budi juga ya.",Vinsen Sihotang,3,18,not_detected
+173,colloquial,colloquial,normal,False,"aku tadi ketemu Jindra Uwais di kantin, dia nitip pesan. Sekalian cek Kairav Raja juga ya.",Jindra Uwais,16,28,not_detected
+173,colloquial,colloquial,normal,False,"aku tadi ketemu Jindra Uwais di kantin, dia nitip pesan. Sekalian cek Kairav Raja juga ya.",Kairav Raja,70,81,not_detected
+174,colloquial,colloquial,normal,False,bisa minta Galih Raja buat balikin file itu? Sekalian cek Taufik Palastri juga ya.,Galih Raja,11,21,not_detected
+180,colloquial,colloquial,normal,False,"gw mau tanya, si Karsana Ratu udah kirim laporan belum?",Karsana Ratu,17,29,not_detected
+185,colloquial,colloquial,normal,False,"nanti sore kita meeting sama Nurul Bulan, jangan lupa.",Nurul Bulan,29,40,not_detected
+187,colloquial,colloquial,normal,False,tolong ingetin Hasim Usada soal deadline besok ya. Sekalian cek Karsana Ratu juga ya.,Karsana Ratu,64,76,not_detected
+196,colloquial,colloquial,normal,False,"si Karna Marpaung lagi cuti, jadi hubungi yang lain aja. Sekalian cek Tasdik Puspasari juga ya.",Karna Marpaung,3,17,not_detected
+200,mixed,mixed,normal,False,Please update the record for Sdr. Okta Ratu and send the confirmation email.,Okta Ratu,34,43,not_detected
+211,mixed,mixed,normal,False,Can you ask Rahmat Safitri to review the document before tomorrow? Please also check Galak Prakasa.,Galak Prakasa,85,98,not_detected
+216,mixed,mixed,normal,False,We need approval from Ulva Prayoga before proceeding with the request.,Ulva Prayoga,22,34,not_detected
+222,mixed,mixed,normal,False,The request from Naradi Samosir has been approved by the admin team. Please also check Jaga Putra.,Jaga Putra,87,97,not_detected
+241,mixed,mixed,normal,False,Can you ask Pak Hartana Utama to review the document before tomorrow? Please also check Setya Dewi.,Hartana Utama,16,29,not_detected
+244,mixed,mixed,normal,False,Kindly contact Tari Sari for the next onboarding session.,Tari Sari,15,24,not_detected
+250,mixed,mixed,normal,False,Please update the record for Irma Bulan and send the confirmation email.,Irma Bulan,29,39,not_detected
+294,mixed,mixed,normal,False,Kindly contact Enteng Ratu for the next onboarding session. Please also check Gada Pradipta.,Enteng Ratu,15,26,not_detected
+298,mixed,mixed,normal,False,The meeting with Wardi Agustina is scheduled for next Monday. Please also check Bancar Ratu.,Bancar Ratu,80,91,not_detected
+310,lowercase,colloquial,lower,False,"gw mau tanya, si muni winarsih udah kirim laporan belum?",muni winarsih,17,30,not_detected
+347,lowercase,mixed,lower,False,mohon cc jayeng bulan saat mengirim email ke client.,jayeng bulan,9,21,not_detected
+353,lowercase,mixed,lower,False,tolong follow up ke sdr. cinta ratu regarding the pending task. please also check salimah siregar.,cinta ratu,25,35,not_detected
+360,lowercase,formal,lower,False,mohon periksa data atas nama garan bulan dan konfirmasikan hasilnya.,garan bulan,29,40,not_detected
+373,lowercase,colloquial,lower,False,"aku tadi ketemu irwan budi di kantin, dia nitip pesan. sekalian cek nyana bulan juga ya.",nyana bulan,68,79,not_detected
+18,formal,formal,normal,False,Pihak yang bertanggung jawab adalah Nasim Sari dari divisi operasional. Data Malik Suartini juga perlu diperiksa.,Nasim Sari,36,46,detected_other_type
+25,formal,formal,normal,False,Mohon verifikasi identitas Kezia Nababan sebelum proses persetujuan dilakukan. Data Cahyono Gunawan juga perlu diperiksa.,Kezia Nababan,27,40,detected_other_type
+45,formal,formal,normal,False,Mohon verifikasi identitas Sdr. Laswi Wacana sebelum proses persetujuan dilakukan.,Laswi Wacana,32,44,detected_other_type
+86,formal,formal,normal,False,Berkas pendaftaran milik Bu Marsudi Lestari sudah kami terima dengan lengkap.,Marsudi Lestari,28,43,detected_other_type
+127,colloquial,colloquial,normal,False,tolong ingetin Darimin Prayoga soal deadline besok ya. Sekalian cek Harjo Nainggolan juga ya.,Darimin Prayoga,15,30,detected_other_type
+132,colloquial,colloquial,normal,False,"eh, kamu udah kontak Cakrawangsa Handayani belum? Sekalian cek Humaira Januar juga ya.",Cakrawangsa Handayani,21,42,detected_other_type
+135,colloquial,colloquial,normal,False,"nanti sore kita meeting sama Cengkir Putra, jangan lupa.",Cengkir Putra,29,42,detected_other_type
+163,colloquial,colloquial,normal,False,"aku tadi ketemu Jati Putri di kantin, dia nitip pesan.",Jati Putri,16,26,detected_other_type
+183,colloquial,colloquial,normal,False,"aku tadi ketemu Kenari Maya di kantin, dia nitip pesan.",Kenari Maya,16,27,detected_other_type
+187,colloquial,colloquial,normal,False,tolong ingetin Hasim Usada soal deadline besok ya. Sekalian cek Karsana Ratu juga ya.,Hasim Usada,15,26,detected_other_type
+188,colloquial,colloquial,normal,False,kayaknya Cornelia Lestari belum baca pesan dari kemarin.,Cornelia Lestari,9,25,detected_other_type
+190,colloquial,colloquial,normal,False,"gw mau tanya, si Cengkal Sari udah kirim laporan belum?",Cengkal Sari,17,29,detected_other_type
+206,mixed,mixed,normal,False,We need approval from Bahuwirya Tamba before proceeding with the request.,Bahuwirya Tamba,22,37,detected_other_type
+217,mixed,mixed,normal,False,Mohon cc Kasusra Manullang saat mengirim email ke client.,Kasusra Manullang,9,26,detected_other_type
+222,mixed,mixed,normal,False,The request from Naradi Samosir has been approved by the admin team. Please also check Jaga Putra.,Naradi Samosir,17,31,detected_other_type
+233,mixed,mixed,normal,False,Tolong follow up ke Taswir Situmorang regarding the pending task. Please also check Lutfan Fujiati.,Taswir Situmorang,20,37,detected_other_type
+237,mixed,mixed,normal,False,Mohon cc Kacung Sari saat mengirim email ke client. Please also check Bakidin Putra.,Kacung Sari,9,20,detected_other_type
+260,mixed,mixed,normal,False,Please update the record for Tasdik Sari and send the confirmation email.,Tasdik Sari,29,40,detected_other_type
+266,mixed,mixed,normal,False,We need approval from Tari Usada before proceeding with the request.,Tari Usada,22,32,detected_other_type
+270,mixed,mixed,normal,False,Please update the record for Bakiman Dewi and send the confirmation email.,Bakiman Dewi,29,41,detected_other_type
+275,mixed,mixed,normal,False,"Data milik Alika Wacana sudah di-update di sistem, please verify. Please also check Jinawi Maulana.",Alika Wacana,11,23,detected_other_type
+297,mixed,mixed,normal,False,Mohon cc Mitra Namaga saat mengirim email ke client.,Mitra Namaga,9,21,detected_other_type
+313,lowercase,colloquial,lower,False,"aku tadi ketemu farhunnisa dongoran di kantin, dia nitip pesan. sekalian cek pandu rahayu juga ya.",farhunnisa dongoran,16,35,detected_other_type
+337,lowercase,colloquial,lower,False,tolong ingetin kambali uwais soal deadline besok ya.,kambali uwais,15,28,detected_other_type
+350,lowercase,mixed,lower,False,please update the record for bakda situmorang and send the confirmation email.,bakda situmorang,29,45,detected_other_type
+356,lowercase,mixed,lower,False,we need approval from bu danuja astuti before proceeding with the request.,danuja astuti,25,38,detected_other_type
+362,lowercase,mixed,lower,False,the request from h. kayun putra has been approved by the admin team. please also check patricia budi.,kayun putra,20,31,detected_other_type
+370,lowercase,colloquial,lower,False,"gw mau tanya, si muni dabukke udah kirim laporan belum?",muni dabukke,17,29,detected_other_type
+380,lowercase,mixed,lower,False,please update the record for jayadi wasita and send the confirmation email.,jayadi wasita,29,42,detected_other_type
+393,lowercase,formal,lower,False,data pegawai bernama pak kemba samosir telah diperbarui oleh bagian administrasi.,kemba samosir,25,38,detected_other_type
+52,formal,formal,normal,False,Dengan ini kami mengundang H. Edison Putri untuk menghadiri acara tersebut.,Edison Putri,30,42,boundary_shift
+79,formal,formal,normal,False,Harap hubungi H. Cinthia Raja untuk mendapatkan informasi lebih lanjut.,Cinthia Raja,17,29,boundary_shift
+243,mixed,mixed,normal,False,Tolong follow up ke Mitra Oktaviani regarding the pending task. Please also check Lutfan Budi.,Mitra Oktaviani,20,35,boundary_shift
+293,mixed,mixed,normal,False,Tolong follow up ke Mumpuni Simanjuntak regarding the pending task. Please also check Gina Hutapea.,Mumpuni Simanjuntak,20,39,boundary_shift
+309,lowercase,formal,lower,False,harap hubungi h. prayogo putri untuk mendapatkan informasi lebih lanjut.,prayogo putri,17,30,boundary_shift
+323,lowercase,mixed,lower,False,tolong follow up ke kala andriani regarding the pending task. please also check johan hutapea.,kala andriani,20,33,boundary_shift
+376,lowercase,colloquial,lower,False,"si kusuma putri lagi cuti, jadi hubungi yang lain aja.",kusuma putri,3,15,boundary_shift

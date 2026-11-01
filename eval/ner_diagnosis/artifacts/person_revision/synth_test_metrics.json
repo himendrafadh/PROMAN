@@ -1,0 +1,134 @@
+{
+  "strict": {
+    "tp": 336,
+    "fp": 141,
+    "fn": 196,
+    "precision": 0.7044025157232704,
+    "recall": 0.631578947368421,
+    "f1": 0.666005946481665,
+    "bootstrap_95": {
+      "precision": {
+        "low": 0.665948275862069,
+        "high": 0.7436974789915967
+      },
+      "recall": {
+        "low": 0.5919520776362303,
+        "high": 0.669311099584247
+      },
+      "f1": {
+        "low": 0.6283056447349111,
+        "high": 0.7018298624843108
+      }
+    }
+  },
+  "partial": {
+    "tp": 436,
+    "fp": 41,
+    "fn": 96,
+    "precision": 0.9140461215932913,
+    "recall": 0.8195488721804511,
+    "f1": 0.8642220019821606,
+    "bootstrap_95": {
+      "precision": {
+        "low": 0.8879488044032952,
+        "high": 0.9409428537198993
+      },
+      "recall": {
+        "low": 0.7869309607185242,
+        "high": 0.8507221570809651
+      },
+      "f1": {
+        "low": 0.8408587653316009,
+        "high": 0.8854682518941963
+      }
+    }
+  },
+  "token": {
+    "tp": 839,
+    "fp": 120,
+    "fn": 225,
+    "precision": 0.8748696558915537,
+    "recall": 0.7885338345864662,
+    "f1": 0.8294611962432031,
+    "bootstrap_95": {
+      "precision": {
+        "low": 0.8561194785948676,
+        "high": 0.8948556704561018
+      },
+      "recall": {
+        "low": 0.756409626719057,
+        "high": 0.8181922819353759
+      },
+      "f1": {
+        "low": 0.8088321124331856,
+        "high": 0.8483179942875277
+      }
+    }
+  },
+  "token_entity": {
+    "tp": 336,
+    "fp": 141,
+    "fn": 196,
+    "precision": 0.7044025157232704,
+    "recall": 0.631578947368421,
+    "f1": 0.666005946481665,
+    "bootstrap_95": {
+      "precision": {
+        "low": 0.665948275862069,
+        "high": 0.7436974789915967
+      },
+      "recall": {
+        "low": 0.5919520776362303,
+        "high": 0.669311099584247
+      },
+      "f1": {
+        "low": 0.6283056447349111,
+        "high": 0.7018298624843108
+      }
+    }
+  },
+  "fragment_leakage": {
+    "leaked": 129,
+    "total": 532,
+    "rate": 0.2424812030075188,
+    "bootstrap_95": {
+      "low": 0.20903896915809947,
+      "high": 0.2781983750162354
+    }
+  },
+  "fragment_leakage_person_only": {
+    "leaked": 129,
+    "total": 532,
+    "rate": 0.2424812030075188,
+    "bootstrap_95": {
+      "low": 0.20903896915809947,
+      "high": 0.2781983750162354
+    }
+  },
+  "k4": {
+    "control_total": 100,
+    "person": 14,
+    "total": 14,
+    "other_only": 0,
+    "both": 0,
+    "person_rate": 0.14,
+    "total_rate": 0.14
+  },
+  "timing": {
+    "median_ms": 128.69080000018585,
+    "p95_ms": 167.6036599996223
+  },
+  "audit": {
+    "prediction_sha256": "f31c847695a49fd187a5e63da1ac5cd0232a8d712427c14454e840af3d7f1093",
+    "final_config_sha256": "0b613224d8120a7cc82b2d6103965d8872c15b25ed37bebdce5e57e557885036",
+    "input_sha256": "eb8e937955ffd6b3cca9a8cd826eb26c675aa17af79dabeb056f76b3dec039bb",
+    "inference_passes": 1,
+    "warmup_included": false,
+    "timing_scope": "sanitize_prompt: model + all recognizers + postprocess + anonymizer + response",
+    "environment": {
+      "torch_version": "2.15.0+cpu",
+      "threads": 2,
+      "device": "cpu"
+    }
+  }
+}

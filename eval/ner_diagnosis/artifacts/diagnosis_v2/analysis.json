@@ -1,0 +1,1493 @@
+{
+  "test1": {
+    "k4": {
+      "cause": {
+        "PERSON saja": 14
+      },
+      "total": 14,
+      "controls": 100,
+      "sub": {
+        "common_word": 14
+      }
+    },
+    "leak": {
+      "total": 532,
+      "leaked": 129,
+      "classes": {
+        "i. tidak terdeteksi sama sekali": 85,
+        "ii. terdeteksi sebagian (fragmen tertinggal)": 33,
+        "iii. skor di bawah threshold (seluruh nama)": 11
+      },
+      "sub": {
+        "tidak_terdeteksi_label_lain": 9,
+        "tidak_terdeteksi": 24
+      },
+      "n_len": {
+        "2": 532
+      }
+    },
+    "templates": {
+      "per": {
+        "synth_test_formal_01": {
+          "prompts": 14,
+          "gold": 19,
+          "fn": 2,
+          "fn1": 2,
+          "fn2": 0,
+          "gold2": 5,
+          "fp": 1,
+          "pfn": 2,
+          "pfp": 1,
+          "leak": 2
+        },
+        "synth_test_formal_02": {
+          "prompts": 13,
+          "gold": 14,
+          "fn": 8,
+          "fn1": 8,
+          "fn2": 0,
+          "gold2": 1,
+          "fp": 0,
+          "pfn": 8,
+          "pfp": 0,
+          "leak": 8
+        },
+        "synth_test_formal_03": {
+          "prompts": 13,
+          "gold": 14,
+          "fn": 3,
+          "fn1": 3,
+          "fn2": 0,
+          "gold2": 1,
+          "fp": 2,
+          "pfn": 1,
+          "pfp": 0,
+          "leak": 1
+        },
+        "synth_test_formal_04": {
+          "prompts": 14,
+          "gold": 17,
+          "fn": 0,
+          "fn1": 0,
+          "fn2": 0,
+          "gold2": 3,
+          "fp": 1,
+          "pfn": 0,
+          "pfp": 1,
+          "leak": 0
+        },
+        "synth_test_formal_05": {
+          "prompts": 13,
+          "gold": 17,
+          "fn": 6,
+          "fn1": 5,
+          "fn2": 1,
+          "gold2": 4,
+          "fp": 0,
+          "pfn": 6,
+          "pfp": 0,
+          "leak": 6
+        },
+        "synth_test_formal_06": {
+          "prompts": 13,
+          "gold": 16,
+          "fn": 7,
+          "fn1": 6,
+          "fn2": 1,
+          "gold2": 3,
+          "fp": 5,
+          "pfn": 2,
+          "pfp": 0,
+          "leak": 6
+        },
+        "synth_test_formal_07": {
+          "prompts": 14,
+          "gold": 22,
+          "fn": 5,
+          "fn1": 4,
+          "fn2": 1,
+          "gold2": 8,
+          "fp": 3,
+          "pfn": 2,
+          "pfp": 0,
+          "leak": 4
+        },
+        "synth_test_formal_08": {
+          "prompts": 13,
+          "gold": 18,
+          "fn": 2,
+          "fn1": 2,
+          "fn2": 0,
+          "gold2": 5,
+          "fp": 2,
+          "pfn": 1,
+          "pfp": 1,
+          "leak": 1
+        },
+        "synth_test_formal_09": {
+          "prompts": 13,
+          "gold": 22,
+          "fn": 6,
+          "fn1": 3,
+          "fn2": 3,
+          "gold2": 9,
+          "fp": 4,
+          "pfn": 2,
+          "pfp": 0,
+          "leak": 4
+        },
+        "synth_test_formal_10": {
+          "prompts": 14,
+          "gold": 17,
+          "fn": 4,
+          "fn1": 4,
+          "fn2": 0,
+          "gold2": 3,
+          "fp": 5,
+          "pfn": 0,
+          "pfp": 1,
+          "leak": 1
+        },
+        "synth_test_colloquial_01": {
+          "prompts": 13,
+          "gold": 18,
+          "fn": 9,
+          "fn1": 9,
+          "fn2": 0,
+          "gold2": 5,
+          "fp": 2,
+          "pfn": 7,
+          "pfp": 0,
+          "leak": 9
+        },
+        "synth_test_colloquial_02": {
+          "prompts": 14,
+          "gold": 17,
+          "fn": 3,
+          "fn1": 3,
+          "fn2": 0,
+          "gold2": 3,
+          "fp": 15,
+          "pfn": 2,
+          "pfp": 14,
+          "leak": 3
+        },
+        "synth_test_colloquial_03": {
+          "prompts": 13,
+          "gold": 19,
+          "fn": 8,
+          "fn1": 4,
+          "fn2": 4,
+          "gold2": 6,
+          "fp": 3,
+          "pfn": 6,
+          "pfp": 1,
+          "leak": 8
+        },
+        "synth_test_colloquial_04": {
+          "prompts": 13,
+          "gold": 14,
+          "fn": 4,
+          "fn1": 3,
+          "fn2": 1,
+          "gold2": 1,
+          "fp": 0,
+          "pfn": 4,
+          "pfp": 0,
+          "leak": 4
+        },
+        "synth_test_colloquial_05": {
+          "prompts": 14,
+          "gold": 17,
+          "fn": 9,
+          "fn1": 6,
+          "fn2": 3,
+          "gold2": 3,
+          "fp": 3,
+          "pfn": 6,
+          "pfp": 0,
+          "leak": 9
+        },
+        "synth_test_colloquial_06": {
+          "prompts": 13,
+          "gold": 19,
+          "fn": 7,
+          "fn1": 5,
+          "fn2": 2,
+          "gold2": 6,
+          "fp": 4,
+          "pfn": 3,
+          "pfp": 0,
+          "leak": 7
+        },
+        "synth_test_colloquial_07": {
+          "prompts": 13,
+          "gold": 18,
+          "fn": 5,
+          "fn1": 4,
+          "fn2": 1,
+          "gold2": 5,
+          "fp": 3,
+          "pfn": 2,
+          "pfp": 0,
+          "leak": 5
+        },
+        "synth_test_colloquial_08": {
+          "prompts": 14,
+          "gold": 17,
+          "fn": 6,
+          "fn1": 5,
+          "fn2": 1,
+          "gold2": 3,
+          "fp": 2,
+          "pfn": 4,
+          "pfp": 0,
+          "leak": 6
+        },
+        "synth_test_colloquial_09": {
+          "prompts": 13,
+          "gold": 19,
+          "fn": 7,
+          "fn1": 5,
+          "fn2": 2,
+          "gold2": 6,
+          "fp": 0,
+          "pfn": 7,
+          "pfp": 0,
+          "leak": 7
+        },
+        "synth_test_colloquial_10": {
+          "prompts": 13,
+          "gold": 17,
+          "fn": 12,
+          "fn1": 9,
+          "fn2": 3,
+          "gold2": 4,
+          "fp": 3,
+          "pfn": 9,
+          "pfp": 0,
+          "leak": 12
+        },
+        "synth_test_mixed_01": {
+          "prompts": 13,
+          "gold": 17,
+          "fn": 6,
+          "fn1": 2,
+          "fn2": 4,
+          "gold2": 4,
+          "fp": 5,
+          "pfn": 1,
+          "pfp": 0,
+          "leak": 2
+        },
+        "synth_test_mixed_02": {
+          "prompts": 13,
+          "gold": 18,
+          "fn": 5,
+          "fn1": 1,
+          "fn2": 4,
+          "gold2": 5,
+          "fp": 5,
+          "pfn": 1,
+          "pfp": 1,
+          "leak": 2
+        },
+        "synth_test_mixed_03": {
+          "prompts": 14,
+          "gold": 18,
+          "fn": 7,
+          "fn1": 3,
+          "fn2": 4,
+          "gold2": 4,
+          "fp": 4,
+          "pfn": 3,
+          "pfp": 0,
+          "leak": 3
+        },
+        "synth_test_mixed_04": {
+          "prompts": 13,
+          "gold": 15,
+          "fn": 3,
+          "fn1": 1,
+          "fn2": 2,
+          "gold2": 2,
+          "fp": 2,
+          "pfn": 1,
+          "pfp": 0,
+          "leak": 1
+        },
+        "synth_test_mixed_05": {
+          "prompts": 13,
+          "gold": 19,
+          "fn": 9,
+          "fn1": 3,
+          "fn2": 6,
+          "gold2": 6,
+          "fp": 7,
+          "pfn": 3,
+          "pfp": 1,
+          "leak": 3
+        },
+        "synth_test_mixed_06": {
+          "prompts": 14,
+          "gold": 19,
+          "fn": 6,
+          "fn1": 1,
+          "fn2": 5,
+          "gold2": 5,
+          "fp": 6,
+          "pfn": 1,
+          "pfp": 1,
+          "leak": 1
+        },
+        "synth_test_mixed_07": {
+          "prompts": 13,
+          "gold": 19,
+          "fn": 18,
+          "fn1": 12,
+          "fn2": 6,
+          "gold2": 6,
+          "fp": 17,
+          "pfn": 1,
+          "pfp": 0,
+          "leak": 2
+        },
+        "synth_test_mixed_08": {
+          "prompts": 13,
+          "gold": 20,
+          "fn": 13,
+          "fn1": 6,
+          "fn2": 7,
+          "gold2": 7,
+          "fp": 8,
+          "pfn": 5,
+          "pfp": 0,
+          "leak": 5
+        },
+        "synth_test_mixed_09": {
+          "prompts": 14,
+          "gold": 20,
+          "fn": 8,
+          "fn1": 2,
+          "fn2": 6,
+          "gold2": 6,
+          "fp": 7,
+          "pfn": 1,
+          "pfp": 0,
+          "leak": 2
+        },
+        "synth_test_mixed_10": {
+          "prompts": 13,
+          "gold": 16,
+          "fn": 8,
+          "fn1": 5,
+          "fn2": 3,
+          "gold2": 3,
+          "fp": 3,
+          "pfn": 5,
+          "pfp": 0,
+          "leak": 5
+        }
+      },
+      "feats": {
+        "synth_test_formal_01": {
+          "position": "after_verb_or_noun",
+          "prev_word": "mencatat",
+          "follows": "continues",
+          "left_tokens": 3,
+          "left_bucket": "3-5"
+        },
+        "synth_test_formal_02": {
+          "position": "after_preposition",
+          "prev_word": "kepada",
+          "follows": "continues",
+          "left_tokens": 3,
+          "left_bucket": "3-5"
+        },
+        "synth_test_formal_03": {
+          "position": "after_verb_or_noun",
+          "prev_word": "menetapkan",
+          "follows": "continues",
+          "left_tokens": 2,
+          "left_bucket": "1-2"
+        },
+        "synth_test_formal_04": {
+          "position": "after_comma",
+          "prev_word": "kehadiran",
+          "follows": "continues",
+          "left_tokens": 3,
+          "left_bucket": "3-5"
+        },
+        "synth_test_formal_05": {
+          "position": "after_preposition",
+          "prev_word": "untuk",
+          "follows": "continues",
+          "left_tokens": 4,
+          "left_bucket": "3-5"
+        },
+        "synth_test_formal_06": {
+          "position": "after_preposition",
+          "prev_word": "bagi",
+          "follows": "continues",
+          "left_tokens": 3,
+          "left_bucket": "3-5"
+        },
+        "synth_test_formal_07": {
+          "position": "after_comma",
+          "prev_word": "berikutnya",
+          "follows": "continues",
+          "left_tokens": 3,
+          "left_bucket": "3-5"
+        },
+        "synth_test_formal_08": {
+          "position": "after_preposition",
+          "prev_word": "kepada",
+          "follows": "final",
+          "left_tokens": 7,
+          "left_bucket": "6+"
+        },
+        "synth_test_formal_09": {
+          "position": "after_preposition",
+          "prev_word": "bagi",
+          "follows": "continues",
+          "left_tokens": 5,
+          "left_bucket": "3-5"
+        },
+        "synth_test_formal_10": {
+          "position": "after_preposition",
+          "prev_word": "oleh",
+          "follows": "final",
+          "left_tokens": 7,
+          "left_bucket": "6+"
+        },
+        "synth_test_colloquial_01": {
+          "position": "after_verb_or_noun",
+          "prev_word": "barusan",
+          "follows": "continues",
+          "left_tokens": 1,
+          "left_bucket": "1-2"
+        },
+        "synth_test_colloquial_02": {
+          "position": "after_preposition",
+          "prev_word": "ke",
+          "follows": "comma",
+          "left_tokens": 3,
+          "left_bucket": "3-5"
+        },
+        "synth_test_colloquial_03": {
+          "position": "after_comma",
+          "prev_word": "wah",
+          "follows": "continues",
+          "left_tokens": 1,
+          "left_bucket": "1-2"
+        },
+        "synth_test_colloquial_04": {
+          "position": "after_verb_or_noun",
+          "prev_word": "jemput",
+          "follows": "continues",
+          "left_tokens": 2,
+          "left_bucket": "1-2"
+        },
+        "synth_test_colloquial_05": {
+          "position": "after_possessive(milik/punya)",
+          "prev_word": "punya",
+          "follows": "continues",
+          "left_tokens": 4,
+          "left_bucket": "3-5"
+        },
+        "synth_test_colloquial_06": {
+          "position": "after_verb_or_noun",
+          "prev_word": "kalau",
+          "follows": "continues",
+          "left_tokens": 1,
+          "left_bucket": "1-2"
+        },
+        "synth_test_colloquial_07": {
+          "position": "after_verb_or_noun",
+          "prev_word": "bantuin",
+          "follows": "continues",
+          "left_tokens": 2,
+          "left_bucket": "1-2"
+        },
+        "synth_test_colloquial_08": {
+          "position": "after_verb_or_noun",
+          "prev_word": "tadi",
+          "follows": "continues",
+          "left_tokens": 1,
+          "left_bucket": "1-2"
+        },
+        "synth_test_colloquial_09": {
+          "position": "after_preposition",
+          "prev_word": "buat",
+          "follows": "comma",
+          "left_tokens": 5,
+          "left_bucket": "3-5"
+        },
+        "synth_test_colloquial_10": {
+          "position": "after_preposition",
+          "prev_word": "ke",
+          "follows": "continues",
+          "left_tokens": 4,
+          "left_bucket": "3-5"
+        },
+        "synth_test_mixed_01": {
+          "position": "after_comma",
+          "prev_word": "recap",
+          "follows": "continues",
+          "left_tokens": 4,
+          "left_bucket": "3-5"
+        },
+        "synth_test_mixed_02": {
+          "position": "after_verb_or_noun",
+          "prev_word": "tambahkan",
+          "follows": "continues",
+          "left_tokens": 1,
+          "left_bucket": "1-2"
+        },
+        "synth_test_mixed_03": {
+          "position": "after_preposition",
+          "prev_word": "untuk",
+          "follows": "continues",
+          "left_tokens": 4,
+          "left_bucket": "3-5"
+        },
+        "synth_test_mixed_04": {
+          "position": "after_verb_or_noun",
+          "prev_word": "kontribusi",
+          "follows": "continues",
+          "left_tokens": 5,
+          "left_bucket": "3-5"
+        },
+        "synth_test_mixed_05": {
+          "position": "after_preposition",
+          "prev_word": "buat",
+          "follows": "continues",
+          "left_tokens": 5,
+          "left_bucket": "3-5"
+        },
+        "synth_test_mixed_06": {
+          "position": "after_comma",
+          "prev_word": "talk",
+          "follows": "continues",
+          "left_tokens": 4,
+          "left_bucket": "3-5"
+        },
+        "synth_test_mixed_07": {
+          "position": "after_verb_or_noun",
+          "prev_word": "assign",
+          "follows": "continues",
+          "left_tokens": 1,
+          "left_bucket": "1-2"
+        },
+        "synth_test_mixed_08": {
+          "position": "after_possessive(milik/punya)",
+          "prev_word": "milik",
+          "follows": "continues",
+          "left_tokens": 4,
+          "left_bucket": "3-5"
+        },
+        "synth_test_mixed_09": {
+          "position": "after_verb_or_noun",
+          "prev_word": "masukkan",
+          "follows": "continues",
+          "left_tokens": 1,
+          "left_bucket": "1-2"
+        },
+        "synth_test_mixed_10": {
+          "position": "after_verb_or_noun",
+          "prev_word": "antarkan",
+          "follows": "continues",
+          "left_tokens": 5,
+          "left_bucket": "3-5"
+        }
+      },
+      "fn_total": 196,
+      "fp_total": 141,
+      "fnk": {
+        "tidak_terdeteksi": 96,
+        "prediksi_terlalu_panjang": 67,
+        "prediksi_terlalu_pendek": 32,
+        "bergeser": 1
+      },
+      "fpk": {
+        "terlalu_panjang": 67,
+        "terlalu_pendek": 32,
+        "spurious_non_kontrol": 22,
+        "bergeser": 1,
+        "spurious_kontrol": 19
+      },
+      "top_fn": [
+        [
+          "synth_test_mixed_07",
+          18
+        ],
+        [
+          "synth_test_mixed_08",
+          13
+        ],
+        [
+          "synth_test_colloquial_10",
+          12
+        ],
+        [
+          "synth_test_colloquial_01",
+          9
+        ],
+        [
+          "synth_test_colloquial_05",
+          9
+        ],
+        [
+          "synth_test_mixed_05",
+          9
+        ],
+        [
+          "synth_test_formal_02",
+          8
+        ],
+        [
+          "synth_test_colloquial_03",
+          8
+        ]
+      ],
+      "top_fp": [
+        [
+          "synth_test_mixed_07",
+          17
+        ],
+        [
+          "synth_test_colloquial_02",
+          15
+        ],
+        [
+          "synth_test_mixed_08",
+          8
+        ],
+        [
+          "synth_test_mixed_05",
+          7
+        ],
+        [
+          "synth_test_mixed_09",
+          7
+        ],
+        [
+          "synth_test_mixed_06",
+          6
+        ],
+        [
+          "synth_test_formal_06",
+          5
+        ],
+        [
+          "synth_test_formal_10",
+          5
+        ]
+      ]
+    },
+    "hazard": {
+      "capitalized_midsentence_in_controls": 27,
+      "after_trigger": 1
+    },
+    "class_i_labels": {
+      "total": 85,
+      "labels": {
+        "(tidak ada label; argmax=O)": 26,
+        "ORG": 34,
+        "EVT": 8,
+        "LOC": 18,
+        "PRD": 2,
+        "WOA": 2,
+        "NOR": 1,
+        "GPE": 1
+      },
+      "score_median": 0.6315892934799194
+    },
+    "title_merge_audit": {
+      "honorific_in_known_list": 3,
+      "raw_separate_spans": 3,
+      "raw_single_span": 0
+    }
+  },
+  "dev": {
+    "k4": {
+      "cause": {
+        "PERSON saja": 6
+      },
+      "total": 6,
+      "controls": 100,
+      "sub": {
+        "common_word": 6
+      }
+    },
+    "leak": {
+      "total": 508,
+      "leaked": 146,
+      "classes": {
+        "i. tidak terdeteksi sama sekali": 75,
+        "ii. terdeteksi sebagian (fragmen tertinggal)": 61,
+        "iii. skor di bawah threshold (seluruh nama)": 10
+      },
+      "sub": {
+        "tidak_terdeteksi_label_lain": 13,
+        "tidak_terdeteksi": 46,
+        "di_bawah_threshold": 2
+      },
+      "n_len": {
+        "2": 508
+      }
+    },
+    "templates": {
+      "per": {
+        "dev_formal_01": {
+          "prompts": 14,
+          "gold": 18,
+          "fn": 7,
+          "fn1": 6,
+          "fn2": 1,
+          "gold2": 4,
+          "fp": 5,
+          "pfn": 3,
+          "pfp": 1,
+          "leak": 6
+        },
+        "dev_formal_02": {
+          "prompts": 13,
+          "gold": 17,
+          "fn": 3,
+          "fn1": 3,
+          "fn2": 0,
+          "gold2": 4,
+          "fp": 9,
+          "pfn": 0,
+          "pfp": 6,
+          "leak": 1
+        },
+        "dev_formal_03": {
+          "prompts": 13,
+          "gold": 16,
+          "fn": 3,
+          "fn1": 3,
+          "fn2": 0,
+          "gold2": 3,
+          "fp": 3,
+          "pfn": 0,
+          "pfp": 0,
+          "leak": 1
+        },
+        "dev_formal_04": {
+          "prompts": 14,
+          "gold": 19,
+          "fn": 4,
+          "fn1": 3,
+          "fn2": 1,
+          "gold2": 5,
+          "fp": 3,
+          "pfn": 1,
+          "pfp": 0,
+          "leak": 2
+        },
+        "dev_formal_05": {
+          "prompts": 13,
+          "gold": 15,
+          "fn": 1,
+          "fn1": 1,
+          "fn2": 0,
+          "gold2": 2,
+          "fp": 1,
+          "pfn": 0,
+          "pfp": 0,
+          "leak": 1
+        },
+        "dev_formal_06": {
+          "prompts": 13,
+          "gold": 17,
+          "fn": 9,
+          "fn1": 9,
+          "fn2": 0,
+          "gold2": 4,
+          "fp": 5,
+          "pfn": 4,
+          "pfp": 0,
+          "leak": 7
+        },
+        "dev_formal_07": {
+          "prompts": 14,
+          "gold": 15,
+          "fn": 7,
+          "fn1": 6,
+          "fn2": 1,
+          "gold2": 1,
+          "fp": 6,
+          "pfn": 1,
+          "pfp": 0,
+          "leak": 5
+        },
+        "dev_formal_08": {
+          "prompts": 13,
+          "gold": 18,
+          "fn": 2,
+          "fn1": 1,
+          "fn2": 1,
+          "gold2": 5,
+          "fp": 2,
+          "pfn": 0,
+          "pfp": 0,
+          "leak": 2
+        },
+        "dev_formal_09": {
+          "prompts": 13,
+          "gold": 15,
+          "fn": 3,
+          "fn1": 3,
+          "fn2": 0,
+          "gold2": 2,
+          "fp": 1,
+          "pfn": 2,
+          "pfp": 0,
+          "leak": 2
+        },
+        "dev_formal_10": {
+          "prompts": 14,
+          "gold": 20,
+          "fn": 4,
+          "fn1": 4,
+          "fn2": 0,
+          "gold2": 6,
+          "fp": 4,
+          "pfn": 0,
+          "pfp": 0,
+          "leak": 0
+        },
+        "dev_colloquial_01": {
+          "prompts": 13,
+          "gold": 14,
+          "fn": 9,
+          "fn1": 9,
+          "fn2": 0,
+          "gold2": 1,
+          "fp": 16,
+          "pfn": 6,
+          "pfp": 13,
+          "leak": 8
+        },
+        "dev_colloquial_02": {
+          "prompts": 14,
+          "gold": 17,
+          "fn": 6,
+          "fn1": 4,
+          "fn2": 2,
+          "gold2": 3,
+          "fp": 3,
+          "pfn": 3,
+          "pfp": 0,
+          "leak": 6
+        },
+        "dev_colloquial_03": {
+          "prompts": 13,
+          "gold": 17,
+          "fn": 8,
+          "fn1": 6,
+          "fn2": 2,
+          "gold2": 4,
+          "fp": 4,
+          "pfn": 4,
+          "pfp": 0,
+          "leak": 8
+        },
+        "dev_colloquial_04": {
+          "prompts": 13,
+          "gold": 17,
+          "fn": 8,
+          "fn1": 6,
+          "fn2": 2,
+          "gold2": 4,
+          "fp": 0,
+          "pfn": 8,
+          "pfp": 0,
+          "leak": 8
+        },
+        "dev_colloquial_05": {
+          "prompts": 14,
+          "gold": 17,
+          "fn": 6,
+          "fn1": 4,
+          "fn2": 2,
+          "gold2": 3,
+          "fp": 3,
+          "pfn": 3,
+          "pfp": 0,
+          "leak": 6
+        },
+        "dev_colloquial_06": {
+          "prompts": 13,
+          "gold": 15,
+          "fn": 6,
+          "fn1": 5,
+          "fn2": 1,
+          "gold2": 2,
+          "fp": 2,
+          "pfn": 4,
+          "pfp": 0,
+          "leak": 6
+        },
+        "dev_colloquial_07": {
+          "prompts": 13,
+          "gold": 16,
+          "fn": 9,
+          "fn1": 8,
+          "fn2": 1,
+          "gold2": 3,
+          "fp": 4,
+          "pfn": 5,
+          "pfp": 0,
+          "leak": 7
+        },
+        "dev_colloquial_08": {
+          "prompts": 14,
+          "gold": 20,
+          "fn": 10,
+          "fn1": 7,
+          "fn2": 3,
+          "gold2": 6,
+          "fp": 4,
+          "pfn": 6,
+          "pfp": 0,
+          "leak": 10
+        },
+        "dev_colloquial_09": {
+          "prompts": 13,
+          "gold": 16,
+          "fn": 4,
+          "fn1": 1,
+          "fn2": 3,
+          "gold2": 3,
+          "fp": 3,
+          "pfn": 1,
+          "pfp": 0,
+          "leak": 4
+        },
+        "dev_colloquial_10": {
+          "prompts": 13,
+          "gold": 17,
+          "fn": 13,
+          "fn1": 13,
+          "fn2": 0,
+          "gold2": 4,
+          "fp": 18,
+          "pfn": 0,
+          "pfp": 5,
+          "leak": 1
+        },
+        "dev_mixed_01": {
+          "prompts": 13,
+          "gold": 14,
+          "fn": 6,
+          "fn1": 6,
+          "fn2": 0,
+          "gold2": 1,
+          "fp": 1,
+          "pfn": 6,
+          "pfp": 1,
+          "leak": 6
+        },
+        "dev_mixed_02": {
+          "prompts": 13,
+          "gold": 18,
+          "fn": 8,
+          "fn1": 6,
+          "fn2": 2,
+          "gold2": 5,
+          "fp": 4,
+          "pfn": 4,
+          "pfp": 0,
+          "leak": 6
+        },
+        "dev_mixed_03": {
+          "prompts": 14,
+          "gold": 19,
+          "fn": 4,
+          "fn1": 3,
+          "fn2": 1,
+          "gold2": 5,
+          "fp": 1,
+          "pfn": 3,
+          "pfp": 0,
+          "leak": 4
+        },
+        "dev_mixed_04": {
+          "prompts": 13,
+          "gold": 19,
+          "fn": 13,
+          "fn1": 13,
+          "fn2": 0,
+          "gold2": 6,
+          "fp": 11,
+          "pfn": 2,
+          "pfp": 0,
+          "leak": 5
+        },
+        "dev_mixed_05": {
+          "prompts": 13,
+          "gold": 18,
+          "fn": 8,
+          "fn1": 6,
+          "fn2": 2,
+          "gold2": 5,
+          "fp": 4,
+          "pfn": 4,
+          "pfp": 0,
+          "leak": 8
+        },
+        "dev_mixed_06": {
+          "prompts": 14,
+          "gold": 19,
+          "fn": 3,
+          "fn1": 2,
+          "fn2": 1,
+          "gold2": 5,
+          "fp": 1,
+          "pfn": 2,
+          "pfp": 0,
+          "leak": 3
+        },
+        "dev_mixed_07": {
+          "prompts": 13,
+          "gold": 14,
+          "fn": 7,
+          "fn1": 6,
+          "fn2": 1,
+          "gold2": 1,
+          "fp": 1,
+          "pfn": 6,
+          "pfp": 0,
+          "leak": 7
+        },
+        "dev_mixed_08": {
+          "prompts": 13,
+          "gold": 15,
+          "fn": 11,
+          "fn1": 11,
+          "fn2": 0,
+          "gold2": 2,
+          "fp": 10,
+          "pfn": 4,
+          "pfp": 3,
+          "leak": 6
+        },
+        "dev_mixed_09": {
+          "prompts": 14,
+          "gold": 18,
+          "fn": 3,
+          "fn1": 0,
+          "fn2": 3,
+          "gold2": 4,
+          "fp": 2,
+          "pfn": 1,
+          "pfp": 0,
+          "leak": 3
+        },
+        "dev_mixed_10": {
+          "prompts": 13,
+          "gold": 18,
+          "fn": 7,
+          "fn1": 5,
+          "fn2": 2,
+          "gold2": 5,
+          "fp": 5,
+          "pfn": 2,
+          "pfp": 0,
+          "leak": 7
+        }
+      },
+      "feats": {
+        "dev_formal_01": {
+          "position": "after_verb_or_noun",
+          "prev_word": "nama",
+          "follows": "continues",
+          "left_tokens": 5,
+          "left_bucket": "3-5"
+        },
+        "dev_formal_02": {
+          "position": "after_verb_or_noun",
+          "prev_word": "yth",
+          "follows": "comma",
+          "left_tokens": 2,
+          "left_bucket": "1-2"
+        },
+        "dev_formal_03": {
+          "position": "after_verb_or_noun",
+          "prev_word": "mengundang",
+          "follows": "continues",
+          "left_tokens": 4,
+          "left_bucket": "3-5"
+        },
+        "dev_formal_04": {
+          "position": "after_verb_or_noun",
+          "prev_word": "bernama",
+          "follows": "continues",
+          "left_tokens": 3,
+          "left_bucket": "3-5"
+        },
+        "dev_formal_05": {
+          "position": "after_preposition",
+          "prev_word": "kepada",
+          "follows": "continues",
+          "left_tokens": 5,
+          "left_bucket": "3-5"
+        },
+        "dev_formal_06": {
+          "position": "after_verb_or_noun",
+          "prev_word": "identitas",
+          "follows": "continues",
+          "left_tokens": 3,
+          "left_bucket": "3-5"
+        },
+        "dev_formal_07": {
+          "position": "after_possessive(milik/punya)",
+          "prev_word": "milik",
+          "follows": "continues",
+          "left_tokens": 3,
+          "left_bucket": "3-5"
+        },
+        "dev_formal_08": {
+          "position": "after_verb_or_noun",
+          "prev_word": "nama",
+          "follows": "comma",
+          "left_tokens": 2,
+          "left_bucket": "1-2"
+        },
+        "dev_formal_09": {
+          "position": "after_verb_or_noun",
+          "prev_word": "adalah",
+          "follows": "continues",
+          "left_tokens": 5,
+          "left_bucket": "3-5"
+        },
+        "dev_formal_10": {
+          "position": "after_verb_or_noun",
+          "prev_word": "hubungi",
+          "follows": "continues",
+          "left_tokens": 2,
+          "left_bucket": "1-2"
+        },
+        "dev_colloquial_01": {
+          "position": "after_si",
+          "prev_word": "si",
+          "follows": "continues",
+          "left_tokens": 4,
+          "left_bucket": "3-5"
+        },
+        "dev_colloquial_02": {
+          "position": "after_comma",
+          "prev_word": "dong",
+          "follows": "continues",
+          "left_tokens": 3,
+          "left_bucket": "3-5"
+        },
+        "dev_colloquial_03": {
+          "position": "after_verb_or_noun",
+          "prev_word": "kontak",
+          "follows": "continues",
+          "left_tokens": 4,
+          "left_bucket": "3-5"
+        },
+        "dev_colloquial_04": {
+          "position": "after_verb_or_noun",
+          "prev_word": "ketemu",
+          "follows": "continues",
+          "left_tokens": 3,
+          "left_bucket": "3-5"
+        },
+        "dev_colloquial_05": {
+          "position": "after_verb_or_noun",
+          "prev_word": "minta",
+          "follows": "continues",
+          "left_tokens": 2,
+          "left_bucket": "1-2"
+        },
+        "dev_colloquial_06": {
+          "position": "after_preposition",
+          "prev_word": "sama",
+          "follows": "comma",
+          "left_tokens": 5,
+          "left_bucket": "3-5"
+        },
+        "dev_colloquial_07": {
+          "position": "after_si",
+          "prev_word": "si",
+          "follows": "continues",
+          "left_tokens": 1,
+          "left_bucket": "1-2"
+        },
+        "dev_colloquial_08": {
+          "position": "after_verb_or_noun",
+          "prev_word": "ingetin",
+          "follows": "continues",
+          "left_tokens": 2,
+          "left_bucket": "1-2"
+        },
+        "dev_colloquial_09": {
+          "position": "after_verb_or_noun",
+          "prev_word": "kayaknya",
+          "follows": "continues",
+          "left_tokens": 1,
+          "left_bucket": "1-2"
+        },
+        "dev_colloquial_10": {
+          "position": "after_verb_or_noun",
+          "prev_word": "chat",
+          "follows": "comma",
+          "left_tokens": 3,
+          "left_bucket": "3-5"
+        },
+        "dev_mixed_01": {
+          "position": "after_verb_or_noun",
+          "prev_word": "for",
+          "follows": "continues",
+          "left_tokens": 5,
+          "left_bucket": "3-5"
+        },
+        "dev_mixed_02": {
+          "position": "after_verb_or_noun",
+          "prev_word": "ask",
+          "follows": "continues",
+          "left_tokens": 3,
+          "left_bucket": "3-5"
+        },
+        "dev_mixed_03": {
+          "position": "after_verb_or_noun",
+          "prev_word": "from",
+          "follows": "continues",
+          "left_tokens": 3,
+          "left_bucket": "3-5"
+        },
+        "dev_mixed_04": {
+          "position": "after_preposition",
+          "prev_word": "ke",
+          "follows": "continues",
+          "left_tokens": 4,
+          "left_bucket": "3-5"
+        },
+        "dev_mixed_05": {
+          "position": "after_verb_or_noun",
+          "prev_word": "contact",
+          "follows": "continues",
+          "left_tokens": 2,
+          "left_bucket": "1-2"
+        },
+        "dev_mixed_06": {
+          "position": "after_possessive(milik/punya)",
+          "prev_word": "milik",
+          "follows": "continues",
+          "left_tokens": 2,
+          "left_bucket": "1-2"
+        },
+        "dev_mixed_07": {
+          "position": "after_verb_or_noun",
+          "prev_word": "from",
+          "follows": "continues",
+          "left_tokens": 4,
+          "left_bucket": "3-5"
+        },
+        "dev_mixed_08": {
+          "position": "after_verb_or_noun",
+          "prev_word": "cc",
+          "follows": "continues",
+          "left_tokens": 2,
+          "left_bucket": "1-2"
+        },
+        "dev_mixed_09": {
+          "position": "after_verb_or_noun",
+          "prev_word": "with",
+          "follows": "continues",
+          "left_tokens": 3,
+          "left_bucket": "3-5"
+        },
+        "dev_mixed_10": {
+          "position": "after_verb_or_noun",
+          "prev_word": "hubungi",
+          "follows": "continues",
+          "left_tokens": 2,
+          "left_bucket": "1-2"
+        }
+      },
+      "fn_total": 192,
+      "fp_total": 144,
+      "fnk": {
+        "tidak_terdeteksi": 85,
+        "prediksi_terlalu_panjang": 46,
+        "prediksi_terlalu_pendek": 57,
+        "bergeser": 4
+      },
+      "fpk": {
+        "terlalu_panjang": 46,
+        "terlalu_pendek": 57,
+        "spurious_non_kontrol": 29,
+        "bergeser": 4,
+        "spurious_kontrol": 8
+      },
+      "top_fn": [
+        [
+          "dev_colloquial_10",
+          13
+        ],
+        [
+          "dev_mixed_04",
+          13
+        ],
+        [
+          "dev_mixed_08",
+          11
+        ],
+        [
+          "dev_colloquial_08",
+          10
+        ],
+        [
+          "dev_formal_06",
+          9
+        ],
+        [
+          "dev_colloquial_01",
+          9
+        ],
+        [
+          "dev_colloquial_07",
+          9
+        ],
+        [
+          "dev_colloquial_03",
+          8
+        ]
+      ],
+      "top_fp": [
+        [
+          "dev_colloquial_10",
+          18
+        ],
+        [
+          "dev_colloquial_01",
+          16
+        ],
+        [
+          "dev_mixed_04",
+          11
+        ],
+        [
+          "dev_mixed_08",
+          10
+        ],
+        [
+          "dev_formal_02",
+          9
+        ],
+        [
+          "dev_formal_07",
+          6
+        ],
+        [
+          "dev_formal_01",
+          5
+        ],
+        [
+          "dev_formal_06",
+          5
+        ]
+      ]
+    },
+    "hazard": {
+      "capitalized_midsentence_in_controls": 30,
+      "after_trigger": 0
+    },
+    "class_i_labels": {
+      "total": 75,
+      "labels": {
+        "(tidak ada label; argmax=O)": 39,
+        "ORG": 27,
+        "LOC": 4,
+        "PRD": 5,
+        "REG": 1,
+        "WOA": 2,
+        "EVT": 2
+      },
+      "score_median": 0.5740751028060913
+    },
+    "title_merge_audit": {
+      "honorific_in_known_list": 3,
+      "raw_separate_spans": 3,
+      "raw_single_span": 0
+    }
+  },
+  "indonlu_kata_evidence": {
+    "kata_total": 29,
+    "kata_person": 17,
+    "kata_after_punct": 29,
+    "kata_person_after_punct": 17,
+    "sentences": 417
+  },
+  "indonlu_case_evidence": {
+    "sentences": 417,
+    "with_uppercase": 0
+  },
+  "indonlu_trigger_exposure": {
+    "triggers": {
+      "kepada": {
+        "O": 12,
+        "IND": 7,
+        "PLC": 2,
+        "PPL": 1
+      },
+      "bagi": {
+        "O": 5
+      },
+      "untuk": {
+        "O": 71
+      },
+      "buat": {
+        "O": 1
+      },
+      "sama": {
+        "O": 7
+      },
+      "oleh": {
+        "IND": 3,
+        "PPL": 5,
+        "O": 15,
+        "PLC": 1
+      },
+      "milik": {
+        "IND": 1,
+        "O": 1
+      },
+      "punya": {
+        "O": 4
+      },
+      "ke": {
+        "O": 25,
+        "PLC": 6,
+        "IND": 1
+      },
+      "dari": {
+        "O": 46,
+        "FNB": 3,
+        "PPL": 1,
+        "PLC": 6,
+        "IND": 4,
+        "EVT": 1
+      },
+      "dengan": {
+        "O": 80,
+        "PPL": 4,
+        "FNB": 1,
+        "PLC": 1,
+        "IND": 1
+      }
+    },
+    "honorific": {
+      "PPL": 3,
+      "O": 2
+    }
+  },
+  "dev_template_ambiguous_prompts": 0
+}

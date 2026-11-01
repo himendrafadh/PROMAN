@@ -1,0 +1,23 @@
+{
+  "config": {
+    "legacy": false,
+    "threshold": 0.5,
+    "merge_adjacent": true,
+    "filter_lexical_mentions": true,
+    "aggregation_strategy": "max"
+  },
+  "selection": "DEV only: guard cumulative+incremental; prefer partial R>=.85 and K4 total<=.05; maximize partial F1, strict F1",
+  "synth_test_sha256": "eb8e937955ffd6b3cca9a8cd826eb26c675aa17af79dabeb056f76b3dec039bb",
+  "dev_results_sha256": "866b6ffba232bb5f5c183fdb7ab8b02d0d722a885daf463e9fb763aead2fb38f",
+  "source_hashes": {
+    "main.py": "29530c3f438f2410c556b962bb14357fc5fd5a086e59c541108b26f61567252a",
+    "person_postprocessing.py": "43573865ab3009beb3c7b25c4509276e135a837ab47b3399616796e453cbc58c",
+    "eval/ner_diagnosis/person_metrics.py": "f2f31561596a9277acfda06fa03881c8152c0adb20397f268e8535d9f7fe851d",
+    "eval/ner_diagnosis/person_final_evaluation.py": "f0547ada7fa3d1e7845182bf24e4db7711e8a1f89072b40d18be6436488cb5bf"
+  },
+  "test_manifest_sha256": "861ef78a3421aa9a154045ea0073f054c47bfcb6ed18b750e44bd2c1a32dd4a0",
+  "environment": {
+    "torch_threads": 2,
+    "offline": true
+  }
+}
