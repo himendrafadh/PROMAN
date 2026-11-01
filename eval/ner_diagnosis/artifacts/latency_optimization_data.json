@@ -1,0 +1,1432 @@
+{
+  "cpu_info": {
+    "machine": "AMD64",
+    "processor": "AMD64 Family 25 Model 116 Stepping 1, AuthenticAMD",
+    "cpu_count_logical": 16,
+    "torch_version": "2.15.0+cpu"
+  },
+  "baseline": {
+    "synth_metrics": {
+      "strict": {
+        "tp": 350,
+        "fp": 123,
+        "fn": 158,
+        "precision": 0.7399577167019028,
+        "recall": 0.6889763779527559,
+        "f1": 0.7135575942915392,
+        "bootstrap_95": {
+          "precision": {
+            "low": 0.7001794732761828,
+            "high": 0.7766235578507856
+          },
+          "recall": {
+            "low": 0.6487549145470592,
+            "high": 0.7298522992795483
+          },
+          "f1": {
+            "low": 0.6768561311535719,
+            "high": 0.748700017680504
+          }
+        }
+      },
+      "partial": {
+        "tp": 444,
+        "fp": 29,
+        "fn": 64,
+        "precision": 0.9386892177589852,
+        "recall": 0.8740157480314961,
+        "f1": 0.9051987767584098,
+        "bootstrap_95": {
+          "precision": {
+            "low": 0.9144733492335727,
+            "high": 0.9606139373264291
+          },
+          "recall": {
+            "low": 0.8432510504201681,
+            "high": 0.9051563341243095
+          },
+          "f1": {
+            "low": 0.8854141546087888,
+            "high": 0.9249850837476737
+          }
+        }
+      },
+      "token": {
+        "tp": 827,
+        "fp": 73,
+        "fn": 189,
+        "precision": 0.9188888888888889,
+        "recall": 0.8139763779527559,
+        "f1": 0.8632567849686847,
+        "bootstrap_95": {
+          "precision": {
+            "low": 0.8973791896815987,
+            "high": 0.9414499666615377
+          },
+          "recall": {
+            "low": 0.7815582686285117,
+            "high": 0.8445945945945946
+          },
+          "f1": {
+            "low": 0.8426395939086294,
+            "high": 0.882568994119542
+          }
+        }
+      },
+      "token_entity": {
+        "tp": 355,
+        "fp": 118,
+        "fn": 153,
+        "precision": 0.7505285412262156,
+        "recall": 0.6988188976377953,
+        "f1": 0.7237512742099899,
+        "bootstrap_95": {
+          "precision": {
+            "low": 0.7100772354870968,
+            "high": 0.7876317985968553
+          },
+          "recall": {
+            "low": 0.658381776518121,
+            "high": 0.7390459899532306
+          },
+          "f1": {
+            "low": 0.68660983817489,
+            "high": 0.7580028795811519
+          }
+        }
+      },
+      "fragment_leakage": {
+        "leaked": 129,
+        "total": 508,
+        "rate": 0.25393700787401574,
+        "bootstrap_95": {
+          "low": 0.21696072641370145,
+          "high": 0.29356873094853864
+        }
+      },
+      "fragment_leakage_person_only": {
+        "leaked": 129,
+        "total": 508,
+        "rate": 0.25393700787401574,
+        "bootstrap_95": {
+          "low": 0.21696072641370145,
+          "high": 0.29356873094853864
+        }
+      },
+      "k4": {
+        "control_total": 100,
+        "person": 6,
+        "total": 6,
+        "other_only": 0,
+        "both": 0,
+        "person_rate": 0.06,
+        "total_rate": 0.06
+      },
+      "timing": {
+        "median_ms": 170.63495000184048,
+        "p95_ms": 207.81217000621837
+      },
+      "latency_median": 170.63495000184048,
+      "latency_p95": 207.81217000621837,
+      "latency_mean": 172.97281799986376,
+      "latency_std": 20.388031276229388
+    },
+    "indo_metrics": {
+      "strict": {
+        "tp": 296,
+        "fp": 52,
+        "fn": 28,
+        "precision": 0.8505747126436781,
+        "recall": 0.9135802469135802,
+        "f1": 0.8809523809523809,
+        "bootstrap_95": {
+          "precision": {
+            "low": 0.8061755541229202,
+            "high": 0.8912628145386766
+          },
+          "recall": {
+            "low": 0.8807947019867549,
+            "high": 0.9439564667729347
+          },
+          "f1": {
+            "low": 0.8500672069449362,
+            "high": 0.9110894078561657
+          }
+        }
+      },
+      "partial": {
+        "tp": 306,
+        "fp": 42,
+        "fn": 18,
+        "precision": 0.8793103448275862,
+        "recall": 0.9444444444444444,
+        "f1": 0.9107142857142857,
+        "bootstrap_95": {
+          "precision": {
+            "low": 0.8399971910112359,
+            "high": 0.9169420731707317
+          },
+          "recall": {
+            "low": 0.9179756246886933,
+            "high": 0.967741935483871
+          },
+          "f1": {
+            "low": 0.8834355828220859,
+            "high": 0.9335507623405308
+          }
+        }
+      },
+      "token": {
+        "tp": 484,
+        "fp": 51,
+        "fn": 23,
+        "precision": 0.9046728971962616,
+        "recall": 0.9546351084812623,
+        "f1": 0.9289827255278311,
+        "bootstrap_95": {
+          "precision": {
+            "low": 0.8682097411145239,
+            "high": 0.9367349202552664
+          },
+          "recall": {
+            "low": 0.9330344398535074,
+            "high": 0.9733362831858408
+          },
+          "f1": {
+            "low": 0.9056533762733224,
+            "high": 0.9482010052208868
+          }
+        }
+      },
+      "token_entity": {
+        "tp": 300,
+        "fp": 48,
+        "fn": 24,
+        "precision": 0.8620689655172413,
+        "recall": 0.9259259259259259,
+        "f1": 0.8928571428571429,
+        "bootstrap_95": {
+          "precision": {
+            "low": 0.8207229045464339,
+            "high": 0.9009015981926198
+          },
+          "recall": {
+            "low": 0.8936066928320594,
+            "high": 0.9540884186286577
+          },
+          "f1": {
+            "low": 0.8618548633379142,
+            "high": 0.9200562067528489
+          }
+        }
+      },
+      "fragment_leakage": {
+        "leaked": 19,
+        "total": 324,
+        "rate": 0.05864197530864197,
+        "bootstrap_95": {
+          "low": 0.03669041254025154,
+          "high": 0.08517726983990266
+        }
+      },
+      "fragment_leakage_person_only": {
+        "leaked": 19,
+        "total": 324,
+        "rate": 0.05864197530864197,
+        "bootstrap_95": {
+          "low": 0.03669041254025154,
+          "high": 0.08517726983990266
+        }
+      },
+      "k4": {
+        "control_total": 0,
+        "person": 0,
+        "total": 0,
+        "other_only": 0,
+        "both": 0,
+        "person_rate": 0.0,
+        "total_rate": 0.0
+      },
+      "timing": {
+        "median_ms": 207.24090000294382,
+        "p95_ms": 324.92961999814725
+      },
+      "latency_median": 207.24090000294382,
+      "latency_p95": 324.92961999814725,
+      "latency_mean": 219.9395393284421,
+      "latency_std": 51.726824688699566
+    },
+    "benchmarks": {
+      "100_chars": {
+        "median": 181.24200000238488,
+        "p95": 191.7381250004837,
+        "mean": 182.68782600032864,
+        "std": 14.159280513982681,
+        "min": 170.24010000022827,
+        "max": 289.29510000307346,
+        "n_runs": 100
+      },
+      "500_chars": {
+        "median": 387.8577499999665,
+        "p95": 424.420294999436,
+        "mean": 391.41240100041614,
+        "std": 23.329504170874053,
+        "min": 361.45720000058645,
+        "max": 511.5274000054342,
+        "n_runs": 100
+      },
+      "1000_chars": {
+        "median": 693.1857000017771,
+        "p95": 761.6491150027286,
+        "mean": 698.7255500002357,
+        "std": 33.36485824124111,
+        "min": 656.6229000018211,
+        "max": 875.5976000029477,
+        "n_runs": 100
+      }
+    }
+  },
+  "step2a": {
+    "synth_metrics": {
+      "strict": {
+        "tp": 350,
+        "fp": 123,
+        "fn": 158,
+        "precision": 0.7399577167019028,
+        "recall": 0.6889763779527559,
+        "f1": 0.7135575942915392,
+        "bootstrap_95": {
+          "precision": {
+            "low": 0.7001794732761828,
+            "high": 0.7766235578507856
+          },
+          "recall": {
+            "low": 0.6487549145470592,
+            "high": 0.7298522992795483
+          },
+          "f1": {
+            "low": 0.6768561311535719,
+            "high": 0.748700017680504
+          }
+        }
+      },
+      "partial": {
+        "tp": 444,
+        "fp": 29,
+        "fn": 64,
+        "precision": 0.9386892177589852,
+        "recall": 0.8740157480314961,
+        "f1": 0.9051987767584098,
+        "bootstrap_95": {
+          "precision": {
+            "low": 0.9144733492335727,
+            "high": 0.9606139373264291
+          },
+          "recall": {
+            "low": 0.8432510504201681,
+            "high": 0.9051563341243095
+          },
+          "f1": {
+            "low": 0.8854141546087888,
+            "high": 0.9249850837476737
+          }
+        }
+      },
+      "token": {
+        "tp": 827,
+        "fp": 73,
+        "fn": 189,
+        "precision": 0.9188888888888889,
+        "recall": 0.8139763779527559,
+        "f1": 0.8632567849686847,
+        "bootstrap_95": {
+          "precision": {
+            "low": 0.8973791896815987,
+            "high": 0.9414499666615377
+          },
+          "recall": {
+            "low": 0.7815582686285117,
+            "high": 0.8445945945945946
+          },
+          "f1": {
+            "low": 0.8426395939086294,
+            "high": 0.882568994119542
+          }
+        }
+      },
+      "token_entity": {
+        "tp": 355,
+        "fp": 118,
+        "fn": 153,
+        "precision": 0.7505285412262156,
+        "recall": 0.6988188976377953,
+        "f1": 0.7237512742099899,
+        "bootstrap_95": {
+          "precision": {
+            "low": 0.7100772354870968,
+            "high": 0.7876317985968553
+          },
+          "recall": {
+            "low": 0.658381776518121,
+            "high": 0.7390459899532306
+          },
+          "f1": {
+            "low": 0.68660983817489,
+            "high": 0.7580028795811519
+          }
+        }
+      },
+      "fragment_leakage": {
+        "leaked": 129,
+        "total": 508,
+        "rate": 0.25393700787401574,
+        "bootstrap_95": {
+          "low": 0.21696072641370145,
+          "high": 0.29356873094853864
+        }
+      },
+      "fragment_leakage_person_only": {
+        "leaked": 129,
+        "total": 508,
+        "rate": 0.25393700787401574,
+        "bootstrap_95": {
+          "low": 0.21696072641370145,
+          "high": 0.29356873094853864
+        }
+      },
+      "k4": {
+        "control_total": 100,
+        "person": 6,
+        "total": 6,
+        "other_only": 0,
+        "both": 0,
+        "person_rate": 0.06,
+        "total_rate": 0.06
+      },
+      "timing": {
+        "median_ms": 85.381500004587,
+        "p95_ms": 105.3603650045261
+      },
+      "latency_median": 85.381500004587,
+      "latency_p95": 105.3603650045261,
+      "latency_mean": 86.72950699998182,
+      "latency_std": 12.212168074855617
+    },
+    "indo_metrics": {
+      "strict": {
+        "tp": 296,
+        "fp": 52,
+        "fn": 28,
+        "precision": 0.8505747126436781,
+        "recall": 0.9135802469135802,
+        "f1": 0.8809523809523809,
+        "bootstrap_95": {
+          "precision": {
+            "low": 0.8061755541229202,
+            "high": 0.8912628145386766
+          },
+          "recall": {
+            "low": 0.8807947019867549,
+            "high": 0.9439564667729347
+          },
+          "f1": {
+            "low": 0.8500672069449362,
+            "high": 0.9110894078561657
+          }
+        }
+      },
+      "partial": {
+        "tp": 306,
+        "fp": 42,
+        "fn": 18,
+        "precision": 0.8793103448275862,
+        "recall": 0.9444444444444444,
+        "f1": 0.9107142857142857,
+        "bootstrap_95": {
+          "precision": {
+            "low": 0.8399971910112359,
+            "high": 0.9169420731707317
+          },
+          "recall": {
+            "low": 0.9179756246886933,
+            "high": 0.967741935483871
+          },
+          "f1": {
+            "low": 0.8834355828220859,
+            "high": 0.9335507623405308
+          }
+        }
+      },
+      "token": {
+        "tp": 484,
+        "fp": 51,
+        "fn": 23,
+        "precision": 0.9046728971962616,
+        "recall": 0.9546351084812623,
+        "f1": 0.9289827255278311,
+        "bootstrap_95": {
+          "precision": {
+            "low": 0.8682097411145239,
+            "high": 0.9367349202552664
+          },
+          "recall": {
+            "low": 0.9330344398535074,
+            "high": 0.9733362831858408
+          },
+          "f1": {
+            "low": 0.9056533762733224,
+            "high": 0.9482010052208868
+          }
+        }
+      },
+      "token_entity": {
+        "tp": 300,
+        "fp": 48,
+        "fn": 24,
+        "precision": 0.8620689655172413,
+        "recall": 0.9259259259259259,
+        "f1": 0.8928571428571429,
+        "bootstrap_95": {
+          "precision": {
+            "low": 0.8207229045464339,
+            "high": 0.9009015981926198
+          },
+          "recall": {
+            "low": 0.8936066928320594,
+            "high": 0.9540884186286577
+          },
+          "f1": {
+            "low": 0.8618548633379142,
+            "high": 0.9200562067528489
+          }
+        }
+      },
+      "fragment_leakage": {
+        "leaked": 19,
+        "total": 324,
+        "rate": 0.05864197530864197,
+        "bootstrap_95": {
+          "low": 0.03669041254025154,
+          "high": 0.08517726983990266
+        }
+      },
+      "fragment_leakage_person_only": {
+        "leaked": 19,
+        "total": 324,
+        "rate": 0.05864197530864197,
+        "bootstrap_95": {
+          "low": 0.03669041254025154,
+          "high": 0.08517726983990266
+        }
+      },
+      "k4": {
+        "control_total": 0,
+        "person": 0,
+        "total": 0,
+        "other_only": 0,
+        "both": 0,
+        "person_rate": 0.0,
+        "total_rate": 0.0
+      },
+      "timing": {
+        "median_ms": 103.10810000373749,
+        "p95_ms": 155.08499999850756
+      },
+      "latency_median": 103.10810000373749,
+      "latency_p95": 155.08499999850756,
+      "latency_mean": 108.07823093521966,
+      "latency_std": 23.964572735916168
+    },
+    "parity_synth": {
+      "total": 500,
+      "exact_matches": 500,
+      "match_rate": 1.0,
+      "mismatches_count": 0,
+      "sample_mismatches": []
+    },
+    "parity_indo": {
+      "total": 417,
+      "exact_matches": 417,
+      "match_rate": 1.0,
+      "mismatches_count": 0,
+      "sample_mismatches": []
+    },
+    "gate": {
+      "all_pass": true,
+      "pass_synth_parity": true,
+      "pass_indo_parity": true,
+      "pass_f1": true,
+      "pass_leakage": true,
+      "f1_strict_synth_diff_pp": 0.0,
+      "f1_part_synth_diff_pp": 0.0,
+      "f1_strict_indo_diff_pp": 0.0,
+      "f1_part_indo_diff_pp": 0.0,
+      "leak_diff": 0
+    },
+    "benchmarks": {
+      "100_chars": {
+        "median": 91.61384999970323,
+        "p95": 103.38023499753035,
+        "mean": 92.82720700000937,
+        "std": 5.113176480125156,
+        "min": 85.53599999868311,
+        "max": 112.34479999984615,
+        "n_runs": 100
+      },
+      "500_chars": {
+        "median": 196.27820000096108,
+        "p95": 229.07639499826473,
+        "mean": 199.8673870001221,
+        "std": 15.533870008406678,
+        "min": 180.84190000081435,
+        "max": 285.25010000157636,
+        "n_runs": 100
+      },
+      "1000_chars": {
+        "median": 350.91969999848516,
+        "p95": 394.0293450032186,
+        "mean": 355.84548100021493,
+        "std": 18.732834549481613,
+        "min": 331.9829999963986,
+        "max": 433.38190000213217,
+        "n_runs": 100
+      }
+    }
+  },
+  "step2b": {
+    "synth_metrics": {
+      "strict": {
+        "tp": 350,
+        "fp": 123,
+        "fn": 158,
+        "precision": 0.7399577167019028,
+        "recall": 0.6889763779527559,
+        "f1": 0.7135575942915392,
+        "bootstrap_95": {
+          "precision": {
+            "low": 0.7001794732761828,
+            "high": 0.7766235578507856
+          },
+          "recall": {
+            "low": 0.6487549145470592,
+            "high": 0.7298522992795483
+          },
+          "f1": {
+            "low": 0.6768561311535719,
+            "high": 0.748700017680504
+          }
+        }
+      },
+      "partial": {
+        "tp": 444,
+        "fp": 29,
+        "fn": 64,
+        "precision": 0.9386892177589852,
+        "recall": 0.8740157480314961,
+        "f1": 0.9051987767584098,
+        "bootstrap_95": {
+          "precision": {
+            "low": 0.9144733492335727,
+            "high": 0.9606139373264291
+          },
+          "recall": {
+            "low": 0.8432510504201681,
+            "high": 0.9051563341243095
+          },
+          "f1": {
+            "low": 0.8854141546087888,
+            "high": 0.9249850837476737
+          }
+        }
+      },
+      "token": {
+        "tp": 827,
+        "fp": 73,
+        "fn": 189,
+        "precision": 0.9188888888888889,
+        "recall": 0.8139763779527559,
+        "f1": 0.8632567849686847,
+        "bootstrap_95": {
+          "precision": {
+            "low": 0.8973791896815987,
+            "high": 0.9414499666615377
+          },
+          "recall": {
+            "low": 0.7815582686285117,
+            "high": 0.8445945945945946
+          },
+          "f1": {
+            "low": 0.8426395939086294,
+            "high": 0.882568994119542
+          }
+        }
+      },
+      "token_entity": {
+        "tp": 355,
+        "fp": 118,
+        "fn": 153,
+        "precision": 0.7505285412262156,
+        "recall": 0.6988188976377953,
+        "f1": 0.7237512742099899,
+        "bootstrap_95": {
+          "precision": {
+            "low": 0.7100772354870968,
+            "high": 0.7876317985968553
+          },
+          "recall": {
+            "low": 0.658381776518121,
+            "high": 0.7390459899532306
+          },
+          "f1": {
+            "low": 0.68660983817489,
+            "high": 0.7580028795811519
+          }
+        }
+      },
+      "fragment_leakage": {
+        "leaked": 129,
+        "total": 508,
+        "rate": 0.25393700787401574,
+        "bootstrap_95": {
+          "low": 0.21696072641370145,
+          "high": 0.29356873094853864
+        }
+      },
+      "fragment_leakage_person_only": {
+        "leaked": 129,
+        "total": 508,
+        "rate": 0.25393700787401574,
+        "bootstrap_95": {
+          "low": 0.21696072641370145,
+          "high": 0.29356873094853864
+        }
+      },
+      "k4": {
+        "control_total": 100,
+        "person": 6,
+        "total": 6,
+        "other_only": 0,
+        "both": 0,
+        "person_rate": 0.06,
+        "total_rate": 0.06
+      },
+      "timing": {
+        "median_ms": 56.32700000205659,
+        "p95_ms": 72.06225499830906
+      },
+      "latency_median": 56.32700000205659,
+      "latency_p95": 72.06225499830906,
+      "latency_mean": 57.63822000006621,
+      "latency_std": 8.370103954484064
+    },
+    "indo_metrics": {
+      "strict": {
+        "tp": 296,
+        "fp": 52,
+        "fn": 28,
+        "precision": 0.8505747126436781,
+        "recall": 0.9135802469135802,
+        "f1": 0.8809523809523809,
+        "bootstrap_95": {
+          "precision": {
+            "low": 0.8061755541229202,
+            "high": 0.8912628145386766
+          },
+          "recall": {
+            "low": 0.8807947019867549,
+            "high": 0.9439564667729347
+          },
+          "f1": {
+            "low": 0.8500672069449362,
+            "high": 0.9110894078561657
+          }
+        }
+      },
+      "partial": {
+        "tp": 306,
+        "fp": 42,
+        "fn": 18,
+        "precision": 0.8793103448275862,
+        "recall": 0.9444444444444444,
+        "f1": 0.9107142857142857,
+        "bootstrap_95": {
+          "precision": {
+            "low": 0.8399971910112359,
+            "high": 0.9169420731707317
+          },
+          "recall": {
+            "low": 0.9179756246886933,
+            "high": 0.967741935483871
+          },
+          "f1": {
+            "low": 0.8834355828220859,
+            "high": 0.9335507623405308
+          }
+        }
+      },
+      "token": {
+        "tp": 484,
+        "fp": 51,
+        "fn": 23,
+        "precision": 0.9046728971962616,
+        "recall": 0.9546351084812623,
+        "f1": 0.9289827255278311,
+        "bootstrap_95": {
+          "precision": {
+            "low": 0.8682097411145239,
+            "high": 0.9367349202552664
+          },
+          "recall": {
+            "low": 0.9330344398535074,
+            "high": 0.9733362831858408
+          },
+          "f1": {
+            "low": 0.9056533762733224,
+            "high": 0.9482010052208868
+          }
+        }
+      },
+      "token_entity": {
+        "tp": 300,
+        "fp": 48,
+        "fn": 24,
+        "precision": 0.8620689655172413,
+        "recall": 0.9259259259259259,
+        "f1": 0.8928571428571429,
+        "bootstrap_95": {
+          "precision": {
+            "low": 0.8207229045464339,
+            "high": 0.9009015981926198
+          },
+          "recall": {
+            "low": 0.8936066928320594,
+            "high": 0.9540884186286577
+          },
+          "f1": {
+            "low": 0.8618548633379142,
+            "high": 0.9200562067528489
+          }
+        }
+      },
+      "fragment_leakage": {
+        "leaked": 19,
+        "total": 324,
+        "rate": 0.05864197530864197,
+        "bootstrap_95": {
+          "low": 0.03669041254025154,
+          "high": 0.08517726983990266
+        }
+      },
+      "fragment_leakage_person_only": {
+        "leaked": 19,
+        "total": 324,
+        "rate": 0.05864197530864197,
+        "bootstrap_95": {
+          "low": 0.03669041254025154,
+          "high": 0.08517726983990266
+        }
+      },
+      "k4": {
+        "control_total": 0,
+        "person": 0,
+        "total": 0,
+        "other_only": 0,
+        "both": 0,
+        "person_rate": 0.0,
+        "total_rate": 0.0
+      },
+      "timing": {
+        "median_ms": 72.91880000411766,
+        "p95_ms": 113.72091999655821
+      },
+      "latency_median": 72.91880000411766,
+      "latency_p95": 113.72091999655821,
+      "latency_mean": 75.69228968840515,
+      "latency_std": 18.999880688784334
+    },
+    "parity_synth": {
+      "total": 500,
+      "exact_matches": 500,
+      "match_rate": 1.0,
+      "mismatches_count": 0,
+      "sample_mismatches": []
+    },
+    "parity_indo": {
+      "total": 417,
+      "exact_matches": 417,
+      "match_rate": 1.0,
+      "mismatches_count": 0,
+      "sample_mismatches": []
+    },
+    "gate": {
+      "all_pass": true,
+      "pass_synth_parity": true,
+      "pass_indo_parity": true,
+      "pass_f1": true,
+      "pass_leakage": true,
+      "f1_strict_synth_diff_pp": 0.0,
+      "f1_part_synth_diff_pp": 0.0,
+      "f1_strict_indo_diff_pp": 0.0,
+      "f1_part_indo_diff_pp": 0.0,
+      "leak_diff": 0
+    },
+    "benchmarks": {
+      "100_chars": {
+        "median": 62.81904999559629,
+        "p95": 71.19576500008407,
+        "mean": 63.84015099967655,
+        "std": 9.425512714640357,
+        "min": 55.6360999980825,
+        "max": 148.51009999983944,
+        "n_runs": 100
+      },
+      "500_chars": {
+        "median": 141.74445000026026,
+        "p95": 161.47744500631234,
+        "mean": 143.30633000055968,
+        "std": 14.95288900204662,
+        "min": 117.16619999788236,
+        "max": 230.4678000000422,
+        "n_runs": 100
+      },
+      "1000_chars": {
+        "median": 238.82675000277231,
+        "p95": 266.6444649999903,
+        "mean": 241.09897899987118,
+        "std": 16.113368302577403,
+        "min": 211.88010000332724,
+        "max": 321.20089999807533,
+        "n_runs": 100
+      }
+    }
+  },
+  "step2c_int8": {
+    "synth_metrics": {
+      "strict": {
+        "tp": 349,
+        "fp": 120,
+        "fn": 159,
+        "precision": 0.744136460554371,
+        "recall": 0.687007874015748,
+        "f1": 0.714431934493347,
+        "bootstrap_95": {
+          "precision": {
+            "low": 0.7035433215810948,
+            "high": 0.7823298361121637
+          },
+          "recall": {
+            "low": 0.6474015701898289,
+            "high": 0.7276307783603503
+          },
+          "f1": {
+            "low": 0.6777102690056058,
+            "high": 0.7505607275359294
+          }
+        }
+      },
+      "partial": {
+        "tp": 440,
+        "fp": 29,
+        "fn": 68,
+        "precision": 0.9381663113006397,
+        "recall": 0.8661417322834646,
+        "f1": 0.9007164790174002,
+        "bootstrap_95": {
+          "precision": {
+            "low": 0.9144020280345959,
+            "high": 0.9596687898089172
+          },
+          "recall": {
+            "low": 0.8348842628553674,
+            "high": 0.8971563706563707
+          },
+          "f1": {
+            "low": 0.8803941011266181,
+            "high": 0.921026973026973
+          }
+        }
+      },
+      "token": {
+        "tp": 823,
+        "fp": 73,
+        "fn": 193,
+        "precision": 0.9185267857142857,
+        "recall": 0.8100393700787402,
+        "f1": 0.8608786610878661,
+        "bootstrap_95": {
+          "precision": {
+            "low": 0.8973799126637555,
+            "high": 0.9399580002820548
+          },
+          "recall": {
+            "low": 0.7785545684865666,
+            "high": 0.8411746640222604
+          },
+          "f1": {
+            "low": 0.8409049779073047,
+            "high": 0.8808424030031504
+          }
+        }
+      },
+      "token_entity": {
+        "tp": 354,
+        "fp": 115,
+        "fn": 154,
+        "precision": 0.7547974413646056,
+        "recall": 0.6968503937007874,
+        "f1": 0.7246673490276356,
+        "bootstrap_95": {
+          "precision": {
+            "low": 0.7151898734177216,
+            "high": 0.7927932689560596
+          },
+          "recall": {
+            "low": 0.6563091626213592,
+            "high": 0.7362226685406718
+          },
+          "f1": {
+            "low": 0.6878196031012597,
+            "high": 0.7617066616368302
+          }
+        }
+      },
+      "fragment_leakage": {
+        "leaked": 128,
+        "total": 508,
+        "rate": 0.25196850393700787,
+        "bootstrap_95": {
+          "low": 0.21498317785594126,
+          "high": 0.288387646324596
+        }
+      },
+      "fragment_leakage_person_only": {
+        "leaked": 128,
+        "total": 508,
+        "rate": 0.25196850393700787,
+        "bootstrap_95": {
+          "low": 0.21498317785594126,
+          "high": 0.288387646324596
+        }
+      },
+      "k4": {
+        "control_total": 100,
+        "person": 6,
+        "total": 6,
+        "other_only": 0,
+        "both": 0,
+        "person_rate": 0.06,
+        "total_rate": 0.06
+      },
+      "timing": {
+        "median_ms": 29.925550003099488,
+        "p95_ms": 37.88726000020688
+      },
+      "latency_median": 29.925550003099488,
+      "latency_p95": 37.88726000020688,
+      "latency_mean": 30.70012499995937,
+      "latency_std": 4.54287981376639
+    },
+    "indo_metrics": {
+      "strict": {
+        "tp": 295,
+        "fp": 56,
+        "fn": 29,
+        "precision": 0.8404558404558404,
+        "recall": 0.9104938271604939,
+        "f1": 0.8740740740740741,
+        "bootstrap_95": {
+          "precision": {
+            "low": 0.7955845963501392,
+            "high": 0.8803449951409135
+          },
+          "recall": {
+            "low": 0.8767111872146118,
+            "high": 0.9413796261210055
+          },
+          "f1": {
+            "low": 0.8410190170770977,
+            "high": 0.9048967589654078
+          }
+        }
+      },
+      "partial": {
+        "tp": 307,
+        "fp": 44,
+        "fn": 17,
+        "precision": 0.8746438746438746,
+        "recall": 0.9475308641975309,
+        "f1": 0.9096296296296297,
+        "bootstrap_95": {
+          "precision": {
+            "low": 0.8350648800331463,
+            "high": 0.9101207445916485
+          },
+          "recall": {
+            "low": 0.9216791695082216,
+            "high": 0.969708276797829
+          },
+          "f1": {
+            "low": 0.8839196713374344,
+            "high": 0.932185826255019
+          }
+        }
+      },
+      "token": {
+        "tp": 484,
+        "fp": 54,
+        "fn": 23,
+        "precision": 0.8996282527881041,
+        "recall": 0.9546351084812623,
+        "f1": 0.9263157894736842,
+        "bootstrap_95": {
+          "precision": {
+            "low": 0.8616644288370171,
+            "high": 0.930887644660069
+          },
+          "recall": {
+            "low": 0.9336858876756428,
+            "high": 0.9725556824671616
+          },
+          "f1": {
+            "low": 0.9025118902351144,
+            "high": 0.9456333833673991
+          }
+        }
+      },
+      "token_entity": {
+        "tp": 299,
+        "fp": 52,
+        "fn": 25,
+        "precision": 0.8518518518518519,
+        "recall": 0.9228395061728395,
+        "f1": 0.8859259259259259,
+        "bootstrap_95": {
+          "precision": {
+            "low": 0.8105789549514936,
+            "high": 0.8904504500858077
+          },
+          "recall": {
+            "low": 0.8905701232003507,
+            "high": 0.9515835102618542
+          },
+          "f1": {
+            "low": 0.8536184596019879,
+            "high": 0.9139572500657901
+          }
+        }
+      },
+      "fragment_leakage": {
+        "leaked": 20,
+        "total": 324,
+        "rate": 0.06172839506172839,
+        "bootstrap_95": {
+          "low": 0.03797359231776517,
+          "high": 0.0877833271345837
+        }
+      },
+      "fragment_leakage_person_only": {
+        "leaked": 20,
+        "total": 324,
+        "rate": 0.06172839506172839,
+        "bootstrap_95": {
+          "low": 0.03797359231776517,
+          "high": 0.0877833271345837
+        }
+      },
+      "k4": {
+        "control_total": 0,
+        "person": 0,
+        "total": 0,
+        "other_only": 0,
+        "both": 0,
+        "person_rate": 0.0,
+        "total_rate": 0.0
+      },
+      "timing": {
+        "median_ms": 36.143299999821465,
+        "p95_ms": 54.09576000092784
+      },
+      "latency_median": 36.143299999821465,
+      "latency_p95": 54.09576000092784,
+      "latency_mean": 38.11744676254998,
+      "latency_std": 8.536512699760008
+    },
+    "parity_synth": {
+      "total": 500,
+      "exact_matches": 475,
+      "match_rate": 0.95,
+      "mismatches_count": 25,
+      "sample_mismatches": [
+        {
+          "id": 6,
+          "text": "Berkas pendaftaran milik Asmuni Dewi sudah kami terima dengan lengkap. Data Cengkir Pratama juga perlu diperiksa.",
+          "baseline": [
+            [
+              25,
+              31,
+              "Asmuni"
+            ],
+            [
+              28,
+              36,
+              "uni Dewi"
+            ],
+            [
+              84,
+              91,
+              "Pratama"
+            ]
+          ],
+          "test": [
+            [
+              25,
+              31,
+              "Asmuni"
+            ],
+            [
+              28,
+              36,
+              "uni Dewi"
+            ],
+            [
+              76,
+              91,
+              "Cengkir Pratama"
+            ]
+          ]
+        },
+        {
+          "id": 8,
+          "text": "Pihak yang bertanggung jawab adalah Natalia Dongoran dari divisi operasional.",
+          "baseline": [
+            [
+              36,
+              52,
+              "Natalia Dongoran"
+            ]
+          ],
+          "test": []
+        },
+        {
+          "id": 11,
+          "text": "Kepada Yth. Salman Prasetya, mohon hadir pada rapat koordinasi besok.",
+          "baseline": [
+            [
+              12,
+              27,
+              "Salman Prasetya"
+            ]
+          ],
+          "test": [
+            [
+              8,
+              10,
+              "th"
+            ],
+            [
+              12,
+              27,
+              "Salman Prasetya"
+            ]
+          ]
+        },
+        {
+          "id": 36,
+          "text": "Berkas pendaftaran milik Cakrabirawa Sudiati sudah kami terima dengan lengkap.",
+          "baseline": [
+            [
+              25,
+              44,
+              "Cakrabirawa Sudiati"
+            ],
+            [
+              33,
+              36,
+              "awa"
+            ]
+          ],
+          "test": [
+            [
+              33,
+              44,
+              "awa Sudiati"
+            ]
+          ]
+        },
+        {
+          "id": 60,
+          "text": "Mohon periksa data atas nama Cemplunk Sari dan konfirmasikan hasilnya.",
+          "baseline": [
+            [
+              29,
+              37,
+              "Cemplunk"
+            ]
+          ],
+          "test": [
+            [
+              29,
+              42,
+              "Cemplunk Sari"
+            ]
+          ]
+        }
+      ]
+    },
+    "parity_indo": {
+      "total": 417,
+      "exact_matches": 413,
+      "match_rate": 0.9904076738609112,
+      "mismatches_count": 4,
+      "sample_mismatches": [
+        {
+          "id": 90,
+          "text": "floyd ' money ' mayweather belum pernah terkalahkan sebelumnya dengan rekor 37-0 , sementara de la hoya mempunyai rekor 38-4 dengan 30 ko .",
+          "baseline": [
+            [
+              0,
+              5,
+              "floyd"
+            ],
+            [
+              19,
+              26,
+              "weather"
+            ],
+            [
+              93,
+              103,
+              "de la hoya"
+            ]
+          ],
+          "test": [
+            [
+              0,
+              5,
+              "floyd"
+            ],
+            [
+              19,
+              26,
+              "weather"
+            ],
+            [
+              93,
+              103,
+              "de la hoya"
+            ],
+            [
+              102,
+              103,
+              "a"
+            ]
+          ]
+        },
+        {
+          "id": 115,
+          "text": "isaf memiliki sekitar 130 tentara di afghanistan untuk memerangi kelompok pejuang taliban yang memimpin pemberontakan terhadap pemerintah presiden hamid karzai dan sekutu barat - nya .",
+          "baseline": [
+            [
+              0,
+              4,
+              "isaf"
+            ],
+            [
+              147,
+              159,
+              "hamid karzai"
+            ]
+          ],
+          "test": [
+            [
+              0,
+              4,
+              "isaf"
+            ],
+            [
+              147,
+              152,
+              "hamid"
+            ]
+          ]
+        },
+        {
+          "id": 170,
+          "text": "kepada jakarta jakarta , 31 agustus 1991 , yang kemudian disajikan ulang oleh national geographic indonesia 25 juni 2014 , dolly menyangkal dirinya seorang germo : & amp ; ldquo ; tapi yang jadi sasaran kok aku ?",
+          "baseline": [
+            [
+              123,
+              128,
+              "dolly"
+            ]
+          ],
+          "test": [
+            [
+              123,
+              128,
+              "dolly"
+            ],
+            [
+              174,
+              176,
+              "qu"
+            ]
+          ]
+        },
+        {
+          "id": 672,
+          "text": "entah kekuatan yang dimiliki jt . napi yang ditangkap badan narkotika nasional ( bnn ) di lp pekanbaru , riau ini ternyata mendapat fasilitas istimewa .",
+          "baseline": [],
+          "test": [
+            [
+              29,
+              38,
+              "jt . napi"
+            ]
+          ]
+        }
+      ]
+    },
+    "gate": {
+      "all_pass": false,
+      "pass_synth_parity": false,
+      "pass_indo_parity": true,
+      "pass_f1": false,
+      "pass_leakage": true,
+      "f1_strict_synth_diff_pp": 0.08743402018077662,
+      "f1_part_synth_diff_pp": 0.4482297741009611,
+      "f1_strict_indo_diff_pp": 0.6878306878306817,
+      "f1_part_indo_diff_pp": 0.10846560846560216,
+      "leak_diff": -1
+    },
+    "benchmarks": {
+      "100_chars": {
+        "median": 31.470899997657398,
+        "p95": 34.785139996529324,
+        "mean": 31.498881000152323,
+        "std": 2.14576686586242,
+        "min": 26.97729999636067,
+        "max": 35.584600002039224,
+        "n_runs": 100
+      },
+      "500_chars": {
+        "median": 64.28090000190423,
+        "p95": 69.20750999706797,
+        "mean": 63.090069999962,
+        "std": 4.632489241558632,
+        "min": 50.072699996235315,
+        "max": 70.08369999675779,
+        "n_runs": 100
+      },
+      "1000_chars": {
+        "median": 106.12960000071325,
+        "p95": 114.57077500308515,
+        "mean": 105.61371400035569,
+        "std": 10.893412708578632,
+        "min": 77.09220000106143,
+        "max": 186.42040000122506,
+        "n_runs": 100
+      }
+    }
+  }
+}

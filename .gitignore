@@ -87,6 +87,9 @@ reports/
 /reports/*
 !/reports/synthetic_person_report.md
 !/reports/synthetic_person_diagnosis.md
+!/reports/synthetic_test2_report.md
+!/reports/ablation_test2.md
+!/reports/latency_optimization.md
 
 # ==========================================
 # IDEs & Editors

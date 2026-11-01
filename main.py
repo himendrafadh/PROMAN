@@ -1,5 +1,8 @@
 from typing import List
 
+import torch
+torch.set_num_threads(4)
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
@@ -308,19 +311,39 @@ ADMINISTRATIVE_WORDS = {
 _HF_PIPE = None
 _PER_INDICES = None
 _ORG_LOC_INDICES = None
+_CACHED_PIPE_OUTPUT = {
+    "sentence": None,
+    "logits": None,
+    "offset_mapping": None,
+}
 
 
 def _get_hf_pipe_components():
-    global _HF_PIPE, _PER_INDICES, _ORG_LOC_INDICES
+    global _HF_PIPE, _PER_INDICES, _ORG_LOC_INDICES, _CACHED_PIPE_OUTPUT
     if _HF_PIPE is None and PERSON_ENGINE == PERSON_MODEL:
         try:
             _HF_PIPE = nlp_engine.nlp[LANGUAGE].get_pipe("hf_token_pipe").hf_pipeline
+            # Guard against out-of-bounds on long prompts
+            _HF_PIPE.tokenizer.model_max_length = 512
+
             id2label = _HF_PIPE.model.config.id2label
             _PER_INDICES = [idx for idx, label in id2label.items() if "PER" in label]
             _ORG_LOC_INDICES = set(
                 idx for idx, label in id2label.items()
                 if "ORG" in label or "LOC" in label or "GPE" in label
             )
+
+            # Hook pipeline forward pass to share intermediate logits/offsets with P3
+            orig_forward = _HF_PIPE._forward
+
+            def hooked_forward(model_inputs):
+                out = orig_forward(model_inputs)
+                _CACHED_PIPE_OUTPUT["sentence"] = out.get("sentence")
+                _CACHED_PIPE_OUTPUT["logits"] = out.get("logits")
+                _CACHED_PIPE_OUTPUT["offset_mapping"] = out.get("offset_mapping")
+                return out
+
+            _HF_PIPE._forward = hooked_forward
         except Exception:
             _HF_PIPE = False
     return _HF_PIPE, _PER_INDICES, _ORG_LOC_INDICES
@@ -333,14 +356,23 @@ def _recover_org_loc_candidates(text: str, recovery_threshold: float) -> list[Re
         return []
 
     try:
-        inputs = pipe.tokenizer(text, return_offsets_mapping=True, return_tensors="pt")
-        offsets = inputs["offset_mapping"][0].tolist()
-        import torch
-
-        with torch.no_grad():
-            outputs = pipe.model(input_ids=inputs["input_ids"], attention_mask=inputs["attention_mask"])
-            logits = outputs.logits[0]
+        if (
+            _CACHED_PIPE_OUTPUT.get("sentence") == text
+            and _CACHED_PIPE_OUTPUT.get("logits") is not None
+            and _CACHED_PIPE_OUTPUT.get("offset_mapping") is not None
+        ):
+            # Fast-path: Reuse single shared forward pass outputs from Presidio
+            offsets = _CACHED_PIPE_OUTPUT["offset_mapping"][0].tolist()
+            logits = _CACHED_PIPE_OUTPUT["logits"][0]
             probs = torch.softmax(logits, dim=-1)
+        else:
+            # Fallback path if cache is absent or text differs
+            inputs = pipe.tokenizer(text, return_offsets_mapping=True, return_tensors="pt")
+            offsets = inputs["offset_mapping"][0].tolist()
+            with torch.no_grad():
+                outputs = pipe.model(input_ids=inputs["input_ids"], attention_mask=inputs["attention_mask"])
+                logits = outputs.logits[0]
+                probs = torch.softmax(logits, dim=-1)
 
         per_probs = probs[:, per_indices].sum(dim=-1).tolist()
         argmax_indices = logits.argmax(dim=-1).tolist()
@@ -429,49 +461,50 @@ def _clean_analysis_results(results, text):
 # =====================================================================
 @app.post("/sanitize", response_model=PromptResponse)
 def sanitize_prompt(request: PromptRequest):
-    analysis_results = analyzer.analyze(
-        text=request.text,
-        entities=ENTITY_TYPES,
-        language=LANGUAGE,
-        score_threshold=0.0,
-    )
-
-    if PERSON_RECOVERY_THRESHOLD > 0.0:
-        recovered = _recover_org_loc_candidates(request.text, PERSON_RECOVERY_THRESHOLD)
-        if recovered:
-            analysis_results = list(analysis_results) + recovered
-
-    analysis_results = postprocess_person_results(
-        analysis_results,
-        request.text,
-        PERSON_SCORE_THRESHOLD,
-        merge_adjacent=PERSON_MERGE_ADJACENT,
-        filter_lexical_mentions=PERSON_FILTER_LEXICAL_MENTIONS,
-    )
-    analysis_results = _clean_analysis_results(analysis_results, request.text)
-
-    anonymized_result = anonymizer.anonymize(
-        text=request.text,
-        analyzer_results=analysis_results,
-        operators=ANONYMIZER_OPERATORS,
-    )
-
-    extracted_entities = [
-        DetectedEntity(
-            entity_type=result.entity_type,
-            entity_value=request.text[result.start : result.end],
-            start=result.start,
-            end=result.end,
-            score=round(float(result.score), 4),
+    with torch.inference_mode():
+        analysis_results = analyzer.analyze(
+            text=request.text,
+            entities=ENTITY_TYPES,
+            language=LANGUAGE,
+            score_threshold=0.0,
         )
-        for result in sorted(analysis_results, key=lambda r: (r.start, r.end))
-    ]
 
-    return PromptResponse(
-        original_text=request.text,
-        masked_text=anonymized_result.text,
-        extracted_entities=extracted_entities,
-    )
+        if PERSON_RECOVERY_THRESHOLD > 0.0:
+            recovered = _recover_org_loc_candidates(request.text, PERSON_RECOVERY_THRESHOLD)
+            if recovered:
+                analysis_results = list(analysis_results) + recovered
+
+        analysis_results = postprocess_person_results(
+            analysis_results,
+            request.text,
+            PERSON_SCORE_THRESHOLD,
+            merge_adjacent=PERSON_MERGE_ADJACENT,
+            filter_lexical_mentions=PERSON_FILTER_LEXICAL_MENTIONS,
+        )
+        analysis_results = _clean_analysis_results(analysis_results, request.text)
+
+        anonymized_result = anonymizer.anonymize(
+            text=request.text,
+            analyzer_results=analysis_results,
+            operators=ANONYMIZER_OPERATORS,
+        )
+
+        extracted_entities = [
+            DetectedEntity(
+                entity_type=result.entity_type,
+                entity_value=request.text[result.start : result.end],
+                start=result.start,
+                end=result.end,
+                score=round(float(result.score), 4),
+            )
+            for result in sorted(analysis_results, key=lambda r: (r.start, r.end))
+        ]
+
+        return PromptResponse(
+            original_text=request.text,
+            masked_text=anonymized_result.text,
+            extracted_entities=extracted_entities,
+        )
 
 
 print(f"Sistem NLP siap! Engine PERSON: {PERSON_ENGINE}. Menunggu request...")
