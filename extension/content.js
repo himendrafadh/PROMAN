@@ -10,6 +10,10 @@
     'rich-textarea div[contenteditable="true"]',
     'div[contenteditable="true"][role="textbox"]',
     'div.ql-editor[contenteditable="true"]',
+    'div[contenteditable="true"].ProseMirror',
+    'div.ProseMirror[contenteditable="true"]',
+    '[data-testid="prompt-textarea"]',
+    'div[contenteditable="true"][data-testid*="prompt"]',
     'textarea[placeholder*="Message"]',
     'textarea[placeholder*="message"]',
     'textarea[placeholder*="prompt"]',
@@ -19,7 +23,9 @@
   const SPECIFIC_SEND_BUTTON_SELECTORS = [
     'button[data-testid="send-button"]',
     'button[data-testid="fruitjuice-send-button"]',
+    'button[data-testid*="send-message"]',
     'button[aria-label*="Send"]',
+    'button[aria-label*="Send Message"]',
     'button[aria-label*="Kirim"]',
     ".send-button",
   ];
@@ -33,6 +39,10 @@
     ".model-response-text",
     ".response-container",
     ".markdown",
+    '[data-testid="chat-message"]',
+    '[data-testid^="turn-"]',
+    ".font-claude-message",
+    'article[data-testid*="message"]',
   ];
 
   let placeholderMapping = {};
