@@ -1,0 +1,28 @@
+{
+  "sintetis": {
+    "dataset": "Sintetis + Noise",
+    "total_request": 120,
+    "request_gagal": 0,
+    "tp": 129,
+    "fp": 0,
+    "fn": 7,
+    "precision_persen": 100.0,
+    "recall_persen": 94.85,
+    "f1_persen": 97.36,
+    "latensi_rata_rata_ms": 19.0,
+    "latensi_median_ms": 17.42
+  },
+  "indonlu": {
+    "dataset": "IndoNLU",
+    "total_request": 840,
+    "request_gagal": 0,
+    "tp": 122,
+    "fp": 1578,
+    "fn": 502,
+    "precision_persen": 7.18,
+    "recall_persen": 19.55,
+    "f1_persen": 10.5,
+    "latensi_rata_rata_ms": 20.44,
+    "latensi_median_ms": 17.89
+  }
+}

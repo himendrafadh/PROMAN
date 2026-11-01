@@ -1,7 +1,7 @@
 import urllib.request
 
 # Tembak langsung ke raw file data testing di repositori GitHub resmi IndoNLU
-url = "https://raw.githubusercontent.com/indobenchmark/indonlu/master/dataset/nerp_indonlu/test_preprocess.txt"
+url = "https://raw.githubusercontent.com/IndoNLP/indonlu/master/dataset/nerp_ner-prosa/test_preprocess.txt"
 print("Mengunduh raw data IndoNER langsung dari GitHub...")
 
 response = urllib.request.urlopen(url)

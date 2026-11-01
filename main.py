@@ -1,3 +1,5 @@
+from typing import List
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
@@ -18,6 +20,7 @@ app.add_middleware(
         "https://chatgpt.com",
         "https://chat.openai.com",
         "https://gemini.google.com",
+        "https://claude.ai",
     ],
     allow_origin_regex=r"^chrome-extension://.*$",
     allow_credentials=True,
@@ -188,9 +191,18 @@ class PromptRequest(BaseModel):
     text: str
 
 
+class DetectedEntity(BaseModel):
+    entity_type: str
+    entity_value: str
+    start: int
+    end: int
+    score: float
+
+
 class PromptResponse(BaseModel):
     original_text: str
     masked_text: str
+    extracted_entities: List[DetectedEntity]
 
 # =====================================================================
 # HELPER: BERSIHKAN HASIL ANALISIS
@@ -300,9 +312,21 @@ def sanitize_prompt(request: PromptRequest):
         operators=ANONYMIZER_OPERATORS,
     )
 
+    extracted_entities = [
+        DetectedEntity(
+            entity_type=result.entity_type,
+            entity_value=request.text[result.start : result.end],
+            start=result.start,
+            end=result.end,
+            score=round(float(result.score), 4),
+        )
+        for result in sorted(analysis_results, key=lambda r: (r.start, r.end))
+    ]
+
     return PromptResponse(
         original_text=request.text,
         masked_text=anonymized_result.text,
+        extracted_entities=extracted_entities,
     )
 
 
