@@ -36,7 +36,10 @@ app.add_middleware(
 # =====================================================================
 LANGUAGE = "id"
 PERSON_MODEL = "cahya/bert-base-indonesian-NER"
-PERSON_SCORE_THRESHOLD = 0.64
+PERSON_SCORE_THRESHOLD = 0.50
+PERSON_AGGREGATION_STRATEGY = "max"
+PERSON_MERGE_ADJACENT = True
+PERSON_FILTER_LEXICAL_MENTIONS = True
 
 print("Menginisialisasi NLP Engine Presidio...")
 
@@ -57,7 +60,7 @@ try:
             }
         ],
         ner_model_configuration=NerModelConfiguration(
-            aggregation_strategy="simple",
+            aggregation_strategy=PERSON_AGGREGATION_STRATEGY,
             model_to_presidio_entity_mapping={
                 "PER": "PERSON",
                 "PERSON": "PERSON",
@@ -339,6 +342,8 @@ def sanitize_prompt(request: PromptRequest):
         analysis_results,
         request.text,
         PERSON_SCORE_THRESHOLD,
+        merge_adjacent=PERSON_MERGE_ADJACENT,
+        filter_lexical_mentions=PERSON_FILTER_LEXICAL_MENTIONS,
     )
     analysis_results = _clean_analysis_results(analysis_results, request.text)
 

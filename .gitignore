@@ -83,6 +83,10 @@ logs/
 output/
 outputs/
 reports/
+!/reports/
+/reports/*
+!/reports/synthetic_person_report.md
+!/reports/synthetic_person_diagnosis.md
 
 # ==========================================
 # IDEs & Editors
