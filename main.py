@@ -1,7 +1,22 @@
-from typing import List
+import logging
+import threading
+from typing import List, NamedTuple, Optional, Tuple
 
 import torch
 torch.set_num_threads(4)
+
+logger = logging.getLogger("privacy_protection_api")
+
+class PipelineChunk(NamedTuple):
+    logits: torch.Tensor
+    offsets: List[Tuple[int, int]]
+
+class RequestPipelineCache(NamedTuple):
+    sentence: str
+    chunks: Tuple[PipelineChunk, ...]
+
+_REQUEST_STATE = threading.local()
+_INFERENCE_SEMAPHORE = threading.Semaphore(4)
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
@@ -311,15 +326,10 @@ ADMINISTRATIVE_WORDS = {
 _HF_PIPE = None
 _PER_INDICES = None
 _ORG_LOC_INDICES = None
-_CACHED_PIPE_OUTPUT = {
-    "sentence": None,
-    "logits": None,
-    "offset_mapping": None,
-}
 
 
 def _get_hf_pipe_components():
-    global _HF_PIPE, _PER_INDICES, _ORG_LOC_INDICES, _CACHED_PIPE_OUTPUT
+    global _HF_PIPE, _PER_INDICES, _ORG_LOC_INDICES
     if _HF_PIPE is None and PERSON_ENGINE == PERSON_MODEL:
         try:
             _HF_PIPE = nlp_engine.nlp[LANGUAGE].get_pipe("hf_token_pipe").hf_pipeline
@@ -333,20 +343,69 @@ def _get_hf_pipe_components():
                 if "ORG" in label or "LOC" in label or "GPE" in label
             )
 
-            # Hook pipeline forward pass to share intermediate logits/offsets with P3
+            # Hook pipeline forward pass to capture chunks in thread-local storage per request
             orig_forward = _HF_PIPE._forward
 
             def hooked_forward(model_inputs):
                 out = orig_forward(model_inputs)
-                _CACHED_PIPE_OUTPUT["sentence"] = out.get("sentence")
-                _CACHED_PIPE_OUTPUT["logits"] = out.get("logits")
-                _CACHED_PIPE_OUTPUT["offset_mapping"] = out.get("offset_mapping")
+                active_text = getattr(_REQUEST_STATE, "active_text", None)
+                if active_text is not None:
+                    logits = out.get("logits")
+                    offsets = out.get("offset_mapping")
+                    if logits is not None and offsets is not None:
+                        raw_offsets = offsets[0].tolist() if isinstance(offsets, torch.Tensor) else list(offsets[0])
+                        chunk = PipelineChunk(logits=logits.detach(), offsets=raw_offsets)
+                        collected = getattr(_REQUEST_STATE, "collected_chunks", None)
+                        if collected is not None:
+                            collected.append(chunk)
                 return out
 
             _HF_PIPE._forward = hooked_forward
-        except Exception:
+        except Exception as exc:
+            logger.exception("Gagal menginisialisasi komponen HF pipeline: %s", type(exc).__name__)
             _HF_PIPE = False
     return _HF_PIPE, _PER_INDICES, _ORG_LOC_INDICES
+
+
+def _spans_from_token_map(
+    token_map: dict[tuple[int, int], float], recovery_threshold: float
+) -> list[RecognizerResult]:
+    """Helper to merge contiguous recovered tokens into entity spans."""
+    if not token_map:
+        return []
+
+    sorted_tokens = sorted(token_map.items(), key=lambda x: x[0][0])
+    spans = []
+    curr = [sorted_tokens[0]]
+    for t in sorted_tokens[1:]:
+        (s, e), prob = t
+        (curr_s, curr_e), curr_p = curr[-1]
+        if s <= curr_e + 1:
+            curr.append(t)
+        else:
+            span_start = curr[0][0][0]
+            span_end = curr[-1][0][1]
+            max_prob = max(x[1] for x in curr)
+            spans.append((span_start, span_end, max_prob))
+            curr = [t]
+    if curr:
+        span_start = curr[0][0][0]
+        span_end = curr[-1][0][1]
+        max_prob = max(x[1] for x in curr)
+        spans.append((span_start, span_end, max_prob))
+
+    recovered = []
+    for start, end, max_per in spans:
+        if max_per >= recovery_threshold:
+            recovered.append(
+                RecognizerResult(
+                    entity_type="PERSON",
+                    start=start,
+                    end=end,
+                    score=max(max_per, PERSON_SCORE_THRESHOLD),
+                )
+            )
+    return recovered
 
 
 def _recover_org_loc_candidates(text: str, recovery_threshold: float) -> list[RecognizerResult]:
@@ -355,63 +414,74 @@ def _recover_org_loc_candidates(text: str, recovery_threshold: float) -> list[Re
     if not pipe or not per_indices or recovery_threshold <= 0.0 or recovery_threshold >= 1.0:
         return []
 
-    try:
-        if (
-            _CACHED_PIPE_OUTPUT.get("sentence") == text
-            and _CACHED_PIPE_OUTPUT.get("logits") is not None
-            and _CACHED_PIPE_OUTPUT.get("offset_mapping") is not None
-        ):
-            # Fast-path: Reuse single shared forward pass outputs from Presidio
-            offsets = _CACHED_PIPE_OUTPUT["offset_mapping"][0].tolist()
-            logits = _CACHED_PIPE_OUTPUT["logits"][0]
-            probs = torch.softmax(logits, dim=-1)
-        else:
-            # Fallback path if cache is absent or text differs
-            inputs = pipe.tokenizer(text, return_offsets_mapping=True, return_tensors="pt")
-            offsets = inputs["offset_mapping"][0].tolist()
-            with torch.no_grad():
-                outputs = pipe.model(input_ids=inputs["input_ids"], attention_mask=inputs["attention_mask"])
-                logits = outputs.logits[0]
-                probs = torch.softmax(logits, dim=-1)
+    cache = getattr(_REQUEST_STATE, "cache", None)
 
+    # Fast-Path: single chunk exactly matching active request text
+    if cache is not None and cache.sentence == text and len(cache.chunks) == 1:
+        chunk = cache.chunks[0]
+        offsets = chunk.offsets
+        logits = chunk.logits[0] if chunk.logits.dim() == 3 else chunk.logits
+        probs = torch.softmax(logits, dim=-1)
         per_probs = probs[:, per_indices].sum(dim=-1).tolist()
         argmax_indices = logits.argmax(dim=-1).tolist()
 
-        tokens = []
+        token_map = {}
         for i, (start, end) in enumerate(offsets):
             if start == end:
                 continue
             if argmax_indices[i] in org_loc_indices:
-                tokens.append((start, end, per_probs[i]))
+                token_map[(start, end)] = per_probs[i]
+        return _spans_from_token_map(token_map, recovery_threshold)
 
-        if not tokens:
-            return []
+    # Multi-chunk cached path: prompt > 512 tokens with multiple recorded chunks
+    if cache is not None and cache.sentence == text and len(cache.chunks) > 1:
+        token_map = {}
+        for chunk in cache.chunks:
+            logits = chunk.logits[0] if chunk.logits.dim() == 3 else chunk.logits
+            probs = torch.softmax(logits, dim=-1)
+            per_probs = probs[:, per_indices].sum(dim=-1).tolist()
+            argmax_indices = logits.argmax(dim=-1).tolist()
+            for i, (start, end) in enumerate(chunk.offsets):
+                if start == end:
+                    continue
+                if argmax_indices[i] in org_loc_indices:
+                    key = (start, end)
+                    token_map[key] = max(token_map.get(key, 0.0), per_probs[i])
+        return _spans_from_token_map(token_map, recovery_threshold)
 
-        spans = []
-        curr = [tokens[0]]
-        for t in tokens[1:]:
-            if t[0] <= curr[-1][1] + 1:
-                curr.append(t)
-            else:
-                spans.append((curr[0][0], curr[-1][1], max(x[2] for x in curr)))
-                curr = [t]
-        if curr:
-            spans.append((curr[0][0], curr[-1][1], max(x[2] for x in curr)))
-
-        recovered = []
-        for start, end, max_per in spans:
-            if max_per >= recovery_threshold:
-                recovered.append(
-                    RecognizerResult(
-                        entity_type="PERSON",
-                        start=start,
-                        end=end,
-                        score=max(max_per, PERSON_SCORE_THRESHOLD),
-                    )
-                )
-        return recovered
+    # Fallback path (cache absent or standalone call without prior analyzer run)
+    try:
+        inputs = pipe.tokenizer(
+            text,
+            return_offsets_mapping=True,
+            return_tensors="pt",
+            truncation=True,
+            max_length=512,
+            return_overflowing_tokens=True,
+            stride=64,
+            padding=True,
+        )
+        num_chunks = len(inputs["input_ids"])
+        token_map = {}
+        with torch.no_grad():
+            for k in range(num_chunks):
+                chunk_input_ids = inputs["input_ids"][k : k + 1]
+                chunk_attention_mask = inputs["attention_mask"][k : k + 1]
+                outputs = pipe.model(input_ids=chunk_input_ids, attention_mask=chunk_attention_mask)
+                logits = outputs.logits[0]
+                probs = torch.softmax(logits, dim=-1)
+                per_probs = probs[:, per_indices].sum(dim=-1).tolist()
+                argmax_indices = logits.argmax(dim=-1).tolist()
+                offsets = inputs["offset_mapping"][k].tolist()
+                for i, (start, end) in enumerate(offsets):
+                    if start == end:
+                        continue
+                    if argmax_indices[i] in org_loc_indices:
+                        key = (start, end)
+                        token_map[key] = max(token_map.get(key, 0.0), per_probs[i])
+        return _spans_from_token_map(token_map, recovery_threshold)
     except Exception as exc:
-        print(f"P3 recovery exception: {exc}")
+        logger.exception("P3 recovery fallback exception: %s", type(exc).__name__)
         return []
 
 
@@ -461,18 +531,31 @@ def _clean_analysis_results(results, text):
 # =====================================================================
 @app.post("/sanitize", response_model=PromptResponse)
 def sanitize_prompt(request: PromptRequest):
-    with torch.inference_mode():
-        analysis_results = analyzer.analyze(
-            text=request.text,
-            entities=ENTITY_TYPES,
-            language=LANGUAGE,
-            score_threshold=0.0,
-        )
+    # Initialize thread-local state for this request
+    _REQUEST_STATE.active_text = request.text
+    _REQUEST_STATE.collected_chunks = []
+    _REQUEST_STATE.cache = None
 
-        if PERSON_RECOVERY_THRESHOLD > 0.0:
-            recovered = _recover_org_loc_candidates(request.text, PERSON_RECOVERY_THRESHOLD)
-            if recovered:
-                analysis_results = list(analysis_results) + recovered
+    try:
+        with _INFERENCE_SEMAPHORE, torch.inference_mode():
+            analysis_results = analyzer.analyze(
+                text=request.text,
+                entities=ENTITY_TYPES,
+                language=LANGUAGE,
+                score_threshold=0.0,
+            )
+
+            # Atomically build immutable cache for this request
+            collected = getattr(_REQUEST_STATE, "collected_chunks", [])
+            _REQUEST_STATE.cache = RequestPipelineCache(
+                sentence=request.text,
+                chunks=tuple(collected),
+            )
+
+            if PERSON_RECOVERY_THRESHOLD > 0.0:
+                recovered = _recover_org_loc_candidates(request.text, PERSON_RECOVERY_THRESHOLD)
+                if recovered:
+                    analysis_results = list(analysis_results) + recovered
 
         analysis_results = postprocess_person_results(
             analysis_results,
@@ -505,6 +588,10 @@ def sanitize_prompt(request: PromptRequest):
             masked_text=anonymized_result.text,
             extracted_entities=extracted_entities,
         )
+    finally:
+        _REQUEST_STATE.active_text = None
+        _REQUEST_STATE.collected_chunks = None
+        _REQUEST_STATE.cache = None
 
 
 print(f"Sistem NLP siap! Engine PERSON: {PERSON_ENGINE}. Menunggu request...")

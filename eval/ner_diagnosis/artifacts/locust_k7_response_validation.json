@@ -1,0 +1,7 @@
+{
+  "total_checked": 1236,
+  "structured_pii_violations": 0,
+  "gold_person_violations": 158,
+  "control_violations": 0,
+  "clean_responses": 1087
+}

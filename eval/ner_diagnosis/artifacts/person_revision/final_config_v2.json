@@ -1,0 +1,27 @@
+{
+  "version": "v2",
+  "config": {
+    "legacy": false,
+    "threshold": 0.5,
+    "merge_adjacent": true,
+    "filter_lexical_mentions": true,
+    "aggregation_strategy": "max",
+    "recovery_threshold": 0.14
+  },
+  "selection": "P2 (closed-class honorifics boundary cleanliness + trim after merge + standalone discard) and P3 (token-level PER probability recovery at threshold=0.14). All gates passed on DEV.",
+  "optimization": "v2 concurrency-safe per-request atomic threading.local cache, chunk-aware recovery with stride=64, semaphore-bounded inference.",
+  "synth_test2_sha256": "ec88547e510997214b0957e66cd0d52331ebc121c57582ca72824a52b75be63e",
+  "test2_manifest_sha256": "63a7fc61e4a13ecc0f47b09bc2c9152a3ffb3d28d1d431b93afaad7d7acdf625",
+  "test2_lock_sha256": "1292fe3b6738728b85947f7b88ff3cc3032fdd3b4c5bdc6962e558c8e6e712d9",
+  "source_hashes": {
+    "main.py": "d5dc94d14a3b73353e63ebba5f6ca488aa6cdb7f4b67cc8aa7aeadbb6bdd757e",
+    "person_postprocessing.py": "23ce18687aedbc4564c55232549a1e57f76f88f234abe2274d09f7958e83478d",
+    "eval/ner_diagnosis/person_metrics.py": "f2f31561596a9277acfda06fa03881c8152c0adb20397f268e8535d9f7fe851d",
+    "eval/ner_diagnosis/person_final_evaluation.py": "75b274a2ca0e72bb285c0faabb5b7e01cc9bc61fabaa44505d285f20309cce64"
+  },
+  "environment": {
+    "torch_threads": 4,
+    "offline": true
+  },
+  "frozen_unix": 1793529011.0
+}

@@ -1,0 +1,38 @@
+{
+  "num_prompts": 50,
+  "total_gold_entities": 116,
+  "seed": 42,
+  "length_stats": {
+    "min": 1077,
+    "max": 3405,
+    "mean": 2391.22
+  },
+  "jalur_baru_v2": {
+    "partial_recall": 0.39655172413793105,
+    "strict_recall": 0.25862068965517243,
+    "partial_f1": 0.45098039215686275,
+    "fragment_leakage": {
+      "leaked": 84,
+      "total": 116,
+      "rate": 0.7241379310344828,
+      "bootstrap_95": {
+        "low": 0.6395969245107176,
+        "high": 0.801915380217267
+      }
+    }
+  },
+  "jalur_lama_chunked": {
+    "partial_recall": 0.8103448275862069,
+    "strict_recall": 0.6810344827586207,
+    "partial_f1": 0.5766871165644172,
+    "fragment_leakage": {
+      "leaked": 33,
+      "total": 116,
+      "rate": 0.28448275862068967,
+      "bootstrap_95": {
+        "low": 0.20535714285714285,
+        "high": 0.3707144491913335
+      }
+    }
+  }
+}
