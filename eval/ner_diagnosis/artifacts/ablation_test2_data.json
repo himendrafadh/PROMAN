@@ -1,0 +1,2145 @@
+{
+  "ablation": {
+    "a_baseline_no_p2_no_p3": {
+      "name": "(a) Konfigurasi sebelum P2/P3 (hash TEST-1 beku)",
+      "config": {
+        "name": "(a) Konfigurasi sebelum P2/P3 (hash TEST-1 beku)",
+        "use_p2": false,
+        "use_p3": false
+      },
+      "metrics": {
+        "strict": {
+          "tp": 342,
+          "fp": 168,
+          "fn": 219,
+          "precision": 0.6705882352941176,
+          "recall": 0.6096256684491979,
+          "f1": 0.6386554621848739,
+          "bootstrap_95": {
+            "precision": {
+              "low": 0.627144955778099,
+              "high": 0.7121172700827211
+            },
+            "recall": {
+              "low": 0.5647445406506654,
+              "high": 0.6489089794012417
+            },
+            "f1": {
+              "low": 0.5956999653794102,
+              "high": 0.678257389731319
+            }
+          }
+        },
+        "partial": {
+          "tp": 474,
+          "fp": 36,
+          "fn": 87,
+          "precision": 0.9294117647058824,
+          "recall": 0.8449197860962567,
+          "f1": 0.8851540616246498,
+          "bootstrap_95": {
+            "precision": {
+              "low": 0.9063668028473191,
+              "high": 0.9506664726007705
+            },
+            "recall": {
+              "low": 0.8105765692239204,
+              "high": 0.8723573117190139
+            },
+            "f1": {
+              "low": 0.8644420795360772,
+              "high": 0.9050720921988739
+            }
+          }
+        },
+        "token": {
+          "tp": 851,
+          "fp": 79,
+          "fn": 252,
+          "precision": 0.9150537634408602,
+          "recall": 0.771532184950136,
+          "f1": 0.8371864240039351,
+          "bootstrap_95": {
+            "precision": {
+              "low": 0.8941035347574648,
+              "high": 0.9345900343353261
+            },
+            "recall": {
+              "low": 0.7369329110072879,
+              "high": 0.8021164586897453
+            },
+            "f1": {
+              "low": 0.8143705222168629,
+              "high": 0.8581529949684458
+            }
+          }
+        },
+        "token_entity": {
+          "tp": 342,
+          "fp": 168,
+          "fn": 219,
+          "precision": 0.6705882352941176,
+          "recall": 0.6096256684491979,
+          "f1": 0.6386554621848739,
+          "bootstrap_95": {
+            "precision": {
+              "low": 0.627144955778099,
+              "high": 0.7121172700827211
+            },
+            "recall": {
+              "low": 0.5647445406506654,
+              "high": 0.6489089794012417
+            },
+            "f1": {
+              "low": 0.5956999653794102,
+              "high": 0.678257389731319
+            }
+          }
+        },
+        "fragment_leakage": {
+          "leaked": 187,
+          "total": 561,
+          "rate": 0.3333333333333333,
+          "bootstrap_95": {
+            "low": 0.29333050847457626,
+            "high": 0.3750056921675774
+          }
+        },
+        "fragment_leakage_person_only": {
+          "leaked": 187,
+          "total": 561,
+          "rate": 0.3333333333333333,
+          "bootstrap_95": {
+            "low": 0.29333050847457626,
+            "high": 0.3750056921675774
+          }
+        },
+        "k4": {
+          "control_total": 100,
+          "person": 15,
+          "total": 15,
+          "other_only": 0,
+          "both": 0,
+          "person_rate": 0.15,
+          "total_rate": 0.15
+        },
+        "timing": {
+          "median_ms": 0.0,
+          "p95_ms": 0.0
+        }
+      },
+      "breakdowns": {
+        "k4": {
+          "common_word": {
+            "fp": 15,
+            "total": 20,
+            "rate": 0.75,
+            "ci95": [
+              0.531299579559821,
+              0.8881381161971582
+            ]
+          },
+          "non_person_entity": {
+            "fp": 0,
+            "total": 20,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.16112460848604168
+            ]
+          },
+          "safe_generic": {
+            "fp": 0,
+            "total": 60,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.06017162220893724
+            ]
+          },
+          "total": {
+            "fp": 15,
+            "total": 100,
+            "rate": 0.15,
+            "ci95": [
+              0.09305994365936965,
+              0.23283540369149003
+            ]
+          }
+        },
+        "leak_by_len": {
+          "1": {
+            "gold": 89,
+            "leaked": 29,
+            "rate": 0.3258426966292135,
+            "ci95": [
+              0.23743988380200326,
+              0.4286575083649276
+            ],
+            "classes": {
+              "i. tidak terdeteksi sama sekali": 29
+            }
+          },
+          "2": {
+            "gold": 402,
+            "leaked": 127,
+            "rate": 0.31592039800995025,
+            "ci95": [
+              0.27240083796267367,
+              0.36292472457116143
+            ],
+            "classes": {
+              "i. tidak terdeteksi sama sekali": 55,
+              "ii. terdeteksi sebagian": 72
+            }
+          },
+          "3": {
+            "gold": 70,
+            "leaked": 31,
+            "rate": 0.44285714285714284,
+            "ci95": [
+              0.3324954962041773,
+              0.5591642594406493
+            ],
+            "classes": {
+              "ii. terdeteksi sebagian": 28,
+              "i. tidak terdeteksi sama sekali": 3
+            }
+          },
+          "total": {
+            "gold": 561,
+            "leaked": 187,
+            "rate": 0.3333333333333333,
+            "ci95": [
+              0.2955746486665906,
+              0.3733589923565291
+            ],
+            "classes": {
+              "i. tidak terdeteksi sama sekali": 87,
+              "ii. terdeteksi sebagian": 100
+            }
+          }
+        }
+      }
+    },
+    "b_p2_only": {
+      "name": "(b) +P2 saja",
+      "config": {
+        "name": "(b) +P2 saja",
+        "use_p2": true,
+        "use_p3": false
+      },
+      "metrics": {
+        "strict": {
+          "tp": 398,
+          "fp": 103,
+          "fn": 163,
+          "precision": 0.7944111776447106,
+          "recall": 0.7094474153297683,
+          "f1": 0.7495291902071564,
+          "bootstrap_95": {
+            "precision": {
+              "low": 0.757329819245418,
+              "high": 0.8304778840406456
+            },
+            "recall": {
+              "low": 0.6695527056615578,
+              "high": 0.7478467723050504
+            },
+            "f1": {
+              "low": 0.7144152823920266,
+              "high": 0.7841669973709013
+            }
+          }
+        },
+        "partial": {
+          "tp": 474,
+          "fp": 27,
+          "fn": 87,
+          "precision": 0.9461077844311377,
+          "recall": 0.8449197860962567,
+          "f1": 0.8926553672316384,
+          "bootstrap_95": {
+            "precision": {
+              "low": 0.9271218106117219,
+              "high": 0.9651652708481825
+            },
+            "recall": {
+              "low": 0.8105765692239204,
+              "high": 0.8723573117190139
+            },
+            "f1": {
+              "low": 0.8716389719820739,
+              "high": 0.9117727860374919
+            }
+          }
+        },
+        "token": {
+          "tp": 896,
+          "fp": 57,
+          "fn": 207,
+          "precision": 0.9401888772298006,
+          "recall": 0.8123300090661831,
+          "f1": 0.8715953307392996,
+          "bootstrap_95": {
+            "precision": {
+              "low": 0.9226062676565272,
+              "high": 0.9566685110663984
+            },
+            "recall": {
+              "low": 0.7798836333019127,
+              "high": 0.8417759580669016
+            },
+            "f1": {
+              "low": 0.8511844566748211,
+              "high": 0.8910754274050167
+            }
+          }
+        },
+        "token_entity": {
+          "tp": 398,
+          "fp": 103,
+          "fn": 163,
+          "precision": 0.7944111776447106,
+          "recall": 0.7094474153297683,
+          "f1": 0.7495291902071564,
+          "bootstrap_95": {
+            "precision": {
+              "low": 0.757329819245418,
+              "high": 0.8304778840406456
+            },
+            "recall": {
+              "low": 0.6695527056615578,
+              "high": 0.7478467723050504
+            },
+            "f1": {
+              "low": 0.7144152823920266,
+              "high": 0.7841669973709013
+            }
+          }
+        },
+        "fragment_leakage": {
+          "leaked": 142,
+          "total": 561,
+          "rate": 0.2531194295900178,
+          "bootstrap_95": {
+            "low": 0.21557055134306688,
+            "high": 0.29334782608695653
+          }
+        },
+        "fragment_leakage_person_only": {
+          "leaked": 142,
+          "total": 561,
+          "rate": 0.2531194295900178,
+          "bootstrap_95": {
+            "low": 0.21557055134306688,
+            "high": 0.29334782608695653
+          }
+        },
+        "k4": {
+          "control_total": 100,
+          "person": 14,
+          "total": 14,
+          "other_only": 0,
+          "both": 0,
+          "person_rate": 0.14,
+          "total_rate": 0.14
+        },
+        "timing": {
+          "median_ms": 0.0,
+          "p95_ms": 0.0
+        }
+      },
+      "breakdowns": {
+        "k4": {
+          "common_word": {
+            "fp": 14,
+            "total": 20,
+            "rate": 0.7,
+            "ci95": [
+              0.48102761952366935,
+              0.8545225370819138
+            ]
+          },
+          "non_person_entity": {
+            "fp": 0,
+            "total": 20,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.16112460848604168
+            ]
+          },
+          "safe_generic": {
+            "fp": 0,
+            "total": 60,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.06017162220893724
+            ]
+          },
+          "total": {
+            "fp": 14,
+            "total": 100,
+            "rate": 0.14,
+            "ci95": [
+              0.08526352278991761,
+              0.2213716916281095
+            ]
+          }
+        },
+        "leak_by_len": {
+          "1": {
+            "gold": 89,
+            "leaked": 29,
+            "rate": 0.3258426966292135,
+            "ci95": [
+              0.23743988380200326,
+              0.4286575083649276
+            ],
+            "classes": {
+              "i. tidak terdeteksi sama sekali": 29
+            }
+          },
+          "2": {
+            "gold": 402,
+            "leaked": 91,
+            "rate": 0.2263681592039801,
+            "ci95": [
+              0.18816188177887913,
+              0.26975449496060544
+            ],
+            "classes": {
+              "i. tidak terdeteksi sama sekali": 55,
+              "ii. terdeteksi sebagian": 36
+            }
+          },
+          "3": {
+            "gold": 70,
+            "leaked": 22,
+            "rate": 0.3142857142857143,
+            "ci95": [
+              0.21762306982729446,
+              0.430271136018392
+            ],
+            "classes": {
+              "ii. terdeteksi sebagian": 19,
+              "i. tidak terdeteksi sama sekali": 3
+            }
+          },
+          "total": {
+            "gold": 561,
+            "leaked": 142,
+            "rate": 0.2531194295900178,
+            "ci95": [
+              0.21890229666244415,
+              0.29069459405094716
+            ],
+            "classes": {
+              "i. tidak terdeteksi sama sekali": 87,
+              "ii. terdeteksi sebagian": 55
+            }
+          }
+        }
+      }
+    },
+    "c_p3_only": {
+      "name": "(c) +P3 saja",
+      "config": {
+        "name": "(c) +P3 saja",
+        "use_p2": false,
+        "use_p3": true
+      },
+      "metrics": {
+        "strict": {
+          "tp": 344,
+          "fp": 204,
+          "fn": 217,
+          "precision": 0.6277372262773723,
+          "recall": 0.6131907308377896,
+          "f1": 0.6203787195671776,
+          "bootstrap_95": {
+            "precision": {
+              "low": 0.5834753954161593,
+              "high": 0.6702549232813821
+            },
+            "recall": {
+              "low": 0.5683402304704909,
+              "high": 0.6533106852497096
+            },
+            "f1": {
+              "low": 0.5774081843784126,
+              "high": 0.6605219447118782
+            }
+          }
+        },
+        "partial": {
+          "tp": 484,
+          "fp": 64,
+          "fn": 77,
+          "precision": 0.8832116788321168,
+          "recall": 0.8627450980392157,
+          "f1": 0.872858431018936,
+          "bootstrap_95": {
+            "precision": {
+              "low": 0.8568712922488487,
+              "high": 0.9086057279529007
+            },
+            "recall": {
+              "low": 0.8307353389389892,
+              "high": 0.8900724077816078
+            },
+            "f1": {
+              "low": 0.8516075456801263,
+              "high": 0.8924466302367942
+            }
+          }
+        },
+        "token": {
+          "tp": 875,
+          "fp": 87,
+          "fn": 228,
+          "precision": 0.9095634095634095,
+          "recall": 0.7932910244786945,
+          "f1": 0.847457627118644,
+          "bootstrap_95": {
+            "precision": {
+              "low": 0.8891297453801859,
+              "high": 0.9303067711669293
+            },
+            "recall": {
+              "low": 0.7624069231679034,
+              "high": 0.8209124427730543
+            },
+            "f1": {
+              "low": 0.8262109806270825,
+              "high": 0.8667294928783261
+            }
+          }
+        },
+        "token_entity": {
+          "tp": 346,
+          "fp": 202,
+          "fn": 215,
+          "precision": 0.6313868613138686,
+          "recall": 0.6167557932263814,
+          "f1": 0.6239855725879171,
+          "bootstrap_95": {
+            "precision": {
+              "low": 0.5871367500840579,
+              "high": 0.6738796362445675
+            },
+            "recall": {
+              "low": 0.5742287393804171,
+              "high": 0.6561417286672179
+            },
+            "f1": {
+              "low": 0.5819432835029521,
+              "high": 0.6643056210872433
+            }
+          }
+        },
+        "fragment_leakage": {
+          "leaked": 179,
+          "total": 561,
+          "rate": 0.31907308377896615,
+          "bootstrap_95": {
+            "low": 0.2806490033875941,
+            "high": 0.3591668820261016
+          }
+        },
+        "fragment_leakage_person_only": {
+          "leaked": 179,
+          "total": 561,
+          "rate": 0.31907308377896615,
+          "bootstrap_95": {
+            "low": 0.2806490033875941,
+            "high": 0.3591668820261016
+          }
+        },
+        "k4": {
+          "control_total": 100,
+          "person": 16,
+          "total": 16,
+          "other_only": 0,
+          "both": 0,
+          "person_rate": 0.16,
+          "total_rate": 0.16
+        },
+        "timing": {
+          "median_ms": 0.0,
+          "p95_ms": 0.0
+        }
+      },
+      "breakdowns": {
+        "k4": {
+          "common_word": {
+            "fp": 15,
+            "total": 20,
+            "rate": 0.75,
+            "ci95": [
+              0.531299579559821,
+              0.8881381161971582
+            ]
+          },
+          "non_person_entity": {
+            "fp": 1,
+            "total": 20,
+            "rate": 0.05,
+            "ci95": [
+              0.008881474177213008,
+              0.23613067346022454
+            ]
+          },
+          "safe_generic": {
+            "fp": 0,
+            "total": 60,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.06017162220893724
+            ]
+          },
+          "total": {
+            "fp": 16,
+            "total": 100,
+            "rate": 0.16,
+            "ci95": [
+              0.10095298018803638,
+              0.24420250009565586
+            ]
+          }
+        },
+        "leak_by_len": {
+          "1": {
+            "gold": 89,
+            "leaked": 29,
+            "rate": 0.3258426966292135,
+            "ci95": [
+              0.23743988380200326,
+              0.4286575083649276
+            ],
+            "classes": {
+              "i. tidak terdeteksi sama sekali": 29
+            }
+          },
+          "2": {
+            "gold": 402,
+            "leaked": 120,
+            "rate": 0.29850746268656714,
+            "ci95": [
+              0.25585352795630895,
+              0.34497580400640243
+            ],
+            "classes": {
+              "i. tidak terdeteksi sama sekali": 45,
+              "ii. terdeteksi sebagian": 75
+            }
+          },
+          "3": {
+            "gold": 70,
+            "leaked": 30,
+            "rate": 0.42857142857142855,
+            "ci95": [
+              0.319353292360397,
+              0.5452214021956362
+            ],
+            "classes": {
+              "ii. terdeteksi sebagian": 27,
+              "i. tidak terdeteksi sama sekali": 3
+            }
+          },
+          "total": {
+            "gold": 561,
+            "leaked": 179,
+            "rate": 0.31907308377896615,
+            "ci95": [
+              0.28184422888431176,
+              0.35876287875041185
+            ],
+            "classes": {
+              "i. tidak terdeteksi sama sekali": 77,
+              "ii. terdeteksi sebagian": 102
+            }
+          }
+        }
+      }
+    },
+    "d_final_p2_p3": {
+      "name": "(d) +P2+P3 (final beku)",
+      "config": {
+        "name": "(d) +P2+P3 (final beku)",
+        "use_p2": true,
+        "use_p3": true
+      },
+      "metrics": {
+        "strict": {
+          "tp": 405,
+          "fp": 127,
+          "fn": 156,
+          "precision": 0.7612781954887218,
+          "recall": 0.7219251336898396,
+          "f1": 0.7410795974382434,
+          "bootstrap_95": {
+            "precision": {
+              "low": 0.724249160693222,
+              "high": 0.7992503715359734
+            },
+            "recall": {
+              "low": 0.6830270848182466,
+              "high": 0.7593692208182639
+            },
+            "f1": {
+              "low": 0.7040134086421455,
+              "high": 0.774250523177762
+            }
+          }
+        },
+        "partial": {
+          "tp": 484,
+          "fp": 48,
+          "fn": 77,
+          "precision": 0.9097744360902256,
+          "recall": 0.8627450980392157,
+          "f1": 0.8856358645928637,
+          "bootstrap_95": {
+            "precision": {
+              "low": 0.8856562786334482,
+              "high": 0.933586523066888
+            },
+            "recall": {
+              "low": 0.8307353389389892,
+              "high": 0.8900724077816078
+            },
+            "f1": {
+              "low": 0.8643093992381476,
+              "high": 0.9041654478246995
+            }
+          }
+        },
+        "token": {
+          "tp": 921,
+          "fp": 63,
+          "fn": 182,
+          "precision": 0.9359756097560976,
+          "recall": 0.8349954669084315,
+          "f1": 0.8826066123622425,
+          "bootstrap_95": {
+            "precision": {
+              "low": 0.9196843669867457,
+              "high": 0.9514666029292514
+            },
+            "recall": {
+              "low": 0.8050294550747624,
+              "high": 0.8613815304137885
+            },
+            "f1": {
+              "low": 0.8640451106318695,
+              "high": 0.90062475893371
+            }
+          }
+        },
+        "token_entity": {
+          "tp": 409,
+          "fp": 123,
+          "fn": 152,
+          "precision": 0.768796992481203,
+          "recall": 0.7290552584670231,
+          "f1": 0.7483989021043,
+          "bootstrap_95": {
+            "precision": {
+              "low": 0.7319357035677345,
+              "high": 0.8048813211745713
+            },
+            "recall": {
+              "low": 0.6920114264907322,
+              "high": 0.7651392418794941
+            },
+            "f1": {
+              "low": 0.7136230553845081,
+              "high": 0.7799304435737862
+            }
+          }
+        },
+        "fragment_leakage": {
+          "leaked": 133,
+          "total": 561,
+          "rate": 0.23707664884135474,
+          "bootstrap_95": {
+            "low": 0.20145094367452687,
+            "high": 0.2758702791461412
+          }
+        },
+        "fragment_leakage_person_only": {
+          "leaked": 133,
+          "total": 561,
+          "rate": 0.23707664884135474,
+          "bootstrap_95": {
+            "low": 0.20145094367452687,
+            "high": 0.2758702791461412
+          }
+        },
+        "k4": {
+          "control_total": 100,
+          "person": 15,
+          "total": 15,
+          "other_only": 0,
+          "both": 0,
+          "person_rate": 0.15,
+          "total_rate": 0.15
+        },
+        "timing": {
+          "median_ms": 0.0,
+          "p95_ms": 0.0
+        }
+      },
+      "breakdowns": {
+        "k4": {
+          "common_word": {
+            "fp": 14,
+            "total": 20,
+            "rate": 0.7,
+            "ci95": [
+              0.48102761952366935,
+              0.8545225370819138
+            ]
+          },
+          "non_person_entity": {
+            "fp": 1,
+            "total": 20,
+            "rate": 0.05,
+            "ci95": [
+              0.008881474177213008,
+              0.23613067346022454
+            ]
+          },
+          "safe_generic": {
+            "fp": 0,
+            "total": 60,
+            "rate": 0.0,
+            "ci95": [
+              0.0,
+              0.06017162220893724
+            ]
+          },
+          "total": {
+            "fp": 15,
+            "total": 100,
+            "rate": 0.15,
+            "ci95": [
+              0.09305994365936965,
+              0.23283540369149003
+            ]
+          }
+        },
+        "leak_by_len": {
+          "1": {
+            "gold": 89,
+            "leaked": 29,
+            "rate": 0.3258426966292135,
+            "ci95": [
+              0.23743988380200326,
+              0.4286575083649276
+            ],
+            "classes": {
+              "i. tidak terdeteksi sama sekali": 29
+            }
+          },
+          "2": {
+            "gold": 402,
+            "leaked": 83,
+            "rate": 0.2064676616915423,
+            "ci95": [
+              0.16976801780212353,
+              0.24872409542750534
+            ],
+            "classes": {
+              "i. tidak terdeteksi sama sekali": 45,
+              "ii. terdeteksi sebagian": 38
+            }
+          },
+          "3": {
+            "gold": 70,
+            "leaked": 21,
+            "rate": 0.3,
+            "ci95": [
+              0.20536621688985734,
+              0.41544292786703585
+            ],
+            "classes": {
+              "ii. terdeteksi sebagian": 18,
+              "i. tidak terdeteksi sama sekali": 3
+            }
+          },
+          "total": {
+            "gold": 561,
+            "leaked": 133,
+            "rate": 0.23707664884135474,
+            "ci95": [
+              0.20374655207886602,
+              0.27398298857257963
+            ],
+            "classes": {
+              "i. tidak terdeteksi sama sekali": 77,
+              "ii. terdeteksi sebagian": 56
+            }
+          }
+        }
+      }
+    }
+  },
+  "latency_benchmarks": {
+    "100_chars": {
+      "n_samples": 50,
+      "char_length": 100,
+      "median_ms": 128.7581999986287,
+      "p95_ms": 134.2235249985606,
+      "mean_ms": 129.280743999916,
+      "std_ms": 2.33997315149996,
+      "min_ms": 126.66489999901387,
+      "max_ms": 137.9443000005267
+    },
+    "500_chars": {
+      "n_samples": 50,
+      "char_length": 500,
+      "median_ms": 262.04555000003893,
+      "p95_ms": 357.7767599987055,
+      "mean_ms": 283.0803859999287,
+      "std_ms": 38.164099320292856,
+      "min_ms": 254.17769999694428,
+      "max_ms": 400.4463000019314
+    },
+    "1000_chars": {
+      "n_samples": 50,
+      "char_length": 1000,
+      "median_ms": 456.3807499980612,
+      "p95_ms": 498.64691000257153,
+      "mean_ms": 461.29919599996356,
+      "std_ms": 13.787336430602123,
+      "min_ms": 452.7836999986903,
+      "max_ms": 518.978000000061
+    }
+  },
+  "test2_timing_stats": {
+    "n_samples": 500,
+    "median_ms": 126.57150000086403,
+    "p95_ms": 156.51288500266674,
+    "mean_ms": 130.06827740005974,
+    "std_ms": 14.926570057793118,
+    "min_ms": 103.09130000314326,
+    "max_ms": 172.82750000231317
+  },
+  "diag_1tok": [
+    {
+      "id": "synth_test2_0000",
+      "name": "Paris",
+      "start": 0,
+      "end": 5,
+      "text": "Paris diminta menyiapkan bahan paparan untuk lokakarya triwulan. Catatan serupa turut dikirimkan ke Gaman Ratu.",
+      "tokens": [
+        {
+          "subword": "Paris",
+          "label": "B-ORG",
+          "per_prob": 0.001732164528220892,
+          "max_prob": 0.7467165589332581
+        }
+      ],
+      "max_per_score": 0.001732164528220892,
+      "labels": [
+        "B-ORG"
+      ]
+    },
+    {
+      "id": "synth_test2_0015",
+      "name": "Tomi",
+      "start": 108,
+      "end": 112,
+      "text": "Komite etik memanggil Pangestu Budi untuk dimintai klarifikasi tertulis. Catatan serupa turut dikirimkan ke Tomi.",
+      "tokens": [
+        {
+          "subword": "Tom",
+          "label": "B-ORG",
+          "per_prob": 0.05023420229554176,
+          "max_prob": 0.7022317051887512
+        },
+        {
+          "subword": "i",
+          "label": "I-ORG",
+          "per_prob": 0.00951408501714468,
+          "max_prob": 0.7900912165641785
+        }
+      ],
+      "max_per_score": 0.05023420229554176,
+      "labels": [
+        "B-ORG",
+        "I-ORG"
+      ]
+    },
+    {
+      "id": "synth_test2_0023",
+      "name": "Pangeran",
+      "start": 15,
+      "end": 23,
+      "text": "Dengan hormat, Pangeran, kami sampaikan bahwa pengajuan Anda telah diterima.",
+      "tokens": [
+        {
+          "subword": "Pangeran",
+          "label": "O",
+          "per_prob": 0.07900640368461609,
+          "max_prob": 0.8877884149551392
+        }
+      ],
+      "max_per_score": 0.07900640368461609,
+      "labels": [
+        "O"
+      ]
+    },
+    {
+      "id": "synth_test2_0032",
+      "name": "Catur",
+      "start": 15,
+      "end": 20,
+      "text": "Rekomendasi H. Catur menjadi bahan pertimbangan utama dewan pengarah.",
+      "tokens": [
+        {
+          "subword": "Catur",
+          "label": "I-PRD",
+          "per_prob": 0.045642148703336716,
+          "max_prob": 0.7414972186088562
+        }
+      ],
+      "max_per_score": 0.045642148703336716,
+      "labels": [
+        "I-PRD"
+      ]
+    },
+    {
+      "id": "synth_test2_0034",
+      "name": "Lega",
+      "start": 119,
+      "end": 123,
+      "text": "Sambutan pembuka akan disampaikan oleh Bapak Balangga Adriansyah mewakili pimpinan. Catatan serupa turut dikirimkan ke Lega.",
+      "tokens": [
+        {
+          "subword": "Lega",
+          "label": "B-ORG",
+          "per_prob": 0.07971230894327164,
+          "max_prob": 0.7966063022613525
+        }
+      ],
+      "max_per_score": 0.07971230894327164,
+      "labels": [
+        "B-ORG"
+      ]
+    },
+    {
+      "id": "synth_test2_0041",
+      "name": "Cemeti",
+      "start": 44,
+      "end": 50,
+      "text": "Kunjungan lapangan dilaksanakan bersama Pak Cemeti pada pekan kedua.",
+      "tokens": [
+        {
+          "subword": "Cem",
+          "label": "O",
+          "per_prob": 0.13184355199337006,
+          "max_prob": 0.4117337763309479
+        },
+        {
+          "subword": "eti",
+          "label": "O",
+          "per_prob": 0.04819484055042267,
+          "max_prob": 0.5330199599266052
+        }
+      ],
+      "max_per_score": 0.13184355199337006,
+      "labels": [
+        "O",
+        "O"
+      ]
+    },
+    {
+      "id": "synth_test2_0043",
+      "name": "Labuh",
+      "start": 105,
+      "end": 110,
+      "text": "Kendaraan dinas Purwadi Putri terparkir di area basemen gedung utama. Catatan serupa turut dikirimkan ke Labuh.",
+      "tokens": [
+        {
+          "subword": "Labu",
+          "label": "B-GPE",
+          "per_prob": 0.0013754909159615636,
+          "max_prob": 0.9119210839271545
+        },
+        {
+          "subword": "h",
+          "label": "I-GPE",
+          "per_prob": 0.002030773088335991,
+          "max_prob": 0.5684264302253723
+        }
+      ],
+      "max_per_score": 0.002030773088335991,
+      "labels": [
+        "B-GPE",
+        "I-GPE"
+      ]
+    },
+    {
+      "id": "synth_test2_0048",
+      "name": "Jaga",
+      "start": 116,
+      "end": 120,
+      "text": "Bapak Ika Hardiansyah diminta menyiapkan bahan paparan untuk lokakarya triwulan. Catatan serupa turut dikirimkan ke Jaga.",
+      "tokens": [
+        {
+          "subword": "Jaga",
+          "label": "B-ORG",
+          "per_prob": 0.09316296130418777,
+          "max_prob": 0.4196414351463318
+        }
+      ],
+      "max_per_score": 0.09316296130418777,
+      "labels": [
+        "B-ORG"
+      ]
+    },
+    {
+      "id": "synth_test2_0063",
+      "name": "Natalia",
+      "start": 108,
+      "end": 115,
+      "text": "Komite etik memanggil Bu Bakti Dewi untuk dimintai klarifikasi tertulis. Catatan serupa turut dikirimkan ke Natalia.",
+      "tokens": [
+        {
+          "subword": "Natal",
+          "label": "B-GPE",
+          "per_prob": 0.0012738419463858008,
+          "max_prob": 0.9671289920806885
+        },
+        {
+          "subword": "ia",
+          "label": "I-GPE",
+          "per_prob": 0.0017513474449515343,
+          "max_prob": 0.7637754082679749
+        }
+      ],
+      "max_per_score": 0.0017513474449515343,
+      "labels": [
+        "B-GPE",
+        "I-GPE"
+      ]
+    },
+    {
+      "id": "synth_test2_0077",
+      "name": "Kanda",
+      "start": 106,
+      "end": 111,
+      "text": "Kunjungan lapangan dilaksanakan bersama Martaka Raja pada pekan kedua. Catatan serupa turut dikirimkan ke Kanda.",
+      "tokens": [
+        {
+          "subword": "Kand",
+          "label": "B-ORG",
+          "per_prob": 0.016047779470682144,
+          "max_prob": 0.5547547340393066
+        },
+        {
+          "subword": "a",
+          "label": "I-ORG",
+          "per_prob": 0.0070960987359285355,
+          "max_prob": 0.5851410031318665
+        }
+      ],
+      "max_per_score": 0.016047779470682144,
+      "labels": [
+        "B-ORG",
+        "I-ORG"
+      ]
+    },
+    {
+      "id": "synth_test2_0081",
+      "name": "Utama",
+      "start": 49,
+      "end": 54,
+      "text": "Naskah akademik tersebut ditandatangani oleh Ibu Utama.",
+      "tokens": [
+        {
+          "subword": "Utama",
+          "label": "O",
+          "per_prob": 0.05353818088769913,
+          "max_prob": 0.9305145144462585
+        }
+      ],
+      "max_per_score": 0.05353818088769913,
+      "labels": [
+        "O"
+      ]
+    },
+    {
+      "id": "synth_test2_0103",
+      "name": "Lalita",
+      "start": 13,
+      "end": 19,
+      "text": "coba tanyain Lalita deh, siapa tau dia masih nyimpen fotonya.",
+      "tokens": [
+        {
+          "subword": "Lal",
+          "label": "O",
+          "per_prob": 0.15013699233531952,
+          "max_prob": 0.8049375414848328
+        },
+        {
+          "subword": "ita",
+          "label": "O",
+          "per_prob": 0.057604871690273285,
+          "max_prob": 0.9093115329742432
+        }
+      ],
+      "max_per_score": 0.15013699233531952,
+      "labels": [
+        "O",
+        "O"
+      ]
+    },
+    {
+      "id": "synth_test2_0118",
+      "name": "Digdaya",
+      "start": 23,
+      "end": 30,
+      "text": "yang ikut nonton nanti Digdaya, Rachel Martaka Hutagalung, sama Edison ya.",
+      "tokens": [
+        {
+          "subword": "Dig",
+          "label": "O",
+          "per_prob": 0.014117085374891758,
+          "max_prob": 0.9786558151245117
+        },
+        {
+          "subword": "daya",
+          "label": "O",
+          "per_prob": 0.00266657629981637,
+          "max_prob": 0.9886210560798645
+        }
+      ],
+      "max_per_score": 0.014117085374891758,
+      "labels": [
+        "O",
+        "O"
+      ]
+    },
+    {
+      "id": "synth_test2_0130",
+      "name": "Upik",
+      "start": 23,
+      "end": 27,
+      "text": "yang ikut nonton nanti Upik, Opung Sinaga, sama Ratna Marbun ya.",
+      "tokens": [
+        {
+          "subword": "Upi",
+          "label": "B-ORG",
+          "per_prob": 0.11008897423744202,
+          "max_prob": 0.6534541249275208
+        },
+        {
+          "subword": "k",
+          "label": "O",
+          "per_prob": 0.0579226128757,
+          "max_prob": 0.5571747422218323
+        }
+      ],
+      "max_per_score": 0.11008897423744202,
+      "labels": [
+        "B-ORG",
+        "O"
+      ]
+    },
+    {
+      "id": "synth_test2_0134",
+      "name": "Karya",
+      "start": 28,
+      "end": 33,
+      "text": "tolong sampein salam ke kak Karya ya, makasih banyak.",
+      "tokens": [
+        {
+          "subword": "Karya",
+          "label": "I-ORG",
+          "per_prob": 0.010458435863256454,
+          "max_prob": 0.6547110676765442
+        }
+      ],
+      "max_per_score": 0.010458435863256454,
+      "labels": [
+        "I-ORG"
+      ]
+    },
+    {
+      "id": "synth_test2_0143",
+      "name": "Carub",
+      "start": 6,
+      "end": 11,
+      "text": "motor Carub dipinjem dulu sama anak kos sebelah.",
+      "tokens": [
+        {
+          "subword": "Car",
+          "label": "I-PRD",
+          "per_prob": 0.0009732834296301007,
+          "max_prob": 0.8760441541671753
+        },
+        {
+          "subword": "ub",
+          "label": "I-PRD",
+          "per_prob": 0.001498247031122446,
+          "max_prob": 0.5930037498474121
+        }
+      ],
+      "max_per_score": 0.001498247031122446,
+      "labels": [
+        "I-PRD",
+        "I-PRD"
+      ]
+    },
+    {
+      "id": "synth_test2_0164",
+      "name": "Emong",
+      "start": 42,
+      "end": 47,
+      "text": "buku catatannya ketinggalan di rumah sama Emong kayaknya.",
+      "tokens": [
+        {
+          "subword": "Emo",
+          "label": "O",
+          "per_prob": 0.23716327548027039,
+          "max_prob": 0.5852077603340149
+        },
+        {
+          "subword": "ng",
+          "label": "O",
+          "per_prob": 0.1819009780883789,
+          "max_prob": 0.5600878596305847
+        }
+      ],
+      "max_per_score": 0.23716327548027039,
+      "labels": [
+        "O",
+        "O"
+      ]
+    },
+    {
+      "id": "synth_test2_0177",
+      "name": "Jinawi",
+      "start": 24,
+      "end": 30,
+      "text": "barusan telponan bareng Jinawi bahas rencana liburan.",
+      "tokens": [
+        {
+          "subword": "Jin",
+          "label": "I-ORG",
+          "per_prob": 0.04082838445901871,
+          "max_prob": 0.3103063702583313
+        },
+        {
+          "subword": "awi",
+          "label": "I-ORG",
+          "per_prob": 0.01772031933069229,
+          "max_prob": 0.34671738743782043
+        }
+      ],
+      "max_per_score": 0.04082838445901871,
+      "labels": [
+        "I-ORG",
+        "I-ORG"
+      ]
+    },
+    {
+      "id": "synth_test2_0188",
+      "name": "Elon",
+      "start": 42,
+      "end": 46,
+      "text": "buku catatannya ketinggalan di rumah sama Elon kayaknya. Btw, Empluk Bulan juga lagi nyariin kamu.",
+      "tokens": [
+        {
+          "subword": "El",
+          "label": "I-LOC",
+          "per_prob": 0.13053476810455322,
+          "max_prob": 0.3898019790649414
+        },
+        {
+          "subword": "on",
+          "label": "O",
+          "per_prob": 0.08038270473480225,
+          "max_prob": 0.4191824495792389
+        }
+      ],
+      "max_per_score": 0.13053476810455322,
+      "labels": [
+        "I-LOC",
+        "O"
+      ]
+    },
+    {
+      "id": "synth_test2_0189",
+      "name": "Endah",
+      "start": 73,
+      "end": 78,
+      "text": "barusan telponan bareng Argono Rahimah Putra bahas rencana liburan. Btw, Endah juga lagi nyariin kamu.",
+      "tokens": [
+        {
+          "subword": "End",
+          "label": "O",
+          "per_prob": 0.28192242980003357,
+          "max_prob": 0.6864550113677979
+        },
+        {
+          "subword": "ah",
+          "label": "O",
+          "per_prob": 0.003613979322835803,
+          "max_prob": 0.9897374510765076
+        }
+      ],
+      "max_per_score": 0.28192242980003357,
+      "labels": [
+        "O",
+        "O"
+      ]
+    },
+    {
+      "id": "synth_test2_0217",
+      "name": "Kasusra",
+      "start": 41,
+      "end": 48,
+      "text": "Sesi mentoring dijadwalkan together with Kasusra setiap Jumat sore. Please loop in Okto Mulyani as well.",
+      "tokens": [
+        {
+          "subword": "Kasus",
+          "label": "B-PER",
+          "per_prob": 0.1700723022222519,
+          "max_prob": 0.14743535220623016
+        },
+        {
+          "subword": "ra",
+          "label": "O",
+          "per_prob": 0.029494833201169968,
+          "max_prob": 0.5461294651031494
+        }
+      ],
+      "max_per_score": 0.1700723022222519,
+      "labels": [
+        "B-PER",
+        "O"
+      ]
+    },
+    {
+      "id": "synth_test2_0238",
+      "name": "Kairav",
+      "start": 18,
+      "end": 24,
+      "text": "Please invite Ibu Kairav ke kickoff meeting hari Kamis.",
+      "tokens": [
+        {
+          "subword": "Kai",
+          "label": "I-PER",
+          "per_prob": 0.48860567808151245,
+          "max_prob": 0.3664359450340271
+        },
+        {
+          "subword": "rav",
+          "label": "I-PER",
+          "per_prob": 0.6484586596488953,
+          "max_prob": 0.6047118306159973
+        }
+      ],
+      "max_per_score": 0.6484586596488953,
+      "labels": [
+        "I-PER",
+        "I-PER"
+      ]
+    },
+    {
+      "id": "synth_test2_0294",
+      "name": "Opan",
+      "start": 29,
+      "end": 33,
+      "text": "Mohon share link zoom ke Mr. Opan sebelum standup dimulai.",
+      "tokens": [
+        {
+          "subword": "Op",
+          "label": "I-LOC",
+          "per_prob": 0.002447298262268305,
+          "max_prob": 0.8934286236763
+        },
+        {
+          "subword": "an",
+          "label": "I-LOC",
+          "per_prob": 0.0028231916949152946,
+          "max_prob": 0.7753946185112
+        }
+      ],
+      "max_per_score": 0.0028231916949152946,
+      "labels": [
+        "I-LOC",
+        "I-LOC"
+      ]
+    },
+    {
+      "id": "synth_test2_0297",
+      "name": "Jagaraga",
+      "start": 93,
+      "end": 101,
+      "text": "Jumari Novitasari sudah confirm kehadiran untuk dinner gathering besok malam. Please loop in Jagaraga as well.",
+      "tokens": [
+        {
+          "subword": "Jaga",
+          "label": "I-EVT",
+          "per_prob": 0.021655578166246414,
+          "max_prob": 0.24577933549880981
+        },
+        {
+          "subword": "raga",
+          "label": "I-EVT",
+          "per_prob": 0.007525583263486624,
+          "max_prob": 0.5119988322257996
+        }
+      ],
+      "max_per_score": 0.021655578166246414,
+      "labels": [
+        "I-EVT",
+        "I-EVT"
+      ]
+    },
+    {
+      "id": "synth_test2_0301",
+      "name": "pangestu",
+      "start": 0,
+      "end": 8,
+      "text": "pangestu lagi nungguin kabar dari panitia soal jadwal gladi bersih.",
+      "tokens": [
+        {
+          "subword": "pang",
+          "label": "O",
+          "per_prob": 0.016732405871152878,
+          "max_prob": 0.41363325715065
+        },
+        {
+          "subword": "est",
+          "label": "O",
+          "per_prob": 0.009241928346455097,
+          "max_prob": 0.347892701625824
+        },
+        {
+          "subword": "u",
+          "label": "I-ORG",
+          "per_prob": 0.007111010141670704,
+          "max_prob": 0.4033680856227875
+        }
+      ],
+      "max_per_score": 0.016732405871152878,
+      "labels": [
+        "O",
+        "O",
+        "I-ORG"
+      ]
+    },
+    {
+      "id": "synth_test2_0325",
+      "name": "tira",
+      "start": 7,
+      "end": 11,
+      "text": "laptop tira masih di tempat servis, makanya belum balik. btw, ajiman saputra juga lagi nyariin kamu.",
+      "tokens": [
+        {
+          "subword": "tir",
+          "label": "B-PER",
+          "per_prob": 0.5144279599189758,
+          "max_prob": 0.41069498658180237
+        },
+        {
+          "subword": "a",
+          "label": "O",
+          "per_prob": 0.1012972816824913,
+          "max_prob": 0.6482315063476562
+        }
+      ],
+      "max_per_score": 0.5144279599189758,
+      "labels": [
+        "B-PER",
+        "O"
+      ]
+    },
+    {
+      "id": "synth_test2_0332",
+      "name": "najwa",
+      "start": 83,
+      "end": 88,
+      "text": "mohon share link zoom ke mr. maryanto dewi sebelum standup dimulai. please loop in najwa as well.",
+      "tokens": [
+        {
+          "subword": "naj",
+          "label": "B-REG",
+          "per_prob": 0.018641367554664612,
+          "max_prob": 0.4216701090335846
+        },
+        {
+          "subword": "wa",
+          "label": "I-REG",
+          "per_prob": 0.01962851919233799,
+          "max_prob": 0.4266541600227356
+        }
+      ],
+      "max_per_score": 0.01962851919233799,
+      "labels": [
+        "B-REG",
+        "I-REG"
+      ]
+    },
+    {
+      "id": "synth_test2_0335",
+      "name": "dimaz",
+      "start": 3,
+      "end": 8,
+      "text": "hi dimaz, your reimbursement sudah kami proses hari ini.",
+      "tokens": [
+        {
+          "subword": "dim",
+          "label": "I-WOA",
+          "per_prob": 0.22265607118606567,
+          "max_prob": 0.28916114568710327
+        },
+        {
+          "subword": "az",
+          "label": "O",
+          "per_prob": 0.12102384865283966,
+          "max_prob": 0.5350582599639893
+        }
+      ],
+      "max_per_score": 0.22265607118606567,
+      "labels": [
+        "I-WOA",
+        "O"
+      ]
+    },
+    {
+      "id": "synth_test2_0391",
+      "name": "bakti",
+      "start": 23,
+      "end": 28,
+      "text": "yang ikut nonton nanti bakti, dadap, sama jarwi purnawati ya.",
+      "tokens": [
+        {
+          "subword": "bakti",
+          "label": "O",
+          "per_prob": 0.011425349861383438,
+          "max_prob": 0.9438796043395996
+        }
+      ],
+      "max_per_score": 0.011425349861383438,
+      "labels": [
+        "O"
+      ]
+    }
+  ],
+  "diag_3tok": [
+    {
+      "id": "synth_test2_0009",
+      "name": "Vanesa Hartati Pudjiastuti",
+      "start": 45,
+      "end": 71,
+      "text": "Naskah akademik tersebut ditandatangani oleh Vanesa Hartati Pudjiastuti.",
+      "gold_tokens": [
+        "Vanesa",
+        "Hartati",
+        "Pudjiastuti"
+      ],
+      "leaked_tokens": [
+        "Vanesa"
+      ],
+      "has_overlap": true,
+      "overlapping_preds": [
+        {
+          "start": 52,
+          "end": 71,
+          "value": "Hartati Pudjiastuti",
+          "score": 0.8083
+        }
+      ]
+    },
+    {
+      "id": "synth_test2_0020",
+      "name": "Maman Raden Raja",
+      "start": 12,
+      "end": 28,
+      "text": "Rekomendasi Maman Raden Raja menjadi bahan pertimbangan utama dewan pengarah.",
+      "gold_tokens": [
+        "Maman",
+        "Raden",
+        "Raja"
+      ],
+      "leaked_tokens": [
+        "Maman",
+        "Raden",
+        "Raja"
+      ],
+      "has_overlap": false,
+      "overlapping_preds": []
+    },
+    {
+      "id": "synth_test2_0049",
+      "name": "Paiman Baktiadi Andriani",
+      "start": 4,
+      "end": 28,
+      "text": "Ibu Paiman Baktiadi Andriani telah menyelesaikan seluruh tahapan seleksi administrasi.",
+      "gold_tokens": [
+        "Paiman",
+        "Baktiadi",
+        "Andriani"
+      ],
+      "leaked_tokens": [
+        "Paiman"
+      ],
+      "has_overlap": true,
+      "overlapping_preds": [
+        {
+          "start": 11,
+          "end": 28,
+          "value": "Baktiadi Andriani",
+          "score": 0.8439
+        }
+      ]
+    },
+    {
+      "id": "synth_test2_0055",
+      "name": "Tugiman Ratih Mandala",
+      "start": 16,
+      "end": 37,
+      "text": "Kendaraan dinas Tugiman Ratih Mandala terparkir di area basemen gedung utama.",
+      "gold_tokens": [
+        "Tugiman",
+        "Ratih",
+        "Mandala"
+      ],
+      "leaked_tokens": [
+        "Tugiman"
+      ],
+      "has_overlap": true,
+      "overlapping_preds": [
+        {
+          "start": 24,
+          "end": 37,
+          "value": "Ratih Mandala",
+          "score": 0.9168
+        }
+      ]
+    },
+    {
+      "id": "synth_test2_0068",
+      "name": "Kayun Permata Budiyanto",
+      "start": 16,
+      "end": 39,
+      "text": "Rekomendasi Dr. Kayun Permata Budiyanto menjadi bahan pertimbangan utama dewan pengarah.",
+      "gold_tokens": [
+        "Kayun",
+        "Permata",
+        "Budiyanto"
+      ],
+      "leaked_tokens": [
+        "Kayun",
+        "Permata"
+      ],
+      "has_overlap": true,
+      "overlapping_preds": [
+        {
+          "start": 30,
+          "end": 39,
+          "value": "Budiyanto",
+          "score": 0.7568
+        }
+      ]
+    },
+    {
+      "id": "synth_test2_0120",
+      "name": "Laswi Bakda Melani",
+      "start": 7,
+      "end": 25,
+      "text": "laptop Laswi Bakda Melani masih di tempat servis, makanya belum balik.",
+      "gold_tokens": [
+        "Laswi",
+        "Bakda",
+        "Melani"
+      ],
+      "leaked_tokens": [
+        "Melani"
+      ],
+      "has_overlap": true,
+      "overlapping_preds": [
+        {
+          "start": 7,
+          "end": 18,
+          "value": "Laswi Bakda",
+          "score": 0.6772
+        }
+      ]
+    },
+    {
+      "id": "synth_test2_0136",
+      "name": "Murti Yuliarti Raja",
+      "start": 0,
+      "end": 19,
+      "text": "Murti Yuliarti Raja lagi nungguin kabar dari panitia soal jadwal gladi bersih.",
+      "gold_tokens": [
+        "Murti",
+        "Yuliarti",
+        "Raja"
+      ],
+      "leaked_tokens": [
+        "Raja"
+      ],
+      "has_overlap": true,
+      "overlapping_preds": [
+        {
+          "start": 0,
+          "end": 14,
+          "value": "Murti Yuliarti",
+          "score": 0.988
+        }
+      ]
+    },
+    {
+      "id": "synth_test2_0142",
+      "name": "Atma Wibowo Uwais",
+      "start": 40,
+      "end": 57,
+      "text": "yang ikut nonton nanti Bakianto Sirait, Atma Wibowo Uwais, sama Jaswadi Narpati ya.",
+      "gold_tokens": [
+        "Atma",
+        "Wibowo",
+        "Uwais"
+      ],
+      "leaked_tokens": [
+        "Uwais"
+      ],
+      "has_overlap": true,
+      "overlapping_preds": [
+        {
+          "start": 40,
+          "end": 51,
+          "value": "Atma Wibowo",
+          "score": 0.9924
+        }
+      ]
+    },
+    {
+      "id": "synth_test2_0156",
+      "name": "Rangga Opung Maya",
+      "start": 72,
+      "end": 89,
+      "text": "laptop Ghaliyati Budi masih di tempat servis, makanya belum balik. Btw, Rangga Opung Maya juga lagi nyariin kamu.",
+      "gold_tokens": [
+        "Rangga",
+        "Opung",
+        "Maya"
+      ],
+      "leaked_tokens": [
+        "Opung"
+      ],
+      "has_overlap": true,
+      "overlapping_preds": [
+        {
+          "start": 72,
+          "end": 78,
+          "value": "Rangga",
+          "score": 0.9853
+        },
+        {
+          "start": 85,
+          "end": 89,
+          "value": "Maya",
+          "score": 0.578
+        }
+      ]
+    },
+    {
+      "id": "synth_test2_0165",
+      "name": "Daryani Gara Maryadi",
+      "start": 24,
+      "end": 44,
+      "text": "barusan telponan bareng Daryani Gara Maryadi bahas rencana liburan.",
+      "gold_tokens": [
+        "Daryani",
+        "Gara",
+        "Maryadi"
+      ],
+      "leaked_tokens": [
+        "Gara"
+      ],
+      "has_overlap": true,
+      "overlapping_preds": [
+        {
+          "start": 24,
+          "end": 31,
+          "value": "Daryani",
+          "score": 0.989
+        },
+        {
+          "start": 37,
+          "end": 44,
+          "value": "Maryadi",
+          "score": 0.954
+        }
+      ]
+    },
+    {
+      "id": "synth_test2_0169",
+      "name": "Jais Damu Sari",
+      "start": 52,
+      "end": 66,
+      "text": "yang jago banget main gitar di acara semalem itu ya Jais Damu Sari.",
+      "gold_tokens": [
+        "Jais",
+        "Damu",
+        "Sari"
+      ],
+      "leaked_tokens": [
+        "Jais"
+      ],
+      "has_overlap": true,
+      "overlapping_preds": [
+        {
+          "start": 57,
+          "end": 66,
+          "value": "Damu Sari",
+          "score": 0.7609
+        }
+      ]
+    },
+    {
+      "id": "synth_test2_0227",
+      "name": "Rahmat Prasasta Bulan",
+      "start": 62,
+      "end": 83,
+      "text": "Tolong forward draft proposal ini ke tim legal, lalu ping Ibu Rahmat Prasasta Bulan untuk feedback.",
+      "gold_tokens": [
+        "Rahmat",
+        "Prasasta",
+        "Bulan"
+      ],
+      "leaked_tokens": [
+        "Bulan"
+      ],
+      "has_overlap": true,
+      "overlapping_preds": [
+        {
+          "start": 53,
+          "end": 77,
+          "value": "ping Ibu Rahmat Prasasta",
+          "score": 0.8877
+        }
+      ]
+    },
+    {
+      "id": "synth_test2_0253",
+      "name": "Narji Dabukke Bulan",
+      "start": 41,
+      "end": 60,
+      "text": "Sesi mentoring dijadwalkan together with Narji Dabukke Bulan setiap Jumat sore.",
+      "gold_tokens": [
+        "Narji",
+        "Dabukke",
+        "Bulan"
+      ],
+      "leaked_tokens": [
+        "Bulan"
+      ],
+      "has_overlap": true,
+      "overlapping_preds": [
+        {
+          "start": 41,
+          "end": 54,
+          "value": "Narji Dabukke",
+          "score": 0.7646
+        }
+      ]
+    },
+    {
+      "id": "synth_test2_0267",
+      "name": "Jaya Gilang Prastuti",
+      "start": 13,
+      "end": 33,
+      "text": "Please check Jaya Gilang Prastuti's calendar sebelum membuat booking baru.",
+      "gold_tokens": [
+        "Jaya",
+        "Gilang",
+        "Prastuti"
+      ],
+      "leaked_tokens": [
+        "Jaya"
+      ],
+      "has_overlap": true,
+      "overlapping_preds": [
+        {
+          "start": 18,
+          "end": 33,
+          "value": "Gilang Prastuti",
+          "score": 0.9934
+        }
+      ]
+    },
+    {
+      "id": "synth_test2_0272",
+      "name": "Gangsa Oliva Putri",
+      "start": 6,
+      "end": 24,
+      "text": "Bapak Gangsa Oliva Putri will share the slide deck setelah sesi tanya jawab.",
+      "gold_tokens": [
+        "Gangsa",
+        "Oliva",
+        "Putri"
+      ],
+      "leaked_tokens": [
+        "Putri"
+      ],
+      "has_overlap": true,
+      "overlapping_preds": [
+        {
+          "start": 6,
+          "end": 18,
+          "value": "Gangsa Oliva",
+          "score": 0.5
+        }
+      ]
+    },
+    {
+      "id": "synth_test2_0277",
+      "name": "Gandewa Suryono Sari",
+      "start": 41,
+      "end": 61,
+      "text": "Sesi mentoring dijadwalkan together with Gandewa Suryono Sari setiap Jumat sore.",
+      "gold_tokens": [
+        "Gandewa",
+        "Suryono",
+        "Sari"
+      ],
+      "leaked_tokens": [
+        "Gandewa"
+      ],
+      "has_overlap": true,
+      "overlapping_preds": [
+        {
+          "start": 49,
+          "end": 61,
+          "value": "Suryono Sari",
+          "score": 0.7277
+        }
+      ]
+    },
+    {
+      "id": "synth_test2_0310",
+      "name": "najwa pardi bulan",
+      "start": 13,
+      "end": 30,
+      "text": "coba tanyain najwa pardi bulan deh, siapa tau dia masih nyimpen fotonya. btw, asman rahayu juga lagi nyariin kamu.",
+      "gold_tokens": [
+        "najwa",
+        "pardi",
+        "bulan"
+      ],
+      "leaked_tokens": [
+        "bulan"
+      ],
+      "has_overlap": true,
+      "overlapping_preds": [
+        {
+          "start": 13,
+          "end": 24,
+          "value": "najwa pardi",
+          "score": 0.8513
+        }
+      ]
+    },
+    {
+      "id": "synth_test2_0314",
+      "name": "jasmani respati januar",
+      "start": 73,
+      "end": 95,
+      "text": "thanks to arta putra, bug di modul login akhirnya ketemu. please loop in jasmani respati januar as well.",
+      "gold_tokens": [
+        "jasmani",
+        "respati",
+        "januar"
+      ],
+      "leaked_tokens": [
+        "jasmani",
+        "respati"
+      ],
+      "has_overlap": true,
+      "overlapping_preds": [
+        {
+          "start": 89,
+          "end": 95,
+          "value": "januar",
+          "score": 0.9698
+        }
+      ]
+    },
+    {
+      "id": "synth_test2_0369",
+      "name": "baktiadi raharja rajasa",
+      "start": 120,
+      "end": 143,
+      "text": "dengan hormat, prof. nadia ratu, kami sampaikan bahwa pengajuan anda telah diterima. catatan serupa turut dikirimkan ke baktiadi raharja rajasa.",
+      "gold_tokens": [
+        "baktiadi",
+        "raharja",
+        "rajasa"
+      ],
+      "leaked_tokens": [
+        "baktiadi",
+        "raharja",
+        "rajasa"
+      ],
+      "has_overlap": false,
+      "overlapping_preds": []
+    },
+    {
+      "id": "synth_test2_0383",
+      "name": "galih jatmiko bulan",
+      "start": 107,
+      "end": 126,
+      "text": "tolong forward draft proposal ini ke tim legal, lalu ping pak kalim gunarto untuk feedback. please loop in galih jatmiko bulan as well.",
+      "gold_tokens": [
+        "galih",
+        "jatmiko",
+        "bulan"
+      ],
+      "leaked_tokens": [
+        "galih",
+        "jatmiko",
+        "bulan"
+      ],
+      "has_overlap": false,
+      "overlapping_preds": []
+    },
+    {
+      "id": "synth_test2_0393",
+      "name": "utama eli lailasari",
+      "start": 16,
+      "end": 35,
+      "text": "kendaraan dinas utama eli lailasari terparkir di area basemen gedung utama.",
+      "gold_tokens": [
+        "utama",
+        "eli",
+        "lailasari"
+      ],
+      "leaked_tokens": [
+        "utama"
+      ],
+      "has_overlap": true,
+      "overlapping_preds": [
+        {
+          "start": 22,
+          "end": 35,
+          "value": "eli lailasari",
+          "score": 0.9719
+        }
+      ]
+    }
+  ]
+}
