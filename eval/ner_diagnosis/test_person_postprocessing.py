@@ -247,6 +247,39 @@ class PersonPostprocessingTests(unittest.TestCase):
                 [location, organization, person],
             )
 
+    def test_p2_honorifics_trimmed_from_names(self):
+        titles = ('H.', 'Hj.', 'Kak', 'Mr.', 'Mrs.', 'Yth.', 'Sdr.', 'Dr.', 'Prof.')
+        for title in titles:
+            with self.subTest(title=title):
+                text = f'Saya bertemu {title} Budi Santoso kemarin.'
+                original = span(text, f'{title} Budi Santoso', 0.9)
+                self.assertResults(
+                    postprocess_person_results([original], text, 0.5),
+                    [span(text, 'Budi Santoso', 0.9)],
+                )
+
+    def test_p2_trim_after_merge_strips_separate_title_span(self):
+        text = 'Kepada Ibu Siti Aminah di tempat.'
+        s_ibu = span(text, 'Ibu', 0.85)
+        s_siti = span(text, 'Siti', 0.9)
+        s_aminah = span(text, 'Aminah', 0.88)
+        self.assertResults(
+            postprocess_person_results([s_ibu, s_siti, s_aminah], text, 0.5),
+            [span(text, 'Siti Aminah', 0.85)],
+        )
+
+    def test_p2_standalone_honorifics_and_pronouns_are_discarded(self):
+        standalone_words = ('H.', 'Hj.', 'Kak', 'Mr.', 'Mrs.', 'Yth.', 'Sdr.', 'Dr.', 'Prof.',
+                            'gw', 'gue', 'lu', 'dia', 'saya', 'kamu')
+        for word in standalone_words:
+            with self.subTest(word=word):
+                text = f'Pemberitahuan kepada {word} di lokasi.'
+                res = span(text, word, 0.9)
+                self.assertEqual(
+                    postprocess_person_results([res], text, 0.5),
+                    [],
+                )
+
     def test_empty_input(self):
         self.assertEqual(postprocess_person_results(iter(()), "", 0.5), [])
 

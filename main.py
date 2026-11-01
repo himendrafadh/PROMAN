@@ -3,7 +3,7 @@ from typing import List
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
-from presidio_analyzer import AnalyzerEngine, Pattern, PatternRecognizer
+from presidio_analyzer import AnalyzerEngine, Pattern, PatternRecognizer, RecognizerResult
 from presidio_analyzer.nlp_engine import NlpEngineProvider
 from presidio_anonymizer import AnonymizerEngine
 from presidio_anonymizer.entities import OperatorConfig
@@ -40,6 +40,7 @@ PERSON_SCORE_THRESHOLD = 0.50
 PERSON_AGGREGATION_STRATEGY = "max"
 PERSON_MERGE_ADJACENT = True
 PERSON_FILTER_LEXICAL_MENTIONS = True
+PERSON_RECOVERY_THRESHOLD = 0.14
 
 print("Menginisialisasi NLP Engine Presidio...")
 
@@ -260,6 +261,26 @@ FALSE_POSITIVE_PERSON_WORDS = {
     "kami",
     "kita",
     "mereka",
+    "kalian",
+    "engkau",
+    "gw",
+    "gue",
+    "gua",
+    "lu",
+    "elo",
+    "loe",
+    "sdr",
+    "sdri",
+    "yth",
+    "dr",
+    "prof",
+    "h",
+    "hj",
+    "kak",
+    "mr",
+    "mrs",
+    "ms",
+    "miss",
     "tolong",
     "mohon",
     "silakan",
@@ -283,6 +304,83 @@ ADMINISTRATIVE_WORDS = {
     "alamat",
     "domisili",
 }
+
+_HF_PIPE = None
+_PER_INDICES = None
+_ORG_LOC_INDICES = None
+
+
+def _get_hf_pipe_components():
+    global _HF_PIPE, _PER_INDICES, _ORG_LOC_INDICES
+    if _HF_PIPE is None and PERSON_ENGINE == PERSON_MODEL:
+        try:
+            _HF_PIPE = nlp_engine.nlp[LANGUAGE].get_pipe("hf_token_pipe").hf_pipeline
+            id2label = _HF_PIPE.model.config.id2label
+            _PER_INDICES = [idx for idx, label in id2label.items() if "PER" in label]
+            _ORG_LOC_INDICES = set(
+                idx for idx, label in id2label.items()
+                if "ORG" in label or "LOC" in label or "GPE" in label
+            )
+        except Exception:
+            _HF_PIPE = False
+    return _HF_PIPE, _PER_INDICES, _ORG_LOC_INDICES
+
+
+def _recover_org_loc_candidates(text: str, recovery_threshold: float) -> list[RecognizerResult]:
+    """Recover spans classified as ORG/LOC if their token-level PER probability >= recovery_threshold."""
+    pipe, per_indices, org_loc_indices = _get_hf_pipe_components()
+    if not pipe or not per_indices or recovery_threshold <= 0.0 or recovery_threshold >= 1.0:
+        return []
+
+    try:
+        inputs = pipe.tokenizer(text, return_offsets_mapping=True, return_tensors="pt")
+        offsets = inputs["offset_mapping"][0].tolist()
+        import torch
+
+        with torch.no_grad():
+            outputs = pipe.model(input_ids=inputs["input_ids"], attention_mask=inputs["attention_mask"])
+            logits = outputs.logits[0]
+            probs = torch.softmax(logits, dim=-1)
+
+        per_probs = probs[:, per_indices].sum(dim=-1).tolist()
+        argmax_indices = logits.argmax(dim=-1).tolist()
+
+        tokens = []
+        for i, (start, end) in enumerate(offsets):
+            if start == end:
+                continue
+            if argmax_indices[i] in org_loc_indices:
+                tokens.append((start, end, per_probs[i]))
+
+        if not tokens:
+            return []
+
+        spans = []
+        curr = [tokens[0]]
+        for t in tokens[1:]:
+            if t[0] <= curr[-1][1] + 1:
+                curr.append(t)
+            else:
+                spans.append((curr[0][0], curr[-1][1], max(x[2] for x in curr)))
+                curr = [t]
+        if curr:
+            spans.append((curr[0][0], curr[-1][1], max(x[2] for x in curr)))
+
+        recovered = []
+        for start, end, max_per in spans:
+            if max_per >= recovery_threshold:
+                recovered.append(
+                    RecognizerResult(
+                        entity_type="PERSON",
+                        start=start,
+                        end=end,
+                        score=max(max_per, PERSON_SCORE_THRESHOLD),
+                    )
+                )
+        return recovered
+    except Exception as exc:
+        print(f"P3 recovery exception: {exc}")
+        return []
 
 
 def _is_false_positive_person(entity_type, value):
@@ -337,6 +435,11 @@ def sanitize_prompt(request: PromptRequest):
         language=LANGUAGE,
         score_threshold=0.0,
     )
+
+    if PERSON_RECOVERY_THRESHOLD > 0.0:
+        recovered = _recover_org_loc_candidates(request.text, PERSON_RECOVERY_THRESHOLD)
+        if recovered:
+            analysis_results = list(analysis_results) + recovered
 
     analysis_results = postprocess_person_results(
         analysis_results,

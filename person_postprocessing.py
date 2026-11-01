@@ -15,8 +15,17 @@ TITLE_WORDS = set(
     anggota koordinator bendahara bapak ibu pak bu mas mbak saudara tuan nyonya
     sdr tn ny manajer pelatih kapten komandan panglima kepala kabid kasat kanit
     tim kuasa hukum personal
+    h h. hj hj. haji hajjah kak kakak bang bung dek adik
+    mr mr. mrs mrs. ms ms. miss sir madam yth yth. sdri sdri.
+    nona nona. dr. drg drg. drs. dra. prof. ir ir. st st. sh sh. se se.
+    skm skm. spd spd. kiai kyai habib romo pastur pendeta biksu bhikkhu si
     """.split()
 )
+
+PRONOUN_WORDS = {
+    "saya", "aku", "kamu", "anda", "dia", "ia", "kami", "kita", "mereka",
+    "kalian", "engkau", "gw", "gue", "gua", "lu", "elo", "loe"
+}
 
 COMMON_WORDS = set(
     """
@@ -44,7 +53,7 @@ _LEXICAL_PATTERNS = tuple(
     for pattern in (
         rf"\b(?:arti|makna|sinonim|antonim|definisi|ejaan)\s+(?:dari\s+)?(?:kata\s+)?(?P<term>{_LEXICAL_TERM})\b",
         rf"\bdengan\s+kata\s+(?P<term>{_LEXICAL_TERM})\b",
-                r"\btermasuk\s+kata\s+(?P<term>baku)\b",
+        r"\btermasuk\s+kata\s+(?P<term>baku)\b",
         rf"\b(?P<term>{_LEXICAL_TERM})\s+termasuk\s+kata\s+baku\b",
         rf"\b(?P<term>{_LEXICAL_TERM})\s+(?:penting|digunakan)\s+dalam\s+bahasa\b",
     )
@@ -64,9 +73,20 @@ def _clean_token(token: str) -> str:
     return token.strip(".,;:!?()[]{}\"'")
 
 
+def _is_standalone_title_or_pronoun(tokens: list[str]) -> bool:
+    if not tokens:
+        return True
+    return all(
+        _clean_token(t).lower() in TITLE_WORDS or _clean_token(t).lower() in PRONOUN_WORDS
+        for t in tokens
+    )
+
+
 def _trim_result(
     text: str,
     result: RecognizerResult,
+    *,
+    discard_standalone: bool = True,
 ) -> list[RecognizerResult]:
     start = result.start
     end = result.end
@@ -97,6 +117,8 @@ def _trim_result(
         while len(tokens) > 1 and _clean_token(tokens[-1]).lower() in ORG_TOKENS:
             tokens = tokens[:-1]
 
+        if discard_standalone and _is_standalone_title_or_pronoun(tokens):
+            continue
 
         if not tokens or tokens == original_tokens:
             new_start = piece_start
@@ -138,7 +160,8 @@ def postprocess_person_results(
             continue
         if result.score < score_threshold:
             continue
-        for trimmed in _trim_result(text, result):
+        # Trim leading titles/orgs but keep standalone spans before merge so adjacent title spans can merge
+        for trimmed in _trim_result(text, result, discard_standalone=False):
             if filter_lexical_mentions and _is_lexical_mention(
                 text, trimmed.start, trimmed.end
             ):
@@ -170,6 +193,17 @@ def postprocess_person_results(
             )
         else:
             merged.append(person)
-    output.extend(merged)
+
+    # Trim AFTER merge, and discard standalone titles/pronouns
+    final_persons: list[RecognizerResult] = []
+    for m in merged:
+        for trimmed in _trim_result(text, m, discard_standalone=True):
+            if filter_lexical_mentions and _is_lexical_mention(
+                text, trimmed.start, trimmed.end
+            ):
+                continue
+            final_persons.append(trimmed)
+
+    output.extend(final_persons)
     output.sort(key=lambda item: (item.start, item.end, item.entity_type))
     return output

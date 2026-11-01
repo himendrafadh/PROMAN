@@ -1,0 +1,14 @@
+{
+  "auc_token_combined": 0.9406850682928568,
+  "auc_span_max_combined": 0.9413992869875223,
+  "auc_span_mean_combined": 0.9387254901960785,
+  "auc_synth_token": 0.9799603174603174,
+  "auc_synth_span_max": 0.9865319865319865,
+  "auc_indo_token": 0.8485517918507609,
+  "auc_indo_span_max": 0.8623737373737373,
+  "n_pos_tokens": 156,
+  "n_neg_tokens": 719,
+  "n_pos_spans": 72,
+  "n_neg_spans": 374,
+  "pass_gate_0_85": true
+}

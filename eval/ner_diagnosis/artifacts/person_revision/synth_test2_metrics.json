@@ -1,0 +1,134 @@
+{
+  "strict": {
+    "tp": 405,
+    "fp": 127,
+    "fn": 156,
+    "precision": 0.7612781954887218,
+    "recall": 0.7219251336898396,
+    "f1": 0.7410795974382434,
+    "bootstrap_95": {
+      "precision": {
+        "low": 0.724249160693222,
+        "high": 0.7992503715359734
+      },
+      "recall": {
+        "low": 0.6830270848182466,
+        "high": 0.7593692208182639
+      },
+      "f1": {
+        "low": 0.7040134086421455,
+        "high": 0.774250523177762
+      }
+    }
+  },
+  "partial": {
+    "tp": 484,
+    "fp": 48,
+    "fn": 77,
+    "precision": 0.9097744360902256,
+    "recall": 0.8627450980392157,
+    "f1": 0.8856358645928637,
+    "bootstrap_95": {
+      "precision": {
+        "low": 0.8856562786334482,
+        "high": 0.933586523066888
+      },
+      "recall": {
+        "low": 0.8307353389389892,
+        "high": 0.8900724077816078
+      },
+      "f1": {
+        "low": 0.8643093992381476,
+        "high": 0.9041654478246995
+      }
+    }
+  },
+  "token": {
+    "tp": 921,
+    "fp": 63,
+    "fn": 182,
+    "precision": 0.9359756097560976,
+    "recall": 0.8349954669084315,
+    "f1": 0.8826066123622425,
+    "bootstrap_95": {
+      "precision": {
+        "low": 0.9196843669867457,
+        "high": 0.9514666029292514
+      },
+      "recall": {
+        "low": 0.8050294550747624,
+        "high": 0.8613815304137885
+      },
+      "f1": {
+        "low": 0.8640451106318695,
+        "high": 0.90062475893371
+      }
+    }
+  },
+  "token_entity": {
+    "tp": 409,
+    "fp": 123,
+    "fn": 152,
+    "precision": 0.768796992481203,
+    "recall": 0.7290552584670231,
+    "f1": 0.7483989021043,
+    "bootstrap_95": {
+      "precision": {
+        "low": 0.7319357035677345,
+        "high": 0.8048813211745713
+      },
+      "recall": {
+        "low": 0.6920114264907322,
+        "high": 0.7651392418794941
+      },
+      "f1": {
+        "low": 0.7136230553845081,
+        "high": 0.7799304435737862
+      }
+    }
+  },
+  "fragment_leakage": {
+    "leaked": 133,
+    "total": 561,
+    "rate": 0.23707664884135474,
+    "bootstrap_95": {
+      "low": 0.20145094367452687,
+      "high": 0.2758702791461412
+    }
+  },
+  "fragment_leakage_person_only": {
+    "leaked": 133,
+    "total": 561,
+    "rate": 0.23707664884135474,
+    "bootstrap_95": {
+      "low": 0.20145094367452687,
+      "high": 0.2758702791461412
+    }
+  },
+  "k4": {
+    "control_total": 100,
+    "person": 15,
+    "total": 15,
+    "other_only": 0,
+    "both": 0,
+    "person_rate": 0.15,
+    "total_rate": 0.15
+  },
+  "timing": {
+    "median_ms": 126.57150000086403,
+    "p95_ms": 156.51288500266674
+  },
+  "audit": {
+    "prediction_sha256": "6d241c861849119e3fc236a51ddf045ebd8dded77b67feac425c86c6a11033b1",
+    "final_config_sha256": "36875f31f480a541e086742b048b33efb1b2fc959b0d424072620148a678b6ed",
+    "input_sha256": "ec88547e510997214b0957e66cd0d52331ebc121c57582ca72824a52b75be63e",
+    "inference_passes": 1,
+    "warmup_included": false,
+    "timing_scope": "sanitize_prompt: model + all recognizers + postprocess + anonymizer + response",
+    "environment": {
+      "torch_version": "2.15.0+cpu",
+      "threads": 2,
+      "device": "cpu"
+    }
+  }
+}
