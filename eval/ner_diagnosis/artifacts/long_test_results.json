@@ -1,0 +1,126 @@
+{
+  "dataset_hash": "482b6734da45c5a9a513c849c415812ca954cafbea9d707d567b53ea1409eaa6",
+  "config_v3_file": "C:\\Users\\ThinkPad\\Documents\\folderhimend\\Semester 7\\Data & Network Security\\AI Prompt Security\\eval\\ner_diagnosis\\artifacts\\person_revision\\final_config_v3.json",
+  "duration_seconds": 89.35942119999982,
+  "metrics": {
+    "strict": {
+      "tp": 166,
+      "fp": 297,
+      "fn": 85,
+      "precision": 0.35853131749460043,
+      "recall": 0.6613545816733067,
+      "f1": 0.4649859943977591,
+      "bootstrap_95": {
+        "precision": {
+          "low": 0.3106348975031575,
+          "high": 0.40921059572604934
+        },
+        "recall": {
+          "low": 0.5965356289975117,
+          "high": 0.7222478474784747
+        },
+        "f1": {
+          "low": 0.41142702493717376,
+          "high": 0.5173374418450819
+        }
+      }
+    },
+    "partial": {
+      "tp": 217,
+      "fp": 246,
+      "fn": 34,
+      "precision": 0.468682505399568,
+      "recall": 0.8645418326693227,
+      "f1": 0.6078431372549019,
+      "bootstrap_95": {
+        "precision": {
+          "low": 0.42462030857461874,
+          "high": 0.5207836695191524
+        },
+        "recall": {
+          "low": 0.8218552085608212,
+          "high": 0.9038553639846744
+        },
+        "f1": {
+          "low": 0.5655234101328807,
+          "high": 0.6520039769890738
+        }
+      }
+    },
+    "token": {
+      "tp": 405,
+      "fp": 271,
+      "fn": 97,
+      "precision": 0.599112426035503,
+      "recall": 0.8067729083665338,
+      "f1": 0.6876061120543294,
+      "bootstrap_95": {
+        "precision": {
+          "low": 0.555383677793275,
+          "high": 0.6454749114867303
+        },
+        "recall": {
+          "low": 0.7629559178743961,
+          "high": 0.8471103076216712
+        },
+        "f1": {
+          "low": 0.6493343134852568,
+          "high": 0.7268286228881073
+        }
+      }
+    },
+    "token_entity": {
+      "tp": 168,
+      "fp": 295,
+      "fn": 83,
+      "precision": 0.36285097192224625,
+      "recall": 0.6693227091633466,
+      "f1": 0.47058823529411764,
+      "bootstrap_95": {
+        "precision": {
+          "low": 0.3136823419495484,
+          "high": 0.4133100302310516
+        },
+        "recall": {
+          "low": 0.6037636334686729,
+          "high": 0.7306435619422273
+        },
+        "f1": {
+          "low": 0.4167766125394678,
+          "high": 0.5249127574926735
+        }
+      }
+    },
+    "fragment_leakage": {
+      "leaked": 68,
+      "total": 251,
+      "rate": 0.27091633466135456,
+      "bootstrap_95": {
+        "low": 0.21721265113863955,
+        "high": 0.32806324110671936
+      }
+    },
+    "fragment_leakage_person_only": {
+      "leaked": 68,
+      "total": 251,
+      "rate": 0.27091633466135456,
+      "bootstrap_95": {
+        "low": 0.21721265113863955,
+        "high": 0.32806324110671936
+      }
+    },
+    "k4": {
+      "control_total": 0,
+      "person": 0,
+      "total": 0,
+      "other_only": 0,
+      "both": 0,
+      "person_rate": 0.0,
+      "total_rate": 0.0
+    },
+    "timing": {
+      "median_ms": 0.0,
+      "p95_ms": 0.0
+    }
+  }
+}

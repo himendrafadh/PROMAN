@@ -1,0 +1,87 @@
+{
+  "v2": {
+    "partial_recall": 0.39655172413793105,
+    "strict_recall": 0.25862068965517243,
+    "partial_precision": 0.5227272727272727,
+    "strict_precision": 0.3409090909090909,
+    "partial_f1": 0.45098039215686275,
+    "strict_f1": 0.29411764705882354,
+    "fragment_leakage": {
+      "leaked": 84,
+      "total": 116,
+      "rate": 0.7241379310344828,
+      "bootstrap_95": {
+        "low": 0.6395969245107176,
+        "high": 0.801915380217267
+      }
+    }
+  },
+  "old_500": {
+    "partial_recall": 0.8103448275862069,
+    "strict_recall": 0.6810344827586207,
+    "partial_precision": 0.44761904761904764,
+    "strict_precision": 0.3761904761904762,
+    "partial_f1": 0.5766871165644172,
+    "strict_f1": 0.48466257668711654,
+    "fragment_leakage": {
+      "leaked": 33,
+      "total": 116,
+      "rate": 0.28448275862068967,
+      "bootstrap_95": {
+        "low": 0.20535714285714285,
+        "high": 0.3707144491913335
+      }
+    }
+  },
+  "v3_S150": {
+    "partial_recall": 0.8706896551724138,
+    "strict_recall": 0.7327586206896551,
+    "partial_precision": 0.4122448979591837,
+    "strict_precision": 0.3469387755102041,
+    "partial_f1": 0.5595567867036011,
+    "strict_f1": 0.4709141274238227,
+    "fragment_leakage": {
+      "leaked": 28,
+      "total": 116,
+      "rate": 0.2413793103448276,
+      "bootstrap_95": {
+        "low": 0.16101694915254236,
+        "high": 0.32032707555970147
+      }
+    }
+  },
+  "v3_S300": {
+    "partial_recall": 0.8362068965517241,
+    "strict_recall": 0.6982758620689655,
+    "partial_precision": 0.45539906103286387,
+    "strict_precision": 0.38028169014084506,
+    "partial_f1": 0.5896656534954408,
+    "strict_f1": 0.49240121580547114,
+    "fragment_leakage": {
+      "leaked": 31,
+      "total": 116,
+      "rate": 0.2672413793103448,
+      "bootstrap_95": {
+        "low": 0.18103243021346468,
+        "high": 0.3486291871132921
+      }
+    }
+  },
+  "v3_S500": {
+    "partial_recall": 0.853448275862069,
+    "strict_recall": 0.7327586206896551,
+    "partial_precision": 0.4669811320754717,
+    "strict_precision": 0.4009433962264151,
+    "partial_f1": 0.6036585365853658,
+    "strict_f1": 0.5182926829268293,
+    "fragment_leakage": {
+      "leaked": 28,
+      "total": 116,
+      "rate": 0.2413793103448276,
+      "bootstrap_95": {
+        "low": 0.16100938256658595,
+        "high": 0.32031439623786406
+      }
+    }
+  }
+}

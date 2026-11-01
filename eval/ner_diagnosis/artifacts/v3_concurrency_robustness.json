@@ -1,0 +1,16 @@
+{
+  "num_requests": 200,
+  "sequential_duration_s": 104.6575984000001,
+  "concurrency_10": {
+    "workers": 10,
+    "duration_s": 48.48919210000031,
+    "mismatches": 0,
+    "match_rate": 1.0
+  },
+  "concurrency_25": {
+    "workers": 25,
+    "duration_s": 53.6260384000002,
+    "mismatches": 0,
+    "match_rate": 1.0
+  }
+}

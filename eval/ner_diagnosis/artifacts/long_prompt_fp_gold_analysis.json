@@ -1,0 +1,468 @@
+{
+  "long_dev": {
+    "total_fps": 113,
+    "fp_counts": [
+      [
+        "fajar",
+        23
+      ],
+      [
+        "rizki",
+        23
+      ],
+      [
+        "eka",
+        17
+      ],
+      [
+        "wulan",
+        17
+      ],
+      [
+        "jaya",
+        16
+      ],
+      [
+        "indah",
+        5
+      ],
+      [
+        "sandi",
+        3
+      ],
+      [
+        "support aplikasi hr",
+        1
+      ],
+      [
+        "hr",
+        1
+      ],
+      [
+        "th.",
+        1
+      ],
+      [
+        "th",
+        1
+      ],
+      [
+        "j",
+        1
+      ],
+      [
+        "tolon",
+        1
+      ],
+      [
+        "admin",
+        1
+      ],
+      [
+        "cc",
+        1
+      ],
+      [
+        "ta",
+        1
+      ]
+    ],
+    "fp_samples": [
+      {
+        "id": 0,
+        "value": "jaya",
+        "context": "mana saya bisa menemukan jaya? Apa rekomendasi untuk o"
+      },
+      {
+        "id": 0,
+        "value": "jaya",
+        "context": "mana saya bisa menemukan jaya? bagaimana cara menghubu"
+      },
+      {
+        "id": 1,
+        "value": "fajar",
+        "context": "ard admin. Apa perbedaan fajar dan rizki? Apakah layana"
+      },
+      {
+        "id": 1,
+        "value": "rizki",
+        "context": " Apa perbedaan fajar dan rizki? Apakah layanan Telkom I"
+      },
+      {
+        "id": 1,
+        "value": "fajar",
+        "context": "indonesia? Apa perbedaan fajar dan rizki? Apa rekomenda"
+      },
+      {
+        "id": 1,
+        "value": "rizki",
+        "context": " Apa perbedaan fajar dan rizki? Apa rekomendasi untuk o"
+      },
+      {
+        "id": 1,
+        "value": "eka",
+        "context": " apa perbedaan indah dan eka? apa saja persyaratan un"
+      },
+      {
+        "id": 2,
+        "value": "eka",
+        "context": " apa perbedaan indah dan eka? Bagaimana cara deploy a"
+      },
+      {
+        "id": 3,
+        "value": "wulan",
+        "context": "an? Bagaimana penggunaan wulan yang benar? Apa sinonim "
+      },
+      {
+        "id": 3,
+        "value": "fajar",
+        "context": "indonesia? Apa perbedaan fajar dan rizki? Mohon info te"
+      },
+      {
+        "id": 3,
+        "value": "rizki",
+        "context": " Apa perbedaan fajar dan rizki? Mohon info terkait main"
+      },
+      {
+        "id": 4,
+        "value": "eka",
+        "context": " apa perbedaan indah dan eka? kapan batch processing "
+      },
+      {
+        "id": 4,
+        "value": "indah",
+        "context": "ata bulan. apa perbedaan indah dan eka? apakah pertamin"
+      },
+      {
+        "id": 4,
+        "value": "eka",
+        "context": " apa perbedaan indah dan eka? apakah pertamina memili"
+      },
+      {
+        "id": 4,
+        "value": "fajar",
+        "context": "ggu depan? Apa perbedaan fajar dan rizki? Kapan jadwal "
+      },
+      {
+        "id": 4,
+        "value": "rizki",
+        "context": " Apa perbedaan fajar dan rizki? Kapan jadwal perbaikan "
+      },
+      {
+        "id": 6,
+        "value": "indah",
+        "context": " produksi. apa perbedaan indah dan eka? Apa perbedaan f"
+      },
+      {
+        "id": 6,
+        "value": "eka",
+        "context": " apa perbedaan indah dan eka? Apa perbedaan fajar dan"
+      },
+      {
+        "id": 6,
+        "value": "fajar",
+        "context": "h dan eka? Apa perbedaan fajar dan rizki? Apa rekomenda"
+      },
+      {
+        "id": 6,
+        "value": "rizki",
+        "context": " Apa perbedaan fajar dan rizki? Apa rekomendasi untuk o"
+      },
+      {
+        "id": 6,
+        "value": "wulan",
+        "context": "al? Bagaimana penggunaan wulan yang benar? Apakah Gojek"
+      },
+      {
+        "id": 6,
+        "value": "eka",
+        "context": " apa perbedaan indah dan eka? tolong "
+      },
+      {
+        "id": 7,
+        "value": "jaya",
+        "context": "mana saya bisa menemukan jaya? bagaimana cara menghubu"
+      },
+      {
+        "id": 7,
+        "value": "support aplikasi hr",
+        "context": "ana cara menghubungi tim support aplikasi hr? Tolong buatkan ringkasa"
+      },
+      {
+        "id": 8,
+        "value": "fajar",
+        "context": "uat indah? Apa perbedaan fajar dan rizki? Di mana saya "
+      },
+      {
+        "id": 8,
+        "value": "rizki",
+        "context": " Apa perbedaan fajar dan rizki? Di mana saya bisa melih"
+      },
+      {
+        "id": 10,
+        "value": "jaya",
+        "context": "mana saya bisa menemukan jaya? Jelaskan makna galih da"
+      },
+      {
+        "id": 11,
+        "value": "eka",
+        "context": " apa perbedaan indah dan eka? Apa arti kata eka dalam"
+      },
+      {
+        "id": 11,
+        "value": "wulan",
+        "context": "an. Bagaimana penggunaan wulan yang benar? apa langkah-"
+      },
+      {
+        "id": 11,
+        "value": "jaya",
+        "context": "mana saya bisa menemukan jaya? apakah layanan telkom i"
+      }
+    ]
+  },
+  "long_test": {
+    "total_fps": 246,
+    "fp_counts": [
+      [
+        "fajar",
+        49
+      ],
+      [
+        "rizki",
+        49
+      ],
+      [
+        "eka",
+        43
+      ],
+      [
+        "wulan",
+        39
+      ],
+      [
+        "jaya",
+        32
+      ],
+      [
+        "indah",
+        9
+      ],
+      [
+        "sandi",
+        9
+      ],
+      [
+        "budi",
+        2
+      ],
+      [
+        "simbolon",
+        1
+      ],
+      [
+        "arding the pending task",
+        1
+      ],
+      [
+        "de",
+        1
+      ],
+      [
+        "s",
+        1
+      ],
+      [
+        "ardi",
+        1
+      ],
+      [
+        "ati",
+        1
+      ],
+      [
+        "loy apli",
+        1
+      ],
+      [
+        "la",
+        1
+      ],
+      [
+        "jel",
+        1
+      ],
+      [
+        "pea",
+        1
+      ],
+      [
+        "cc h",
+        1
+      ],
+      [
+        "cc",
+        1
+      ],
+      [
+        "th",
+        1
+      ],
+      [
+        "admin",
+        1
+      ]
+    ],
+    "fp_samples": [
+      {
+        "id": 1,
+        "value": "wulan",
+        "context": "ek? Bagaimana penggunaan wulan yang benar? Apa status m"
+      },
+      {
+        "id": 1,
+        "value": "eka",
+        "context": " apa perbedaan indah dan eka? apa sinonim dari kata w"
+      },
+      {
+        "id": 1,
+        "value": "fajar",
+        "context": "likasi hr? Apa perbedaan fajar dan rizki? Bagaimana car"
+      },
+      {
+        "id": 1,
+        "value": "rizki",
+        "context": " Apa perbedaan fajar dan rizki? Bagaimana cara mengirim"
+      },
+      {
+        "id": 1,
+        "value": "wulan",
+        "context": "an? Bagaimana penggunaan wulan yang benar? Apa sinonim "
+      },
+      {
+        "id": 3,
+        "value": "fajar",
+        "context": "i Jakarta? Apa perbedaan fajar dan rizki? mohon periksa"
+      },
+      {
+        "id": 3,
+        "value": "rizki",
+        "context": " Apa perbedaan fajar dan rizki? mohon periksa data atas"
+      },
+      {
+        "id": 3,
+        "value": "simbolon",
+        "context": "ri ini? kepada yth. upik simbolon, mohon hadir pada rapat "
+      },
+      {
+        "id": 3,
+        "value": "budi",
+        "context": " portal internal? Apakah budi termasuk "
+      },
+      {
+        "id": 4,
+        "value": "indah",
+        "context": "likasi hr? apa perbedaan indah dan eka? Apakah Gojek me"
+      },
+      {
+        "id": 4,
+        "value": "eka",
+        "context": " apa perbedaan indah dan eka? Apakah Gojek menyediaka"
+      },
+      {
+        "id": 4,
+        "value": "jaya",
+        "context": "mana saya bisa menemukan jaya? Kapan batch processing "
+      },
+      {
+        "id": 4,
+        "value": "eka",
+        "context": " apa perbedaan indah dan eka? Bagaimana penggunaan wu"
+      },
+      {
+        "id": 4,
+        "value": "wulan",
+        "context": "ka? Bagaimana penggunaan wulan yang benar? Jelaskan mak"
+      },
+      {
+        "id": 4,
+        "value": "jaya",
+        "context": "mana saya bisa menemukan jaya? bagaimana cara mengirim"
+      },
+      {
+        "id": 4,
+        "value": "wulan",
+        "context": "al? Bagaimana penggunaan wulan yang benar? Mohon jelask"
+      },
+      {
+        "id": 5,
+        "value": "eka",
+        "context": " apa perbedaan indah dan eka? Mohon bantu cek koneksi"
+      },
+      {
+        "id": 6,
+        "value": "jaya",
+        "context": "mana saya bisa menemukan jaya? mengapa ratna penting d"
+      },
+      {
+        "id": 6,
+        "value": "jaya",
+        "context": "mana saya bisa menemukan jaya? kapan jadwal perbaikan "
+      },
+      {
+        "id": 6,
+        "value": "jaya",
+        "context": "mana saya bisa menemukan jaya? Tolong cek apakah layan"
+      },
+      {
+        "id": 7,
+        "value": "fajar",
+        "context": "diperiksa. Apa perbedaan fajar dan rizki? Kapan batch p"
+      },
+      {
+        "id": 7,
+        "value": "rizki",
+        "context": " Apa perbedaan fajar dan rizki? Kapan batch processing "
+      },
+      {
+        "id": 8,
+        "value": "fajar",
+        "context": "pelanggan. Apa perbedaan fajar dan rizki? Tolong jelask"
+      },
+      {
+        "id": 8,
+        "value": "rizki",
+        "context": " Apa perbedaan fajar dan rizki? Tolong jelaskan perbeda"
+      },
+      {
+        "id": 9,
+        "value": "eka",
+        "context": " apa perbedaan indah dan eka? bagaimana cara mengundu"
+      },
+      {
+        "id": 9,
+        "value": "fajar",
+        "context": " di medan? Apa perbedaan fajar dan rizki? Apa perbedaan"
+      },
+      {
+        "id": 9,
+        "value": "rizki",
+        "context": " Apa perbedaan fajar dan rizki? Apa perbedaan fajar dan"
+      },
+      {
+        "id": 9,
+        "value": "fajar",
+        "context": "dan rizki? Apa perbedaan fajar dan rizki? Di mana saya "
+      },
+      {
+        "id": 9,
+        "value": "rizki",
+        "context": " Apa perbedaan fajar dan rizki? Di mana saya bisa menem"
+      },
+      {
+        "id": 9,
+        "value": "jaya",
+        "context": "mana saya bisa menemukan jaya? Apa arti kata eka dalam"
+      }
+    ]
+  }
+}

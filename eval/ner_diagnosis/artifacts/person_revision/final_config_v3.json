@@ -1,0 +1,24 @@
+{
+  "architecture_version": "v3",
+  "long_prompt_strategy": "sentence_segmentation_with_1sentence_overlap",
+  "parameters": {
+    "max_segment_size": 500,
+    "long_prompt_char_threshold": 500,
+    "person_score_threshold": 0.5,
+    "person_recovery_threshold": 0.14,
+    "merge_adjacent": true,
+    "filter_lexical_mentions": true
+  },
+  "file_hashes": {
+    "main_py": "26bb289ea85f8dc0513fd9ae08a1d9a431f14af8ca2eefdd5466dc4ca1ea3c0c",
+    "prompt_segmentation_py": "e9d41d4f922086e2ff5ebdbd4786342a54a31d164a38dc37cce5b3cb072ae459",
+    "person_postprocessing_py": "23ce18687aedbc4564c55232549a1e57f76f88f234abe2274d09f7958e83478d"
+  },
+  "long_test_dataset": {
+    "file": "long_test_100_prompts.jsonl",
+    "seed": 2026,
+    "num_prompts": 100,
+    "total_gold_entities": 251,
+    "sha256": "482b6734da45c5a9a513c849c415812ca954cafbea9d707d567b53ea1409eaa6"
+  }
+}

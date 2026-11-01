@@ -1,6 +1,7 @@
 import logging
 import threading
 from typing import List, NamedTuple, Optional, Tuple
+import numpy as np
 
 import torch
 torch.set_num_threads(4)
@@ -28,6 +29,19 @@ from presidio_anonymizer.entities import OperatorConfig
 from spacy.language import Language
 
 from person_postprocessing import postprocess_person_results
+from prompt_segmentation import create_overlapping_segments, deduplicate_overlapping_results
+
+import os
+from pathlib import Path
+
+# Backend inference configuration: "onnx" or "pytorch"
+INFERENCE_BACKEND = os.getenv("INFERENCE_BACKEND", "onnx").lower()
+ONNX_INTRA_OP_THREADS = int(os.getenv("ONNX_INTRA_OP_THREADS", "8"))
+ONNX_MODEL_PATH = Path(__file__).resolve().parent / "eval/ner_diagnosis/artifacts/onnx_models/bert_ner_fp32.onnx"
+_ONNX_SESSION = None
+
+LONG_PROMPT_CHAR_THRESHOLD = 500
+MAX_SEGMENT_SIZE = 500
 
 # =====================================================================
 # 1. INISIALISASI APLIKASI FASTAPI + CORS
@@ -238,6 +252,12 @@ ANONYMIZER_OPERATORS = {
 
 anonymizer = AnonymizerEngine()
 
+STRUCTURED_ENTITIES = [e for e in ENTITY_TYPES if e != "PERSON"]
+_STRUCTURED_RECOGNIZERS = [
+    r for r in analyzer.registry.recognizers
+    if any(e in STRUCTURED_ENTITIES for e in r.supported_entities)
+]
+
 # =====================================================================
 # DATA MODELS (Request & Response API)
 # =====================================================================
@@ -329,7 +349,7 @@ _ORG_LOC_INDICES = None
 
 
 def _get_hf_pipe_components():
-    global _HF_PIPE, _PER_INDICES, _ORG_LOC_INDICES
+    global _HF_PIPE, _PER_INDICES, _ORG_LOC_INDICES, _ONNX_SESSION
     if _HF_PIPE is None and PERSON_ENGINE == PERSON_MODEL:
         try:
             _HF_PIPE = nlp_engine.nlp[LANGUAGE].get_pipe("hf_token_pipe").hf_pipeline
@@ -343,21 +363,69 @@ def _get_hf_pipe_components():
                 if "ORG" in label or "LOC" in label or "GPE" in label
             )
 
+            # Initialize ONNX session if configured
+            if INFERENCE_BACKEND == "onnx" and ONNX_MODEL_PATH.exists():
+                try:
+                    import onnxruntime as ort
+                    sess_opts = ort.SessionOptions()
+                    sess_opts.intra_op_num_threads = ONNX_INTRA_OP_THREADS
+                    sess_opts.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_ALL
+                    _ONNX_SESSION = ort.InferenceSession(str(ONNX_MODEL_PATH), sess_opts, providers=["CPUExecutionProvider"])
+                    logger.info("ONNX Runtime session loaded successfully (threads=%d).", ONNX_INTRA_OP_THREADS)
+                except Exception as ort_err:
+                    logger.exception("Gagal memuat ONNX session (%s); fallback ke PyTorch.", ort_err)
+                    _ONNX_SESSION = None
+
             # Hook pipeline forward pass to capture chunks in thread-local storage per request
             orig_forward = _HF_PIPE._forward
 
             def hooked_forward(model_inputs):
-                out = orig_forward(model_inputs)
+                if _ONNX_SESSION is not None and INFERENCE_BACKEND == "onnx":
+                    special_tokens_mask = model_inputs.pop("special_tokens_mask")
+                    offset_mapping = model_inputs.pop("offset_mapping", None)
+                    sentence = model_inputs.pop("sentence")
+                    is_last = model_inputs.pop("is_last")
+                    word_ids = model_inputs.pop("word_ids", None)
+                    word_to_chars_map = model_inputs.pop("word_to_chars_map", None)
+
+                    ort_inputs = {
+                        "input_ids": model_inputs["input_ids"].numpy(),
+                        "attention_mask": model_inputs["attention_mask"].numpy(),
+                        "token_type_ids": (
+                            model_inputs["token_type_ids"].numpy()
+                            if "token_type_ids" in model_inputs
+                            else np.zeros_like(model_inputs["input_ids"].numpy())
+                        ),
+                    }
+                    ort_logits = _ONNX_SESSION.run(None, ort_inputs)[0]
+                    logits = torch.from_numpy(ort_logits)
+
+                    out = {
+                        "logits": logits,
+                        "special_tokens_mask": special_tokens_mask,
+                        "offset_mapping": offset_mapping,
+                        "sentence": sentence,
+                        "is_last": is_last,
+                        "word_ids": word_ids,
+                        "word_to_chars_map": word_to_chars_map,
+                        **model_inputs,
+                    }
+                else:
+                    out = orig_forward(model_inputs)
+
                 active_text = getattr(_REQUEST_STATE, "active_text", None)
                 if active_text is not None:
                     logits = out.get("logits")
                     offsets = out.get("offset_mapping")
                     if logits is not None and offsets is not None:
-                        raw_offsets = offsets[0].tolist() if isinstance(offsets, torch.Tensor) else list(offsets[0])
-                        chunk = PipelineChunk(logits=logits.detach(), offsets=raw_offsets)
+                        batch_size = logits.shape[0] if logits.dim() >= 2 else 1
                         collected = getattr(_REQUEST_STATE, "collected_chunks", None)
                         if collected is not None:
-                            collected.append(chunk)
+                            for b in range(batch_size):
+                                b_logits = logits[b : b + 1] if logits.dim() == 3 else logits
+                                b_offsets = offsets[b].tolist() if isinstance(offsets, torch.Tensor) else list(offsets[b])
+                                chunk = PipelineChunk(logits=b_logits.detach(), offsets=b_offsets)
+                                collected.append(chunk)
                 return out
 
             _HF_PIPE._forward = hooked_forward
@@ -537,34 +605,133 @@ def sanitize_prompt(request: PromptRequest):
     _REQUEST_STATE.cache = None
 
     try:
-        with _INFERENCE_SEMAPHORE, torch.inference_mode():
-            analysis_results = analyzer.analyze(
-                text=request.text,
-                entities=ENTITY_TYPES,
-                language=LANGUAGE,
-                score_threshold=0.0,
+        # 1. Short prompt path (<= LONG_PROMPT_CHAR_THRESHOLD)
+        if len(request.text) <= LONG_PROMPT_CHAR_THRESHOLD:
+            with _INFERENCE_SEMAPHORE, torch.inference_mode():
+                analysis_results = analyzer.analyze(
+                    text=request.text,
+                    entities=ENTITY_TYPES,
+                    language=LANGUAGE,
+                    score_threshold=0.0,
+                )
+
+                # Atomically build immutable cache for this request
+                collected = getattr(_REQUEST_STATE, "collected_chunks", [])
+                _REQUEST_STATE.cache = RequestPipelineCache(
+                    sentence=request.text,
+                    chunks=tuple(collected),
+                )
+
+                if PERSON_RECOVERY_THRESHOLD > 0.0:
+                    recovered = _recover_org_loc_candidates(request.text, PERSON_RECOVERY_THRESHOLD)
+                    if recovered:
+                        analysis_results = list(analysis_results) + recovered
+
+            analysis_results = postprocess_person_results(
+                analysis_results,
+                request.text,
+                PERSON_SCORE_THRESHOLD,
+                merge_adjacent=PERSON_MERGE_ADJACENT,
+                filter_lexical_mentions=PERSON_FILTER_LEXICAL_MENTIONS,
             )
+            analysis_results = _clean_analysis_results(analysis_results, request.text)
 
-            # Atomically build immutable cache for this request
-            collected = getattr(_REQUEST_STATE, "collected_chunks", [])
-            _REQUEST_STATE.cache = RequestPipelineCache(
-                sentence=request.text,
-                chunks=tuple(collected),
-            )
+        else:
+            # 2. Long prompt path (> LONG_PROMPT_CHAR_THRESHOLD) with sentence segmentation
+            segments = create_overlapping_segments(request.text, max_segment_size=MAX_SEGMENT_SIZE)
 
-            if PERSON_RECOVERY_THRESHOLD > 0.0:
-                recovered = _recover_org_loc_candidates(request.text, PERSON_RECOVERY_THRESHOLD)
-                if recovered:
-                    analysis_results = list(analysis_results) + recovered
+            if len(segments) <= 1:
+                with _INFERENCE_SEMAPHORE, torch.inference_mode():
+                    analysis_results = analyzer.analyze(
+                        text=request.text,
+                        entities=ENTITY_TYPES,
+                        language=LANGUAGE,
+                        score_threshold=0.0,
+                    )
+                    collected = getattr(_REQUEST_STATE, "collected_chunks", [])
+                    _REQUEST_STATE.cache = RequestPipelineCache(
+                        sentence=request.text,
+                        chunks=tuple(collected),
+                    )
+                    if PERSON_RECOVERY_THRESHOLD > 0.0:
+                        recovered = _recover_org_loc_candidates(request.text, PERSON_RECOVERY_THRESHOLD)
+                        if recovered:
+                            analysis_results = list(analysis_results) + recovered
+                analysis_results = postprocess_person_results(
+                    analysis_results,
+                    request.text,
+                    PERSON_SCORE_THRESHOLD,
+                    merge_adjacent=PERSON_MERGE_ADJACENT,
+                    filter_lexical_mentions=PERSON_FILTER_LEXICAL_MENTIONS,
+                )
+                analysis_results = _clean_analysis_results(analysis_results, request.text)
+            else:
+                # A. Run structured regex recognizers on FULL TEXT
+                structured_results = []
+                for r in _STRUCTURED_RECOGNIZERS:
+                    structured_results.extend(r.analyze(text=request.text, entities=STRUCTURED_ENTITIES))
 
-        analysis_results = postprocess_person_results(
-            analysis_results,
-            request.text,
-            PERSON_SCORE_THRESHOLD,
-            merge_adjacent=PERSON_MERGE_ADJACENT,
-            filter_lexical_mentions=PERSON_FILTER_LEXICAL_MENTIONS,
-        )
-        analysis_results = _clean_analysis_results(analysis_results, request.text)
+                # B. Run batched NER on overlapping segments
+                seg_texts = [s[2] for s in segments]
+                pipe, per_indices, org_loc_indices = _get_hf_pipe_components()
+
+                with _INFERENCE_SEMAPHORE, torch.inference_mode():
+                    seg_preds = pipe(seg_texts, batch_size=len(seg_texts))
+                    if isinstance(seg_preds, dict):
+                        seg_preds = [seg_preds]
+
+                candidates = list(structured_results)
+                for (seg_start, seg_end, seg_txt), p_list in zip(segments, seg_preds):
+                    if isinstance(p_list, dict):
+                        p_list = [p_list]
+                    for ent in p_list:
+                        grp = ent.get("entity_group", ent.get("entity", ""))
+                        if grp in ("PER", "PERSON"):
+                            candidates.append(
+                                RecognizerResult(
+                                    entity_type="PERSON",
+                                    start=seg_start + ent["start"],
+                                    end=seg_start + ent["end"],
+                                    score=float(ent["score"]),
+                                )
+                            )
+
+                # C. P3 Recovery for segments using captured chunks
+                collected = getattr(_REQUEST_STATE, "collected_chunks", [])
+                if PERSON_RECOVERY_THRESHOLD > 0.0 and len(collected) == len(segments):
+                    for k, (seg_start, seg_end, seg_txt) in enumerate(segments):
+                        chunk = collected[k]
+                        logits = chunk.logits[0] if chunk.logits.dim() == 3 else chunk.logits
+                        probs = torch.softmax(logits, dim=-1)
+                        per_probs = probs[:, per_indices].sum(dim=-1).tolist()
+                        argmax_indices = logits.argmax(dim=-1).tolist()
+                        token_map = {}
+                        for i, (tok_s, tok_e) in enumerate(chunk.offsets):
+                            if tok_s == tok_e:
+                                continue
+                            if argmax_indices[i] in org_loc_indices:
+                                token_map[(tok_s, tok_e)] = per_probs[i]
+                        recovered = _spans_from_token_map(token_map, PERSON_RECOVERY_THRESHOLD)
+                        for r in recovered:
+                            candidates.append(
+                                RecognizerResult(
+                                    entity_type="PERSON",
+                                    start=seg_start + r.start,
+                                    end=seg_start + r.end,
+                                    score=r.score,
+                                )
+                            )
+
+                # D. Postprocess merged results with P2 rules, deduplicate, and clean
+                analysis_results = postprocess_person_results(
+                    candidates,
+                    request.text,
+                    PERSON_SCORE_THRESHOLD,
+                    merge_adjacent=PERSON_MERGE_ADJACENT,
+                    filter_lexical_mentions=PERSON_FILTER_LEXICAL_MENTIONS,
+                )
+                analysis_results = deduplicate_overlapping_results(analysis_results)
+                analysis_results = _clean_analysis_results(analysis_results, request.text)
 
         anonymized_result = anonymizer.anonymize(
             text=request.text,

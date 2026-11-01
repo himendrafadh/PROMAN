@@ -46,7 +46,7 @@ class TestLongPromptP3(unittest.TestCase):
         """Prompt 1000 characters with multiple distinct names."""
         body = (
             "Selamat pagi, kami membutuhkan konfirmasi berkas personalia. "
-            "Tolong hubungi Ahmad Dahlan untuk laporan keuangan dan Dewi Lestari untuk data logistik. "
+            "Tolong hubungi Ahmad Dahlan untuk laporan keuangan dan Siti Rahmawati untuk data logistik. "
             "Semua dokumen harus diverifikasi bersama Joko Widodo sebelum jam lima sore. "
         ) * 6
         text = body[:1000].ljust(1000, " ")
@@ -55,7 +55,7 @@ class TestLongPromptP3(unittest.TestCase):
         resp = api.sanitize_prompt(api.PromptRequest(text=text))
         self.assertIn("[PERSON]", resp.masked_text)
         self.assertNotIn("Ahmad Dahlan", resp.masked_text)
-        self.assertNotIn("Dewi Lestari", resp.masked_text)
+        self.assertNotIn("Siti Rahmawati", resp.masked_text)
 
     def test_2000_characters(self):
         """Prompt 2000 characters spanning multiple paragraphs."""
