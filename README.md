@@ -1,162 +1,214 @@
-# 🛡️ AI Privacy Shield — AI Prompt Security
+# AI Privacy Shield - AI Prompt Security
 
-> **Real-Time PII Masking & Privacy Guard for AI Prompts (ChatGPT & Google Gemini)**
+> Real-time PII masking & privacy guard for ChatGPT dan Google Gemini, sepenuhnya lokal.
 
-**AI Privacy Shield** adalah solusi keamanan privasi data berbasis **Chrome Extension (Manifest V3)** dan **FastAPI Backend (Python)**. Sistem ini memanfaatkan **Microsoft Presidio** yang dikustomisasi khusus untuk mendeteksi dan menyamarkan data pribadi sensitif (*Personally Identifiable Information* / PII) Indonesia—seperti **NIK (Nomor Induk Kependudukan)**, **Nomor Handphone (+62 / 08xx)**, **Nama Orang**, dan **Email**—sebelum prompt dikirimkan ke model AI publik.
+**AI Privacy Shield** adalah ekstensi browser Manifest V3 yang bekerja bersama backend FastAPI lokal dan Microsoft Presidio. Prompt disadap di browser, dikirim ke backend lokal untuk disamarkan, lalu prompt yang sudah dianonimkan dikirim ke ChatGPT/Gemini. Respons AI yang mengandung placeholder dikembalikan ke nilai asli hanya di antarmuka pengguna.
 
----
-
-## 🚀 Fitur Utama
-
-- 🔍 **Real-Time Prompt Interception**: Menangkap teks prompt pada antarmuka web AI (ChatGPT, Google Gemini) sebelum terkirim ke server penyedia LLM.
-- ⚡ **High-Performance Sanitization API**: Didukung oleh FastAPI dan Uvicorn untuk pemrosesan teks asinkron berkecepatan tinggi.
-- 🇮🇩 **Custom Indonesian PII Recognizers**:
-  - **ID_NIK**: Regex 16-digit berbasis pola kependudukan dengan *context-aware detection* ("nik", "ktp", "nomor induk", dll).
-  - **ID_PHONE**: Deteksi variasi nomor telepon Indonesia (`+62`, `62`, atau `08`).
-  - **Standard Entities**: Mendukung entitas global Presidio bawaan (`PERSON`, `EMAIL_ADDRESS`, dsb).
-- 📊 **Evaluation & Benchmark Ready**: Disertai skrip pembuat dataset sintetis (*Faker*) dan pengunduh data uji IndoNER (*IndoNLU Benchmark*) untuk evaluasi metrik *Precision*, *Recall*, dan *F1-Score*.
+Arsitektur ini **tidak memakai mitmproxy, VM Ubuntu, VirtualBox, atau server perantara eksternal**. Semua pemrosesan PII berjalan di komputer pengguna.
 
 ---
 
-## 📁 Struktur Direktori
+## Arsitektur
+
+```text
+Browser (ChatGPT / Gemini)
+        |
+        |  prompt asli
+        v
+Chrome Extension (content.js)
+        |
+        |  POST /sanitize
+        v
+FastAPI lokal (127.0.0.1:8000)
+        |
+        v
+Microsoft Presidio + spaCy
+        |
+        |  masked_text
+        v
+Chrome Extension
+        |
+        |  prompt teranonimkan
+        v
+ChatGPT / Gemini
+```
+
+Pemetaan placeholder ke nilai asli disimpan sementara di memori content script dan dipakai untuk de-anonimisasi tampilan respons.
+
+---
+
+## Fitur
+
+- Intersepsi prompt sebelum dikirim ke AI.
+- Deteksi dan masking PII Indonesia:
+  - NIK 16 digit
+  - NPWP format lama 15 digit dan format baru 16 digit
+  - Nomor HP Indonesia (`+62`, `62`, `08`)
+  - Alamat Indonesia berbasis awalan `Jl.`, `Jalan`, `Gg.`, `Gang`, `Blok`
+- Deteksi entitas Presidio bawaan: `PERSON` dan `EMAIL_ADDRESS`.
+- Placeholder memakai kurung siku: `[PERSON]`, `[ID_NIK]`, `[ID_NPWP]`, `[ID_PHONE]`, `[ID_ADDRESS]`, `[EMAIL_ADDRESS]`.
+- De-anonimisasi respons AI secara lokal menggunakan `MutationObserver`.
+- Fail-closed: jika backend lokal tidak aktif, prompt dibatalkan.
+
+---
+
+## Struktur Direktori
 
 ```text
 AI Prompt Security/
-│
-├── main.py                     # Entry point FastAPI & Logika Microsoft Presidio
-├── requirements.txt            # Daftar pustaka & dependensi Python
-├── .gitignore                  # Berkas pengabaian git
-├── README.md                   # Dokumentasi proyek
-│
-├── extension/                  # Chrome Extension (Manifest V3)
-│   ├── manifest.json           # Konfigurasi perizinan & content scripts
-│   └── content.js              # Script injeksi untuk intercept prompt chat
-│
-├── skrip_dataset.py            # Generator dataset dummy (Faker id_ID)
-├── dataset_sintetis.csv        # Hasil generate 120 sampel kalimat uji
-└── dataset_indonlu.py          # Script pengambil data IndoNER dari IndoNLU GitHub
+├── main.py
+├── requirements.txt
+├── README.md
+├── .gitignore
+├── extension/
+│   ├── manifest.json
+│   └── content.js
+├── skrip_dataset.py
+├── dataset_sintetis.csv
+└── dataset_indonlu.py
 ```
 
 ---
 
-## 🛠️ Prasyarat Sistem
+## Prasyarat
 
-- **Python**: Versi 3.10 atau lebih baru
-- **Google Chrome**: Versi 110 atau lebih baru (Mendukung Manifest V3)
-- **Git**
+- Python 3.10 atau lebih baru
+- Google Chrome atau Microsoft Edge versi terbaru
+- Git
 
 ---
 
-## ⚙️ Panduan Instalasi & Pengaturan
+## 1. Menjalankan Backend Lokal
 
-### 1. Kloning Repositori & Buat Virtual Environment
-
-```bash
-# Masuk ke folder proyek
+```powershell
 cd "AI Prompt Security"
 
-# Buat virtual environment
 python -m venv .venv
-
-# Aktivasi virtual environment (Windows PowerShell)
 .venv\Scripts\Activate.ps1
 
-# Atau Windows Command Prompt (CMD)
-.venv\Scripts\activate.bat
-```
-
-### 2. Instal Dependensi Python
-
-```bash
 pip install -r requirements.txt
+python -m spacy download xx_ent_wiki_sm
+
+uvicorn main:app --reload --port 8000
 ```
 
-### 3. Unduh Model Bahasa spaCy
+Backend tersedia di:
 
-Microsoft Presidio memerlukan model spaCy untuk mendeteksi entitas dasar (seperti `PERSON`):
+- API: `http://127.0.0.1:8000`
+- Swagger UI: `http://127.0.0.1:8000/docs`
+- Endpoint sanitasi: `POST http://127.0.0.1:8000/sanitize`
 
-```bash
-python -m spacy download en_core_web_lg
-```
-*(Catatan: Anda juga bisa menggunakan model yang lebih ringan seperti `en_core_web_sm` jika menghemat memori).*
+Biarkan terminal backend tetap berjalan selama ekstensi digunakan.
 
 ---
 
-## 🖥️ Menjalankan Backend API
+## 2. Memasang Ekstensi di Chrome/Edge
 
-Jalankan server API FastAPI secara lokal menggunakan Uvicorn:
+1. Buka `chrome://extensions` atau `edge://extensions`.
+2. Aktifkan **Developer mode**.
+3. Klik **Load unpacked**.
+4. Pilih folder `extension/` dari repositori ini.
+5. Pastikan ekstensi **AI Privacy Shield** muncul dan aktif.
+6. Buka tab baru ke `https://chatgpt.com` atau `https://gemini.google.com`.
+7. Buka DevTools Console dan pastikan muncul log:
 
-```bash
-uvicorn main:app --reload --host 127.0.0.1 --port 8000
+```text
+[AI Privacy Shield] aktif! Sedang memantau kolom chat...
 ```
 
-- API Base URL: `http://127.0.0.1:8000`
-- Dokumentasi Interaktif (Swagger UI): `http://127.0.0.1:8000/docs`
-- Redoc UI: `http://127.0.0.1:8000/redoc`
+---
 
-### Contoh Pengujian Endpoint API
+## 3. Cara Menggunakan
 
-**Endpoint**: `POST /sanitize`
+1. Pastikan backend lokal berjalan.
+2. Buka ChatGPT atau Gemini.
+3. Tulis prompt yang mengandung data pribadi, misalnya:
 
-**Request Body**:
+```text
+Tolong buatkan surat untuk Budi Santoso dengan NIK 3201234567890001,
+NPWP 12.345.678.9-123.000, dan hubungi via wa 081234567890.
+```
+
+4. Tekan **Enter** atau klik tombol kirim.
+5. Ekstensi akan:
+   - menghentikan pengiriman prompt asli,
+   - memanggil backend lokal,
+   - mengganti isi kolom dengan teks yang sudah disamarkan,
+   - mengirim prompt teranonimkan ke AI.
+6. Prompt yang dikirim ke AI berisi placeholder seperti:
+
+```text
+Tolong buatkan surat untuk [PERSON] dengan NIK [ID_NIK],
+NPWP [ID_NPWP], dan hubungi via wa [ID_PHONE].
+```
+
+7. Saat respons AI muncul, placeholder dikembalikan menjadi nilai asli hanya di tampilan browser.
+
+---
+
+## Alur Data & Keamanan
+
+- Prompt asli tidak dikirim langsung ke penyedia AI.
+- Prompt asli hanya dikirim ke backend lokal `127.0.0.1:8000`.
+- Yang dikirim ke ChatGPT/Gemini adalah `masked_text`.
+- Pemetaan placeholder disimpan di memori content script dan hilang saat halaman di-reload.
+- Jika backend tidak aktif atau gagal merespons, prompt dibatalkan dan pengguna melihat notifikasi error.
+- Tidak ada proxy eksternal, VM, atau layanan cloud tambahan.
+
+---
+
+## Contoh API
+
+**Request:**
+
 ```json
 {
-  "text": "Tolong buatkan surat untuk Budi Santoso dengan NIK 3201234567890001 dan hubungi via wa 081234567890."
+  "text": "NIK 3201234567890001, NPWP 12.345.678.9-123.000, HP +62 812-3456-7890."
 }
 ```
 
-**Response**:
+**Response:**
+
 ```json
 {
-  "original_text": "Tolong buatkan surat untuk Budi Santoso dengan NIK 3201234567890001 dan hubungi via wa 081234567890.",
-  "masked_text": "Tolong buatkan surat untuk <PERSON> dengan NIK <ID_NIK> dan hubungi via wa <ID_PHONE>."
+  "original_text": "NIK 3201234567890001, NPWP 12.345.678.9-123.000, HP +62 812-3456-7890.",
+  "masked_text": "NIK [ID_NIK], NPWP [ID_NPWP], HP [ID_PHONE]."
 }
 ```
 
 ---
 
-## 🧩 Memasang Ekstensi di Google Chrome
+## Pengujian Dataset
 
-1. Buka browser **Google Chrome**.
-2. Masuk ke halaman pengelolaan ekstensi: `chrome://extensions`
-3. Aktifkan **Developer mode** (Mode pengembang) di sudut kanan atas.
-4. Klik tombol **Load unpacked** di sudut kiri atas.
-5. Arahkan dan pilih folder `extension/` dari repositori ini.
-6. Buka tab baru ke **[ChatGPT](https://chatgpt.com)** atau **[Google Gemini](https://gemini.google.com)**.
-7. Tekan `F12` > buka tab **Console**, pastikan muncul pesan:
-   ```text
-   🔒 AI Privacy Shield aktif! Sedang memantau kolom chat...
-   ```
+```powershell
+python skrip_dataset.py
+python dataset_indonlu.py
+```
+
+- `skrip_dataset.py` membuat dataset sintetis PII Indonesia.
+- `dataset_indonlu.py` mengunduh data uji IndoNER dari IndoNLU.
 
 ---
 
-## 📈 Dataset & Pengujian Model
+## Tech Stack
 
-Proyek ini dilengkapi alat evaluasi untuk memvalidasi performa deteksi entitas:
-
-1. **Pembuatan Dataset Sintetis (Faker ID)**:
-   ```bash
-   python skrip_dataset.py
-   ```
-   Menghasilkan `dataset_sintetis.csv` yang berisi 100 kalimat bertag PII (NIK & No HP) dan 20 kalimat netral (*False Positive test*).
-
-2. **Pengujian dengan Data Riil IndoNER (IndoNLU)**:
-   ```bash
-   python dataset_indonlu.py
-   ```
-   Mengunduh dan mengekstrak data uji CoNLL dari repositori resmi IndoBenchmark untuk validasi entitas nama dan organisasi berbahasa Indonesia.
+- **Backend:** FastAPI, Uvicorn, Pydantic
+- **NLP/Privacy:** Microsoft Presidio, spaCy (`xx_ent_wiki_sm`)
+- **Extension:** Chrome Extension Manifest V3, Vanilla JavaScript
+- **Testing:** Faker, Pandas, IndoNLU
 
 ---
 
-## 🧰 Tech Stack
+## Batasan
 
-- **Backend**: FastAPI, Uvicorn, Pydantic
-- **NLP / Privacy Engine**: Microsoft Presidio Analyzer & Anonymizer, spaCy
-- **Frontend / Client**: Chrome Extension Manifest V3 (Vanilla JavaScript)
-- **Data & Testing**: Faker (Bahasa Indonesia), IndoNLU Dataset, Pandas
+- Selector DOM ChatGPT/Gemini dapat berubah sewaktu-waktu.
+- Placeholder dengan tipe yang sama dan muncul lebih dari sekali dipulihkan secara best-effort berdasarkan urutan kemunculan.
+- De-anonimisasi streaming bergantung pada struktur DOM situs.
+- Ekstensi hanya aktif di `chatgpt.com` dan `gemini.google.com`.
+- Backend harus berjalan di `127.0.0.1:8000`.
 
 ---
 
-## 📄 Lisensi
+## Lisensi
 
-Proyek ini dikembangkan untuk keperluan akademik dan penelitian pada mata kuliah **Data & Network Security**.
+Dikembangkan untuk keperluan akademik mata kuliah **Data & Network Security**.

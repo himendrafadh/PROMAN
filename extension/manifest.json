@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "AI Privacy Shield",
-  "version": "1.0.0",
-  "description": "Ekstensi Chrome untuk menyamarkan data pribadi (PII) pada prompt AI secara real-time.",
+  "version": "1.1.0",
+  "description": "Ekstensi Chrome/Edge untuk menyamarkan PII pada prompt AI secara lokal sebelum dikirim ke ChatGPT atau Gemini.",
   "permissions": [
     "activeTab",
     "scripting"
