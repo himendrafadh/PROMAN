@@ -1,0 +1,19 @@
+{
+  "harness_a_pipe_only": {
+    "median_ms": 187.03,
+    "p95_ms": 192.37
+  },
+  "harness_b_full_e2e": {
+    "median_ms": 216.77,
+    "p95_ms": 255.76
+  },
+  "delta_ms": 29.74,
+  "stages_breakdown_ms": {
+    "segmentation": 0.08,
+    "structured_regex": 0.18,
+    "batched_pipe": 208.25,
+    "p3_recovery": 0.68,
+    "p2_dedup_clean": 7.19,
+    "anonymizer": 0.4
+  }
+}

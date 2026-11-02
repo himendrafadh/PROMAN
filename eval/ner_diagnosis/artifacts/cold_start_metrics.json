@@ -1,0 +1,7 @@
+{
+  "total_model_load_time_ms": 56822.05,
+  "import_presidio_time_ms": 55342.43,
+  "onnx_session_init_time_ms": 1479.62,
+  "first_request_cold_ms": 54.94,
+  "second_request_warm_ms": 40.14
+}

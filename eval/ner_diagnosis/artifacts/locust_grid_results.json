@@ -1,0 +1,129 @@
+{
+  "grid_results": {
+    "8x4": {
+      "10u": {
+        "tag": "8x4",
+        "users": 10,
+        "duration_s": 60,
+        "requests": 1804,
+        "failures": 0,
+        "failure_rate_pct": 0.0,
+        "requests_per_sec": 30.87,
+        "median_ms": 57.0,
+        "p95_ms": 110.0,
+        "avg_ms": 70.36,
+        "structured_pii_violations": 0,
+        "clean_responses": 1599
+      },
+      "25u": {
+        "tag": "8x4",
+        "users": 25,
+        "duration_s": 60,
+        "requests": 2672,
+        "failures": 0,
+        "failure_rate_pct": 0.0,
+        "requests_per_sec": 44.87,
+        "median_ms": 290.0,
+        "p95_ms": 390.0,
+        "avg_ms": 291.37,
+        "structured_pii_violations": 0,
+        "clean_responses": 2345
+      }
+    },
+    "4x4": {
+      "10u": {
+        "tag": "4x4",
+        "users": 10,
+        "duration_s": 60,
+        "requests": 1735,
+        "failures": 0,
+        "failure_rate_pct": 0.0,
+        "requests_per_sec": 29.71,
+        "median_ms": 69.0,
+        "p95_ms": 130.0,
+        "avg_ms": 82.55,
+        "structured_pii_violations": 0,
+        "clean_responses": 1558
+      },
+      "25u": {
+        "tag": "4x4",
+        "users": 25,
+        "duration_s": 60,
+        "requests": 2422,
+        "failures": 0,
+        "failure_rate_pct": 0.0,
+        "requests_per_sec": 40.65,
+        "median_ms": 350.0,
+        "p95_ms": 450.0,
+        "avg_ms": 350.31,
+        "structured_pii_violations": 0,
+        "clean_responses": 2107
+      }
+    },
+    "8x2": {
+      "10u": {
+        "tag": "8x2",
+        "users": 10,
+        "duration_s": 60,
+        "requests": 1786,
+        "failures": 0,
+        "failure_rate_pct": 0.0,
+        "requests_per_sec": 30.56,
+        "median_ms": 57.0,
+        "p95_ms": 120.0,
+        "avg_ms": 71.26,
+        "structured_pii_violations": 0,
+        "clean_responses": 1584
+      },
+      "25u": {
+        "tag": "8x2",
+        "users": 25,
+        "duration_s": 60,
+        "requests": 2318,
+        "failures": 0,
+        "failure_rate_pct": 0.0,
+        "requests_per_sec": 38.9,
+        "median_ms": 380.0,
+        "p95_ms": 480.0,
+        "avg_ms": 377.71,
+        "structured_pii_violations": 0,
+        "clean_responses": 2044
+      }
+    },
+    "4x2": {
+      "10u": {
+        "tag": "4x2",
+        "users": 10,
+        "duration_s": 60,
+        "requests": 1736,
+        "failures": 0,
+        "failure_rate_pct": 0.0,
+        "requests_per_sec": 29.65,
+        "median_ms": 63.0,
+        "p95_ms": 140.0,
+        "avg_ms": 78.81,
+        "structured_pii_violations": 0,
+        "clean_responses": 1539
+      },
+      "25u": {
+        "tag": "4x2",
+        "users": 25,
+        "duration_s": 60,
+        "requests": 2056,
+        "failures": 0,
+        "failure_rate_pct": 0.0,
+        "requests_per_sec": 35.16,
+        "median_ms": 450.0,
+        "p95_ms": 530.0,
+        "avg_ms": 443.23,
+        "structured_pii_violations": 0,
+        "clean_responses": 1828
+      }
+    }
+  },
+  "best_config": {
+    "tag": "8x4",
+    "p95_ms_25u": 390.0,
+    "median_ms_25u": 290.0
+  }
+}

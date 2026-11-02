@@ -90,6 +90,7 @@ reports/
 !/reports/synthetic_test2_report.md
 !/reports/ablation_test2.md
 !/reports/latency_optimization.md
+!/reports/onnx_latency.md
 
 # ==========================================
 # IDEs & Editors
