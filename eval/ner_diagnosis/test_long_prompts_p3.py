@@ -38,7 +38,7 @@ class TestLongPromptP3(unittest.TestCase):
         self.assertEqual(len(text), 600)
 
         resp = api.sanitize_prompt(api.PromptRequest(text=text))
-        self.assertIn("PERSON", resp.masked_text)
+        self.assertIn("{{PERSON_", resp.masked_text)
         self.assertNotIn("Budi Santoso", resp.masked_text)
         self.assertNotIn("Siti Rahmawati", resp.masked_text)
 
@@ -53,7 +53,7 @@ class TestLongPromptP3(unittest.TestCase):
         self.assertEqual(len(text), 1000)
 
         resp = api.sanitize_prompt(api.PromptRequest(text=text))
-        self.assertIn("PERSON", resp.masked_text)
+        self.assertIn("{{PERSON_", resp.masked_text)
         self.assertNotIn("Ahmad Dahlan", resp.masked_text)
         self.assertNotIn("Siti Rahmawati", resp.masked_text)
 
@@ -66,7 +66,7 @@ class TestLongPromptP3(unittest.TestCase):
         self.assertEqual(len(text), 2000)
 
         resp = api.sanitize_prompt(api.PromptRequest(text=text))
-        self.assertIn("PERSON", resp.masked_text)
+        self.assertIn("{{PERSON_", resp.masked_text)
         self.assertNotIn("Budi Santoso", resp.masked_text)
         self.assertNotIn("Siti Aminah", resp.masked_text)
         self.assertNotIn("Hendra Gunawan", resp.masked_text)
@@ -80,7 +80,7 @@ class TestLongPromptP3(unittest.TestCase):
         self.assertEqual(len(text), 3000)
 
         resp = api.sanitize_prompt(api.PromptRequest(text=text))
-        self.assertIn("PERSON", resp.masked_text)
+        self.assertIn("{{PERSON_", resp.masked_text)
         self.assertNotIn("Rudi Hartono", resp.masked_text)
         self.assertNotIn("Sri Mulyani", resp.masked_text)
 
@@ -127,7 +127,7 @@ class TestLongPromptP3(unittest.TestCase):
         boundary_name = selected_prompts[27][1]         # Labuh Hutapea (at char ~2463, in stride overlap)
         last_chunk_name = selected_prompts[-1][1]       # Gamanto Putri (at char ~3477, in chunk 1)
 
-        self.assertIn("PERSON", resp.masked_text)
+        self.assertIn("{{PERSON_", resp.masked_text)
         self.assertNotIn(first_chunk_name, resp.masked_text, f"First chunk name '{first_chunk_name}' not masked!")
         self.assertNotIn(boundary_name, resp.masked_text, f"Boundary name '{boundary_name}' not masked!")
         self.assertNotIn(last_chunk_name, resp.masked_text, f"Last chunk name '{last_chunk_name}' not masked!")

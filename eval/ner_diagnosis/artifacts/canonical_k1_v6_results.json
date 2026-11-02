@@ -1,0 +1,44 @@
+{
+  "SYNTH-DEV": {
+    "dataset": "SYNTH-DEV",
+    "count": 500,
+    "total_gold_person": 508,
+    "k1_leaked_count": 129,
+    "k1_rate_pct": 25.39,
+    "k1_rate_exact": 0.25393700787401574,
+    "bootstrap_95": {
+      "low_pct": 21.7,
+      "high_pct": 29.36
+    },
+    "official_stored_rate_pct": 25.39,
+    "is_identical": true
+  },
+  "TEST-2": {
+    "dataset": "TEST-2 (stored)",
+    "count": 500,
+    "total_gold_person": 561,
+    "k1_leaked_count": 133,
+    "k1_rate_pct": 23.71,
+    "k1_rate_exact": 0.23707664884135474,
+    "bootstrap_95": {
+      "low_pct": 20.15,
+      "high_pct": 27.59
+    },
+    "official_stored_rate_pct": 23.71,
+    "is_identical": true
+  },
+  "LONG-TEST": {
+    "dataset": "LONG-TEST",
+    "count": 100,
+    "total_gold_person": 251,
+    "k1_leaked_count": 68,
+    "k1_rate_pct": 27.09,
+    "k1_rate_exact": 0.27091633466135456,
+    "bootstrap_95": {
+      "low_pct": 21.72,
+      "high_pct": 32.81
+    },
+    "official_stored_rate_pct": 27.09,
+    "is_identical": true
+  }
+}

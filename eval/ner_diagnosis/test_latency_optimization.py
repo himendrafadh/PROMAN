@@ -17,7 +17,7 @@ class TestLatencyOptimization(unittest.TestCase):
         resp = api.sanitize_prompt(api.PromptRequest(text=text))
         
         self.assertIsNotNone(resp.masked_text)
-        self.assertIn("PERSON", resp.masked_text)
+        self.assertIn("{{PERSON_", resp.masked_text)
         # Verify thread-local state is purged to avoid memory leak or stale cross-request state
         self.assertIsNone(getattr(api._REQUEST_STATE, "cache", None))
         self.assertIsNone(getattr(api._REQUEST_STATE, "active_text", None))
@@ -58,7 +58,7 @@ class TestLatencyOptimization(unittest.TestCase):
         resp = api.sanitize_prompt(api.PromptRequest(text=long_text))
         self.assertIsNotNone(resp.masked_text)
         self.assertGreater(len(resp.extracted_entities), 0)
-        self.assertIn("PERSON", resp.masked_text)
+        self.assertIn("{{PERSON_", resp.masked_text)
 
     def test_threads_setting(self):
         """Verify PyTorch threads configuration."""
