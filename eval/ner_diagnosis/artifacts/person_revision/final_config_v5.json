@@ -1,0 +1,34 @@
+{
+  "architecture_version": "v5",
+  "inference_backend": "onnx",
+  "onnx_precision": "fp32",
+  "onnx_intra_op_threads": 8,
+  "long_prompt_strategy": "sentence_segmentation_with_1sentence_overlap",
+  "placeholder_format": "numbered_typed_consistent_with_mapping",
+  "placeholder_syntax": "{{TYPE_INDEX}}",
+  "hash_method": "LF-normalized (cross-platform, git-standard)",
+  "parameters": {
+    "max_segment_size": 500,
+    "long_prompt_char_threshold": 500,
+    "person_score_threshold": 0.5,
+    "person_recovery_threshold": 0.14,
+    "merge_adjacent": true,
+    "filter_lexical_mentions": true
+  },
+  "file_hashes": {
+    "main_py": "ceb9c343dcdfbad593cd1f5aaf839864afdb93cd0f666792cf4a99daf2632199",
+    "prompt_segmentation_py": "e9d41d4f922086e2ff5ebdbd4786342a54a31d164a38dc37cce5b3cb072ae459",
+    "person_postprocessing_py": "23ce18687aedbc4564c55232549a1e57f76f88f234abe2274d09f7958e83478d",
+    "bert_ner_fp32_onnx": "ab6573795feac97be659a196098485609ef960f401a73d6d7d8955d1df6f9433"
+  },
+  "raw_crlf_hashes_windows": {
+    "main_py": "22cc74ceb4aa202913f3d0faa791e0a62d803297f0dae17d512846e00549de7c"
+  },
+  "long_test_dataset": {
+    "file": "long_test_100_prompts.jsonl",
+    "seed": 2026,
+    "num_prompts": 100,
+    "total_gold_entities": 251,
+    "sha256": "482b6734da45c5a9a513c849c415812ca954cafbea9d707d567b53ea1409eaa6"
+  }
+}

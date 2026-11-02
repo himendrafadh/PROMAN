@@ -1,6 +1,6 @@
 import logging
 import threading
-from typing import List, NamedTuple, Optional, Tuple
+from typing import Dict, List, NamedTuple, Optional, Tuple
 import numpy as np
 
 import torch
@@ -252,6 +252,81 @@ ANONYMIZER_OPERATORS = {
 
 anonymizer = AnonymizerEngine()
 
+TYPE_PREFIX_MAP = {
+    "PERSON": "PERSON",
+    "EMAIL_ADDRESS": "EMAIL",
+    "ID_NIK": "NIK",
+    "ID_PHONE": "PHONE",
+    "ID_NPWP": "NPWP",
+    "ID_ADDRESS": "ADDRESS",
+}
+
+
+def anonymize_text_with_numbered_placeholders(
+    text: str,
+    analysis_results: List[RecognizerResult],
+) -> Tuple[str, Dict[str, str]]:
+    """
+    Anonymize text by replacing detected entities with typed, numbered placeholders:
+    - Numbered per entity type (1-indexed, e.g. {{PERSON_1}}, {{PERSON_2}}, {{EMAIL_1}}).
+    - Consistent for identical entity values (case-insensitive) within the same entity type.
+    - Preserves detection spans untouched; resolves overlapping spans by score and length.
+    - Returns (masked_text, placeholder_map).
+    """
+    if not text or not analysis_results:
+        return text, {}
+
+    # Sort candidates by (start ascending, -span_length descending, -score descending)
+    sorted_candidates = sorted(
+        analysis_results,
+        key=lambda r: (r.start, -(r.end - r.start), -float(r.score)),
+    )
+
+    non_overlapping: List[RecognizerResult] = []
+    for cand in sorted_candidates:
+        if not non_overlapping:
+            non_overlapping.append(cand)
+            continue
+        prev = non_overlapping[-1]
+        if cand.start < prev.end:
+            # Overlapping span: keep higher priority candidate
+            continue
+        non_overlapping.append(cand)
+
+    non_overlapping.sort(key=lambda r: r.start)
+
+    type_counters: Dict[str, int] = {}
+    seen_entities: Dict[Tuple[str, str], str] = {}
+    placeholder_map: Dict[str, str] = {}
+    replacements: List[Tuple[int, int, str]] = []
+
+    for res in non_overlapping:
+        ptype = TYPE_PREFIX_MAP.get(res.entity_type, res.entity_type.removeprefix("ID_"))
+        original_val = text[res.start : res.end]
+        norm_key = (ptype, original_val.strip().lower())
+
+        if norm_key not in seen_entities:
+            type_counters[ptype] = type_counters.get(ptype, 0) + 1
+            num = type_counters[ptype]
+            placeholder = f"{{{{{ptype}_{num}}}}}"
+            seen_entities[norm_key] = placeholder
+            placeholder_map[placeholder] = original_val
+        else:
+            placeholder = seen_entities[norm_key]
+
+        replacements.append((res.start, res.end, placeholder))
+
+    pieces: List[str] = []
+    last_idx = 0
+    for start, end, placeholder in replacements:
+        pieces.append(text[last_idx:start])
+        pieces.append(placeholder)
+        last_idx = end
+    pieces.append(text[last_idx:])
+    masked_text = "".join(pieces)
+
+    return masked_text, placeholder_map
+
 STRUCTURED_ENTITIES = [e for e in ENTITY_TYPES if e != "PERSON"]
 _STRUCTURED_RECOGNIZERS = [
     r for r in analyzer.registry.recognizers
@@ -277,6 +352,8 @@ class PromptResponse(BaseModel):
     original_text: str
     masked_text: str
     extracted_entities: List[DetectedEntity]
+    placeholder_map: Dict[str, str] = {}
+    mapping: Dict[str, str] = {}
 
 # =====================================================================
 # HELPER: BERSIHKAN HASIL ANALISIS
@@ -733,10 +810,9 @@ def sanitize_prompt(request: PromptRequest):
                 analysis_results = deduplicate_overlapping_results(analysis_results)
                 analysis_results = _clean_analysis_results(analysis_results, request.text)
 
-        anonymized_result = anonymizer.anonymize(
+        masked_text, placeholder_map = anonymize_text_with_numbered_placeholders(
             text=request.text,
-            analyzer_results=analysis_results,
-            operators=ANONYMIZER_OPERATORS,
+            analysis_results=analysis_results,
         )
 
         extracted_entities = [
@@ -752,8 +828,10 @@ def sanitize_prompt(request: PromptRequest):
 
         return PromptResponse(
             original_text=request.text,
-            masked_text=anonymized_result.text,
+            masked_text=masked_text,
             extracted_entities=extracted_entities,
+            placeholder_map=placeholder_map,
+            mapping=placeholder_map,
         )
     finally:
         _REQUEST_STATE.active_text = None
