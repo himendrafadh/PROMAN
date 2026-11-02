@@ -1,0 +1,14 @@
+{
+  "target_chars": 1000,
+  "n": 100,
+  "warmup": 10,
+  "median_ms": 251.06,
+  "p95_ms": 292.74,
+  "mean_ms": 256.58,
+  "std_ms": 16.38,
+  "min_ms": 241.68,
+  "max_ms": 327.6,
+  "k6_median_pass": true,
+  "k6_p95_pass": true,
+  "k6_all_pass": true
+}

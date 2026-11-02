@@ -1,0 +1,54 @@
+{
+  "architecture_version": "v7",
+  "inference_backend": "onnx",
+  "onnx_precision": "fp32",
+  "onnx_intra_op_threads": 8,
+  "long_prompt_strategy": "sentence_segmentation_with_1sentence_overlap",
+  "placeholder_format": "numbered_typed_consistent_with_union_spans",
+  "placeholder_syntax": "{{TYPE_INDEX}}",
+  "expansion_rules": {
+    "rule_a1_word_boundary": true,
+    "rule_a2_adjacent_capitalized": true,
+    "tau_expand": 0.02,
+    "rule_b_context_trigger": true,
+    "tau_ctx": 0.08
+  },
+  "hash_method": "LF-normalized (cross-platform, git-standard)",
+  "parameters": {
+    "max_segment_size": 500,
+    "long_prompt_char_threshold": 500,
+    "person_score_threshold": 0.5,
+    "person_recovery_threshold": 0.14,
+    "merge_adjacent": true,
+    "filter_lexical_mentions": true,
+    "person_expand_word_boundary": true,
+    "person_expand_adjacent": true,
+    "person_tau_expand": 0.02,
+    "person_context_trigger": true,
+    "person_tau_ctx": 0.08
+  },
+  "file_hashes": {
+    "main_py": "49420345f4242424a2830d3e5fcdbc6ba80ebb58ddda07a4c14f47dc48f8e099",
+    "prompt_segmentation_py": "e9d41d4f922086e2ff5ebdbd4786342a54a31d164a38dc37cce5b3cb072ae459",
+    "person_postprocessing_py": "751e5656526d606529a6beeca5bf06e47908e715de4b9c9f54c97baf028b0858",
+    "bert_ner_fp32_onnx": "ab6573795feac97be659a196098485609ef960f401a73d6d7d8955d1df6f9433"
+  },
+  "raw_crlf_hashes_windows": {
+    "main_py": "96a830a33036118b081f6a912a079ce34d17d4d92944f925dec6cfa85822fdc6",
+    "person_postprocessing_py": "751e5656526d606529a6beeca5bf06e47908e715de4b9c9f54c97baf028b0858"
+  },
+  "frozen_test_datasets": {
+    "synth_test3": {
+      "file": "synth_test3_500_prompts.jsonl",
+      "seed": 2027,
+      "num_prompts": 500,
+      "sha256": "da9ed8cad496cb71d723c0cdeabaef3fe8d409942d75e0ef0ba3e8a03fe32bf8"
+    },
+    "long_test2": {
+      "file": "long_test2_100_prompts.jsonl",
+      "seed": 2028,
+      "num_prompts": 100,
+      "sha256": "9a6a37ccb3e9f549e827271cdd5c5de7769af05b5e93ac0bf775c6df9ee35aa9"
+    }
+  }
+}

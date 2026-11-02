@@ -1,0 +1,300 @@
+{
+  "total_gold": 508,
+  "total_leaked": 129,
+  "categories": {
+    "a_1token_completely_missed": {
+      "count": 0,
+      "examples": []
+    },
+    "b_mid_word_cut": {
+      "count": 11,
+      "examples": [
+        {
+          "rec_id": 133,
+          "gold": "Baktianto Sari",
+          "span": [
+            16,
+            30
+          ],
+          "overlapping_preds": [
+            [
+              21,
+              30,
+              "anto Sari"
+            ]
+          ],
+          "text": "ku tadi ketemu Baktianto Sari di kantin, dia",
+          "tokens": [
+            "Baktianto",
+            "Sari"
+          ]
+        },
+        {
+          "rec_id": 156,
+          "gold": "Kamaria Prayoga",
+          "span": [
+            3,
+            18
+          ],
+          "overlapping_preds": [
+            [
+              15,
+              18,
+              "oga"
+            ]
+          ],
+          "text": "si Kamaria Prayoga lagi cuti, jad",
+          "tokens": [
+            "Kamaria",
+            "Prayoga"
+          ]
+        },
+        {
+          "rec_id": 216,
+          "gold": "Ulva Prayoga",
+          "span": [
+            22,
+            34
+          ],
+          "overlapping_preds": [
+            [
+              24,
+              34,
+              "va Prayoga"
+            ]
+          ],
+          "text": " approval from Ulva Prayoga before proceed",
+          "tokens": [
+            "Ulva",
+            "Prayoga"
+          ]
+        },
+        {
+          "rec_id": 246,
+          "gold": "Limar Mayasari",
+          "span": [
+            22,
+            36
+          ],
+          "overlapping_preds": [
+            [
+              22,
+              26,
+              "Lima"
+            ]
+          ],
+          "text": " approval from Limar Mayasari before proceed",
+          "tokens": [
+            "Limar",
+            "Mayasari"
+          ]
+        },
+        {
+          "rec_id": 249,
+          "gold": "Reksa Sihombing",
+          "span": [
+            16,
+            31
+          ],
+          "overlapping_preds": [
+            [
+              16,
+              21,
+              "Reksa"
+            ],
+            [
+              20,
+              21,
+              "a"
+            ]
+          ],
+          "text": "ilakan hubungi Reksa Sihombing if you need fu",
+          "tokens": [
+            "Reksa",
+            "Sihombing"
+          ]
+        }
+      ]
+    },
+    "c_neighbor_token_missed": {
+      "count": 54,
+      "examples": [
+        {
+          "rec_id": 6,
+          "gold": "Cengkir Pratama",
+          "span": [
+            76,
+            91
+          ],
+          "overlapping_preds": [
+            [
+              84,
+              91,
+              "Pratama"
+            ]
+          ],
+          "text": " lengkap. Data Cengkir Pratama juga perlu dip",
+          "tokens": [
+            "Cengkir",
+            "Pratama"
+          ]
+        },
+        {
+          "rec_id": 41,
+          "gold": "Siti Bulan",
+          "span": [
+            12,
+            22
+          ],
+          "overlapping_preds": [
+            [
+              12,
+              16,
+              "Siti"
+            ]
+          ],
+          "text": "Kepada Yth. Siti Bulan, mohon hadir p",
+          "tokens": [
+            "Siti",
+            "Bulan"
+          ]
+        },
+        {
+          "rec_id": 54,
+          "gold": "Estiawan Bulan",
+          "span": [
+            33,
+            47
+          ],
+          "overlapping_preds": [
+            [
+              33,
+              41,
+              "Estiawan"
+            ]
+          ],
+          "text": "berikan kepada Estiawan Bulan untuk mengurus",
+          "tokens": [
+            "Estiawan",
+            "Bulan"
+          ]
+        },
+        {
+          "rec_id": 57,
+          "gold": "Latika Bulan",
+          "span": [
+            81,
+            93
+          ],
+          "overlapping_preds": [
+            [
+              81,
+              87,
+              "Latika"
+            ]
+          ],
+          "text": " kontrak. Data Latika Bulan juga perlu dip",
+          "tokens": [
+            "Latika",
+            "Bulan"
+          ]
+        },
+        {
+          "rec_id": 60,
+          "gold": "Cemplunk Sari",
+          "span": [
+            29,
+            42
+          ],
+          "overlapping_preds": [
+            [
+              29,
+              37,
+              "Cemplunk"
+            ]
+          ],
+          "text": "data atas nama Cemplunk Sari dan konfirmasi",
+          "tokens": [
+            "Cemplunk",
+            "Sari"
+          ]
+        }
+      ]
+    },
+    "d_other": {
+      "count": 64,
+      "examples": [
+        {
+          "rec_id": 0,
+          "gold": "Asirwanda Bulan",
+          "span": [
+            78,
+            93
+          ],
+          "reason": "Multi-token (2 tokens) completely missed",
+          "text": "hasilnya. Data Asirwanda Bulan juga perlu dip",
+          "tokens": [
+            "Asirwanda",
+            "Bulan"
+          ]
+        },
+        {
+          "rec_id": 25,
+          "gold": "Kezia Nababan",
+          "span": [
+            27,
+            40
+          ],
+          "reason": "Multi-token (2 tokens) completely missed",
+          "text": "kasi identitas Kezia Nababan sebelum proses",
+          "tokens": [
+            "Kezia",
+            "Nababan"
+          ]
+        },
+        {
+          "rec_id": 45,
+          "gold": "Laswi Wacana",
+          "span": [
+            32,
+            44
+          ],
+          "reason": "Multi-token (2 tokens) completely missed",
+          "text": "identitas Sdr. Laswi Wacana sebelum proses",
+          "tokens": [
+            "Laswi",
+            "Wacana"
+          ]
+        },
+        {
+          "rec_id": 65,
+          "gold": "Cagak Ratu",
+          "span": [
+            27,
+            37
+          ],
+          "reason": "Multi-token (2 tokens) completely missed",
+          "text": "kasi identitas Cagak Ratu sebelum proses",
+          "tokens": [
+            "Cagak",
+            "Ratu"
+          ]
+        },
+        {
+          "rec_id": 98,
+          "gold": "Pangeran Bulan",
+          "span": [
+            39,
+            53
+          ],
+          "reason": "Multi-token (2 tokens) completely missed",
+          "text": "awab adalah Bu Pangeran Bulan dari divisi op",
+          "tokens": [
+            "Pangeran",
+            "Bulan"
+          ]
+        }
+      ]
+    }
+  }
+}

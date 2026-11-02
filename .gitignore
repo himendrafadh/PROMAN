@@ -91,6 +91,7 @@ reports/
 !/reports/ablation_test2.md
 !/reports/latency_optimization.md
 !/reports/onnx_latency.md
+!/reports/person_expansion.md
 
 # ==========================================
 # IDEs & Editors

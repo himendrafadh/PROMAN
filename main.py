@@ -73,6 +73,11 @@ PERSON_AGGREGATION_STRATEGY = "max"
 PERSON_MERGE_ADJACENT = True
 PERSON_FILTER_LEXICAL_MENTIONS = True
 PERSON_RECOVERY_THRESHOLD = 0.14
+PERSON_EXPAND_WORD_BOUNDARY = os.getenv("PERSON_EXPAND_WORD_BOUNDARY", "true").lower() in ("true", "1", "yes")
+PERSON_EXPAND_ADJACENT = os.getenv("PERSON_EXPAND_ADJACENT", "true").lower() in ("true", "1", "yes")
+PERSON_TAU_EXPAND = float(os.getenv("PERSON_TAU_EXPAND", "0.02"))
+PERSON_CONTEXT_TRIGGER = os.getenv("PERSON_CONTEXT_TRIGGER", "true").lower() in ("true", "1", "yes")
+PERSON_TAU_CTX = float(os.getenv("PERSON_TAU_CTX", "0.08"))
 
 print("Menginisialisasi NLP Engine Presidio...")
 
@@ -567,6 +572,22 @@ def _spans_from_token_map(
     return recovered
 
 
+def _extract_token_per_map(
+    chunks: list[PipelineChunk],
+    per_indices: list[int],
+    offset_base: int = 0,
+) -> list[tuple[int, int, float]]:
+    token_per_map = []
+    for chunk in chunks:
+        logits = chunk.logits[0] if chunk.logits.dim() == 3 else chunk.logits
+        probs = torch.softmax(logits, dim=-1)
+        per_probs = probs[:, per_indices].sum(dim=-1).tolist()
+        for i, (tok_s, tok_e) in enumerate(chunk.offsets):
+            if tok_s < tok_e:
+                token_per_map.append((offset_base + tok_s, offset_base + tok_e, per_probs[i]))
+    return token_per_map
+
+
 def _recover_org_loc_candidates(text: str, recovery_threshold: float) -> list[RecognizerResult]:
     """Recover spans classified as ORG/LOC if their token-level PER probability >= recovery_threshold."""
     pipe, per_indices, org_loc_indices = _get_hf_pipe_components()
@@ -718,12 +739,21 @@ def sanitize_prompt(request: PromptRequest):
                     if recovered:
                         analysis_results = list(analysis_results) + recovered
 
+            pipe, per_indices, org_loc_indices = _get_hf_pipe_components()
+            token_per_map = _extract_token_per_map(collected, per_indices) if per_indices else []
+
             analysis_results = postprocess_person_results(
                 analysis_results,
                 request.text,
                 PERSON_SCORE_THRESHOLD,
                 merge_adjacent=PERSON_MERGE_ADJACENT,
                 filter_lexical_mentions=PERSON_FILTER_LEXICAL_MENTIONS,
+                token_per_map=token_per_map,
+                expand_word_boundary=PERSON_EXPAND_WORD_BOUNDARY,
+                expand_adjacent=PERSON_EXPAND_ADJACENT,
+                tau_expand=PERSON_TAU_EXPAND,
+                context_trigger=PERSON_CONTEXT_TRIGGER,
+                tau_ctx=PERSON_TAU_CTX,
             )
             analysis_results = _clean_analysis_results(analysis_results, request.text)
 
@@ -748,12 +778,20 @@ def sanitize_prompt(request: PromptRequest):
                         recovered = _recover_org_loc_candidates(request.text, PERSON_RECOVERY_THRESHOLD)
                         if recovered:
                             analysis_results = list(analysis_results) + recovered
+                pipe, per_indices, org_loc_indices = _get_hf_pipe_components()
+                token_per_map = _extract_token_per_map(collected, per_indices) if per_indices else []
                 analysis_results = postprocess_person_results(
                     analysis_results,
                     request.text,
                     PERSON_SCORE_THRESHOLD,
                     merge_adjacent=PERSON_MERGE_ADJACENT,
                     filter_lexical_mentions=PERSON_FILTER_LEXICAL_MENTIONS,
+                    token_per_map=token_per_map,
+                    expand_word_boundary=PERSON_EXPAND_WORD_BOUNDARY,
+                    expand_adjacent=PERSON_EXPAND_ADJACENT,
+                    tau_expand=PERSON_TAU_EXPAND,
+                    context_trigger=PERSON_CONTEXT_TRIGGER,
+                    tau_ctx=PERSON_TAU_CTX,
                 )
                 analysis_results = _clean_analysis_results(analysis_results, request.text)
             else:
@@ -813,13 +851,27 @@ def sanitize_prompt(request: PromptRequest):
                                 )
                             )
 
-                # D. Postprocess merged results with P2 rules, deduplicate, and clean
+                # D. Extract token PER probability map across segments
+                token_per_map = []
+                if per_indices and len(collected) == len(segments):
+                    for k, (seg_start, seg_end, seg_txt) in enumerate(segments):
+                        token_per_map.extend(
+                            _extract_token_per_map([collected[k]], per_indices, offset_base=seg_start)
+                        )
+
+                # E. Postprocess merged results with P2 rules, expansion, deduplicate, and clean
                 analysis_results = postprocess_person_results(
                     candidates,
                     request.text,
                     PERSON_SCORE_THRESHOLD,
                     merge_adjacent=PERSON_MERGE_ADJACENT,
                     filter_lexical_mentions=PERSON_FILTER_LEXICAL_MENTIONS,
+                    token_per_map=token_per_map,
+                    expand_word_boundary=PERSON_EXPAND_WORD_BOUNDARY,
+                    expand_adjacent=PERSON_EXPAND_ADJACENT,
+                    tau_expand=PERSON_TAU_EXPAND,
+                    context_trigger=PERSON_CONTEXT_TRIGGER,
+                    tau_ctx=PERSON_TAU_CTX,
                 )
                 analysis_results = deduplicate_overlapping_results(analysis_results)
                 analysis_results = _clean_analysis_results(analysis_results, request.text)

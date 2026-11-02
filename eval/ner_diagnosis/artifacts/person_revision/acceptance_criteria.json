@@ -1,0 +1,62 @@
+{
+  "title": "Kriteria Penerimaan Ekspansi PERSON (Aturan A & B)",
+  "baseline_version": "v6",
+  "created_at": "2026-11-02T19:10:00+07:00",
+  "status": "FROZEN_BEFORE_EXPERIMENTS",
+  "criteria": {
+    "k1_fragment_leakage_reduction": {
+      "metric": "Fragment leakage (K1 nama) pada SYNTH-DEV",
+      "baseline_v6_pct": 25.39,
+      "baseline_leaked_count": 129,
+      "total_gold": 508,
+      "required_reduction_pp": 8.0,
+      "target_max_pct": 17.39,
+      "target_max_count": 88,
+      "strict": true
+    },
+    "partial_recall_non_decreasing": {
+      "metric": "Partial Recall PERSON pada SYNTH-DEV",
+      "baseline_v6_pct": 87.40,
+      "target_min_pct": 87.40,
+      "strict": true
+    },
+    "partial_precision_drop_limit": {
+      "metric": "Partial Precision PERSON pada SYNTH-DEV",
+      "baseline_v6_pct": 93.87,
+      "max_allowed_drop_pp": 1.5,
+      "target_min_pct": 92.37,
+      "strict": true
+    },
+    "indonlu_dev_strict_f1_limit": {
+      "metric": "Strict F1 pada IndoNLU DEV (417 teks)",
+      "reference_benchmark_pct": 87.18,
+      "current_baseline_v6_pct": 88.10,
+      "max_allowed_drop_from_ref_pp": 1.0,
+      "target_min_pct": 86.18,
+      "strict": true
+    },
+    "k4_unambiguous_controls": {
+      "metric": "FP pada 80 kontrol non-ambigu SYNTH-DEV (60 safe_generic + 20 non_person_entity)",
+      "baseline_v6_fp": 0,
+      "max_allowed_fp": 2,
+      "strict": true
+    },
+    "structured_k1_leakage": {
+      "metric": "Kebocoran nilai sensitif terstruktur gold pada masked_text",
+      "baseline_v6": 0,
+      "target": 0,
+      "strict": true
+    },
+    "latency_1000_chars": {
+      "metric": "Median latensi 1000 karakter (n=100, warm-up 10)",
+      "target_max_median_ms": 300.0,
+      "strict": true
+    }
+  },
+  "ablation_plans": [
+    "Aturan A saja (ekspansi batas kata + token kapital bertetangga prob PER >= tau_expand)",
+    "Aturan B saja (trigger konteks + 1-3 token kapital prob PER >= tau_ctx)",
+    "Aturan A + B gabungan"
+  ],
+  "decision_policy": "Tau dipilih HANYA di DEV. Aturan yang gagal memenuhi salah satu kriteria di atas TIDAK diadopsi. Jika tidak ada aturan yang lolos kriteria, laporkan hasil negatif apa adanya tanpa memaksa."
+}
