@@ -1,0 +1,193 @@
+{
+  "SYNTH-DEV": {
+    "dataset": "SYNTH-DEV",
+    "count": 500,
+    "v4_struct_leaks": 0,
+    "v5_struct_leaks": 0,
+    "v4_fragment_leaks": 125,
+    "v5_fragment_leaks": 125,
+    "total_gold_persons": 508,
+    "total_gold_structured": 0,
+    "exact_duplicates": 0,
+    "enclosed_overlaps": 7,
+    "partial_overlaps": 1,
+    "overlap_cases": [
+      {
+        "type": "partial_overlap",
+        "idx": 6,
+        "text": "ran milik Asmuni Dewi sudah kam",
+        "e1": "PERSON(25:31)=Asmuni",
+        "e2": "PERSON(28:36)=uni Dewi"
+      },
+      {
+        "type": "enclosed_overlap",
+        "idx": 36,
+        "text": "ran milik Cakrabirawa Sudiati sudah kam",
+        "e1": "PERSON(25:44)=Cakrabirawa Sudiati",
+        "e2": "PERSON(33:36)=awa"
+      },
+      {
+        "type": "enclosed_overlap",
+        "idx": 59,
+        "text": "jut. Data Cici Lailasari juga perl",
+        "e1": "PERSON(73:87)=Cici Lailasari",
+        "e2": "PERSON(76:77)=i"
+      },
+      {
+        "type": "enclosed_overlap",
+        "idx": 82,
+        "text": "gundang Sdr. Ophelia Napitupulu untuk men",
+        "e1": "PERSON(29:50)=r. Ophelia Napitupulu",
+        "e2": "PERSON(43:48)=itupu"
+      },
+      {
+        "type": "enclosed_overlap",
+        "idx": 210,
+        "text": "ecord for Nugraha Purwanti and send ",
+        "e1": "PERSON(29:45)=Nugraha Purwanti",
+        "e2": "PERSON(32:36)=raha"
+      },
+      {
+        "type": "enclosed_overlap",
+        "idx": 210,
+        "text": "ecord for Nugraha Purwanti and send ",
+        "e1": "PERSON(29:45)=Nugraha Purwanti",
+        "e2": "PERSON(43:45)=ti"
+      },
+      {
+        "type": "enclosed_overlap",
+        "idx": 249,
+        "text": "n hubungi Reksa Sihombing",
+        "e1": "PERSON(16:21)=Reksa",
+        "e2": "PERSON(20:21)=a"
+      },
+      {
+        "type": "enclosed_overlap",
+        "idx": 280,
+        "text": "ecord for Dimaz Hasanah and send ",
+        "e1": "PERSON(29:42)=Dimaz Hasanah",
+        "e2": "PERSON(40:42)=ah"
+      }
+    ]
+  },
+  "TEST-2": {
+    "dataset": "TEST-2 (stored)",
+    "count": 500,
+    "v4_struct_leaks": 0,
+    "v5_struct_leaks": 0,
+    "v4_fragment_leaks": 129,
+    "v5_fragment_leaks": 129,
+    "total_gold_persons": 561,
+    "total_gold_structured": 0,
+    "exact_duplicates": 0,
+    "enclosed_overlaps": 11,
+    "partial_overlaps": 2,
+    "overlap_cases": [
+      {
+        "type": "enclosed_overlap",
+        "idx": 2,
+        "text": "rimkan ke Jarwadi.",
+        "e1": "PERSON(111:118)=Jarwadi",
+        "e2": "PERSON(116:118)=di"
+      },
+      {
+        "type": "enclosed_overlap",
+        "idx": 12,
+        "text": "Raisa Uwais diminta m",
+        "e1": "PERSON(0:11)=Raisa Uwais",
+        "e2": "PERSON(8:11)=ais"
+      },
+      {
+        "type": "enclosed_overlap",
+        "idx": 43,
+        "text": "aan dinas Purwadi Putri terparkir",
+        "e1": "PERSON(16:29)=Purwadi Putri",
+        "e2": "PERSON(21:23)=di"
+      },
+      {
+        "type": "enclosed_overlap",
+        "idx": 53,
+        "text": "n bersama Ilsa Suwarno pada peka",
+        "e1": "PERSON(40:52)=Ilsa Suwarno",
+        "e2": "PERSON(42:44)=sa"
+      },
+      {
+        "type": "enclosed_overlap",
+        "idx": 67,
+        "text": "rimkan ke Salman Sihombing Ratu.",
+        "e1": "PERSON(105:126)=Salman Sihombing Ratu",
+        "e2": "PERSON(118:121)=ing"
+      },
+      {
+        "type": "enclosed_overlap",
+        "idx": 80,
+        "text": "asi Bapak Opung Putra menjadi b",
+        "e1": "PERSON(18:29)=Opung Putra",
+        "e2": "PERSON(20:23)=ung"
+      },
+      {
+        "type": "enclosed_overlap",
+        "idx": 82,
+        "text": "rimkan ke Unjani Nugroho.",
+        "e1": "PERSON(112:126)=Unjani Nugroho",
+        "e2": "PERSON(114:117)=jan"
+      },
+      {
+        "type": "partial_overlap",
+        "idx": 92,
+        "text": "dasi Sdr. Luwar Putra menjadi b",
+        "e1": "PERSON(17:22)=Luwar",
+        "e2": "PERSON(20:28)=ar Putra"
+      },
+      {
+        "type": "enclosed_overlap",
+        "idx": 113,
+        "text": "Gawati Sihombing bilang mo",
+        "e1": "PERSON(0:16)=Gawati Sihombing",
+        "e2": "PERSON(10:13)=omb"
+      },
+      {
+        "type": "enclosed_overlap",
+        "idx": 213,
+        "text": "Hartaka Palastri sudah con",
+        "e1": "PERSON(0:16)=Hartaka Palastri",
+        "e2": "PERSON(15:16)=i"
+      },
+      {
+        "type": "enclosed_overlap",
+        "idx": 289,
+        "text": "ther with Caraka Lazuardi setiap Ju",
+        "e1": "PERSON(41:56)=Caraka Lazuardi",
+        "e2": "PERSON(55:56)=i"
+      },
+      {
+        "type": "partial_overlap",
+        "idx": 336,
+        "text": "sdr. kasiran gunawan diminta m",
+        "e1": "PERSON(5:12)=kasiran",
+        "e2": "PERSON(9:20)=ran gunawan"
+      },
+      {
+        "type": "enclosed_overlap",
+        "idx": 348,
+        "text": "rimkan ke melinda agnes maulana.",
+        "e1": "PERSON(129:150)=melinda agnes maulana",
+        "e2": "PERSON(133:135)=nd"
+      }
+    ]
+  },
+  "LONG-TEST": {
+    "dataset": "LONG-TEST",
+    "count": 100,
+    "v4_struct_leaks": 0,
+    "v5_struct_leaks": 0,
+    "v4_fragment_leaks": 0,
+    "v5_fragment_leaks": 0,
+    "total_gold_persons": 0,
+    "total_gold_structured": 0,
+    "exact_duplicates": 0,
+    "enclosed_overlaps": 0,
+    "partial_overlaps": 0,
+    "overlap_cases": []
+  }
+}

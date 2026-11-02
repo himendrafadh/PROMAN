@@ -282,25 +282,39 @@ def anonymize_text_with_numbered_placeholders(
         key=lambda r: (r.start, -(r.end - r.start), -float(r.score)),
     )
 
-    non_overlapping: List[RecognizerResult] = []
+    # Merge overlapping/adjacent spans into union intervals so no characters from detected entities leak
+    merged_spans: List[RecognizerResult] = []
     for cand in sorted_candidates:
-        if not non_overlapping:
-            non_overlapping.append(cand)
+        if not merged_spans:
+            merged_spans.append(cand)
             continue
-        prev = non_overlapping[-1]
+        prev = merged_spans[-1]
         if cand.start < prev.end:
-            # Overlapping span: keep higher priority candidate
-            continue
-        non_overlapping.append(cand)
+            # Overlapping span: compute union interval [min_start, max_end]
+            u_start = min(prev.start, cand.start)
+            u_end = max(prev.end, cand.end)
+            # Pick best type: higher score; if tied, structured entity over PERSON
+            if cand.score > prev.score:
+                best_type = cand.entity_type
+                best_score = cand.score
+            elif prev.score > cand.score:
+                best_type = prev.entity_type
+                best_score = prev.score
+            else:
+                best_type = prev.entity_type if prev.entity_type != "PERSON" else cand.entity_type
+                best_score = prev.score
+            merged_spans[-1] = RecognizerResult(best_type, u_start, u_end, best_score)
+        else:
+            merged_spans.append(cand)
 
-    non_overlapping.sort(key=lambda r: r.start)
+    merged_spans.sort(key=lambda r: r.start)
 
     type_counters: Dict[str, int] = {}
     seen_entities: Dict[Tuple[str, str], str] = {}
     placeholder_map: Dict[str, str] = {}
     replacements: List[Tuple[int, int, str]] = []
 
-    for res in non_overlapping:
+    for res in merged_spans:
         ptype = TYPE_PREFIX_MAP.get(res.entity_type, res.entity_type.removeprefix("ID_"))
         original_val = text[res.start : res.end]
         norm_key = (ptype, original_val.strip().lower())
