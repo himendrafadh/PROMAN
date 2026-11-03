@@ -1,0 +1,30 @@
+{
+  "10u": {
+    "tag": "8x4",
+    "users": 10,
+    "duration_s": 60,
+    "requests": 1878,
+    "failures": 0,
+    "failure_rate_pct": 0.0,
+    "requests_per_sec": 31.58,
+    "median_ms": 47.0,
+    "p95_ms": 92.0,
+    "avg_ms": 58.76,
+    "structured_pii_violations": 0,
+    "clean_responses": 1655
+  },
+  "25u": {
+    "tag": "8x4",
+    "users": 25,
+    "duration_s": 60,
+    "requests": 3062,
+    "failures": 0,
+    "failure_rate_pct": 0.0,
+    "requests_per_sec": 51.65,
+    "median_ms": 220.0,
+    "p95_ms": 300.0,
+    "avg_ms": 220.26,
+    "structured_pii_violations": 0,
+    "clean_responses": 2746
+  }
+}

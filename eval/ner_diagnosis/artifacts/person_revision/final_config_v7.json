@@ -31,11 +31,22 @@
     "main_py": "49420345f4242424a2830d3e5fcdbc6ba80ebb58ddda07a4c14f47dc48f8e099",
     "prompt_segmentation_py": "e9d41d4f922086e2ff5ebdbd4786342a54a31d164a38dc37cce5b3cb072ae459",
     "person_postprocessing_py": "751e5656526d606529a6beeca5bf06e47908e715de4b9c9f54c97baf028b0858",
-    "bert_ner_fp32_onnx": "ab6573795feac97be659a196098485609ef960f401a73d6d7d8955d1df6f9433"
+    "bert_ner_fp32_onnx": "ab6573795feac97be659a196098485609ef960f401a73d6d7d8955d1df6f9433",
+    "conftest_py": "24b4760dd42a38ebb42ba0026d10393b058d817ed3f015ada10c2ce20afed8e7",
+    "test_onnx_pipeline_integration_py": "6bbb1e498a8b8c7ff935d841d9947467acc93333b13276c86ee9ed5084f209fc",
+    "test_dev_parity_and_test2_verify_py": "73ae9e2e89d4febce2d15fcdd38af56848da2892c713efc2bb80ee20a7143de8",
+    "synth_test2_v7_predictions_jsonl": "817ec89ee89d262c63ee445c50a59b3c12ce67e9b68a799ba162db7bc0fcc74b",
+    "v7_changed_prompts_json": "ff8d3bcafc17920b88b18fb7c7accb48b1c9d4ce820f32313917dd14a7980b1f"
   },
   "raw_crlf_hashes_windows": {
     "main_py": "96a830a33036118b081f6a912a079ce34d17d4d92944f925dec6cfa85822fdc6",
-    "person_postprocessing_py": "751e5656526d606529a6beeca5bf06e47908e715de4b9c9f54c97baf028b0858"
+    "person_postprocessing_py": "751e5656526d606529a6beeca5bf06e47908e715de4b9c9f54c97baf028b0858",
+    "prompt_segmentation_py": "e9d41d4f922086e2ff5ebdbd4786342a54a31d164a38dc37cce5b3cb072ae459",
+    "conftest_py": "24b4760dd42a38ebb42ba0026d10393b058d817ed3f015ada10c2ce20afed8e7",
+    "test_onnx_pipeline_integration_py": "6bbb1e498a8b8c7ff935d841d9947467acc93333b13276c86ee9ed5084f209fc",
+    "test_dev_parity_and_test2_verify_py": "73ae9e2e89d4febce2d15fcdd38af56848da2892c713efc2bb80ee20a7143de8",
+    "synth_test2_v7_predictions_jsonl": "85ae0faf30909eb8b3e50fd17a4c2a1cce369f979c03948c1f9f05503b73b4c2",
+    "v7_changed_prompts_json": "8c19bfa2c3941f493963f4b0c3a9fc274751f47790192dfad0904c0d822f9f60"
   },
   "frozen_test_datasets": {
     "synth_test3": {
@@ -49,6 +60,20 @@
       "seed": 2028,
       "num_prompts": 100,
       "sha256": "9a6a37ccb3e9f549e827271cdd5c5de7769af05b5e93ac0bf775c6df9ee35aa9"
+    }
+  },
+  "frozen_baseline_artifacts": {
+    "synth_test2_v6_baseline": {
+      "file": "synth_test2_predictions.jsonl",
+      "sha256_raw": "6d241c861849119e3fc236a51ddf045ebd8dded77b67feac425c86c6a11033b1"
+    },
+    "synth_test2_v7_baseline": {
+      "file": "synth_test2_v7_predictions.jsonl",
+      "sha256_raw": "85ae0faf30909eb8b3e50fd17a4c2a1cce369f979c03948c1f9f05503b73b4c2"
+    },
+    "v7_changed_prompts": {
+      "file": "v7_changed_prompts.json",
+      "sha256_raw": "8c19bfa2c3941f493963f4b0c3a9fc274751f47790192dfad0904c0d822f9f60"
     }
   }
 }
