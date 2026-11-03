@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-11-02T19:35:49",
+  "timestamp": "2026-11-03T07:52:59",
   "config_version": "v7",
   "synth_test3": {
     "dataset": "synth_test3_500_prompts.jsonl",
@@ -51,9 +51,9 @@
         "common_word_fp": 12
       },
       "latency_ms": {
-        "median": 39.76,
-        "mean": 39.52,
-        "p95": 52.9
+        "median": 35.41,
+        "mean": 36.56,
+        "p95": 50.14
       }
     }
   },
@@ -98,9 +98,9 @@
       },
       "k4_control_fps": {},
       "latency_ms": {
-        "median": 494.96,
-        "mean": 518.77,
-        "p95": 796.56
+        "median": 418.5,
+        "mean": 436.54,
+        "p95": 661.36
       }
     }
   }

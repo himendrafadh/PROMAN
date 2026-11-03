@@ -129,7 +129,8 @@ def run_dataset_eval(dataset_path: Path, is_long: bool = False) -> dict:
         clean_gold = []
         for g in gold:
             if isinstance(g, dict):
-                clean_gold.append({"type": g["type"], "start": g["start"], "end": g["end"], "value": g["value"]})
+                entity_type = g.get("type", g.get("entity_type"))
+                clean_gold.append({"type": entity_type, "start": g["start"], "end": g["end"], "value": g["value"]})
             elif isinstance(g, (list, tuple)) and len(g) >= 4:
                 clean_gold.append({"type": g[2], "start": g[0], "end": g[1], "value": g[3]})
 

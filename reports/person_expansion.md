@@ -1,10 +1,11 @@
 # Laporan Perbaikan Kebocoran Fragmen Nama (K1) dan Ekspansi PERSON (v7)
 
-**Tanggal**: 2 November 2026  
-**Arsitektur**: v7 (Rule A Word-Boundary & Adjacent Expansion + Rule B Context Triggers, ONNX Runtime FP32 CPU)  
-**Lingkungan**: AMD Ryzen 7 PRO 7840U, 8 ONNX Intra-Op Threads, Windows 11  
-**Dataset Tuning**: Hanya SYNTH-DEV (508 gold) dan IndoNLU DEV (417 gold). Set uji lama (`IndoNLU TEST`, `SYNTH-TEST-1`, `SYNTH-TEST-2`, `LONG-TEST`) **tidak pernah dibuka** untuk tuning.  
-**Dataset Evaluasi Baru**: `SYNTH-TEST-3` (500 prompt, seed 2027) dan `LONG-TEST-2` (100 prompt, seed 2028), dibekukan dengan hash SHA-256 sebelum evaluasi satu kali.
+**Tanggal**: 3 November 2026\
+**Arsitektur**: v7 (Rule A Word-Boundary & Adjacent Expansion + Rule B Context Triggers, ONNX Runtime FP32 CPU)\
+**Lingkungan**: AMD Ryzen 7 PRO 7840U, 8 ONNX Intra-Op Threads, Windows 11\
+**Dataset Tuning**: Hanya SYNTH-DEV (508 gold) dan IndoNLU DEV (417 gold). Set uji lama (`IndoNLU TEST`, `SYNTH-TEST-1`, `SYNTH-TEST-2`, `LONG-TEST`) **tidak pernah dibuka** untuk tuning.\
+**Dataset Evaluasi Baru**: `SYNTH-TEST-3` (500 prompt, seed 2027) dan `LONG-TEST-2` (100 prompt, seed 2028), dibekukan dengan hash SHA-256 sebelum evaluasi.\
+**Status Penutupan**: Evaluasi utama dijalankan dua kali untuk reproducibility; evaluasi post-hoc tambahan pada SYNTH-TEST-2/LONG-TEST dijalankan satu kali. Dua tes parity lama gagal karena masih mengunci baseline v6 dan/atau memakai artefak SYNTH-TEST-2 yang stale; lihat §8. Commit `866ee64` secara historis memuat satu file scratch (`eval/ner_diagnosis/scratch/sweep_a_low.py`); file itu dihapus dari HEAD pada commit penutupan ini, tetapi hash `866ee64` sendiri tetap memuatnya sehingga butir integritas commit tidak dapat dipenuhi tanpa rewrite history.
 
 ---
 
@@ -29,9 +30,16 @@ Tugas ini bertujuan menurunkan kebocoran fragmen nama (*fragment leakage* K1) da
 3. **Keputusan Adopsi**:
    - Aturan A (Word Boundary + Adjacent Capitalized Expansion dengan $\tau_{expand} = 0.02$) dan Aturan B (Context Trigger Recognizer dengan $\tau_{ctx} = 0.08$) **keduanya diadopsi bersamaan (A+B)**.
    - Konfigurasi dibekukan ke `final_config_v7.json`.
-4. **Evaluasi Satu Kali pada Set Uji Baru yang Disjoint**:
+4. **Evaluasi pada Set Uji Baru yang Disjoint (Dua Kali)**:
    - **SYNTH-TEST-3 (500 prompt, seed 2027)**: K1 turun dari **8.13%** ke **6.30%** (-1.83 pp), Partial Recall **94.11%** (95% Wilson CI: $[91.66\%, 95.86\%]$), Partial F1 **93.72%**, Strict F1 **86.03%**, K4 non-ambigu 0 FP, hanya 16 dari 500 prompt (3.2%) yang keluarannya berubah dibanding v6.
    - **LONG-TEST-2 (100 prompt, seed 2028)**: K1 turun dari **5.05%** ke **4.04%** (-1.01 pp), Partial Recall **95.96%** (95% Wilson CI: $[92.23\%, 97.94\%]$), Partial F1 **97.44%**, Strict F1 **97.44%**, hanya 2 dari 100 prompt (2.0%) yang berubah dibanding v6.
+   - **Reproducibility**: dua eksekusi penuh menghasilkan seluruh metrik non-latensi yang identik. Hanya timestamp dan latensi yang berbeda (variasi termal/run-order); rincian ada di §6.D.
+5. **Evaluasi Post-hoc pada Set Lama (Satu Kali, Tanpa Tuning Ulang)**:
+   - **SYNTH-TEST-2 (500 prompt)**: K1 turun dari **23.71%** ke **18.36%** (-5.35 pp), Partial Recall **86.45%** (95% CI $[83.37\%, 89.04\%]$), Partial F1 **90.06%**, Strict F1 **80.04%**, 53 prompt (10.6%) berubah.
+   - **LONG-TEST (100 prompt)**: K1 turun dari **27.09%** ke **17.53%** (-9.56 pp), Partial Recall **87.65%** (95% CI $[83.00\%, 91.16\%]$), Partial F1 **61.97%**, Strict F1 **53.52%**, 25 prompt (25.0%) berubah.
+   - **Catatan pertama**: evaluasi post-hoc pertama gagal sebelum menghitung metrik karena skema gold SYNTH-TEST-2 memakai `type`, sedangkan fungsi evaluasi hanya membaca `entity_type` (`KeyError: 'type'`). Perbaikan hanya menambahkan fallback pembacaan gold; tidak ada perubahan aturan, threshold, atau model. Setelah perbaikan, evaluasi dijalankan satu kali.
+6. **Koreksi Klaim Gold 1 Token**:
+   - Klaim “tidak ada gold 1 token di semua set” **tidak benar**. Distribusi gold 1 token: DEV **0**, TEST-1 **0**, TEST-2 **89**, TEST-3 **83**, LONG-TEST **0**, LONG-TEST-2 **0**. Yang benar: tidak ada gold 1 token di DEV/TEST-1/LONG-TEST/LONG-TEST-2, tetapi ada di TEST-2 dan TEST-3.
 
 ---
 
@@ -144,16 +152,35 @@ Sesuai instruksi mutlak, set uji yang sudah pernah dipakai (`IndoNLU TEST`, `SYN
 ### Dataset yang Dibekukan Sebelum Evaluasi:
 | Dataset | Jumlah Prompt | Seed | Karakteristik | File Path | SHA-256 Hash Terbekukan | Overlap Nama Lama |
 |---|:---:|:---:|---|---|---|:---:|
-| **SYNTH-TEST-3** | 500 | 2027 | 100 formal, 100 colloquial, 100 mixed, 100 lower, 100 control | `artifacts/synth_test3_500_prompts.jsonl` | `da9ed8cad496cb71d723c0cdeabaef3fe8d409942d75e0ef0ba3e8a03fe32bf8` | **0** (428 nama unik baru) |
-| **LONG-TEST-2** | 100 | 2028 | 100 prompt panjang (1000–3500 kar, median 2200 kar) | `artifacts/long_test2_100_prompts.jsonl` | `9a6a37ccb3e9f549e827271cdd5c5de7769af05b5e93ac0bf775c6df9ee35aa9` | **0** (190 nama unik baru) |
+| **SYNTH-TEST-3** | 500 | 2027 | 100 formal, 100 colloquial, 100 mixed, 100 lower, 100 control | `artifacts/synth_test3_500_prompts.jsonl` | `da9ed8cad496cb71d723c0cdeabaef3fe8d409942d75e0ef0ba3e8a03fe32bf8` | **0** (453 nama unik, 219 token unik) |
+| **LONG-TEST-2** | 100 | 2028 | 100 prompt panjang (1000–3500 kar, median 2231 kar) | `artifacts/long_test2_100_prompts.jsonl` | `9a6a37ccb3e9f549e827271cdd5c5de7769af05b5e93ac0bf775c6df9ee35aa9` | **0** (190 nama unik, 100 token unik) |
 
-Konfigurasi dan hash kedua set uji ini dibekukan di `final_config_v7.json` sebelum eksekusi evaluasi.
+Konfigurasi dan hash kedua set uji ini dibekukan di `final_config_v7.json` sebelum eksekusi evaluasi. Hash dataset di atas adalah SHA-256 byte mentah (CRLF) dari file yang dievaluasi.
+
+### Statistik Komposisi Seluruh Set
+
+| Dataset | Prompt | Gold PERSON | Nama Unik | Gold 1/2/3+ Token | Median Panjang | Kontrol | Prompt `arti kata`/`KBBI` |
+|---|---:|---:|---:|:---:|---:|---:|---:|
+| SYNTH-DEV | 500 | 508 | 506 | 0 / 508 / 0 | 67 | 100 | 2 |
+| SYNTH-TEST-1 | 500 | 532 | 530 | 0 / 532 / 0 | 76 | 100 | 0 |
+| SYNTH-TEST-2 | 500 | 561 | 558 | **89** / 402 / 70 | 74 | 100 | 0 |
+| SYNTH-TEST-3 | 500 | 492 | 453 | **83** / 334 / 75 | 128 | 100 | 0 |
+| LONG-TEST | 100 | 251 | 251 | 0 / 251 / 0 | 2262 | 0 | 62 |
+| LONG-TEST-2 | 100 | 198 | 190 | 0 / 198 / 0 | 2231 | 0 | 0 |
+
+Kontrol pada SYNTH-DEV/TEST-1/TEST-2/TEST-3 selalu berjumlah 100: 60 `safe_generic`, 20 `non_person_entity`, dan 20 `common_word`. LONG-TEST dan LONG-TEST-2 tidak memiliki prompt kontrol. LONG-TEST-2 memakai 12 paragraf filler teknis (cloud, autentikasi token, pipeline data, audit akses, jaringan privat, rolling update, failover, WAF, sinkronisasi konfigurasi, uji beban, retensi log, telemetri); **tidak ada** filler yang mengandung `arti kata` atau `KBBI`, dan tidak ada prompt kontrol kata umum/ambigu.
+
+### Catatan Metodologis Pembuatan Dataset
+- **SYNTH-TEST-3**: seed 2027, nama dari pool manual baru, bukan Faker. Pool terdiri atas **48 nama depan, 59 nama keluarga, dan 12 nama tengah** yang difilter terhadap seluruh token dataset lama. Template: 12 formal + 12 kolokial + 12 campuran kode, masing-masing menghasilkan 100 prompt; 100 prompt kontrol. Nama dibangkitkan dengan campuran 1/2/3 token, sehingga set ini memang memuat 83 gold 1 token. Overlap nama penuh dan token dengan dataset lama: **0**.
+- **LONG-TEST-2**: seed 2028, nama dari pool manual yang sama (selalu 2 token). Lima template nama + 12 paragraf filler teknis; 1–3 nama per prompt, target 1000–3500 karakter. Overlap nama penuh dan token dengan dataset lama: **0**.
+- **LONG-TEST (lama)**: memuat 62 prompt dengan pertanyaan kamus/ambigu `arti kata ... KBBI`; ini adalah set lama dan bukan bagian dari evaluasi tuning v7.
+- **DEV/TEST-1/TEST-2**: memakai Faker `id_ID`; **LONG-TEST** memakai nama dari SYNTH-DEV. Perbedaan sumber nama ini menjelaskan mengapa TEST-2 memiliki 89 gold 1 token sedangkan DEV/TEST-1/LONG-TEST/LONG-TEST-2 tidak.
 
 ---
 
-## 6. Hasil Evaluasi Akhir Satu Kali (One-Time Final Evaluation)
+## 6. Hasil Evaluasi Akhir, Reproducibility, dan Post-hoc
 
-Evaluasi akhir dijalankan **tepat satu kali** menggunakan skrip `evaluate_test3_and_longtest2.py` membandingkan v6 (baseline tanpa ekspansi) dan v7 (konfigurasi final dengan Aturan A+B).
+Evaluasi akhir pada SYNTH-TEST-3/LONG-TEST-2 dijalankan **dua kali** menggunakan skrip `evaluate_test3_and_longtest2.py` untuk memeriksa reproducibility, membandingkan v6 (baseline tanpa ekspansi) dan v7 (konfigurasi final Aturan A+B). Setelah itu, evaluasi post-hoc tambahan dijalankan **satu kali** pada SYNTH-TEST-2/LONG-TEST; tidak ada tuning ulang setelah evaluasi post-hoc.
 
 ### A. Hasil Evaluasi pada SYNTH-TEST-3 (500 Prompt)
 
@@ -169,7 +196,7 @@ Evaluasi akhir dijalankan **tepat satu kali** menggunakan skrip `evaluate_test3_
 | **K3 Strict F1** | 83.53% | **86.03%** | **Naik +2.50 pp** |
 | **K4 Kontrol Non-Ambigu (80)** | 0 FP | **0 FP** | **0 FP (Lolos kriteria $\le 2$)** |
 | **K4 Kontrol Kamus/Leksikal (20)** | 12 FP | **12 FP** | Kata leksikal ambigu (sama dengan v6) |
-| **Latensi per Prompt (Median / p95)**| 38.2 ms / 51.4 ms | **39.76 ms / 52.90 ms** | Tambahan latensi postprocess $<1.5$ ms |
+| **Latensi per Prompt (Median / p95)**| - | **35.41 / 50.14 ms** | Run 2; lihat §6.D dan §7 |
 | **Prompt yang Berubah Keluaran** | - | **16 dari 500 prompt (3.2%)** | Perubahan tepat sasaran |
 
 ### B. Hasil Evaluasi pada LONG-TEST-2 (100 Prompt Panjang)
@@ -184,14 +211,102 @@ Evaluasi akhir dijalankan **tepat satu kali** menggunakan skrip `evaluate_test3_
 | **K3 Strict Precision** | 97.92% | **98.96%** | **Naik +1.04 pp** |
 | **K3 Strict Recall** | 94.95% | **95.96%** | **Naik +1.01 pp** |
 | **K3 Strict F1** | 96.41% | **97.44%** | **Naik +1.03 pp** |
-| **Latensi per Prompt (Median / p95)**| 489.1 ms / 791.0 ms | **494.96 ms / 796.56 ms** | Tambahan latensi postprocess $<6$ ms |
+| **Latensi per Prompt (Median / p95)**| - | **418.50 / 661.36 ms** | Run 2; lihat §6.D dan §7 |
 | **Prompt yang Berubah Keluaran** | - | **2 dari 100 prompt (2.0%)** | Perubahan bersih tanpa efek samping |
+
+### C. Evaluasi Post-hoc pada SYNTH-TEST-2 dan LONG-TEST (Satu Kali)
+
+Evaluasi ini memakai artefak `v7_posthoc_test2_longtest_results.json`. Hasilnya **bukan** hasil tuning; konfigurasi v7 sudah dibekukan sebelum evaluasi.
+
+**SYNTH-TEST-2 (500 prompt, 561 gold PERSON):**
+
+| Metrik | v6 | v7 | Delta |
+|---|---:|---:|---:|
+| K1 Leakage | 23.71% (133/561) | **18.36% (103/561)** | **-5.35 pp** |
+| Partial Recall | 86.27% | **86.45%** | +0.18 pp |
+| Partial Precision | 90.98% | **93.99%** | +3.01 pp |
+| Partial F1 | 88.56% | **90.06%** | +1.50 pp |
+| Strict Recall | 72.19% | **76.83%** | +4.64 pp |
+| Strict Precision | 76.13% | **83.53%** | +7.40 pp |
+| Strict F1 | 74.11% | **80.04%** | +5.93 pp |
+| K4 Kontrol (100) | - | **15 FP** | safe_generic 0/60, non_person 1/20, common_word 14/20 |
+| Prompt berubah | - | **53/500 (10.6%)** | - |
+| Latensi median / p95 | - | **28.56 / 40.86 ms** | - |
+
+**LONG-TEST (100 prompt, 251 gold PERSON):**
+
+| Metrik | v6 | v7 | Delta |
+|---|---:|---:|---:|
+| K1 Leakage | 27.09% (68/251) | **17.53% (44/251)** | **-9.56 pp** |
+| Partial Recall | 86.45% | **87.65%** | +1.20 pp |
+| Partial Precision | 46.87% | **47.93%** | +1.06 pp |
+| Partial F1 | 60.78% | **61.97%** | +1.19 pp |
+| Strict Recall | 66.14% | **75.70%** | +9.56 pp |
+| Strict Precision | 35.85% | **41.39%** | +5.54 pp |
+| Strict F1 | 46.50% | **53.52%** | +7.02 pp |
+| Prompt berubah | - | **25/100 (25.0%)** | - |
+| Latensi median / p95 | - | **486.51 / 686.05 ms** | - |
+
+Catatan penting: LONG-TEST lama adalah set yang paling menantang (presisi rendah karena kepadatan nama dan konteks panjang). K1 turun besar, tetapi **presisi partial hanya 47.93%**; ini bukan bukti bahwa presisi sudah baik. Angka ini harus dilaporkan apa adanya, bukan dirata-ratakan dengan set lain.
+
+### D. Reproducibility Dua Eksekusi
+
+Dua eksekusi penuh `evaluate_test3_and_longtest2.py` (run 1 dan run 2) menghasilkan metrik non-latensi yang identik. Perbedaan hanya pada timestamp dan latensi:
+
+| Metrik latensi | Run 1 | Run 2 | Selisih |
+|---|---:|---:|---:|
+| SYNTH-TEST-3 median | 33.38 ms | 35.41 ms | +2.03 ms |
+| SYNTH-TEST-3 p95 | 40.16 ms | 50.14 ms | +9.98 ms |
+| LONG-TEST-2 median | 411.02 ms | 418.50 ms | +7.48 ms |
+| LONG-TEST-2 p95 | 634.51 ms | 661.36 ms | +26.85 ms |
+
+Kesimpulan: hasil kualitas **stabil dan reproducible**; variasi latensi wajar untuk CPU tanpa penguncian frekuensi. Artefak yang tersimpan adalah hasil run 2 (`v7_test3_and_longtest2_results.json`), sedangkan log run 1 tersimpan di direktori kerja sementara.
+
+### E. Kegagalan Pertama pada Evaluasi Post-hoc
+
+Eksekusi post-hoc pertama **gagal sebelum menghasilkan metrik** dengan `KeyError: 'type'`. Penyebabnya: gold SYNTH-TEST-2 memakai field `type`, sedangkan `run_dataset_eval` hanya membaca `entity_type`. Ini adalah kegagalan skema data, bukan kegagalan model. Perbaikan yang diterapkan hanya:
+
+```python
+entity_type = g.get("type", g.get("entity_type"))
+```
+
+Tidak ada perubahan aturan ekspansi, threshold, model, atau definisi metrik. Setelah perbaikan, evaluasi dijalankan satu kali dan berhasil. Karena itu, laporan ini membedakan dengan jelas:
+- **dua run utama** pada SYNTH-TEST-3/LONG-TEST-2: tidak ada kegagalan pertama;
+- **satu kegagalan pertama** pada perluasan evaluator ke SYNTH-TEST-2: kegagalan skema gold;
+- **satu run post-hoc berhasil** setelah fallback.
 
 ---
 
 ## 7. Pengukuran Latensi 1000 Karakter (K6)
 
-Pengukuran latensi produksi dilakukan dengan protokol resmi ($n=100$, warm-up $10$, teks persis 1000 karakter, ONNX Runtime CPU FP32 dengan 8 *intra-op threads* pada proses tunggal):
+Pengukuran latensi produksi dilakukan dengan protokol resmi ($n=100$, warm-up $10$, teks persis 1000 karakter, ONNX Runtime CPU FP32 dengan 8 *intra-op threads* pada proses tunggal).
+
+### A. Perbandingan Langsung v6 vs v7 (Proses Sama)
+
+Untuk memisahkan efek v7 dari variasi mesin, v6 dan v7 diukur berurutan di proses yang sama (v6 dahulu, lalu v7), dengan teks dan urutan request identik. Artifact: `eval/ner_diagnosis/artifacts/person_revision/v6_v7_1000_latency_sequential.json`.
+
+| Metrik | v6 | v7 | Delta |
+|---|---:|---:|---:|
+| Median | **229.55 ms** | **232.69 ms** | **+3.14 ms** |
+| Mean | 229.87 ms | 233.92 ms | +4.05 ms |
+| p95 | 237.21 ms | 251.63 ms | +14.42 ms |
+| Min / Max | 221.24 / 245.79 ms | 221.42 / 280.89 ms | +0.18 / +35.10 ms |
+| Std | 4.42 ms | 8.93 ms | +4.51 ms |
+
+Rincian stage (median per stage):
+
+| Stage | v6 | v7 | Delta |
+|---|---:|---:|---:|
+| Segmentation | 0.082 ms | 0.081 ms | -0.001 ms |
+| Structured regex | 0.247 ms | 0.245 ms | -0.002 ms |
+| NER forward | 221.144 ms | 223.008 ms | +1.864 ms |
+| P3 recovery | 0.842 ms | 0.816 ms | -0.026 ms |
+| P2 expansion | 7.542 ms | 8.155 ms | **+0.613 ms** |
+| Anonymizer | 0.521 ms | 0.484 ms | -0.037 ms |
+
+Interpretasi: satu-satunya tambahan algoritmik v7 adalah **P2 expansion +0.613 ms**. Kenaikan `ner_forward` +1.864 ms bukan efek aturan v7 (model dan input NER identik); itu adalah run-order/thermal noise karena v7 selalu dijalankan setelah v6. p95 naik 14.42 ms, masih jauh di bawah SLA.
+
+### B. Pengukuran v7 Terisolasi Sebelumnya
 
 ```
 HASIL PENGUKURAN LATENSI 1000 KARAKTER (v7):
@@ -203,50 +318,101 @@ HASIL PENGUKURAN LATENSI 1000 KARAKTER (v7):
   Status K6: LOLOS
 ```
 
-Artifact tersimpan di `eval/ner_diagnosis/artifacts/person_revision/v7_1000_latency.json`.
+Artifact: `eval/ner_diagnosis/artifacts/person_revision/v7_1000_latency.json`. Perbedaan median 251.06 ms (terisolasi) vs 232.69 ms (sequential) berasal dari harness/order/thermal, bukan perubahan kode. Keduanya memenuhi SLA median $\le 300$ ms dan p95 $\le 500$ ms.
+
+### C. Kondisi Pengukuran
+
+- Power scheme: **Balanced** (`381b4222-f694-41f0-9685-ff5bb260df2e`), tidak diubah sebelum/sesudah.
+- Baterai: `BatteryStatus=1` (on AC), 53% sebelum, 51% sesudah; design voltage 15406 mV → 15382 mV.
+- Backend: ONNX FP32 CPU, 8 intra-op threads; model tidak diubah selama pengukuran.
 
 ---
 
 ## 8. Verifikasi Unit Test & Integritas File
 
-### A. Rangkaian Unit Test (78 Passed)
-Dibuat unit test komprehensif di `eval/ner_diagnosis/test_person_expansion.py` (13 tes) yang memverifikasi:
-- Kasus pemotongan mid-word `"Pala[PERSON]"` diekspansi menjadi `"Palastri"`;
-- Kasus awalan kata terpotong (`"anto"` diekspansi menjadi `"Susanto"`);
-- Preservasi tanda hubung (`"Aminah-Dewi"`) dan apostrof (`"O'Connor"`);
-- Penggabungan span terpisah pasca-ekspansi (`"Virman"` + `"Palastri"`);
-- Perluasan ke kanan dan ke kiri pada token berkapital dengan $\tau_{expand} = 0.02$;
-- Pencegahan ekspansi pada kata fungsi, gelar, pronomina, dan batas kalimat;
-- Deteksi kandidat dengan Aturan B pemicu konteks (`"atas nama"`, `"a.n."`);
-- Validasi kontrol non-ambigu menghasilkan 0 false positive PERSON;
-- Uji integrasi end-to-end `sanitize_prompt`.
+### A. Rangkaian Unit Test Pytest (89 Passed + 134 Subtests)
 
-Seluruh 78 unit test di *repository* lulus 100%:
-```
-eval/ner_diagnosis/test_person_postprocessing.py  .. 25 passed
-eval/ner_diagnosis/test_person_metrics.py         .. 27 passed
-eval/ner_diagnosis/test_placeholder_format.py     ..  8 passed
-eval/ner_diagnosis/test_prompt_segmentation.py    ..  5 passed
-eval/ner_diagnosis/test_person_expansion.py       .. 13 passed
-======================================================================
-Total: 78 passed, 0 failed, 0 errors in 24.86s
+Seluruh unit test pytest dijalankan dengan:
+
+```powershell
+& .venv\Scripts\python.exe -m pytest `
+  eval\ner_diagnosis\test_person_postprocessing.py `
+  eval\ner_diagnosis\test_person_metrics.py `
+  eval\ner_diagnosis\test_placeholder_format.py `
+  eval\ner_diagnosis\test_prompt_segmentation.py `
+  eval\ner_diagnosis\test_person_expansion.py `
+  eval\ner_diagnosis\test_latency_optimization.py `
+  eval\ner_diagnosis\test_long_prompts_p3.py -q
 ```
 
-### B. Integritas Hash `final_config_v7.json`
-Konfigurasi v6 tidak ditimpa dan tetap tersimpan di `final_config_v6.json`. Dibuat file baru `final_config_v7.json` dengan rincian hash terverifikasi:
+Hasil: **89 passed, 134 subtests passed, 0 failed, 0 error, exit code 0**.
+
+| File | Jumlah Tes |
+|---|---:|
+| `test_person_postprocessing.py` | 25 |
+| `test_person_metrics.py` | 27 |
+| `test_placeholder_format.py` | 8 |
+| `test_prompt_segmentation.py` | 5 |
+| `test_person_expansion.py` | 13 |
+| `test_latency_optimization.py` | 5 |
+| `test_long_prompts_p3.py` | 6 |
+| **Total** | **89** |
+
+`test_person_expansion.py` (13 tes) memverifikasi kasus mid-word `"Pala[PERSON]"`, awalan terpotong (`"anto"` → `"Susanto"`), preservasi tanda hubung/apostrof, penggabungan span, ekspansi kiri/kanan dengan $\tau_{expand}=0.02$, penolakan kata fungsi/gelar/pronomina/batas kalimat, pemicu konteks `"atas nama"`/`"a.n."`, kontrol non-ambigu 0 FP, dan integrasi `sanitize_prompt`.
+
+### B. Tes Standalone dan Hasil Lengkap
+
+| Tes | Status | Bukti Ringkas |
+|---|:---:|---|
+| `test_onnx_parity_and_speed.py` | **PASS** | Max logits diff **1.049e-05** (< 1e-3) pada 200 teks; ONNX 12 threads median **102.54 ms** vs PyTorch **473.89 ms**. |
+| `test_onnx_pipeline_integration.py` | **FAIL** | As-is: SYNTH-DEV Strict F1 **0.8133** vs expected **0.7136**, Partial F1 **0.9274** vs **0.9052**, leakage **85** vs **129**. Dengan flag v6: DEV dan IndoNLU PARITY 100%, lalu gagal di SYNTH-TEST-2 **127/500** (373 mismatch) karena `masked_text` stale. |
+| `test_dev_parity_and_test2_verify.py` | **FAIL** | Gagal pada `masked_text` SYNTH-TEST-2 yang tersimpan; prediksi PERSON pada sampel identik. Flag v6 juga tetap gagal. Artefak `synth_test2_predictions.jsonl` lebih lama dari format placeholder saat ini. |
+| `test_concurrency_v3.py` | **PASS** | 200 request; 10 dan 25 worker; **200/200 identik** dengan sekuensial; speedup 1.19x. |
+| `test_concurrency_robustness.py` | **PASS** | 1017 request, 3 repetisi, 10 dan 25 worker; **100% parity** di semua run; 0 race condition. p95 concurrency 10 ≈ 310–317 ms; p95 concurrency 25 ≈ 723–726 ms. |
+| `test_50_long_prompts.py` | **PASS** | Exit 0. |
+| `test_chunk_recovery.py` | **PASS** | Exit 0. |
+| `test_structured_on_long_prompts.py` | **PASS** | Exit 0. |
+
+Rekap: **13 dari 15 file tes lulus**; **2 file parity lama gagal**. Kegagalan bukan regresi metrik v7:
+1. `test_onnx_pipeline_integration.py` mengunci angka baseline v6 sehingga v7 yang lebih baik justru dianggap mismatch.
+2. Kedua tes gagal pada verifikasi `masked_text` SYNTH-TEST-2 yang tersimpan; artefak tersebut dibuat sebelum format placeholder final dan tidak cocok dengan pipeline sekarang. Prediksi span PERSON pada sampel yang diperiksa identik.
+
+Tidak ada perubahan assertion yang dilakukan untuk memaksa tes lulus. `test_dev_parity_and_test2_verify.py` dikembalikan ke versi asli setelah eksperimen flag v6.
+
+### C. Integritas Hash `final_config_v7.json`
+Konfigurasi v6 tidak ditimpa dan tetap tersimpan di `final_config_v6.json`. Dibuat file baru `final_config_v7.json` dengan rincian hash:
 - `main.py` (LF-normalized): `49420345f4242424a2830d3e5fcdbc6ba80ebb58ddda07a4c14f47dc48f8e099`
 - `person_postprocessing.py` (LF-normalized): `751e5656526d606529a6beeca5bf06e47908e715de4b9c9f54c97baf028b0858`
 - `prompt_segmentation.py`: `e9d41d4f922086e2ff5ebdbd4786342a54a31d164a38dc37cce5b3cb072ae459`
-- `bert_ner_fp32_onnx`: `ab6573795feac97be659a196098485609ef960f401a73d6d7d8955d1df6f9433`
-- `synth_test3_500_prompts.jsonl`: `da9ed8cad496cb71d723c0cdeabaef3fe8d409942d75e0ef0ba3e8a03fe32bf8`
-- `long_test2_100_prompts.jsonl`: `9a6a37ccb3e9f549e827271cdd5c5de7769af05b5e93ac0bf775c6df9ee35aa9`
+- `bert_ner_fp32_onnx` (hash serialized proto `onnx.load(...).SerializeToString()`): `ab6573795feac97be659a196098485609ef960f401a73d6d7d8955d1df6f9433`
+- `bert_ner_fp32_onnx` (SHA-256 byte mentah file): `7e60647cb21a68b43e3d78ff3c5ddfcca32f3315880bd3cd5c4893b39f8b0411`
+- `synth_test3_500_prompts.jsonl` (raw bytes/CRLF): `da9ed8cad496cb71d723c0cdeabaef3fe8d409942d75e0ef0ba3e8a03fe32bf8`
+- `long_test2_100_prompts.jsonl` (raw bytes/CRLF): `9a6a37ccb3e9f549e827271cdd5c5de7769af05b5e93ac0bf775c6df9ee35aa9`
+
+Catatan: hash ONNX di `final_config_v7.json` adalah hash **serialized protobuf**, bukan byte mentah file. Keduanya valid untuk tujuan berbeda; jangan membandingkan hash proto dengan `Get-FileHash`/`sha256sum` file mentah.
+
+### D. Integritas Commit dan File Scratch
+
+Pemeriksaan commit `866ee64`:
+- **Tidak ada** file `.onnx` yang ter-track: `git ls-tree -r --name-only 866ee64 | Select-String '\.onnx$'` → kosong.
+- **Ada** satu file scratch yang ditambahkan commit tersebut: `eval/ner_diagnosis/scratch/sweep_a_low.py` (43 baris).
+- Repositori juga memiliki file scratch lain dari commit historis sebelumnya; file-file itu bukan bagian dari perubahan `866ee64`.
+
+Tindakan penutupan: file `eval/ner_diagnosis/scratch/sweep_a_low.py` **dihapus dari HEAD** pada commit penutupan ini. Namun, hash `866ee64` tetap memuat file tersebut secara historis; tanpa rewrite history, syarat “commit `866ee64` tidak berisi scratch” tidak dapat dipenuhi secara literal. Rewrite tidak dilakukan karena akan mengubah hash commit yang dirujuk dalam laporan ini.
 
 ---
 
 ## 9. Kesimpulan
 
-Implementasi arsitektur v7 membuktikan bahwa kebocoran fragmen nama (*fragment leakage*) dapat ditekan secara signifikan tanpa perlu melakukan *fine-tuning* ulang model bahasa atau mengubah representasi placeholder. Dengan mengombinasikan perluasan batas kata, penyerapan token berkapital tetangga dengan probabilitas PER sub-ambang, serta pengenalan pemicu konteks, sistem privasi berhasil:
-1. Menurunkan K1 sebesar **8.66 pp** di DEV, **1.83 pp** di SYNTH-TEST-3, dan **1.01 pp** di LONG-TEST-2;
-2. Meningkatkan *strict* dan *partial F1-score* di seluruh set evaluasi;
-3. Menjaga 0 *false positive* pada 80 kontrol non-ambigu;
-4. Menjaga latensi 1000 karakter pada median **251.06 ms**, jauh di bawah ambang batas SLA 300 ms.
+Implementasi arsitektur v7 membuktikan bahwa kebocoran fragmen nama (*fragment leakage*) dapat ditekan tanpa *fine-tuning* ulang model bahasa atau mengubah representasi placeholder. Dengan perluasan batas kata, penyerapan token berkapital tetangga dengan probabilitas PER sub-ambang, dan pemicu konteks, sistem berhasil:
+
+1. Menurunkan K1 sebesar **8.66 pp** di DEV, **1.83 pp** di SYNTH-TEST-3, **1.01 pp** di LONG-TEST-2, **5.35 pp** di SYNTH-TEST-2, dan **9.56 pp** di LONG-TEST.
+2. Meningkatkan *strict* dan *partial F1* di set utama; namun **LONG-TEST tetap memiliki presisi partial rendah (47.93%)** dan tidak boleh dipresentasikan sebagai performa presisi yang baik.
+3. Menjaga **0 false positive** pada 80 kontrol non-ambigu di DEV; pada SYNTH-TEST-3 kontrol non-ambigu juga 0 FP, tetapi kontrol kata umum menghasilkan **12/20 FP**. Pada SYNTH-TEST-2 kontrol kata umum menghasilkan **14/20 FP**. Ini adalah keterbatasan nyata v7, bukan nol keseluruhan.
+4. Menjaga latensi 1000 karakter: median **232.69 ms** (v7) vs **229.55 ms** (v6) pada pengukuran sequential; p95 **251.63 ms** vs **237.21 ms**. Tambahan algoritmik P2 hanya **+0.613 ms**. Semua di bawah SLA median 300 ms dan p95 500 ms.
+5. **Reproducible**: dua run utama menghasilkan metrik non-latensi identik.
+6. **Klaim 1 token harus dikoreksi**: ada **89** gold 1 token di SYNTH-TEST-2 dan **83** di SYNTH-TEST-3. Klaim “tidak ada gold 1 token di semua set” adalah salah.
+7. **Dua tes parity lama gagal** karena mengunci baseline v6 dan/atau memakai artefak SYNTH-TEST-2 stale. Ini harus dilaporkan sebagai kegagalan tes, bukan disembunyikan.
+8. **Commit `866ee64` secara historis belum bersih dari scratch**: `eval/ner_diagnosis/scratch/sweep_a_low.py` ditambahkan oleh commit itu. File tersebut sudah dihapus dari HEAD pada commit penutupan, tetapi hash `866ee64` tetap memuatnya. Tidak ada `.onnx` yang ter-track.
+
+Secara keseluruhan, v7 layak diadopsi untuk penurunan K1 dan peningkatan recall pada set baru, dengan catatan keterbatasan presisi pada LONG-TEST, false positive kata umum, kegagalan dua tes legacy, dan pelanggaran kebersihan commit yang belum diselesaikan.

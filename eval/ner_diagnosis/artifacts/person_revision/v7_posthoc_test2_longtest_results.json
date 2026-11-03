@@ -1,0 +1,105 @@
+{
+  "synth_test2": {
+    "dataset": "synth_test2_frozen.jsonl",
+    "num_prompts": 500,
+    "changed_prompts_vs_v6": 53,
+    "changed_percentage": 10.6,
+    "v6": {
+      "k1_leaked": 133,
+      "k1_total": 561,
+      "k1_rate": 23.71,
+      "partial": {
+        "precision": 90.98,
+        "recall": 86.27,
+        "f1": 88.56
+      },
+      "strict": {
+        "precision": 76.13,
+        "recall": 72.19,
+        "f1": 74.11
+      }
+    },
+    "v7": {
+      "k1_leaked": 103,
+      "k1_total": 561,
+      "k1_rate": 18.36,
+      "k2_partial_recall": 86.45,
+      "k2_wilson_95ci": [
+        83.37,
+        89.04
+      ],
+      "partial": {
+        "precision": 93.99,
+        "recall": 86.45,
+        "f1": 90.06
+      },
+      "strict": {
+        "precision": 83.53,
+        "recall": 76.83,
+        "f1": 80.04
+      },
+      "k4_control_fps": {
+        "total_control": 100,
+        "total_fp": 15,
+        "safe_generic_count": 60,
+        "safe_generic_fp": 0,
+        "non_person_entity_count": 20,
+        "non_person_entity_fp": 1,
+        "common_word_count": 20,
+        "common_word_fp": 14
+      },
+      "latency_ms": {
+        "median": 28.56,
+        "mean": 29.75,
+        "p95": 40.86
+      }
+    }
+  },
+  "long_test": {
+    "dataset": "long_test_100_prompts.jsonl",
+    "num_prompts": 100,
+    "changed_prompts_vs_v6": 25,
+    "changed_percentage": 25.0,
+    "v6": {
+      "k1_leaked": 68,
+      "k1_total": 251,
+      "k1_rate": 27.09,
+      "partial": {
+        "precision": 46.87,
+        "recall": 86.45,
+        "f1": 60.78
+      },
+      "strict": {
+        "precision": 35.85,
+        "recall": 66.14,
+        "f1": 46.5
+      }
+    },
+    "v7": {
+      "k1_leaked": 44,
+      "k1_total": 251,
+      "k1_rate": 17.53,
+      "k2_partial_recall": 87.65,
+      "k2_wilson_95ci": [
+        83.0,
+        91.16
+      ],
+      "partial": {
+        "precision": 47.93,
+        "recall": 87.65,
+        "f1": 61.97
+      },
+      "strict": {
+        "precision": 41.39,
+        "recall": 75.7,
+        "f1": 53.52
+      },
+      "k4_control_fps": {},
+      "latency_ms": {
+        "median": 486.51,
+        "mean": 462.96,
+        "p95": 686.05
+      }
+    }
+  }
+}
