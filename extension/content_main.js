@@ -17,10 +17,72 @@
   const getAdapter = () =>
     window.__AIPS_ADAPTER__ || {
       showPreview: async () => "send",
-      showBlockedBanner: (r) => console.error("[AIPS Blocked]", r),
+      showBlockedBanner: (r) => {},
       setStatus: () => {},
       filterOverlappingEntities: (e) => e,
     };
+
+  // =========================================================================
+  // 0. Debug Logging & Metrics Configuration (chrome.storage backed)
+  // =========================================================================
+  let isDebugActive = false;
+  const debugMetrics = {
+    total_sent: 0,
+    successfully_replaced: 0,
+    blocked_reasons: {
+      BACKEND_DOWN: 0,
+      PROMPT_NOT_FOUND_IN_BODY: 0,
+      RESIDUE_AFTER_REWRITE: 0,
+      USER_CANCELLED: 0,
+      INVALID_BACKEND_RESPONSE: 0,
+    },
+  };
+
+  function isDebug() {
+    return isDebugActive || !!window.__AIPS_DEBUG__;
+  }
+
+  function logDebugStats() {
+    if (!isDebug()) return;
+    // Log strictly numbers and reason codes - ZERO prompt text or entity values!
+    console.info(
+      "[AIPS Debug]",
+      JSON.stringify({
+        sent: debugMetrics.total_sent,
+        replaced: debugMetrics.successfully_replaced,
+        blocked: debugMetrics.blocked_reasons,
+      })
+    );
+  }
+
+  function recordBlock(reason) {
+    if (debugMetrics.blocked_reasons[reason] !== undefined) {
+      debugMetrics.blocked_reasons[reason]++;
+    }
+    if (isDebug()) {
+      console.info("[AIPS Debug Blocked]", reason);
+    }
+    logDebugStats();
+  }
+
+  function recordSent(replaced = false) {
+    debugMetrics.total_sent++;
+    if (replaced) {
+      debugMetrics.successfully_replaced++;
+    }
+    logDebugStats();
+  }
+
+  // Listen for debug mode toggles from isolated script
+  window.addEventListener("message", (event) => {
+    if (event.source !== window || !event.data) return;
+    if (event.data.source === "AIPS_ISOLATED" && event.data.type === "SET_DEBUG_MODE") {
+      isDebugActive = !!event.data.debug;
+    }
+  });
+
+  // Expose metrics container for tests
+  window.__AIPS_METRICS__ = debugMetrics;
 
   // =========================================================================
   // 1. In-Memory Conversation Mapping State (Per-Tab, Never to Disk)
@@ -324,8 +386,8 @@
   // =========================================================================
   function restorePlaceholders(text, placeholderMap) {
     if (!text || !placeholderMap || placeholderMap.size === 0) return text;
-    // Match {{TYPE_INDEX}} with optional whitespace inside braces, case-insensitive
-    return text.replace(/\{\{\s*([A-Za-z_]+_[0-9]+)\s*\}\}/gi, (match, inner) => {
+    // Match {{TYPE_INDEX}} with optional whitespace, case variations, or missing one brace
+    return text.replace(/(?:\{\{|\{)\s*([A-Za-z_]+_[0-9]+)\s*(?:\}\}|\})/gi, (match, inner) => {
       const normalizedKey = "{{" + inner.replace(/\s+/g, "").toUpperCase() + "}}";
       if (placeholderMap.has(normalizedKey)) {
         return placeholderMap.get(normalizedKey);
@@ -345,14 +407,19 @@
 
         // Check for an incomplete placeholder at the tail of the buffer
         let safeIndex = buffer.length;
-        const lastOpen = buffer.lastIndexOf("{{");
-        const lastClose = buffer.lastIndexOf("}}");
+        const lastOpenDouble = buffer.lastIndexOf("{{");
+        const lastCloseDouble = buffer.lastIndexOf("}}");
+        const lastOpenSingle = buffer.lastIndexOf("{");
 
-        if (lastOpen !== -1 && lastOpen > lastClose) {
-          // If unclosed {{ is within reasonable placeholder length (<= 60 chars), retain it
-          if (buffer.length - lastOpen <= 60) {
-            safeIndex = lastOpen;
-          }
+        let potentialOpen = -1;
+        if (lastOpenDouble !== -1 && lastOpenDouble > lastCloseDouble) {
+          potentialOpen = lastOpenDouble;
+        } else if (buffer.endsWith("{") || (lastOpenSingle !== -1 && buffer.lastIndexOf("}") < lastOpenSingle)) {
+          potentialOpen = lastOpenSingle;
+        }
+
+        if (potentialOpen !== -1 && (buffer.length - potentialOpen) <= 60) {
+          safeIndex = potentialOpen;
         }
 
         const safePart = buffer.slice(0, safeIndex);
@@ -385,7 +452,7 @@
     let textNode;
     while ((textNode = walker.nextNode())) {
       const val = textNode.nodeValue;
-      if (val && /\{\{\s*[A-Za-z_]+_[0-9]+\s*\}\}/i.test(val)) {
+      if (val && /(?:\{\{|\{)\s*[A-Za-z_]+_[0-9]+\s*(?:\}\}|\})/i.test(val)) {
         const restored = restorePlaceholders(val, placeholderMap);
         if (restored !== val) {
           textNode.nodeValue = restored;
@@ -403,7 +470,7 @@
         for (const added of mut.addedNodes) {
           if (added.nodeType === Node.TEXT_NODE) {
             const val = added.nodeValue;
-            if (val && /\{\{\s*[A-Za-z_]+_[0-9]+\s*\}\}/i.test(val)) {
+            if (val && /(?:\{\{|\{)\s*[A-Za-z_]+_[0-9]+\s*(?:\}\}|\})/i.test(val)) {
               added.nodeValue = restorePlaceholders(val, map);
             }
           } else if (added.nodeType === Node.ELEMENT_NODE) {
@@ -413,7 +480,7 @@
       } else if (mut.type === "characterData") {
         const target = mut.target;
         const val = target.nodeValue;
-        if (val && /\{\{\s*[A-Za-z_]+_[0-9]+\s*\}\}/i.test(val)) {
+        if (val && /(?:\{\{|\{)\s*[A-Za-z_]+_[0-9]+\s*(?:\}\}|\})/i.test(val)) {
           const restored = restorePlaceholders(val, map);
           if (restored !== val) {
             target.nodeValue = restored;
@@ -448,7 +515,7 @@
 
     let rawBody = init.body !== undefined ? init.body : (resource && resource.body);
 
-    // If not a POST/PUT with a body, pass through directly
+    // PASS-THROUGH 1: If not a POST/PUT with a body, pass through completely unchanged
     if ((method !== "POST" && method !== "PUT") || rawBody === undefined || rawBody === null) {
       return originalFetch.apply(this, arguments);
     }
@@ -463,7 +530,7 @@
       isURLSearchParams = true;
       bodyString = rawBody.toString();
     } else {
-      // For binary or unhandled body types, do not intercept
+      // For binary or unhandled body types, pass through without altering
       return originalFetch.apply(this, arguments);
     }
 
@@ -475,6 +542,7 @@
       ""
     ).trim();
 
+    // PASS-THROUGH 2: If editor is empty, pass through directly
     if (!candidatePrompt) {
       return originalFetch.apply(this, arguments);
     }
@@ -490,8 +558,8 @@
       }
     }
 
+    // PASS-THROUGH 3: Request does not contain the candidate prompt (e.g. telemetry, background polling)
     if (!matchedInBody) {
-      // Request does not contain the candidate prompt (e.g. telemetry, background polling)
       return originalFetch.apply(this, arguments);
     }
 
@@ -503,13 +571,15 @@
       sanitizeData = await requestSanitize(candidatePrompt);
     } catch (err) {
       // Backend unreachable or timeout -> FAIL CLOSED: BLOCK REQUEST
-      adapter.showBlockedBanner("Gagal terhubung ke backend sanitasi.");
-      throw new Error("AIPS_FAIL_CLOSED: Sanitization backend unreachable or returned error.");
+      recordBlock("BACKEND_DOWN");
+      adapter.showBlockedBanner("BACKEND_DOWN");
+      throw new Error("AIPS_FAIL_CLOSED: BACKEND_DOWN");
     }
 
-    if (!sanitizeData || !sanitizeData.masked_text) {
-      adapter.showBlockedBanner("Respons backend sanitasi tidak valid.");
-      throw new Error("AIPS_FAIL_CLOSED: Invalid sanitization response.");
+    if (!sanitizeData || typeof sanitizeData !== "object" || sanitizeData.masked_text === undefined) {
+      recordBlock("INVALID_BACKEND_RESPONSE");
+      adapter.showBlockedBanner("INVALID_BACKEND_RESPONSE");
+      throw new Error("AIPS_FAIL_CLOSED: INVALID_BACKEND_RESPONSE");
     }
 
     const {
@@ -518,6 +588,17 @@
       extracted_entities = [],
       mapping = {},
     } = sanitizeData;
+
+    // PASS-THROUGH 4: Backend found no entities -> pass through request completely unchanged!
+    const hasEntities =
+      (Array.isArray(extracted_entities) && extracted_entities.length > 0) ||
+      (mapping && Object.keys(mapping).length > 0);
+
+    if (!hasEntities) {
+      recordSent(false); // Sent without modification
+      capturedPromptText = "";
+      return originalFetch.apply(this, arguments);
+    }
 
     // 1. Multi-turn conversation mapping & renumbering
     const { conversationMaskedText, updatedEntities } = conversationState.applyBackendMapping(
@@ -537,6 +618,8 @@
 
     if (decision === "cancel") {
       // User cancelled -> BLOCK REQUEST WITHOUT SENDING
+      recordBlock("USER_CANCELLED");
+      adapter.showBlockedBanner("USER_CANCELLED");
       throw new DOMException("Permintaan pengiriman dibatalkan oleh pengguna.", "AbortError");
     }
 
@@ -553,6 +636,12 @@
         rewrittenBody = rewrittenBody.split(orig).join(rep);
         replacementCount++;
       }
+    }
+
+    if (candidatePrompt !== conversationMaskedText && replacementCount === 0) {
+      recordBlock("PROMPT_NOT_FOUND_IN_BODY");
+      adapter.showBlockedBanner("PROMPT_NOT_FOUND_IN_BODY");
+      throw new Error("AIPS_FAIL_CLOSED: PROMPT_NOT_FOUND_IN_BODY");
     }
 
     // 5. Fail-Closed Verification (CRITICAL)
@@ -572,9 +661,10 @@
       if (entityResidueDetected) break;
     }
 
-    if (entityResidueDetected || (candidatePrompt !== conversationMaskedText && replacementCount === 0)) {
-      adapter.showBlockedBanner("Verifikasi integritas payload gagal: sisa entitas terdeteksi pada request body.");
-      throw new Error("AIPS_FAIL_CLOSED: Entity residue detected in rewritten request body.");
+    if (entityResidueDetected) {
+      recordBlock("RESIDUE_AFTER_REWRITE");
+      adapter.showBlockedBanner("RESIDUE_AFTER_REWRITE");
+      throw new Error("AIPS_FAIL_CLOSED: RESIDUE_AFTER_REWRITE");
     }
 
     // Clear captured prompt after successful rewrite
@@ -587,6 +677,9 @@
     } else {
       newInit.body = rewrittenBody;
     }
+
+    // Record success
+    recordSent(true);
 
     // Execute original fetch with sanitized payload
     const response = await originalFetch.call(this, resource, newInit);

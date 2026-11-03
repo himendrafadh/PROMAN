@@ -40,9 +40,15 @@ Logika inti hanya berkomunikasi dengan lapisan tampilan melalui adaptor seragam 
     * `'cancel'`: Pengguna membatalkan pengiriman. Permintaan fetch ke server AI akan dibatalkan seketika tanpa ada request keluar.
 
 ### B. `showBlockedBanner(reason)`
-* **Deskripsi**: Dipanggil saat mekanisme *fail-closed* terpicu (contoh: backend mati/timeout, nilai entitas asli masih terdeteksi di payload setelah rewriting, atau kesalahan serialisasi).
-* **Parameter**:
-  * `reason`: String alasan pemblokiran yang aman untuk ditampilkan ke pengguna (contoh: `"Backend sanitasi tidak merespons"` atau `"Verifikasi integritas payload gagal: pengiriman dibatalkan demi keamanan data."`).
+* **Deskripsi**: Dipanggil saat mekanisme *fail-closed* terpicu. Parameter `reason` menggunakan kode string tetap terstandarisasi.
+* **Kode Alasan Blokir Tetap**:
+  | Kode Alasan | Deskripsi Pemicu |
+  | :--- | :--- |
+  | `BACKEND_DOWN` | Backend sanitasi (`http://127.0.0.1:8000/sanitize`) tidak dapat dihubungi, mengalami batas waktu (*timeout*), atau mengembalikan status HTTP 5xx/error jaringan. |
+  | `PROMPT_NOT_FOUND_IN_BODY` | Teks prompt yang dibaca dari editor tidak ditemukan pada body permintaan keluar dalam format serialisasi apa pun saat penggantian string. |
+  | `RESIDUE_AFTER_REWRITE` | Nilai entitas sensitif asli (dalam bentuk mentah, JSON-escaped, maupun URL-encoded) masih terdeteksi pada payload setelah penulisan ulang selesai (verifikasi *fail-closed*). |
+  | `USER_CANCELLED` | Pengguna memilih opsi batalkan (*cancel*) pada panel pratinjau konfirmasi. |
+  | `INVALID_BACKEND_RESPONSE` | Backend merespons status 200 tetapi struktur JSON tidak memuat `masked_text` atau korup. |
 
 ### C. `setStatus(status)`
 * **Deskripsi**: Memperbarui status operasional ekstensi pada indikator antarmuka.
@@ -51,15 +57,37 @@ Logika inti hanya berkomunikasi dengan lapisan tampilan melalui adaptor seragam 
 
 ---
 
-## 3. Resolusi Duplikasi Rentang Entitas (Span Deduplication)
+## 3. Perilaku Pass-Through (Pengiriman Tanpa Perubahan)
+
+Logika ekstensi menerapkan aturan pass-through tegas tanpa interferensi pada kondisi non-PII:
+1. **Prompt Tanpa Entitas Sensitif**:
+   Bila backend `/sanitize` mengembalikan 0 entitas (`extracted_entities: []` atau `mapping` kosong dan `masked_text === original_text`), request diteruskan ke server AI **100% tanpa perubahan (*unmodified pass-through*)** dan dialog konfirmasi pratinjau tidak dimunculkan.
+2. **Request Non-Prompt**:
+   Permintaan jaringan yang bukan pengiriman prompt chat (misalnya polling latar belakang, telemetri, aset statis, atau permintaan GET) lewat secara transparan tanpa intersepsi body.
+
+---
+
+## 4. Resolusi Duplikasi Rentang Entitas (Span Deduplication)
 
 Sesuai aturan keamanan fail-closed, **LOGIKA INTI menghapus duplikasi entitas pada rentang yang sama sebelum memanggil `showPreview`**.
-* Contoh kasus: Rentang string 16 digit terdeteksi sebagai `ID_NIK` (skor 0.60) sekaligus `ID_NPWP` (skor 0.60).
+* Contoh kasus: Rentang string 16 digit terdeteksi sebagai `ID_NIK` (skor 0.60) sekaligus `ID_NPWP` (skor 0.85).
 * Logika inti akan memilih entitas dengan skor probabilitas tertinggi, atau memilih salah satu bila skor identik, sehingga `showPreview` hanya menerima daftar entitas unik non-overlapping.
 
 ---
 
-## 4. Atribut Wajib `data-testid` untuk UI Asli
+## 5. Mode Debug Audit Log (`chrome.storage`)
+
+Ekstensi menyediakan flag debug opsional:
+* Kunci penyimpanan: `{ aips_debug: boolean }` pada `chrome.storage.local` (default: `false`).
+* Ketika aktif (`true`), ekstensi mencatat metrik operasional ke konsol browser dengan format strictly numerik dan kode alasan:
+  ```json
+  [AIPS Debug] {"sent": 5, "replaced": 3, "blocked": {"BACKEND_DOWN": 0, "RESIDUE_AFTER_REWRITE": 0, ...}}
+  ```
+* **Jaminan Keamanan**: Flag debug **TIDAK PERNAH mencatat teks prompt asli, nilai entitas sensitif, atau tabel pemetaan placeholder** ke konsol.
+
+---
+
+## 6. Atribut Wajib `data-testid` untuk UI Asli
 
 Untuk memastikan pengujian otomatis Playwright dapat memvalidasi komponen UI yang dibuat oleh rekan tim tanpa terikat pada struktur CSS/styling, elemen-elemen berikut **wajib menyertakan atribut `data-testid`**:
 
@@ -73,7 +101,7 @@ Untuk memastikan pengujian otomatis Playwright dapat memvalidasi komponen UI yan
 
 ---
 
-## 5. Stub Tanpa Tampilan (`ui/stub.js`)
+## 7. Stub Tanpa Tampilan (`ui/stub.js`)
 
 Untuk keperluan pengujian otomatis fungsional (headless tanpa ketergantungan render visual), disediakan implementasi stub di `extension/ui/stub.js`:
 * Menyimpan semua panggilan ke array `window.__AIPS_TEST__.events`.
