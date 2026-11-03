@@ -1,0 +1,614 @@
+/**
+ * AI-PromptSecurity Main World Content Script (extension/content_main.js)
+ * 
+ * Runs in world: MAIN at document_start.
+ * Intercepts window.fetch before any website script executes (Fail-Closed).
+ * Sanitizes prompts via Service Worker, rewrites request body across all serializations,
+ * verifies zero entity residue, and desanitizes response streams & DOM.
+ */
+(() => {
+  "use strict";
+
+  // Prevent multiple injections
+  if (window.__AIPS_INITIALIZED__) return;
+  window.__AIPS_INITIALIZED__ = true;
+
+  // Adapter reference
+  const getAdapter = () =>
+    window.__AIPS_ADAPTER__ || {
+      showPreview: async () => "send",
+      showBlockedBanner: (r) => console.error("[AIPS Blocked]", r),
+      setStatus: () => {},
+      filterOverlappingEntities: (e) => e,
+    };
+
+  // =========================================================================
+  // 1. In-Memory Conversation Mapping State (Per-Tab, Never to Disk)
+  // =========================================================================
+  const conversationState = {
+    // Key: `${entity_type}:${entity_value.toLowerCase()}` -> assignedPlaceholder
+    entityToPlaceholder: new Map(),
+    // Counter per entity type: { PERSON: 1, EMAIL: 1, ... }
+    typeCounters: {
+      PERSON: 1,
+      EMAIL: 1,
+      NIK: 1,
+      PHONE: 1,
+      NPWP: 1,
+      ADDRESS: 1,
+    },
+    // Reverse lookup: normalized placeholder -> original entity value
+    placeholderToOriginal: new Map(),
+
+    reset() {
+      this.entityToPlaceholder.clear();
+      this.typeCounters = {
+        PERSON: 1,
+        EMAIL: 1,
+        NIK: 1,
+        PHONE: 1,
+        NPWP: 1,
+        ADDRESS: 1,
+      };
+      this.placeholderToOriginal.clear();
+    },
+
+    /**
+     * Re-numbers backend placeholders into conversation-level scope.
+     * Reuses existing placeholders for identical entities, assigns new sequential IDs for new ones.
+     */
+    applyBackendMapping(backendMapping, maskedText, extractedEntities) {
+      if (!backendMapping || typeof backendMapping !== "object") {
+        return { conversationMaskedText: maskedText, updatedEntities: extractedEntities };
+      }
+
+      // Map: backendPlaceholder (e.g. "{{PERSON_1}}") -> conversationPlaceholder (e.g. "{{PERSON_2}}")
+      const backendToConv = new Map();
+
+      for (const [backendPh, origValue] of Object.entries(backendMapping)) {
+        if (!origValue) continue;
+
+        // Parse entity type from placeholder (e.g., "{{PERSON_1}}" -> "PERSON")
+        const typeMatch = backendPh.match(/^\{\{\s*([A-Za-z_]+)_[0-9]+\s*\}\}$/);
+        const entityType = typeMatch ? typeMatch[1].toUpperCase() : "ENTITY";
+
+        const entityKey = `${entityType}:${origValue.toLowerCase()}`;
+        let convPh;
+
+        if (this.entityToPlaceholder.has(entityKey)) {
+          convPh = this.entityToPlaceholder.get(entityKey);
+        } else {
+          const counter = this.typeCounters[entityType] || 1;
+          convPh = `{{${entityType}_${counter}}}`;
+          this.typeCounters[entityType] = counter + 1;
+          this.entityToPlaceholder.set(entityKey, convPh);
+        }
+
+        backendToConv.set(backendPh, convPh);
+        this.placeholderToOriginal.set(convPh, origValue);
+      }
+
+      // Rewrite masked_text with conversation placeholders
+      let conversationMaskedText = maskedText;
+      // Sort keys by length descending to prevent partial replacement collisions
+      const sortedBackendPhs = Array.from(backendToConv.keys()).sort(
+        (a, b) => b.length - a.length
+      );
+      for (const bPh of sortedBackendPhs) {
+        const cPh = backendToConv.get(bPh);
+        conversationMaskedText = conversationMaskedText.split(bPh).join(cPh);
+      }
+
+      // Update extracted entities with conversation placeholders
+      const updatedEntities = (extractedEntities || []).map((ent) => {
+        const val = ent.entity_value || ent.value;
+        const type = (ent.entity_type || ent.type || "").toUpperCase();
+        const key = `${type}:${(val || "").toLowerCase()}`;
+        const convPh = this.entityToPlaceholder.get(key) || ent.placeholder || "";
+        return {
+          ...ent,
+          assigned_placeholder: convPh,
+          placeholder: convPh,
+        };
+      });
+
+      return { conversationMaskedText, updatedEntities };
+    },
+  };
+
+  // Expose state container for tests
+  window.__AIPS_CONVERSATION_STATE__ = conversationState;
+
+  // =========================================================================
+  // 2. Messaging Bridge to Service Worker via Isolated Content Script
+  // =========================================================================
+  function requestSanitize(text) {
+    return new Promise((resolve, reject) => {
+      const requestId = "aips_" + Math.random().toString(36).slice(2, 11);
+      const timeoutTimer = setTimeout(() => {
+        window.removeEventListener("message", onMessage);
+        reject(new Error("AIPS: Sanitization request timed out"));
+      }, 5000);
+
+      function onMessage(event) {
+        if (event.source !== window || !event.data) return;
+        const { source, type, requestId: resId, response } = event.data;
+        if (source === "AIPS_ISOLATED" && type === "SANITIZE_RESPONSE" && resId === requestId) {
+          clearTimeout(timeoutTimer);
+          window.removeEventListener("message", onMessage);
+          if (response && response.success) {
+            resolve(response.data);
+          } else {
+            reject(new Error((response && response.error) || "Sanitization failed"));
+          }
+        }
+      }
+
+      window.addEventListener("message", onMessage);
+      window.postMessage(
+        {
+          source: "AIPS_MAIN",
+          type: "SANITIZE_REQUEST",
+          requestId,
+          text,
+        },
+        "*"
+      );
+    });
+  }
+
+  // =========================================================================
+  // 3. DOM Editor Hook (Only to Read Text, Never Mutating Input)
+  // =========================================================================
+  let capturedPromptText = "";
+  let latestEditorText = "";
+
+  function readEditorText() {
+    const selectors = [
+      "#prompt-input", // Mock Chat Page
+      "#prompt-textarea", // ChatGPT
+      "div.ProseMirror[contenteditable='true']",
+      "div[contenteditable='true']",
+      "textarea",
+    ];
+
+    for (const sel of selectors) {
+      const el = document.querySelector(sel);
+      if (el) {
+        if (el.tagName === "TEXTAREA" || el.tagName === "INPUT") {
+          const val = el.value;
+          if (val && val.trim().length > 0) return val;
+        } else {
+          const val = el.innerText || el.textContent;
+          if (val && val.trim().length > 0) return val;
+        }
+      }
+    }
+    return "";
+  }
+
+  // Listen to input and submit events non-blockingly
+  window.addEventListener(
+    "input",
+    () => {
+      const current = readEditorText();
+      if (current) latestEditorText = current;
+    },
+    true
+  );
+
+  window.addEventListener(
+    "keydown",
+    (e) => {
+      if (e.key === "Enter" && !e.shiftKey) {
+        const text = readEditorText() || latestEditorText;
+        if (text) capturedPromptText = text;
+      }
+    },
+    true
+  );
+
+  window.addEventListener(
+    "click",
+    (e) => {
+      const btn = e.target.closest("button, [role='button']");
+      if (btn) {
+        const text = readEditorText() || latestEditorText;
+        if (text) capturedPromptText = text;
+      }
+    },
+    true
+  );
+
+  // =========================================================================
+  // 4. Serialization Helpers: Multi-Format Matching & Replacement
+  // =========================================================================
+  function getSerializationVariants(text, replacement) {
+    const pairs = [];
+    function add(orig, rep) {
+      if (orig && rep && orig !== rep) {
+        pairs.push({ orig, rep });
+      }
+    }
+
+    // 1. Raw
+    add(text, replacement);
+
+    // 2. JSON-escaped
+    const jsonOrig = JSON.stringify(text).slice(1, -1);
+    const jsonRep = JSON.stringify(replacement).slice(1, -1);
+    add(jsonOrig, jsonRep);
+
+    // JSON with escaped forward slash
+    const jsonSlashOrig = jsonOrig.replace(/\//g, "\\/");
+    const jsonSlashRep = jsonRep.replace(/\//g, "\\/");
+    add(jsonSlashOrig, jsonSlashRep);
+
+    // 3. Double JSON-escaped (nested string within JSON string)
+    const dblJsonOrig = JSON.stringify(jsonOrig).slice(1, -1);
+    const dblJsonRep = JSON.stringify(jsonRep).slice(1, -1);
+    add(dblJsonOrig, dblJsonRep);
+
+    // 4. URL-encoded
+    const urlOrig = encodeURIComponent(text);
+    const urlRep = encodeURIComponent(replacement);
+    add(urlOrig, urlRep);
+
+    // 5. URL-encoded with '+' for spaces
+    const urlPlusOrig = urlOrig.replace(/%20/g, "+");
+    const urlPlusRep = urlRep.replace(/%20/g, "+");
+    add(urlPlusOrig, urlPlusRep);
+
+    // 6. URL-encoded of JSON-escaped
+    const urlJsonOrig = encodeURIComponent(jsonOrig);
+    const urlJsonRep = encodeURIComponent(jsonRep);
+    add(urlJsonOrig, urlJsonRep);
+
+    const urlJsonPlusOrig = urlJsonOrig.replace(/%20/g, "+");
+    const urlJsonPlusRep = urlJsonRep.replace(/%20/g, "+");
+    add(urlJsonPlusOrig, urlJsonPlusRep);
+
+    // 7. URL-encoded of double JSON-escaped (e.g. Gemini f.req body)
+    const urlDblJsonOrig = encodeURIComponent(dblJsonOrig);
+    const urlDblJsonRep = encodeURIComponent(dblJsonRep);
+    add(urlDblJsonOrig, urlDblJsonRep);
+
+    const urlDblJsonPlusOrig = urlDblJsonOrig.replace(/%20/g, "+");
+    const urlDblJsonPlusRep = urlDblJsonRep.replace(/%20/g, "+");
+    add(urlDblJsonPlusOrig, urlDblJsonPlusRep);
+
+    // Sort descending by length so larger substrings match before sub-fragments
+    pairs.sort((a, b) => b.orig.length - a.orig.length);
+    return pairs;
+  }
+
+  function getEntityResidueTokens(entityValue) {
+    if (!entityValue || typeof entityValue !== "string") return [];
+    const val = entityValue.trim();
+    if (!val) return [];
+
+    const tokens = new Set();
+    // Raw
+    tokens.add(val);
+
+    // JSON-escaped
+    const jsonVal = JSON.stringify(val).slice(1, -1);
+    tokens.add(jsonVal);
+    tokens.add(jsonVal.replace(/\//g, "\\/"));
+
+    // Double JSON-escaped
+    const dblJson = JSON.stringify(jsonVal).slice(1, -1);
+    tokens.add(dblJson);
+
+    // URL-encoded
+    const urlVal = encodeURIComponent(val);
+    tokens.add(urlVal);
+    tokens.add(urlVal.replace(/%20/g, "+"));
+
+    // URL-encoded of JSON-escaped
+    const urlJson = encodeURIComponent(jsonVal);
+    tokens.add(urlJson);
+    tokens.add(urlJson.replace(/%20/g, "+"));
+
+    // URL-encoded of double JSON-escaped
+    const urlDblJson = encodeURIComponent(dblJson);
+    tokens.add(urlDblJson);
+    tokens.add(urlDblJson.replace(/%20/g, "+"));
+
+    // Filter out trivial tokens (empty or whitespace)
+    return Array.from(tokens).filter((t) => t.length > 0);
+  }
+
+  // =========================================================================
+  // 5. Response Stream & DOM Desanitization
+  // =========================================================================
+  function restorePlaceholders(text, placeholderMap) {
+    if (!text || !placeholderMap || placeholderMap.size === 0) return text;
+    // Match {{TYPE_INDEX}} with optional whitespace inside braces, case-insensitive
+    return text.replace(/\{\{\s*([A-Za-z_]+_[0-9]+)\s*\}\}/gi, (match, inner) => {
+      const normalizedKey = "{{" + inner.replace(/\s+/g, "").toUpperCase() + "}}";
+      if (placeholderMap.has(normalizedKey)) {
+        return placeholderMap.get(normalizedKey);
+      }
+      return match;
+    });
+  }
+
+  function createDesanitizingStream(placeholderMap) {
+    let buffer = "";
+    const decoder = new TextDecoder();
+    const encoder = new TextEncoder();
+
+    return new TransformStream({
+      transform(chunk, controller) {
+        buffer += decoder.decode(chunk, { stream: true });
+
+        // Check for an incomplete placeholder at the tail of the buffer
+        let safeIndex = buffer.length;
+        const lastOpen = buffer.lastIndexOf("{{");
+        const lastClose = buffer.lastIndexOf("}}");
+
+        if (lastOpen !== -1 && lastOpen > lastClose) {
+          // If unclosed {{ is within reasonable placeholder length (<= 60 chars), retain it
+          if (buffer.length - lastOpen <= 60) {
+            safeIndex = lastOpen;
+          }
+        }
+
+        const safePart = buffer.slice(0, safeIndex);
+        buffer = buffer.slice(safeIndex);
+
+        if (safePart) {
+          const restored = restorePlaceholders(safePart, placeholderMap);
+          controller.enqueue(encoder.encode(restored));
+        }
+      },
+      flush(controller) {
+        if (buffer) {
+          const restored = restorePlaceholders(buffer, placeholderMap);
+          controller.enqueue(encoder.encode(restored));
+          buffer = "";
+        }
+      },
+    });
+  }
+
+  // MutationObserver for DOM Desanitization
+  function scanAndRestoreDOM(node, placeholderMap) {
+    if (!node || !placeholderMap || placeholderMap.size === 0) return;
+    const walker = document.createTreeWalker(
+      node,
+      NodeFilter.SHOW_TEXT,
+      null,
+      false
+    );
+    let textNode;
+    while ((textNode = walker.nextNode())) {
+      const val = textNode.nodeValue;
+      if (val && /\{\{\s*[A-Za-z_]+_[0-9]+\s*\}\}/i.test(val)) {
+        const restored = restorePlaceholders(val, placeholderMap);
+        if (restored !== val) {
+          textNode.nodeValue = restored;
+        }
+      }
+    }
+  }
+
+  const domObserver = new MutationObserver((mutations) => {
+    const map = conversationState.placeholderToOriginal;
+    if (!map || map.size === 0) return;
+
+    for (const mut of mutations) {
+      if (mut.type === "childList") {
+        for (const added of mut.addedNodes) {
+          if (added.nodeType === Node.TEXT_NODE) {
+            const val = added.nodeValue;
+            if (val && /\{\{\s*[A-Za-z_]+_[0-9]+\s*\}\}/i.test(val)) {
+              added.nodeValue = restorePlaceholders(val, map);
+            }
+          } else if (added.nodeType === Node.ELEMENT_NODE) {
+            scanAndRestoreDOM(added, map);
+          }
+        }
+      } else if (mut.type === "characterData") {
+        const target = mut.target;
+        const val = target.nodeValue;
+        if (val && /\{\{\s*[A-Za-z_]+_[0-9]+\s*\}\}/i.test(val)) {
+          const restored = restorePlaceholders(val, map);
+          if (restored !== val) {
+            target.nodeValue = restored;
+          }
+        }
+      }
+    }
+  });
+
+  if (document.body) {
+    domObserver.observe(document.body, { childList: true, subtree: true, characterData: true });
+  } else {
+    document.addEventListener("DOMContentLoaded", () => {
+      domObserver.observe(document.body, { childList: true, subtree: true, characterData: true });
+    });
+  }
+
+  // =========================================================================
+  // 6. MAIN World Fetch Interception (Fail-Closed Core)
+  // =========================================================================
+  const originalFetch = window.fetch;
+
+  window.fetch = async function (resource, init = {}) {
+    const adapter = getAdapter();
+
+    // Check request method
+    const method = (
+      init.method ||
+      (resource && resource.method) ||
+      "GET"
+    ).toUpperCase();
+
+    let rawBody = init.body !== undefined ? init.body : (resource && resource.body);
+
+    // If not a POST/PUT with a body, pass through directly
+    if ((method !== "POST" && method !== "PUT") || rawBody === undefined || rawBody === null) {
+      return originalFetch.apply(this, arguments);
+    }
+
+    // Convert body to string representation for inspection
+    let bodyString = "";
+    let isURLSearchParams = false;
+
+    if (typeof rawBody === "string") {
+      bodyString = rawBody;
+    } else if (rawBody instanceof URLSearchParams) {
+      isURLSearchParams = true;
+      bodyString = rawBody.toString();
+    } else {
+      // For binary or unhandled body types, do not intercept
+      return originalFetch.apply(this, arguments);
+    }
+
+    // Obtain candidate prompt text from editor
+    const candidatePrompt = (
+      capturedPromptText ||
+      readEditorText() ||
+      latestEditorText ||
+      ""
+    ).trim();
+
+    if (!candidatePrompt) {
+      return originalFetch.apply(this, arguments);
+    }
+
+    // Verify whether request body contains candidate prompt in ANY serialization form
+    const testVariants = getSerializationVariants(candidatePrompt, "__AIPS_PROBE__");
+    let matchedInBody = false;
+
+    for (const { orig } of testVariants) {
+      if (bodyString.includes(orig)) {
+        matchedInBody = true;
+        break;
+      }
+    }
+
+    if (!matchedInBody) {
+      // Request does not contain the candidate prompt (e.g. telemetry, background polling)
+      return originalFetch.apply(this, arguments);
+    }
+
+    // =======================================================================
+    // PROMPT DETECTED -> FAIL-CLOSED SANITIZATION PIPELINE
+    // =======================================================================
+    let sanitizeData;
+    try {
+      sanitizeData = await requestSanitize(candidatePrompt);
+    } catch (err) {
+      // Backend unreachable or timeout -> FAIL CLOSED: BLOCK REQUEST
+      adapter.showBlockedBanner("Gagal terhubung ke backend sanitasi.");
+      throw new Error("AIPS_FAIL_CLOSED: Sanitization backend unreachable or returned error.");
+    }
+
+    if (!sanitizeData || !sanitizeData.masked_text) {
+      adapter.showBlockedBanner("Respons backend sanitasi tidak valid.");
+      throw new Error("AIPS_FAIL_CLOSED: Invalid sanitization response.");
+    }
+
+    const {
+      original_text,
+      masked_text,
+      extracted_entities = [],
+      mapping = {},
+    } = sanitizeData;
+
+    // 1. Multi-turn conversation mapping & renumbering
+    const { conversationMaskedText, updatedEntities } = conversationState.applyBackendMapping(
+      mapping,
+      masked_text,
+      extracted_entities
+    );
+
+    // 2. Span deduplication before UI preview
+    const dedupedEntities = adapter.filterOverlappingEntities(updatedEntities);
+
+    // 3. UI Preview Hook
+    const decision = await adapter.showPreview({
+      entities: dedupedEntities,
+      mode: "standard",
+    });
+
+    if (decision === "cancel") {
+      // User cancelled -> BLOCK REQUEST WITHOUT SENDING
+      throw new DOMException("Permintaan pengiriman dibatalkan oleh pengguna.", "AbortError");
+    }
+
+    // 4. Request Body Rewriting
+    let rewrittenBody = bodyString;
+    const replacementVariants = getSerializationVariants(
+      candidatePrompt,
+      conversationMaskedText
+    );
+
+    let replacementCount = 0;
+    for (const { orig, rep } of replacementVariants) {
+      if (rewrittenBody.includes(orig)) {
+        rewrittenBody = rewrittenBody.split(orig).join(rep);
+        replacementCount++;
+      }
+    }
+
+    // 5. Fail-Closed Verification (CRITICAL)
+    // Verify no original entity values remain in any serialization format
+    let entityResidueDetected = false;
+    for (const ent of updatedEntities) {
+      const entVal = ent.entity_value || ent.value;
+      if (!entVal) continue;
+
+      const tokens = getEntityResidueTokens(entVal);
+      for (const token of tokens) {
+        if (rewrittenBody.includes(token)) {
+          entityResidueDetected = true;
+          break;
+        }
+      }
+      if (entityResidueDetected) break;
+    }
+
+    if (entityResidueDetected || (candidatePrompt !== conversationMaskedText && replacementCount === 0)) {
+      adapter.showBlockedBanner("Verifikasi integritas payload gagal: sisa entitas terdeteksi pada request body.");
+      throw new Error("AIPS_FAIL_CLOSED: Entity residue detected in rewritten request body.");
+    }
+
+    // Clear captured prompt after successful rewrite
+    capturedPromptText = "";
+
+    // Prepare rewritten arguments for originalFetch
+    const newInit = { ...init };
+    if (isURLSearchParams) {
+      newInit.body = new URLSearchParams(rewrittenBody);
+    } else {
+      newInit.body = rewrittenBody;
+    }
+
+    // Execute original fetch with sanitized payload
+    const response = await originalFetch.call(this, resource, newInit);
+
+    // 6. Wrap response body stream for automatic desanitization
+    if (response && response.body && typeof response.body.pipeThrough === "function") {
+      try {
+        const desanitizingStream = createDesanitizingStream(
+          conversationState.placeholderToOriginal
+        );
+        const transformedBody = response.body.pipeThrough(desanitizingStream);
+        return new Response(transformedBody, {
+          status: response.status,
+          statusText: response.statusText,
+          headers: response.headers,
+        });
+      } catch (streamErr) {
+        // Fallback to original response if streaming transform is unsupported
+        return response;
+      }
+    }
+
+    return response;
+  };
+})();
