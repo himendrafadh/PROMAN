@@ -107,3 +107,25 @@ Untuk keperluan pengujian otomatis fungsional (headless tanpa ketergantungan ren
 * Menyimpan semua panggilan ke array `window.__AIPS_TEST__.events`.
 * Mengambil keputusan preview dari hook uji `window.__AIPS_TEST__.decision` (default `'send'`, dapat disetel `'cancel'`).
 * Tanpa elemen markup DOM dan tanpa CSS styling.
+
+
+---
+
+## 8. Kontrak Konfigurasi Popup & Status Operasional (chrome.storage.local)
+
+Untuk mendukung sakelar kontrol pada popup ekstensi, logika ekstensi membaca dua kunci konfigurasi boolean dari chrome.storage.local:
+
+1. **ips_enabled** (oolean, default: 	rue): Sakelar utama proteksi ekstensi.
+2. **ips_restore** (oolean, default: 	rue): Sakelar pemulihan desanitasi (desanitization stream & DOM restoration).
+
+### Tiga Keadaan Operasional (Operational States)
+
+| Keadaan / Mode | ips_enabled | ips_restore | Perilaku Ekstensi |
+| :--- | :---: | :---: | :--- |
+| **Mode B** (Default / Proteksi Penuh) | 	rue | 	rue | **Sanitasi aktif, penulisan ulang aktif, pemulihan aktif**: Prompt disanitasi sebelum dikirim ke AI, dan placeholder dipulihkan kembali ke nilai asli secara transparan pada respons stream dan elemen DOM tampilan. |
+| **Mode B-ketat** (Sanitasi Saja Tanpa Pemulihan) | 	rue | alse | **Sanitasi aktif, penulisan ulang aktif, pemulihan MATI**: Prompt disanitasi sebelum dikirim ke AI, penomoran konsisten per percakapan tetap berjalan, namun pemulihan respons dimatikan sepenuhnya (tanpa TransformStream desanitasi dan tanpa manipulasi DOM). Teks respons AI menampilkan placeholder mentah apa adanya. |
+| **Mode A** (Passthrough / Nonaktif) | alse | *(diabaikan)* | **Ekstensi passthrough total**: Tidak ada penulisan ulang, tidak memanggil endpoint /sanitize, dan tidak ada pemulihan respons. Seluruh request keluar diteruskan 100% utuh apa adanya. ips_enabled = false secara hierarkis mengalahkan ips_restore. |
+
+### Ketentuan Teknis & Keamanan:
+- **Sinkronisasi Dinamis**: Perubahan nilai pada chrome.storage.local didengar via chrome.storage.onChanged dan langsung berlaku pada permintaan (*fetch*) berikutnya tanpa perlu memuat ulang (*reload*) halaman.
+- **Kerahasiaan Data**: Kunci konfigurasi pada chrome.storage.local hanya boleh bernilai boolean murni. Dilarang keras mencatat atau menyimpan teks prompt asli, nilai entitas sensitif, atau tabel pemetaan (*mapping*) ke storage.

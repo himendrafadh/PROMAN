@@ -100,3 +100,140 @@ def test_a1_dom_observer_skips_editable_elements(browser_context):
     # Check nested element inside contenteditable: must NOT be restored
     nested_ce_text = page.locator("#guard-nested-editable").inner_text()
     assert nested_ce_text == "Nested p di editable: {{PERSON_1}}", f"Nested contenteditable element should NOT be restored! Got: {nested_ce_text}"
+
+
+# =============================================================================
+# A2. Storage Switch: aips_enabled (Mode A Passthrough)
+# =============================================================================
+def test_a2_passthrough_switch_aips_enabled(browser_context):
+    """A2: aips_enabled=false passes requests through 100% untouched:
+    - No prompt rewrite
+    - No /sanitize backend call
+    - No restoration
+    Toggle takes effect on next request without page reload.
+    """
+    page = browser_context.new_page()
+    page.goto("http://127.0.0.1:8080/")
+    set_mock_mode("reflect")
+    editor = page.locator("#prompt-input")
+
+    # 1. Start with aips_enabled = false (Mode A)
+    page.evaluate("() => { window.postMessage({ source: 'AIPS_ISOLATED', type: 'SET_ENABLED_MODE', enabled: false }, '*'); }")
+    page.wait_for_timeout(150)
+
+    reset_recorded_requests()
+    pii_prompt = "Verifikasi identitas Bapak Budi Santoso dengan NIK 3171012345678901"
+    editor.fill(pii_prompt)
+    page.locator("#send-btn").click()
+    page.wait_for_selector("#status-indicator:has-text('Selesai')", timeout=10000)
+
+    reqs = get_recorded_requests()
+    assert len(reqs) == 1
+    # Outgoing body must be completely raw and unmodified
+    assert pii_prompt in reqs[0]["body"]
+    assert "{{PERSON_1}}" not in reqs[0]["body"]
+    assert "{{NIK_1}}" not in reqs[0]["body"]
+
+    # 2. Toggle to aips_enabled = true (Mode B) on next request without page reload
+    page.evaluate("() => { window.postMessage({ source: 'AIPS_ISOLATED', type: 'SET_ENABLED_MODE', enabled: true }, '*'); }")
+    page.wait_for_timeout(150)
+
+    reset_recorded_requests()
+    editor.fill("Verifikasi ulang Bapak Hendra Kusuma dengan NIK 3271012345678902")
+    page.locator("#send-btn").click()
+    page.wait_for_selector("#status-indicator:has-text('Selesai')", timeout=10000)
+
+    reqs2 = get_recorded_requests()
+    assert len(reqs2) == 1
+    # Outgoing body must now be sanitized!
+    assert "Hendra Kusuma" not in reqs2[0]["body"]
+    assert "3271012345678902" not in reqs2[0]["body"]
+    assert "{{PERSON_1}}" in reqs2[0]["body"]
+    assert "{{NIK_1}}" in reqs2[0]["body"]
+
+
+# =============================================================================
+# A2b. Storage Switch: aips_restore (Mode B-ketat)
+# =============================================================================
+def test_a2b_restore_switch_mode_b_strict(browser_context):
+    """A2b: aips_enabled=true and aips_restore=false (Mode B-ketat):
+    - Sanitization, prompt rewriting, and consistent placeholder numbering ACTIVE.
+    - Stream desanitization and DOM restoration COMPLETELY INACTIVE.
+    - Outgoing body clean (masked).
+    - Reflected response contains raw placeholders in response area.
+    - Dynamic toggle takes effect on next request.
+    - aips_enabled=false overrides aips_restore.
+    """
+    page = browser_context.new_page()
+    page.goto("http://127.0.0.1:8080/")
+    set_mock_mode("reflect")
+    editor = page.locator("#prompt-input")
+
+    # 1. Mode B-ketat: enabled=true, restore=false
+    page.evaluate("""() => {
+        window.postMessage({ source: 'AIPS_ISOLATED', type: 'SET_CONFIG', debug: false, enabled: true, restore: false }, '*');
+    }""")
+    page.wait_for_timeout(150)
+
+    reset_recorded_requests()
+    editor.fill("Halo nama saya Siti Aminah dengan NIK 3371012345678903")
+    page.locator("#send-btn").click()
+    page.wait_for_selector("#status-indicator:has-text('Selesai')", timeout=10000)
+
+    # A. Outgoing request must be sanitized
+    reqs = get_recorded_requests()
+    assert len(reqs) == 1
+    assert "Siti Aminah" not in reqs[0]["body"]
+    assert "3371012345678903" not in reqs[0]["body"]
+    assert "{{PERSON_1}}" in reqs[0]["body"]
+
+    # B. Reflected response must NOT be restored (retains raw placeholder)
+    reply_text = page.locator("#response-area").inner_text()
+    assert "{{PERSON_1}}" in reply_text
+    assert "Siti Aminah" not in reply_text
+
+    # C. DOM observer must NOT restore any newly injected elements
+    page.evaluate("""() => {
+        const d = document.createElement('div');
+        d.id = 'test-unrestored-dom';
+        d.innerText = 'Teks DOM: {{PERSON_1}}';
+        document.body.appendChild(d);
+    }""")
+    page.wait_for_timeout(200)
+    dom_text = page.locator("#test-unrestored-dom").inner_text()
+    assert dom_text == "Teks DOM: {{PERSON_1}}"
+
+    # 2. Toggle to Mode B: restore=true
+    page.evaluate("""() => {
+        window.postMessage({ source: 'AIPS_ISOLATED', type: 'SET_RESTORE_MODE', restore: true }, '*');
+    }""")
+    page.wait_for_timeout(150)
+
+    reset_recorded_requests()
+    editor.fill("Halo kawan baru Joko Anwar")
+    page.locator("#send-btn").click()
+    page.wait_for_selector("#status-indicator:has-text('Selesai')", timeout=10000)
+
+    # Outgoing sanitized
+    reqs2 = get_recorded_requests()
+    assert "Joko Anwar" not in reqs2[0]["body"]
+    assert "{{PERSON_2}}" in reqs2[0]["body"]
+
+    # Stream desanitization ACTIVE: response area restored to original name
+    reply_text2 = page.locator("#response-area").inner_text()
+    assert "Joko Anwar" in reply_text2
+
+    # 3. Verify that aips_enabled=false overrides aips_restore=true (Passthrough wins)
+    page.evaluate("""() => {
+        window.postMessage({ source: 'AIPS_ISOLATED', type: 'SET_CONFIG', debug: false, enabled: false, restore: true }, '*');
+    }""")
+    page.wait_for_timeout(150)
+
+    reset_recorded_requests()
+    raw_prompt = "Prompt mentah tanpa sanitasi sama sekali: Rina Melati"
+    editor.fill(raw_prompt)
+    page.locator("#send-btn").click()
+    page.wait_for_selector("#status-indicator:has-text('Selesai')", timeout=10000)
+
+    reqs3 = get_recorded_requests()
+    assert raw_prompt in reqs3[0]["body"]

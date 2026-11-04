@@ -23,9 +23,30 @@
     };
 
   // =========================================================================
-  // 0. Debug Logging & Metrics Configuration (chrome.storage backed)
+  // 0. Configuration & Debug Logging (chrome.storage backed)
   // =========================================================================
   let isDebugActive = false;
+  let isAipsEnabled = true;
+  let isAipsRestore = true;
+
+  function isDebug() {
+    return isDebugActive || !!window.__AIPS_DEBUG__;
+  }
+
+  function isEnabled() {
+    if (window.__AIPS_ENABLED__ !== undefined) {
+      return !!window.__AIPS_ENABLED__;
+    }
+    return isAipsEnabled;
+  }
+
+  function isRestoreEnabled() {
+    if (!isEnabled()) return false;
+    if (window.__AIPS_RESTORE__ !== undefined) {
+      return !!window.__AIPS_RESTORE__;
+    }
+    return isAipsRestore;
+  }
   const debugMetrics = {
     total_sent: 0,
     successfully_replaced: 0,
@@ -73,11 +94,21 @@
     logDebugStats();
   }
 
-  // Listen for debug mode toggles from isolated script
+  // Listen for config and debug mode toggles from isolated script
   window.addEventListener("message", (event) => {
     if (event.source !== window || !event.data) return;
-    if (event.data.source === "AIPS_ISOLATED" && event.data.type === "SET_DEBUG_MODE") {
-      isDebugActive = !!event.data.debug;
+    if (event.data.source === "AIPS_ISOLATED") {
+      if (event.data.type === "SET_CONFIG") {
+        isDebugActive = !!event.data.debug;
+        isAipsEnabled = event.data.enabled !== false;
+        isAipsRestore = event.data.restore !== false;
+      } else if (event.data.type === "SET_DEBUG_MODE") {
+        isDebugActive = !!event.data.debug;
+      } else if (event.data.type === "SET_ENABLED_MODE") {
+        isAipsEnabled = event.data.enabled !== false;
+      } else if (event.data.type === "SET_RESTORE_MODE") {
+        isAipsRestore = event.data.restore !== false;
+      }
     }
   });
 
@@ -453,6 +484,7 @@
   }
 
   function scanAndRestoreDOM(node, placeholderMap) {
+    if (!isRestoreEnabled()) return;
     if (!node || !placeholderMap || placeholderMap.size === 0) return;
     if (isInsideEditable(node)) return;
     const walker = document.createTreeWalker(
@@ -479,6 +511,7 @@
   }
 
   const domObserver = new MutationObserver((mutations) => {
+    if (!isRestoreEnabled()) return;
     const map = conversationState.placeholderToOriginal;
     if (!map || map.size === 0) return;
 
@@ -524,6 +557,11 @@
 
   window.fetch = async function (resource, init = {}) {
     const adapter = getAdapter();
+
+    // Mode A: Passthrough when extension is disabled
+    if (!isEnabled()) {
+      return originalFetch.apply(this, arguments);
+    }
 
     // Check request method
     const method = (
@@ -704,7 +742,7 @@
     const response = await originalFetch.call(this, resource, newInit);
 
     // 6. Wrap response body stream for automatic desanitization
-    if (response && response.body && typeof response.body.pipeThrough === "function") {
+    if (isRestoreEnabled() && response && response.body && typeof response.body.pipeThrough === "function") {
       try {
         const desanitizingStream = createDesanitizingStream(
           conversationState.placeholderToOriginal
