@@ -500,3 +500,63 @@ def test_a6_spacy_baseline_metrics_verification():
     res = analyzer.analyze("Budi Santoso tinggal di Jakarta", language=lang)
     assert any(r.entity_type == "PERSON" for r in res), "Live spaCy sanity check failed to detect PERSON"
 
+
+# =============================================================================
+# A7. Format Variations Test Set (S7) Verification
+# =============================================================================
+def test_a7_format_variations_verification():
+    """Verifies that the frozen format variations dataset (A7 / S7) contains
+    at least 30 prompts per category across 8 categories, SHA-256 matches manifest,
+    and the one-time evaluation results report recall per category with Wilson CIs.
+    """
+    import hashlib
+    data_path = ART_DIR / "format_variation_test.jsonl"
+    manifest_path = ART_DIR / "format_variation_manifest.json"
+    results_path = ROOT / "reports" / "format_variation_results.json"
+
+    assert data_path.exists(), f"Dataset missing: {data_path}"
+    assert manifest_path.exists(), f"Manifest missing: {manifest_path}"
+    assert results_path.exists(), f"Results missing: {results_path}"
+
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    file_sha256 = hashlib.sha256(data_path.read_bytes()).hexdigest()
+    assert manifest["sha256"] == file_sha256, f"Hash mismatch: {manifest['sha256']} != {file_sha256}"
+    assert manifest["total_prompts"] >= 240
+
+    prompts = [json.loads(line) for line in data_path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    assert len(prompts) == manifest["total_prompts"]
+
+    categories = set(p["category"] for p in prompts)
+    expected_categories = {
+        "nik_formatted",
+        "phone_variations",
+        "npwp_formatted",
+        "spelled_numbers",
+        "lowercase_names",
+        "abbreviated_addresses",
+        "colloquial_slang",
+        "long_prompt_gt_1024",
+    }
+    assert categories == expected_categories, f"Categories mismatch: {categories} != {expected_categories}"
+
+    for cat in expected_categories:
+        count = sum(1 for p in prompts if p["category"] == cat)
+        assert count >= 30, f"Category {cat} has {count} < 30 prompts"
+
+    # Verify results JSON structure
+    results = json.loads(results_path.read_text(encoding="utf-8"))
+    assert results["total_prompts"] == len(prompts)
+    assert "overall_partial_recall_pct" in results
+    assert "overall_partial_wilson_95ci" in results
+    assert len(results["overall_partial_wilson_95ci"]) == 2
+
+    for cat in expected_categories:
+        assert cat in results["by_category"], f"Category {cat} missing from results"
+        cat_res = results["by_category"][cat]
+        assert cat_res["prompts"] >= 30
+        assert "partial_recall_pct" in cat_res
+        assert "partial_wilson_95ci" in cat_res
+        assert "latency_ms" in cat_res
+        assert cat_res["latency_ms"]["median"] > 0
+
+

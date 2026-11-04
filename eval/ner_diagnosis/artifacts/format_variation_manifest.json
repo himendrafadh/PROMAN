@@ -1,0 +1,24 @@
+{
+  "dataset_name": "format_variation_test",
+  "file": "format_variation_test.jsonl",
+  "sha256": "b197c9100d40fc12e2656a5a8b059fa3d08238685e500046d2123422ec5a8782",
+  "seed": 20261104,
+  "total_prompts": 240,
+  "categories": {
+    "nik_formatted": 30,
+    "phone_variations": 30,
+    "npwp_formatted": 30,
+    "spelled_numbers": 30,
+    "lowercase_names": 30,
+    "abbreviated_addresses": 30,
+    "colloquial_slang": 30,
+    "long_prompt_gt_1024": 30
+  },
+  "entity_counts": {
+    "ID_ADDRESS": 60,
+    "ID_NIK": 75,
+    "ID_NPWP": 30,
+    "ID_PHONE": 90,
+    "PERSON": 170
+  }
+}
