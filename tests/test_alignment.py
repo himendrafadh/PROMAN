@@ -453,3 +453,50 @@ def test_a4_s3_control_100_prompts(browser_context):
     else:
         print("  Daftar Prompt yang Berubah: (Nihil / 0 prompt berubah)")
     print("=" * 80 + "\n")
+
+
+# =============================================================================
+# A6. spaCy xx_ent_wiki_sm Baseline Metrics Verification
+# =============================================================================
+def test_a6_spacy_baseline_metrics_verification():
+    """Verifies that the spaCy baseline evaluation (A6) has been performed
+    across all 5 required datasets (SYNTH-DEV, SYNTH-TEST-2, SYNTH-TEST-3,
+    LONG-TEST, LONG-TEST-2) with valid K1, K2, and K3 Wilson CIs, and
+    performs a live inference sanity check with xx_ent_wiki_sm.
+    """
+    results_path = ROOT / "reports" / "spacy_baseline_results.json"
+    assert results_path.exists(), f"Baseline results missing: {results_path}"
+    data = json.loads(results_path.read_text(encoding="utf-8"))
+
+    expected_datasets = ["SYNTH-DEV", "SYNTH-TEST-2", "SYNTH-TEST-3", "LONG-TEST", "LONG-TEST-2"]
+    for ds in expected_datasets:
+        assert ds in data, f"Dataset {ds} missing from spaCy baseline results"
+        item = data[ds]
+        assert item["label"] == "baseline pembanding, bukan evaluasi v7, tanpa tuning"
+        assert item["engine"] == "spaCy xx_ent_wiki_sm"
+        
+        # Check K1 leakage structure
+        k1 = item["k1_leakage"]
+        assert "leaked" in k1 and "total" in k1 and "rate_pct" in k1 and "wilson_95ci" in k1
+        assert len(k1["wilson_95ci"]) == 2
+        assert k1["wilson_95ci"][0] <= k1["rate_pct"] <= k1["wilson_95ci"][1]
+
+        # Check K2 recall structure
+        k2 = item["k2_recall"]
+        assert "partial_pct" in k2 and "partial_wilson_95ci" in k2
+        assert "strict_pct" in k2 and "strict_wilson_95ci" in k2
+        assert k2["partial_wilson_95ci"][0] <= k2["partial_pct"] <= k2["partial_wilson_95ci"][1]
+
+        # Check K3 precision structure
+        k3 = item["k3_precision"]
+        assert "partial_pct" in k3 and "partial_wilson_95ci" in k3
+        assert "strict_pct" in k3 and "strict_wilson_95ci" in k3
+
+    # Fast live sanity check on spaCy xx_ent_wiki_sm
+    import sys
+    sys.path.append(str(ROOT / "eval" / "ner_diagnosis"))
+    from common import build_analyzer
+    analyzer, lang = build_analyzer("xx_ent_wiki_sm")
+    res = analyzer.analyze("Budi Santoso tinggal di Jakarta", language=lang)
+    assert any(r.entity_type == "PERSON" for r in res), "Live spaCy sanity check failed to detect PERSON"
+
