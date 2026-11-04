@@ -769,7 +769,7 @@ def test_b2_policy_actions_and_secret_blocked_in_browser(browser_context):
 
 
 def test_b3_audit_log_stats_zero_sensitive_data(servers):
-    """Verifies GET /audit/stats aggregates entity counts while storing ZERO sensitive prompt text or values."""
+    """Verifies GET /audit/stats aggregates entity counts while storing ZERO sensitive prompt text, values, or raw conversation IDs."""
     # Reset audit stats
     req_reset = urllib.request.Request(
         "http://127.0.0.1:8000/audit/reset",
@@ -779,10 +779,10 @@ def test_b3_audit_log_stats_zero_sensitive_data(servers):
     with urllib.request.urlopen(req_reset, timeout=5.0) as resp:
         assert json.loads(resp.read().decode("utf-8")).get("status") == "ok"
 
-    # Send 2 sanitize requests with PII
+    # Send 2 sanitize requests with PII and conversation IDs
     prompts = [
-        {"text": "Halo Budi Santoso di budi@example.com", "conversation_id": "conv_alpha"},
-        {"text": "Hubungi Siti Aminah nomor HP 081234567890", "conversation_id": "conv_beta"},
+        {"text": "Halo Budi Santoso di budi@example.com", "conversation_id": "conv_alpha_secret_session_uuid"},
+        {"text": "Hubungi Siti Aminah nomor HP 081234567890", "conversation_id": "conv_beta_private_chat_uuid"},
     ]
     for p in prompts:
         req = urllib.request.Request(
@@ -802,10 +802,51 @@ def test_b3_audit_log_stats_zero_sensitive_data(servers):
     assert "EMAIL_ADDRESS" in stats["entity_counts"]
     assert "ID_PHONE" in stats["entity_counts"]
 
-    # Strict privacy verification: Ensure ZERO PII or raw text in audit response
+    # Strict privacy verification: Ensure ZERO PII, raw text, or raw conversation ID in audit response
     raw_stats_str = json.dumps(stats)
-    for forbidden in ["Budi", "Santoso", "Siti", "Aminah", "081234567890", "budi@example.com", "{{PERSON"]:
+    for forbidden in [
+        "Budi", "Santoso", "Siti", "Aminah", "081234567890", "budi@example.com", "{{PERSON",
+        "conv_alpha_secret_session_uuid", "conv_beta_private_chat_uuid", "secret_session", "private_chat"
+    ]:
         assert forbidden not in raw_stats_str, f"Audit stats leaked sensitive string: {forbidden}"
+
+    # Verify conversation ID hashes are exactly 8-char hex strings
+    by_conv = stats.get("by_conversation", {})
+    assert len(by_conv) >= 2, "Expected by_conversation to track hashed conversations"
+    for conv_hash in by_conv:
+        assert len(conv_hash) == 8, f"Conversation hash {conv_hash} is not 8 chars"
+        assert all(c in "0123456789abcdef" for c in conv_hash), f"Conversation hash {conv_hash} is not hex"
+
+
+def test_b3_cors_restriction(servers):
+    """Verifies that CORS strictly permits authorized origins and blocks arbitrary origins."""
+    from fastapi.testclient import TestClient
+    import main as api_module
+    client = TestClient(api_module.app)
+
+    # 1. Allowed origin: extension
+    r_ext = client.get("/audit/stats", headers={"Origin": "chrome-extension://abcdefghijklmnopqrstuvwxyz"})
+    assert r_ext.headers.get("access-control-allow-origin") == "chrome-extension://abcdefghijklmnopqrstuvwxyz"
+
+    # 2. Allowed origin: localhost / 127.0.0.1
+    r_local = client.get("/audit/stats", headers={"Origin": "http://127.0.0.1:8080"})
+    assert r_local.headers.get("access-control-allow-origin") == "http://127.0.0.1:8080"
+
+    # 3. Allowed origin: LLM web host
+    r_chat = client.get("/audit/stats", headers={"Origin": "https://chatgpt.com"})
+    assert r_chat.headers.get("access-control-allow-origin") == "https://chatgpt.com"
+
+    # 4. Forbidden origin: arbitrary internet site
+    r_evil = client.get("/audit/stats", headers={"Origin": "https://attacker-site.com"})
+    assert "access-control-allow-origin" not in r_evil.headers
+
+    # 5. Forbidden origin: preflight OPTIONS
+    r_opt = client.options("/sanitize", headers={
+        "Origin": "https://malicious-website.org",
+        "Access-Control-Request-Method": "POST",
+        "Access-Control-Request-Headers": "content-type"
+    })
+    assert "access-control-allow-origin" not in r_opt.headers
 
 
 def test_b4_conversation_id_in_extension_sanitization(browser_context):

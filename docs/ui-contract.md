@@ -41,14 +41,20 @@ Logika inti hanya berkomunikasi dengan lapisan tampilan melalui adaptor seragam 
 
 ### B. `showBlockedBanner(reason)`
 * **Deskripsi**: Dipanggil saat mekanisme *fail-closed* terpicu. Parameter `reason` menggunakan kode string tetap terstandarisasi.
-* **Kode Alasan Blokir Tetap**:
-  | Kode Alasan | Deskripsi Pemicu |
-  | :--- | :--- |
-  | `BACKEND_DOWN` | Backend sanitasi (`http://127.0.0.1:8000/sanitize`) tidak dapat dihubungi, mengalami batas waktu (*timeout*), atau mengembalikan status HTTP 5xx/error jaringan. |
-  | `PROMPT_NOT_FOUND_IN_BODY` | Teks prompt yang dibaca dari editor tidak ditemukan pada body permintaan keluar dalam format serialisasi apa pun saat penggantian string. |
-  | `RESIDUE_AFTER_REWRITE` | Nilai entitas sensitif asli (dalam bentuk mentah, JSON-escaped, maupun URL-encoded) masih terdeteksi pada payload setelah penulisan ulang selesai (verifikasi *fail-closed*). |
-  | `USER_CANCELLED` | Pengguna memilih opsi batalkan (*cancel*) pada panel pratinjau konfirmasi. |
-  | `INVALID_BACKEND_RESPONSE` | Backend merespons status 200 tetapi struktur JSON tidak memuat `masked_text` atau korup. |
+* **Kode Alasan Blokir Tetap & Pesan Rekomendasi**:
+  | Kode Alasan | Deskripsi Pemicu | Pesan UI yang Dianjurkan (*Proposed Message*) |
+  | :--- | :--- | :--- |
+  | `BACKEND_DOWN` | Backend sanitasi (`http://127.0.0.1:8000/sanitize`) tidak dapat dihubungi, mengalami batas waktu (*timeout*), atau mengembalikan status HTTP 5xx/error jaringan. | "Layanan sanitasi lokal tidak aktif. Request dibatalkan demi keamanan." |
+  | `PROMPT_NOT_FOUND_IN_BODY` | Teks prompt yang dibaca dari editor tidak ditemukan pada body permintaan keluar dalam format serialisasi apa pun saat penggantian string. | "Gagal memverifikasi isi prompt pada payload request. Pengiriman dibatalkan." |
+  | `RESIDUE_AFTER_REWRITE` | Nilai entitas sensitif asli (dalam bentuk mentah, JSON-escaped, maupun URL-encoded) masih terdeteksi pada payload setelah penulisan ulang selesai (verifikasi *fail-closed*). | "Sisa data sensitif terdeteksi setelah penulisan ulang. Request dibatalkan demi privasi." |
+  | `USER_CANCELLED` | Pengguna memilih opsi batalkan (*cancel*) pada panel pratinjau konfirmasi. | "Pengiriman prompt dibatalkan oleh pengguna." |
+  | `INVALID_BACKEND_RESPONSE` | Backend merespons status 200 tetapi struktur JSON tidak memuat `masked_text` atau korup. | "Respon backend tidak valid. Request dibatalkan." |
+  | `SECRET_BLOCKED` | Backend kebijakan keamanan mendeteksi kredensial, token akses, atau API key berisiko tinggi (`policy_actions: block`). | "Pengiriman dibatalkan: Terdeteksi kredensial atau rahasia sensitif (API key / token akses) yang dilarang dikirim ke AI eksternal." |
+  | `XHR_TRIPWIRE_TRIGGERED` | Permintaan keluar dikirim menggunakan protokol `XMLHttpRequest` (XHR), yang diblokir demi keamanan fail-closed. | "Pengiriman dibatalkan: Aplikasi web menggunakan transmisi lama (XMLHttpRequest) yang tidak didukung pipeline isolasi stream." |
+
+* **Penanganan Kode Alasan Tidak Dikenal (*Unknown Reason Handling*)**:
+  Jika komponen UI menerima kode alasan di luar tabel di atas (misalnya pembaruan kode di masa depan), komponen UI **WAJIB menyediakan fallback pesan umum** dan **DILARANG melempar exception tak tertangani**:
+  * Pesan Fallback: `"Pengiriman prompt dibatalkan demi keamanan privasi (Kode: ${reason || 'UNKNOWN_ERROR'})."`
 
 ### C. `setStatus(status)`
 * **Deskripsi**: Memperbarui status operasional ekstensi pada indikator antarmuka.
@@ -107,25 +113,29 @@ Untuk keperluan pengujian otomatis fungsional (headless tanpa ketergantungan ren
 * Menyimpan semua panggilan ke array `window.__AIPS_TEST__.events`.
 * Mengambil keputusan preview dari hook uji `window.__AIPS_TEST__.decision` (default `'send'`, dapat disetel `'cancel'`).
 * Tanpa elemen markup DOM dan tanpa CSS styling.
-
-
----
-
-## 8. Kontrak Konfigurasi Popup & Status Operasional (chrome.storage.local)
-
-Untuk mendukung sakelar kontrol pada popup ekstensi, logika ekstensi membaca dua kunci konfigurasi boolean dari chrome.storage.local:
-
-1. **ips_enabled** (oolean, default: 	rue): Sakelar utama proteksi ekstensi.
-2. **ips_restore** (oolean, default: 	rue): Sakelar pemulihan desanitasi (desanitization stream & DOM restoration).
-
-### Tiga Keadaan Operasional (Operational States)
-
-| Keadaan / Mode | ips_enabled | ips_restore | Perilaku Ekstensi |
-| :--- | :---: | :---: | :--- |
-| **Mode B** (Default / Proteksi Penuh) | 	rue | 	rue | **Sanitasi aktif, penulisan ulang aktif, pemulihan aktif**: Prompt disanitasi sebelum dikirim ke AI, dan placeholder dipulihkan kembali ke nilai asli secara transparan pada respons stream dan elemen DOM tampilan. |
-| **Mode B-ketat** (Sanitasi Saja Tanpa Pemulihan) | 	rue | alse | **Sanitasi aktif, penulisan ulang aktif, pemulihan MATI**: Prompt disanitasi sebelum dikirim ke AI, penomoran konsisten per percakapan tetap berjalan, namun pemulihan respons dimatikan sepenuhnya (tanpa TransformStream desanitasi dan tanpa manipulasi DOM). Teks respons AI menampilkan placeholder mentah apa adanya. |
-| **Mode A** (Passthrough / Nonaktif) | alse | *(diabaikan)* | **Ekstensi passthrough total**: Tidak ada penulisan ulang, tidak memanggil endpoint /sanitize, dan tidak ada pemulihan respons. Seluruh request keluar diteruskan 100% utuh apa adanya. ips_enabled = false secara hierarkis mengalahkan ips_restore. |
-
-### Ketentuan Teknis & Keamanan:
-- **Sinkronisasi Dinamis**: Perubahan nilai pada chrome.storage.local didengar via chrome.storage.onChanged dan langsung berlaku pada permintaan (*fetch*) berikutnya tanpa perlu memuat ulang (*reload*) halaman.
-- **Kerahasiaan Data**: Kunci konfigurasi pada chrome.storage.local hanya boleh bernilai boolean murni. Dilarang keras mencatat atau menyimpan teks prompt asli, nilai entitas sensitif, atau tabel pemetaan (*mapping*) ke storage.
+
+
+
+
+---
+
+
+
+## 8. Kontrak Konfigurasi Popup & Status Operasional (`chrome.storage.local`)
+
+Untuk mendukung sakelar kontrol pada popup ekstensi, logika ekstensi membaca dua kunci konfigurasi boolean dari `chrome.storage.local`:
+
+1. **`aips_enabled`** (`boolean`, default: `true`): Sakelar utama proteksi ekstensi.
+2. **`aips_restore`** (`boolean`, default: `true`): Sakelar pemulihan desanitasi (*desanitization stream & DOM restoration*).
+
+### Tiga Keadaan Operasional (*Operational States*)
+
+| Keadaan / Mode | `aips_enabled` | `aips_restore` | Perilaku Ekstensi |
+| :--- | :---: | :---: | :--- |
+| **Mode B** (Default / Proteksi Penuh) | `true` | `true` | **Sanitasi aktif, penulisan ulang aktif, pemulihan aktif**: Prompt disanitasi sebelum dikirim ke AI, dan placeholder dipulihkan kembali ke nilai asli secara transparan pada respons stream dan elemen DOM tampilan. |
+| **Mode B-ketat** (Sanitasi Saja Tanpa Pemulihan) | `true` | `false` | **Sanitasi aktif, penulisan ulang aktif, pemulihan MATI**: Prompt disanitasi sebelum dikirim ke AI, penomoran konsisten per percakapan tetap berjalan, namun pemulihan respons dimatikan sepenuhnya (tanpa TransformStream desanitasi dan tanpa manipulasi DOM). Teks respons AI menampilkan placeholder mentah apa adanya. |
+| **Mode A** (Passthrough / Nonaktif) | `false` | *(diabaikan)* | **Ekstensi passthrough total**: Tidak ada penulisan ulang, tidak memanggil endpoint `/sanitize`, dan tidak ada pemulihan respons. Seluruh request keluar diteruskan 100% utuh apa adanya. `aips_enabled = false` secara hierarkis mengalahkan `aips_restore`. |
+
+### Ketentuan Teknis & Keamanan:
+- **Sinkronisasi Dinamis**: Perubahan nilai pada `chrome.storage.local` didengar via `chrome.storage.onChanged` dan langsung berlaku pada permintaan (*fetch*) berikutnya tanpa perlu memuat ulang (*reload*) halaman.
+- **Kerahasiaan Data**: Kunci konfigurasi pada `chrome.storage.local` hanya boleh bernilai boolean murni. Dilarang keras mencatat atau menyimpan teks prompt asli, nilai entitas sensitif, atau tabel pemetaan (*mapping*) ke storage.

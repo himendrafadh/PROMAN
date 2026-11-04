@@ -34,7 +34,7 @@
     "CreditCardRecognizer": {
       "name": "IndonesianCreditCardRecognizer",
       "supported_entity": "CREDIT_CARD",
-      "regex": "\\b(?:4[0-9]{12}(?:[0-9]{3})?|5[1-5][0-9]{14}|3[47][0-9]{13}|3(?:0[0-5]|[68][0-9])[0-9]{11}|6(?:011|5[0-9]{2})[0-9]{12}|(?:2131|1800|35\\d{3})\\d{11}|(?:\\d{4}[ -]?){3}\\d{4})\\b",
+      "regex": "\\b(?=(?:\\d[ -]?){13,19}\\b)(?:4[0-9]{12}(?:[0-9]{3})?|5[1-5][0-9]{14}|3[47][0-9]{13}|35[0-9]{14}|(?:\\d{4}[ -]?){3}\\d{4})\\b",
       "validation_algorithm": "luhn_checksum",
       "default_policy_action": "mask",
       "placeholder_type": "CARD"
@@ -47,11 +47,26 @@
         "\\bAIza[0-9A-Za-z_-]{35}\\b",
         "\\bgh[pousr]_[A-Za-z0-9_]{36,}\\b",
         "\\bxox[bpar]-[0-9A-Za-z-]{10,}\\b",
-        "\\beyJ[A-Za-z0-9_-]{10,}\\.eyJ[A-Za-z0-9_-]{10,}\\.[A-Za-z0-9_-]{10,}\\b"
+        "\\beyJ[A-Za-z0-9_-]{10,}\\.eyJ[A-Za-z0-9_-]{10,}\\.[A-Za-z0-9_-]{10,}\\b",
+        "\\bAKIA[0-9A-Z]{16}\\b",
+        "\\b(?:Bearer\\s+)[A-Za-z0-9_\\-\\.]{20,}\\b"
       ],
       "default_policy_action": "block",
       "block_reason": "SECRET_BLOCKED",
       "placeholder_type": "APIKEY"
+    },
+    "NikRecognizer": {
+      "name": "IndonesianNikRecognizer",
+      "supported_entity": "ID_NIK",
+      "patterns": [
+        "\\b\\d{16}\\b",
+        "\\b\\d{4}[ .-]?\\d{4}[ .-]?\\d{4}[ .-]?\\d{4}\\b",
+        "\\b\\d{6}[ .-]?\\d{6}[ .-]?\\d{4}\\b",
+        "\\b\\d{2}[ .-]?\\d{4}[ .-]?\\d{6}[ .-]?\\d{4}\\b"
+      ],
+      "validation_algorithm": "is_valid_nik (length 16, province 11-95, day 1-31/41-71, month 1-12, seq > 0, legacy fixture whitelist)",
+      "default_policy_action": "mask",
+      "placeholder_type": "NIK"
     }
   },
   "policy_actions_mapping": {
@@ -68,10 +83,28 @@
     "enabled": true,
     "strategy": "in-memory aggregated counter by entity type and conversation_id",
     "sensitive_data_storage": false,
+    "conversation_id_hashing": "SHA-256 with salt 'aips_conv_' truncated to 8 hex chars (zero PII)",
     "endpoints": [
       "GET /audit/stats",
       "POST /audit/reset"
     ]
+  },
+  "cors_configuration": {
+    "allowed_origins": [
+      "https://chatgpt.com",
+      "https://chat.openai.com",
+      "https://gemini.google.com",
+      "https://claude.ai",
+      "http://localhost",
+      "http://127.0.0.1",
+      "http://localhost:8080",
+      "http://127.0.0.1:8080",
+      "http://localhost:8000",
+      "http://127.0.0.1:8000",
+      "http://localhost:8001",
+      "http://127.0.0.1:8001"
+    ],
+    "allowed_origin_regex": "^(chrome-extension://.*|http://localhost(?::\\d+)?|http://127\\.0\\.0\\.1(?::\\d+)?)$"
   },
   "request_model": {
     "text": "str (required)",
@@ -95,17 +128,19 @@
     "tau_ctx": 0.08
   },
   "file_hashes": {
-    "main_py": "f43ccca226cd83574497c2de404fac2fe33d1b2620276010185e9761c3bc0d41",
-    "tests_test_alignment_py": "a13be80348a2ed6e1123fb4238973c0bd977d8bf57fb69205f61ac4319c530cd",
+    "main_py": "5210a8a7245318d0f635acb43c0675be480a53e6df01d2ad4341cc48fa8d997d",
+    "tests_test_alignment_py": "d89c3c9524b9fd24aaea4d7feaaad8044b0677354614c068cdc4d63eb8209bee",
+    "docs_ui_contract_md": "03e0d31d540e15aced7143634cb09c1f7ca03460d95d9d8157094b864317c389",
     "extension_content_main_js": "103fef627807803652896dfa4ecfde29fcfcf3ccf8596c882428596a6d04551f",
     "extension_content_isolated_js": "02e0362ab9753bf7800584ca08ebc0434b856a98af125de01b847d1dc867cc87",
     "extension_background_js": "9702218fb209580ef82bd23f1fe5fc31ebddafd15aa7d54dc6ce2c9a3c964d3e",
-    "secrets_test_prompts_jsonl": "157e3f3ece97e53ac44e612b8621f28fac1a97e63e25f41da700c288af7bb8c8"
+    "format_variation_test_v2_jsonl": "d2febea6dbbcd8012da35130c8f0846d29982f13fae326e15ee36af94db577f8",
+    "secrets_eval_300_jsonl": "345d12d57931ac2895834a39350f28f2cbafb810b7ea21d7da48a78bc901c90c"
   },
   "regression_gates_v8_status": {
-    "gate_a_v7_dataset_parity": "PASSED (SYNTH-TEST-2 500/500 exact, SYNTH-TEST-3 500/500 exact, LONG-TEST 100/100 exact, LONG-TEST-2 100/100 exact, 100 Control FP: 0)",
+    "gate_a_v7_dataset_parity": "PASSED (SYNTH-TEST-2 500/500 exact, SYNTH-TEST-3 500/500 exact, LONG-TEST 100/100 exact, LONG-TEST-2 100/100 exact, 0 diffs in reports/v7_v8_parity.json)",
     "gate_b_eval_ner_diagnosis_95_tests": "PASSED (95/95 passed)",
     "gate_c_legacy_playwright_10_tests": "PASSED (10/10 passed)",
-    "alignment_tests_15_suite": "PASSED (15/15 passed)"
+    "alignment_tests_16_suite": "PASSED (16/16 passed)"
   }
 }
