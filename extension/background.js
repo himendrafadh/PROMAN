@@ -10,7 +10,7 @@ const TIMEOUT_MS = 6000;
 
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (message && message.type === "SANITIZE_PROMPT") {
-    handleSanitize(message.text)
+    handleSanitize(message.text, message.conversation_id)
       .then((res) => sendResponse(res))
       .catch((err) => {
         sendResponse({
@@ -28,7 +28,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   }
 });
 
-async function handleSanitize(text) {
+async function handleSanitize(text, conversation_id) {
   if (typeof text !== "string") {
     return { success: false, error: "INVALID_INPUT" };
   }
@@ -42,7 +42,7 @@ async function handleSanitize(text) {
       headers: {
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({ text }),
+      body: JSON.stringify(conversation_id ? { text, conversation_id } : { text }),
       signal: controller.signal,
     });
 

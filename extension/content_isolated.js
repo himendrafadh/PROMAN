@@ -81,7 +81,7 @@
 
     try {
       chrome.runtime.sendMessage(
-        { type: "SANITIZE_PROMPT", text },
+        { type: "SANITIZE_PROMPT", text, conversation_id: event.data.conversation_id },
         (response) => {
           const lastError = chrome.runtime.lastError;
           const payload = lastError

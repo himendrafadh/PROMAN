@@ -57,6 +57,7 @@
       USER_CANCELLED: 0,
       INVALID_BACKEND_RESPONSE: 0,
       XHR_TRIPWIRE: 0,
+      SECRET_BLOCKED: 0,
     },
   };
 
@@ -216,6 +217,20 @@
   // =========================================================================
   // 2. Messaging Bridge to Service Worker via Isolated Content Script
   // =========================================================================
+  function getConversationId() {
+    try {
+      const raw = window.location.origin + window.location.pathname;
+      let h = 0x811c9dc5;
+      for (let i = 0; i < raw.length; i++) {
+        h ^= raw.charCodeAt(i);
+        h = Math.imul(h, 0x01000193);
+      }
+      return (h >>> 0).toString(16).padStart(8, "0").slice(0, 8);
+    } catch {
+      return "00000000";
+    }
+  }
+
   function requestSanitize(text) {
     return new Promise((resolve, reject) => {
       const requestId = "aips_" + Math.random().toString(36).slice(2, 11);
@@ -245,6 +260,7 @@
           type: "SANITIZE_REQUEST",
           requestId,
           text,
+          conversation_id: getConversationId(),
         },
         "*"
       );
@@ -719,6 +735,12 @@
       recordBlock("INVALID_BACKEND_RESPONSE");
       adapter.showBlockedBanner("INVALID_BACKEND_RESPONSE");
       throw new Error("AIPS_FAIL_CLOSED: INVALID_BACKEND_RESPONSE");
+    }
+
+    if (sanitizeData.blocked || sanitizeData.block_reason === "SECRET_BLOCKED") {
+      recordBlock("SECRET_BLOCKED");
+      adapter.showBlockedBanner("SECRET_BLOCKED");
+      throw new Error("AIPS_FAIL_CLOSED: SECRET_BLOCKED");
     }
 
     const {
