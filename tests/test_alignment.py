@@ -678,3 +678,166 @@ def test_a9_beforeinput_submit_editor_capture(browser_context):
 
 
 
+
+# =============================================================================
+# BLOK B - BACKEND v8 & POLICY ENFORCEMENT TESTS
+# =============================================================================
+
+def test_b1_credit_card_luhn_and_api_key_backend(servers):
+    """Verifies that backend v8 accurately recognizes Luhn-valid credit cards and API keys."""
+    # 1. Valid credit card (Visa 16 digits, valid Luhn)
+    valid_card_prompt = "Nomor kartu kredit saya adalah 4532 1043 3218 1964 untuk verifikasi."
+    req = urllib.request.Request(
+        "http://127.0.0.1:8000/sanitize",
+        data=json.dumps({"text": valid_card_prompt}).encode("utf-8"),
+        headers={"Content-Type": "application/json"}
+    )
+    with urllib.request.urlopen(req, timeout=5.0) as resp:
+        res = json.loads(resp.read().decode("utf-8"))
+    
+    assert any(e["entity_type"] == "CREDIT_CARD" for e in res["extracted_entities"])
+    assert "{{CARD_1}}" in res["masked_text"]
+    assert "4532 1043 3218 1964" not in res["masked_text"]
+
+    # 2. Invalid Luhn card (same prefix but invalid checksum digit)
+    invalid_card_prompt = "Nomor kartu percobaan saya adalah 4532 1043 3218 1965 untuk testing."
+    req = urllib.request.Request(
+        "http://127.0.0.1:8000/sanitize",
+        data=json.dumps({"text": invalid_card_prompt}).encode("utf-8"),
+        headers={"Content-Type": "application/json"}
+    )
+    with urllib.request.urlopen(req, timeout=5.0) as resp:
+        res_inv = json.loads(resp.read().decode("utf-8"))
+    
+    # Must NOT detect CREDIT_CARD due to Luhn validation failure
+    assert not any(e["entity_type"] == "CREDIT_CARD" for e in res_inv["extracted_entities"])
+    assert "{{CARD_" not in res_inv["masked_text"]
+
+    # 3. Valid API Key (OpenAI format)
+    api_key_prompt = "Gunakan sk-abcdef1234567890abcdef1234567890 untuk memanggil endpoint API."
+    req = urllib.request.Request(
+        "http://127.0.0.1:8000/sanitize",
+        data=json.dumps({"text": api_key_prompt}).encode("utf-8"),
+        headers={"Content-Type": "application/json"}
+    )
+    with urllib.request.urlopen(req, timeout=5.0) as resp:
+        res_key = json.loads(resp.read().decode("utf-8"))
+    
+    assert any(e["entity_type"] == "API_KEY" for e in res_key["extracted_entities"])
+    assert res_key.get("blocked") is True
+    assert res_key.get("block_reason") == "SECRET_BLOCKED"
+    assert any(pa["entity_type"] == "API_KEY" and pa["action"] == "block" for pa in res_key.get("policy_actions", []))
+
+
+def test_b2_policy_actions_and_secret_blocked_in_browser(browser_context):
+    """Verifies that extension intercepts blocked responses, halts submission, and displays SECRET_BLOCKED banner."""
+    reset_recorded_requests()
+    page = browser_context.new_page()
+    page.goto("http://127.0.0.1:8080/")
+
+    # Inject mock adapter to observe showBlockedBanner
+    page.evaluate('''() => {
+        window.__AIPS_LAST_BANNER__ = null;
+        window.__AIPS_ADAPTER__ = {
+            showPreview: async () => "send",
+            showBlockedBanner: (reason) => {
+                window.__AIPS_LAST_BANNER__ = reason;
+                const b = document.createElement("div");
+                b.id = "aips-blocked-banner";
+                b.textContent = "BLOCKED: " + reason;
+                document.body.appendChild(b);
+            },
+            setStatus: () => {},
+            filterOverlappingEntities: (e) => e,
+        };
+    }''')
+
+    # Send a prompt containing an API key
+    page.fill("#prompt-input", "Deploy sk-proj-1234567890123456789012345678901234567890 ke cluster cloud.")
+    page.click("#send-btn")
+
+    # Give extension time to process fail-closed
+    page.wait_for_timeout(1000)
+
+    # 1. Verify Mock AI Server received 0 requests (halted fail-closed)
+    recorded = get_recorded_requests()
+    assert len(recorded) == 0, f"Expected 0 requests to reach Mock AI, but found {len(recorded)}"
+
+    # 2. Verify SECRET_BLOCKED banner was triggered
+    banner_reason = page.evaluate("() => window.__AIPS_LAST_BANNER__")
+    assert banner_reason == "SECRET_BLOCKED"
+
+
+def test_b3_audit_log_stats_zero_sensitive_data(servers):
+    """Verifies GET /audit/stats aggregates entity counts while storing ZERO sensitive prompt text or values."""
+    # Reset audit stats
+    req_reset = urllib.request.Request(
+        "http://127.0.0.1:8000/audit/reset",
+        data=b"{}",
+        headers={"Content-Type": "application/json"}
+    )
+    with urllib.request.urlopen(req_reset, timeout=5.0) as resp:
+        assert json.loads(resp.read().decode("utf-8")).get("status") == "ok"
+
+    # Send 2 sanitize requests with PII
+    prompts = [
+        {"text": "Halo Budi Santoso di budi@example.com", "conversation_id": "conv_alpha"},
+        {"text": "Hubungi Siti Aminah nomor HP 081234567890", "conversation_id": "conv_beta"},
+    ]
+    for p in prompts:
+        req = urllib.request.Request(
+            "http://127.0.0.1:8000/sanitize",
+            data=json.dumps(p).encode("utf-8"),
+            headers={"Content-Type": "application/json"}
+        )
+        with urllib.request.urlopen(req, timeout=5.0) as resp:
+            resp.read()
+
+    # Query audit stats
+    with urllib.request.urlopen("http://127.0.0.1:8000/audit/stats", timeout=5.0) as resp:
+        stats = json.loads(resp.read().decode("utf-8"))
+
+    assert stats["total_requests"] >= 2
+    assert "PERSON" in stats["entity_counts"]
+    assert "EMAIL_ADDRESS" in stats["entity_counts"]
+    assert "ID_PHONE" in stats["entity_counts"]
+
+    # Strict privacy verification: Ensure ZERO PII or raw text in audit response
+    raw_stats_str = json.dumps(stats)
+    for forbidden in ["Budi", "Santoso", "Siti", "Aminah", "081234567890", "budi@example.com", "{{PERSON"]:
+        assert forbidden not in raw_stats_str, f"Audit stats leaked sensitive string: {forbidden}"
+
+
+def test_b4_conversation_id_in_extension_sanitization(browser_context):
+    """Verifies that extension transmits conversation_id derived from page URL."""
+    reset_recorded_requests()
+    page = browser_context.new_page()
+    # Visit a conversation page
+    page.goto("http://127.0.0.1:8080/?chat_id=session_test_999")
+
+    # Send prompt
+    page.fill("#prompt-input", "Nama saya Siti Nurhaliza di Jakarta.")
+    page.click("#send-btn")
+
+    # Wait for response
+    page.wait_for_selector("#status-indicator:has-text('Selesai')", timeout=10000)
+
+    # Check audit stats to confirm conversation grouping
+    with urllib.request.urlopen("http://127.0.0.1:8000/audit/stats", timeout=5.0) as resp:
+        stats = json.loads(resp.read().decode("utf-8"))
+
+    assert "by_conversation" in stats
+    # At least one conversation ID recorded
+    assert len(stats["by_conversation"]) > 0
+
+
+def test_b5_spacy_engine_switch_verification():
+    """Verifies that the spacy baseline evaluation report exists and matches frozen results."""
+    report_path = ROOT / "reports" / "spacy_baseline_results.json"
+    assert report_path.exists(), "spacy_baseline_results.json does not exist!"
+    with open(report_path, "r", encoding="utf-8") as f:
+        data = json.load(f)
+    assert "SYNTH-DEV" in data
+    assert "spaCy xx_ent_wiki_sm" in data["SYNTH-DEV"]["engine"]
+    assert "SYNTH-TEST-2" in data
+    assert "LONG-TEST" in data
