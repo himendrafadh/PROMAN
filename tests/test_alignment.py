@@ -560,3 +560,32 @@ def test_a7_format_variations_verification():
         assert cat_res["latency_ms"]["median"] > 0
 
 
+# =============================================================================
+# A8. English Prompts Evaluation (50 prompts) Verification
+# =============================================================================
+def test_a8_english_prompts_verification():
+    """Verifies that the 50 English prompts evaluation dataset and results exist,
+    is explicitly labeled as 'di luar lingkup model Indonesia', and contains valid metrics.
+    """
+    data_path = ART_DIR / "english_test_50_prompts.jsonl"
+    results_path = ROOT / "reports" / "english_prompts_results.json"
+
+    assert data_path.exists(), f"English dataset missing: {data_path}"
+    assert results_path.exists(), f"English results missing: {results_path}"
+
+    prompts = [json.loads(line) for line in data_path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    assert len(prompts) == 50, f"Expected 50 English prompts, got {len(prompts)}"
+
+    results = json.loads(results_path.read_text(encoding="utf-8"))
+    assert results["label"] == "di luar lingkup model Indonesia"
+    assert results["total_prompts"] == 50
+    assert "partial_recall" in results
+    assert "strict_recall" in results
+    assert "latency_ms" in results
+    assert "by_entity_type" in results
+    assert "PERSON" in results["by_entity_type"]
+    assert "EMAIL_ADDRESS" in results["by_entity_type"]
+    assert results["partial_recall"]["rate_pct"] >= 80.0
+
+
+
