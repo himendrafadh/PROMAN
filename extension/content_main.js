@@ -441,12 +441,29 @@
   }
 
   // MutationObserver for DOM Desanitization
+  function isInsideEditable(node) {
+    if (!node) return false;
+    const el = node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement;
+    if (!el) return false;
+    return Boolean(
+      el.closest(
+        'textarea, input, [contenteditable="true"], [contenteditable=""], [contenteditable]:not([contenteditable="false"])'
+      )
+    );
+  }
+
   function scanAndRestoreDOM(node, placeholderMap) {
     if (!node || !placeholderMap || placeholderMap.size === 0) return;
+    if (isInsideEditable(node)) return;
     const walker = document.createTreeWalker(
       node,
       NodeFilter.SHOW_TEXT,
-      null,
+      {
+        acceptNode(n) {
+          if (isInsideEditable(n)) return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        },
+      },
       false
     );
     let textNode;
@@ -468,6 +485,7 @@
     for (const mut of mutations) {
       if (mut.type === "childList") {
         for (const added of mut.addedNodes) {
+          if (isInsideEditable(added)) continue;
           if (added.nodeType === Node.TEXT_NODE) {
             const val = added.nodeValue;
             if (val && /(?:\{\{|\{)\s*[A-Za-z_]+_[0-9]+\s*(?:\}\}|\})/i.test(val)) {
@@ -479,6 +497,7 @@
         }
       } else if (mut.type === "characterData") {
         const target = mut.target;
+        if (isInsideEditable(target)) continue;
         const val = target.nodeValue;
         if (val && /(?:\{\{|\{)\s*[A-Za-z_]+_[0-9]+\s*(?:\}\}|\})/i.test(val)) {
           const restored = restorePlaceholders(val, map);

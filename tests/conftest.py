@@ -72,9 +72,17 @@ def servers(test_extension_path):
     )
 
     # Wait for all servers to become healthy
-    assert wait_for_port("http://127.0.0.1:8000/docs", 25.0), "Backend v7 failed to start on 8000"
+    assert wait_for_port("http://127.0.0.1:8000/docs", 60.0), "Backend v7 failed to start on 8000"
     assert wait_for_port("http://127.0.0.1:8001/api/health", 15.0), "Mock AI Server failed to start on 8001"
     assert wait_for_port("http://127.0.0.1:8080/", 15.0), "Mock Chat Page failed to start on 8080"
+
+    # Warm up Backend v7 ONNX inference engine
+    try:
+        req = urllib.request.Request("http://127.0.0.1:8000/sanitize", data=b'{"text": "Halo warm-up"}', headers={"Content-Type": "application/json"})
+        with urllib.request.urlopen(req, timeout=15.0) as resp:
+            resp.read()
+    except Exception as e:
+        pass
 
     yield {
         "backend": backend_proc,
