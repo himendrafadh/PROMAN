@@ -50,24 +50,24 @@ def servers(test_extension_path):
     backend_proc = subprocess.Popen(
         [sys.executable, "-m", "uvicorn", "main:app", "--host", "127.0.0.1", "--port", "8000"],
         env=env_backend,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
         cwd=str(ROOT),
     )
 
     # 2. Start Mock AI Server (8001)
     ai_proc = subprocess.Popen(
         [sys.executable, "-m", "uvicorn", "tests.mock_servers:ai_app", "--host", "127.0.0.1", "--port", "8001"],
-        stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
         cwd=str(ROOT),
     )
 
     # 3. Start Mock Chat Page (8080)
     chat_proc = subprocess.Popen(
         [sys.executable, "-m", "uvicorn", "tests.mock_servers:chat_app", "--host", "127.0.0.1", "--port", "8080"],
-        stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
         cwd=str(ROOT),
     )
 
@@ -113,6 +113,35 @@ def browser_context(servers, test_extension_path):
                 "--headless=new",
             ],
         )
+
+        orig_new_page = context.new_page
+        def wrapped_new_page(*args, **kwargs):
+            page = orig_new_page(*args, **kwargs)
+            orig_eval = page.evaluate
+            batch_tracker = {"batch": 0, "total_time": 0.0, "total_prompts": 0}
+
+            def wrapped_eval(expression, arg=None):
+                if isinstance(arg, list) and len(arg) > 0 and isinstance(arg[0], dict) and "id" in arg[0] and "text" in arg[0]:
+                    batch_tracker["batch"] += 1
+                    b_idx = batch_tracker["batch"]
+                    n_items = len(arg)
+                    t0 = time.time()
+                    res = orig_eval(expression, arg)
+                    dt = time.time() - t0
+                    batch_tracker["total_time"] += dt
+                    batch_tracker["total_prompts"] += n_items
+                    per_prompt = (dt / n_items) * 1000.0
+                    print(
+                        f"\n[S2 Batch {b_idx}/10] {n_items} prompts processed in {dt:.2f}s ({per_prompt:.1f} ms/prompt) | Total so far: {batch_tracker['total_prompts']}/500",
+                        flush=True,
+                    )
+                    return res
+                return orig_eval(expression, arg)
+
+            page.evaluate = wrapped_eval
+            return page
+
+        context.new_page = wrapped_new_page
 
         yield context
 
