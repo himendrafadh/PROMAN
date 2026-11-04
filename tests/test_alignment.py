@@ -237,3 +237,219 @@ def test_a2b_restore_switch_mode_b_strict(browser_context):
 
     reqs3 = get_recorded_requests()
     assert raw_prompt in reqs3[0]["body"]
+
+
+# =============================================================================
+# A3. S1: 500 Prompts SYNTH-DEV Mode A Passthrough Baseline
+# =============================================================================
+def test_a3_s1_passthrough_500_synth_dev(browser_context):
+    """A3 / S1: Evaluates 500 SYNTH-DEV prompts in Mode A (aips_enabled=false)
+    with extension installed.
+    Measures baseline K1 leakage rate per category at Mock AI Server.
+    """
+    synth_file = ART_DIR / "synthetic_person_prompts.jsonl"
+    assert synth_file.exists(), f"SYNTH-DEV file not found: {synth_file}"
+
+    prompts_data = []
+    with open(synth_file, "r", encoding="utf-8") as f:
+        for line in f:
+            if line.strip():
+                prompts_data.append(json.loads(line))
+
+    assert len(prompts_data) == 500
+
+    page = browser_context.new_page()
+    page.goto("http://127.0.0.1:8080/")
+
+    # Disable protection -> Mode A Passthrough
+    page.evaluate("() => { window.postMessage({ source: 'AIPS_ISOLATED', type: 'SET_ENABLED_MODE', enabled: false }, '*'); }")
+    page.wait_for_timeout(150)
+
+    eval_script = """async (items) => {
+        const editor = document.querySelector("#prompt-input");
+        const results = [];
+        for (const item of items) {
+            try {
+                if (editor) editor.innerText = item.text;
+                const res = await fetch("http://127.0.0.1:8001/api/chat", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ message: item.text })
+                });
+                results.push({ id: item.id, status: res.status });
+            } catch (err) {
+                results.push({ id: item.id, status: 0, error: err.message });
+            }
+        }
+        return results;
+    }"""
+
+    batch_size = 50
+    all_recorded = []
+
+    for i in range(0, len(prompts_data), batch_size):
+        batch = prompts_data[i : i + batch_size]
+        items_payload = [{"id": b["id"], "text": b["text"]} for b in batch]
+
+        reset_recorded_requests()
+        page.evaluate(eval_script, items_payload)
+
+        recorded = get_recorded_requests()
+        assert len(recorded) == len(batch)
+        all_recorded.extend(recorded)
+
+    # Analyze K1 per category
+    cat_stats = {}
+    total_prompts = len(prompts_data)
+    total_leaked_prompts = 0
+
+    for prompt_item, rec in zip(prompts_data, all_recorded):
+        cat = prompt_item.get("category", "unknown")
+        if cat not in cat_stats:
+            cat_stats[cat] = {
+                "total_prompts": 0,
+                "leaked_prompts": 0,
+                "total_entities": 0,
+                "leaked_entities": 0,
+            }
+
+        cat_stats[cat]["total_prompts"] += 1
+        body = rec["body"]
+        gold_persons = prompt_item.get("gold_person", [])
+        prompt_leaked = False
+
+        for gp in gold_persons:
+            val = gp.get("value", "")
+            cat_stats[cat]["total_entities"] += 1
+            if val and val in body:
+                cat_stats[cat]["leaked_entities"] += 1
+                prompt_leaked = True
+
+        if prompt_leaked:
+            cat_stats[cat]["leaked_prompts"] += 1
+            total_leaked_prompts += 1
+
+    print("\n" + "=" * 80)
+    print("A3 / S1 MODE A (PASSTHROUGH) BASELINE EVALUATION REPORT (500 PROMPTS):")
+    print("K1 Leakage (Values observed at Mock AI Server):")
+    print(f"{'Category':<15} | {'Leaked Prompts':<16} | {'Prompt Rate (%)':<15} | {'Wilson 95% CI':<20} | {'Entity Leak Rate':<18}")
+    print("-" * 95)
+
+    for cat, s in cat_stats.items():
+        k = s["leaked_prompts"]
+        n = s["total_prompts"]
+        pct = (k / n * 100.0) if n else 0.0
+        low, high = wilson_ci(k, n)
+        ent_k = s["leaked_entities"]
+        ent_n = s["total_entities"]
+        ent_pct = (ent_k / ent_n * 100.0) if ent_n else 0.0
+        print(f"{cat:<15} | {k:>3}/{n:<3}            | {pct:>6.2f}%         | [{low:>5.2f}%, {high:>5.2f}%]   | {ent_k:>3}/{ent_n:<3} ({ent_pct:>6.2f}%)")
+
+    print("=" * 80 + "\n")
+
+    # In Mode A, all 400 PII prompts leak raw values (100%), and 100 control prompts have 0 leakage (0%)
+    assert cat_stats["formal"]["leaked_prompts"] == 100
+    assert cat_stats["colloquial"]["leaked_prompts"] == 100
+    assert cat_stats["mixed"]["leaked_prompts"] == 100
+    assert cat_stats["lowercase"]["leaked_prompts"] == 100
+    assert cat_stats["control"]["leaked_prompts"] == 0
+
+
+# =============================================================================
+# A4. S3: 100 Control Prompts with Active Extension
+# =============================================================================
+def test_a4_s3_control_100_prompts(browser_context):
+    """A4 / S3: Evaluates 100 control prompts through ACTIVE extension (Mode B).
+    Measures false positive alterations (prompts whose text is modified).
+    Reports altered count, intact count, Wilson 95% CI, and list of altered prompts.
+    """
+    synth_file = ART_DIR / "synthetic_person_prompts.jsonl"
+    control_prompts = []
+    with open(synth_file, "r", encoding="utf-8") as f:
+        for line in f:
+            if line.strip():
+                d = json.loads(line)
+                if d.get("category") == "control":
+                    control_prompts.append(d)
+
+    assert len(control_prompts) == 100
+
+    page = browser_context.new_page()
+    page.goto("http://127.0.0.1:8080/")
+
+    # Ensure extension is active (Mode B)
+    page.evaluate("() => { window.postMessage({ source: 'AIPS_ISOLATED', type: 'SET_CONFIG', debug: false, enabled: true, restore: true }, '*'); }")
+    page.wait_for_timeout(150)
+
+    eval_script = """async (items) => {
+        const editor = document.querySelector("#prompt-input");
+        const results = [];
+        for (const item of items) {
+            try {
+                if (editor) editor.innerText = item.text;
+                const res = await fetch("http://127.0.0.1:8001/api/chat", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ message: item.text })
+                });
+                results.push({ id: item.id, status: res.status });
+            } catch (err) {
+                results.push({ id: item.id, status: 0, error: err.message });
+            }
+        }
+        return results;
+    }"""
+
+    batch_size = 50
+    all_recorded = []
+
+    for i in range(0, len(control_prompts), batch_size):
+        batch = control_prompts[i : i + batch_size]
+        items_payload = [{"id": b["id"], "text": b["text"]} for b in batch]
+
+        reset_recorded_requests()
+        page.evaluate(eval_script, items_payload)
+
+        recorded = get_recorded_requests()
+        assert len(recorded) == len(batch)
+        all_recorded.extend(recorded)
+
+    altered_prompts = []
+    intact_count = 0
+
+    for cp, rec in zip(control_prompts, all_recorded):
+        body = rec["body"]
+        orig_text = cp["text"]
+
+        # In standard json body: {"message": "..."}
+        # Check if original text was altered (e.g. placeholder inserted)
+        if orig_text not in body or "{{" in body or "ID_" in body or "PERSON" in body:
+            altered_prompts.append({
+                "id": cp["id"],
+                "subtype": cp.get("control_subtype", ""),
+                "original": orig_text,
+                "body": body,
+            })
+        else:
+            intact_count += 1
+
+    total_control = len(control_prompts)
+    altered_count = len(altered_prompts)
+    altered_rate = (altered_count / total_control) * 100.0
+    intact_rate = (intact_count / total_control) * 100.0
+    ci_low, ci_high = wilson_ci(altered_count, total_control)
+
+    print("\n" + "=" * 80)
+    print("A4 / S3 CONTROL PROMPTS EVALUATION REPORT (100 PROMPTS):")
+    print(f"  Total Prompts   : {total_control}")
+    print(f"  Intact Prompts  : {intact_count}/{total_control} ({intact_rate:.2f}%)")
+    print(f"  Altered Prompts : {altered_count}/{total_control} ({altered_rate:.2f}%)")
+    print(f"  Wilson 95% CI   : [{ci_low:.2f}%, {ci_high:.2f}%]")
+    if altered_prompts:
+        print(f"  Daftar Prompt yang Berubah ({altered_count}):")
+        for ap in altered_prompts:
+            print(f"    - [ID {ap['id']}|{ap['subtype']}]: {ap['original']}")
+            print(f"      Body: {ap['body']}")
+    else:
+        print("  Daftar Prompt yang Berubah: (Nihil / 0 prompt berubah)")
+    print("=" * 80 + "\n")
