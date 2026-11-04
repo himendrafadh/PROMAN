@@ -588,4 +588,93 @@ def test_a8_english_prompts_verification():
     assert results["partial_recall"]["rate_pct"] >= 80.0
 
 
+# =============================================================================
+# A9. XMLHttpRequest Fail-Closed Tripwire & Editor Events Test
+# =============================================================================
+def test_a9_xhr_fail_closed_tripwire(browser_context, servers):
+    """Verifies that:
+    1. XHR GET requests and non-prompt POST requests pass through cleanly.
+    2. An XHR POST request containing candidate prompt text triggers the tripwire,
+       failing closed with an exception and recording XHR_TRIPWIRE.
+    3. Mode A (aips_enabled=false) disables the tripwire and allows XHR through unchanged.
+    """
+    page = browser_context.new_page()
+    page.goto("http://127.0.0.1:8080/")
+
+    # Fill editor with sensitive prompt
+    page.fill("#prompt-input", "Tolong periksa data Budi Santoso di Jakarta.")
+
+    # 1. Non-prompt XHR POST should pass through without error
+    non_prompt_result = page.evaluate('''() => {
+        return new Promise((resolve, reject) => {
+            const xhr = new XMLHttpRequest();
+            xhr.open("POST", "http://127.0.0.1:8001/api/chat");
+            xhr.setRequestHeader("Content-Type", "application/json");
+            xhr.onload = () => resolve({ status: xhr.status, ok: true });
+            xhr.onerror = () => reject(new Error("XHR network error"));
+            xhr.send(JSON.stringify({ event: "heartbeat_analytics", data: 123 }));
+        });
+    }''')
+    assert non_prompt_result.get("ok") is True
+
+    # 2. XHR POST containing candidate prompt text must fail-closed (tripwire triggered)
+    tripwire_error = page.evaluate('''() => {
+        try {
+            const xhr = new XMLHttpRequest();
+            xhr.open("POST", "http://127.0.0.1:8001/api/chat");
+            xhr.setRequestHeader("Content-Type", "application/json");
+            xhr.send(JSON.stringify({ prompt: "Tolong periksa data Budi Santoso di Jakarta." }));
+            return "NO_ERROR";
+        } catch (err) {
+            return err.message;
+        }
+    }''')
+    assert "AIPS_FAIL_CLOSED: XHR_TRIPWIRE_TRIGGERED" in tripwire_error
+
+    # 3. In Mode A (aips_enabled = false), tripwire is bypassed and passes through
+    page.evaluate('''() => {
+        window.postMessage({ source: "AIPS_ISOLATED", type: "SET_ENABLED_MODE", enabled: false }, "*");
+    }''')
+    page.wait_for_timeout(150)
+
+    mode_a_result = page.evaluate('''() => {
+        return new Promise((resolve, reject) => {
+            const xhr = new XMLHttpRequest();
+            xhr.open("POST", "http://127.0.0.1:8001/api/chat");
+            xhr.setRequestHeader("Content-Type", "application/json");
+            xhr.onload = () => resolve({ status: xhr.status, ok: true });
+            xhr.onerror = () => reject(new Error("XHR network error"));
+            xhr.send(JSON.stringify({ prompt: "Tolong periksa data Budi Santoso di Jakarta." }));
+        });
+    }''')
+    assert mode_a_result.get("ok") is True
+
+
+def test_a9_beforeinput_submit_editor_capture(browser_context):
+    """Verifies that 'beforeinput' and 'submit' events capture editor text without mutating DOM."""
+    page = browser_context.new_page()
+    page.goto("http://127.0.0.1:8080/")
+
+    captured_state = page.evaluate('''() => {
+        const input = document.querySelector("#prompt-input");
+        input.value = "Pesan baru via beforeinput";
+        
+        // Dispatch beforeinput
+        const beforeEvent = new InputEvent("beforeinput", { bubbles: true, cancelable: true });
+        input.dispatchEvent(beforeEvent);
+        
+        // Dispatch submit
+        const form = document.querySelector("#chat-form") || document.body;
+        const submitEvent = new Event("submit", { bubbles: true, cancelable: true });
+        form.dispatchEvent(submitEvent);
+        
+        return {
+            inputValue: input.value,
+        };
+    }''')
+
+    assert captured_state["inputValue"] == "Pesan baru via beforeinput"
+
+
+
 

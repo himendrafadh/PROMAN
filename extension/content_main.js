@@ -56,6 +56,7 @@
       RESIDUE_AFTER_REWRITE: 0,
       USER_CANCELLED: 0,
       INVALID_BACKEND_RESPONSE: 0,
+      XHR_TRIPWIRE: 0,
     },
   };
 
@@ -291,6 +292,15 @@
   );
 
   window.addEventListener(
+    "beforeinput",
+    () => {
+      const current = readEditorText();
+      if (current) latestEditorText = current;
+    },
+    true
+  );
+
+  window.addEventListener(
     "keydown",
     (e) => {
       if (e.key === "Enter" && !e.shiftKey) {
@@ -309,6 +319,15 @@
         const text = readEditorText() || latestEditorText;
         if (text) capturedPromptText = text;
       }
+    },
+    true
+  );
+
+  window.addEventListener(
+    "submit",
+    () => {
+      const text = readEditorText() || latestEditorText;
+      if (text) capturedPromptText = text;
     },
     true
   );
@@ -549,6 +568,69 @@
       domObserver.observe(document.body, { childList: true, subtree: true, characterData: true });
     });
   }
+
+  // =========================================================================
+  // 5.5 MAIN World XMLHttpRequest Interception (Tripwire Fail-Closed)
+  // =========================================================================
+  const originalXHROpen = window.XMLHttpRequest.prototype.open;
+  const originalXHRSend = window.XMLHttpRequest.prototype.send;
+
+  window.XMLHttpRequest.prototype.open = function (method, url) {
+    this._aips_method = (method || "GET").toUpperCase();
+    this._aips_url = String(url || "");
+    return originalXHROpen.apply(this, arguments);
+  };
+
+  window.XMLHttpRequest.prototype.send = function (body) {
+    // Mode A: Passthrough when extension is disabled
+    if (!isEnabled()) {
+      return originalXHRSend.apply(this, arguments);
+    }
+
+    const method = this._aips_method || "GET";
+    if ((method !== "POST" && method !== "PUT") || body === undefined || body === null) {
+      return originalXHRSend.apply(this, arguments);
+    }
+
+    let bodyString = "";
+    if (typeof body === "string") {
+      bodyString = body;
+    } else if (body instanceof URLSearchParams) {
+      bodyString = body.toString();
+    } else {
+      return originalXHRSend.apply(this, arguments);
+    }
+
+    const candidatePrompt = (
+      capturedPromptText ||
+      readEditorText() ||
+      latestEditorText ||
+      ""
+    ).trim();
+
+    if (!candidatePrompt) {
+      return originalXHRSend.apply(this, arguments);
+    }
+
+    const testVariants = getSerializationVariants(candidatePrompt, "__AIPS_PROBE__");
+    let matchedInBody = false;
+    for (const { orig } of testVariants) {
+      if (bodyString.includes(orig)) {
+        matchedInBody = true;
+        break;
+      }
+    }
+
+    if (matchedInBody) {
+      // Tripwire fail-closed: block un-sanitized prompt transmitted over XHR
+      recordBlock("XHR_TRIPWIRE");
+      const adapter = getAdapter();
+      adapter.showBlockedBanner("XHR_TRIPWIRE");
+      throw new Error("AIPS_FAIL_CLOSED: XHR_TRIPWIRE_TRIGGERED");
+    }
+
+    return originalXHRSend.apply(this, arguments);
+  };
 
   // =========================================================================
   // 6. MAIN World Fetch Interception (Fail-Closed Core)
