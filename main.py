@@ -79,39 +79,11 @@ PERSON_TAU_EXPAND = float(os.getenv("PERSON_TAU_EXPAND", "0.02"))
 PERSON_CONTEXT_TRIGGER = os.getenv("PERSON_CONTEXT_TRIGGER", "true").lower() in ("true", "1", "yes")
 PERSON_TAU_CTX = float(os.getenv("PERSON_TAU_CTX", "0.08"))
 
-print("Menginisialisasi NLP Engine Presidio...")
+NER_ENGINE = os.getenv("NER_ENGINE", "indobert").lower()
+print(f"Menginisialisasi NLP Engine Presidio (NER_ENGINE={NER_ENGINE})...")
 
-try:
-    from presidio_analyzer.nlp_engine import TransformersNlpEngine
-    from presidio_analyzer.nlp_engine.ner_model_configuration import (
-        NerModelConfiguration,
-    )
-
-    nlp_engine = TransformersNlpEngine(
-        models=[
-            {
-                "lang_code": LANGUAGE,
-                "model_name": {
-                    "spacy": "xx_ent_wiki_sm",
-                    "transformers": PERSON_MODEL,
-                },
-            }
-        ],
-        ner_model_configuration=NerModelConfiguration(
-            aggregation_strategy=PERSON_AGGREGATION_STRATEGY,
-            model_to_presidio_entity_mapping={
-                "PER": "PERSON",
-                "PERSON": "PERSON",
-                "LOC": "LOCATION",
-                "GPE": "LOCATION",
-                "ORG": "ORGANIZATION",
-            },
-        ),
-    )
-    nlp_engine.load()
-    PERSON_ENGINE = PERSON_MODEL
-except Exception as exc:
-    print(f"Transformer engine tidak tersedia ({exc}); fallback ke xx_ent_wiki_sm.")
+if NER_ENGINE == "spacy":
+    print("NER_ENGINE=spacy: Menginisialisasi Presidio dengan spacy xx_ent_wiki_sm (tanpa fallback)...")
     NLP_CONFIGURATION = {
         "nlp_engine_name": "spacy",
         "models": [
@@ -120,6 +92,46 @@ except Exception as exc:
     }
     nlp_engine = NlpEngineProvider(nlp_configuration=NLP_CONFIGURATION).create_engine()
     PERSON_ENGINE = "xx_ent_wiki_sm"
+else:
+    try:
+        from presidio_analyzer.nlp_engine import TransformersNlpEngine
+        from presidio_analyzer.nlp_engine.ner_model_configuration import (
+            NerModelConfiguration,
+        )
+
+        nlp_engine = TransformersNlpEngine(
+            models=[
+                {
+                    "lang_code": LANGUAGE,
+                    "model_name": {
+                        "spacy": "xx_ent_wiki_sm",
+                        "transformers": PERSON_MODEL,
+                    },
+                }
+            ],
+            ner_model_configuration=NerModelConfiguration(
+                aggregation_strategy=PERSON_AGGREGATION_STRATEGY,
+                model_to_presidio_entity_mapping={
+                    "PER": "PERSON",
+                    "PERSON": "PERSON",
+                    "LOC": "LOCATION",
+                    "GPE": "LOCATION",
+                    "ORG": "ORGANIZATION",
+                },
+            ),
+        )
+        nlp_engine.load()
+        PERSON_ENGINE = PERSON_MODEL
+    except Exception as exc:
+        print(f"Transformer engine tidak tersedia ({exc}); fallback ke xx_ent_wiki_sm.")
+        NLP_CONFIGURATION = {
+            "nlp_engine_name": "spacy",
+            "models": [
+                {"lang_code": LANGUAGE, "model_name": "xx_ent_wiki_sm"},
+            ],
+        }
+        nlp_engine = NlpEngineProvider(nlp_configuration=NLP_CONFIGURATION).create_engine()
+        PERSON_ENGINE = "xx_ent_wiki_sm"
 
 @Language.component("lowercase_lemmatizer")
 def lowercase_lemmatizer(doc):
@@ -230,11 +242,65 @@ class AddressRecognizer(PatternRecognizer):
         )
 
 
+def luhn_checksum(card_number: str) -> bool:
+    digits = [int(c) for c in card_number if c.isdigit()]
+    if len(digits) < 13 or len(digits) > 19:
+        return False
+    checksum = 0
+    reverse_digits = digits[::-1]
+    for i, digit in enumerate(reverse_digits):
+        if i % 2 == 1:
+            doubled = digit * 2
+            checksum += doubled - 9 if doubled > 9 else doubled
+        else:
+            checksum += digit
+    return checksum % 10 == 0
+
+
+class CreditCardRecognizer(PatternRecognizer):
+    def __init__(self):
+        super().__init__(
+            supported_entity="CREDIT_CARD",
+            supported_language=LANGUAGE,
+            name="IndonesianCreditCardRecognizer",
+            patterns=[
+                Pattern(
+                    name="credit_card_pattern",
+                    regex=r"\b(?:4[0-9]{12}(?:[0-9]{3})?|5[1-5][0-9]{14}|3[47][0-9]{13}|3(?:0[0-5]|[68][0-9])[0-9]{11}|6(?:011|5[0-9]{2})[0-9]{12}|(?:2131|1800|35\d{3})\d{11}|(?:\d{4}[ -]?){3}\d{4})\b",
+                    score=0.85,
+                )
+            ],
+            context=["kartu", "kredit", "credit", "card", "visa", "mastercard", "cvv", "cc", "debit", "nomor kartu", "pembayaran"],
+        )
+
+    def validate_result(self, pattern_text: str) -> bool:
+        return luhn_checksum(pattern_text)
+
+
+class ApiKeyRecognizer(PatternRecognizer):
+    def __init__(self):
+        super().__init__(
+            supported_entity="API_KEY",
+            supported_language=LANGUAGE,
+            name="IndonesianApiKeyRecognizer",
+            patterns=[
+                Pattern(name="api_key_sk", regex=r"\bsk-[A-Za-z0-9_-]{20,}\b", score=0.95),
+                Pattern(name="api_key_aiza", regex=r"\bAIza[0-9A-Za-z_-]{35}\b", score=0.95),
+                Pattern(name="api_key_github", regex=r"\bgh[pousr]_[A-Za-z0-9_]{36,}\b", score=0.95),
+                Pattern(name="api_key_slack", regex=r"\bxox[bpar]-[0-9A-Za-z-]{10,}\b", score=0.95),
+                Pattern(name="api_key_jwt", regex=r"\beyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\b", score=0.95),
+            ],
+            context=["api", "key", "token", "secret", "bearer", "auth", "credential", "apikey"],
+        )
+
+
 for recognizer in (
     NikRecognizer(),
     PhoneRecognizer(),
     NpwpRecognizer(),
     AddressRecognizer(),
+    CreditCardRecognizer(),
+    ApiKeyRecognizer(),
 ):
     analyzer.registry.add_recognizer(recognizer)
 
@@ -248,6 +314,8 @@ ENTITY_TYPES = [
     "ID_PHONE",
     "ID_NPWP",
     "ID_ADDRESS",
+    "CREDIT_CARD",
+    "API_KEY",
 ]
 
 ANONYMIZER_OPERATORS = {
@@ -264,6 +332,8 @@ TYPE_PREFIX_MAP = {
     "ID_PHONE": "PHONE",
     "ID_NPWP": "NPWP",
     "ID_ADDRESS": "ADDRESS",
+    "CREDIT_CARD": "CARD",
+    "API_KEY": "APIKEY",
 }
 
 
@@ -357,6 +427,7 @@ _STRUCTURED_RECOGNIZERS = [
 # =====================================================================
 class PromptRequest(BaseModel):
     text: str
+    conversation_id: Optional[str] = None
 
 
 class DetectedEntity(BaseModel):
@@ -367,12 +438,53 @@ class DetectedEntity(BaseModel):
     score: float
 
 
+class PolicyAction(BaseModel):
+    entity_type: str
+    action: str  # "mask" | "block" | "warn"
+
+
 class PromptResponse(BaseModel):
     original_text: str
     masked_text: str
     extracted_entities: List[DetectedEntity]
     placeholder_map: Dict[str, str] = {}
     mapping: Dict[str, str] = {}
+    policy_actions: List[PolicyAction] = []
+    blocked: bool = False
+    block_reason: Optional[str] = None
+
+
+_AUDIT_LOCK = threading.Lock()
+_AUDIT_STATS = {
+    "total_requests": 0,
+    "blocked_requests": 0,
+    "entity_counts": {},
+    "by_conversation": {},
+}
+
+POLICY_ACTIONS_CONFIG = {
+    "PERSON": os.getenv("POLICY_PERSON", "mask"),
+    "EMAIL_ADDRESS": os.getenv("POLICY_EMAIL", "mask"),
+    "ID_NIK": os.getenv("POLICY_NIK", "mask"),
+    "ID_PHONE": os.getenv("POLICY_PHONE", "mask"),
+    "ID_NPWP": os.getenv("POLICY_NPWP", "mask"),
+    "ID_ADDRESS": os.getenv("POLICY_ADDRESS", "mask"),
+    "CREDIT_CARD": os.getenv("POLICY_CREDIT_CARD", "mask"),
+    "API_KEY": os.getenv("POLICY_API_KEY", "block"),
+}
+
+
+def _record_audit_stats(entity_types: List[str], conversation_id: Optional[str] = None, blocked: bool = False):
+    with _AUDIT_LOCK:
+        _AUDIT_STATS["total_requests"] += 1
+        if blocked:
+            _AUDIT_STATS["blocked_requests"] += 1
+        for etype in entity_types:
+            _AUDIT_STATS["entity_counts"][etype] = _AUDIT_STATS["entity_counts"].get(etype, 0) + 1
+        if conversation_id:
+            conv_counts = _AUDIT_STATS["by_conversation"].setdefault(conversation_id, {})
+            for etype in entity_types:
+                conv_counts[etype] = conv_counts.get(etype, 0) + 1
 
 # =====================================================================
 # HELPER: BERSIHKAN HASIL ANALISIS
@@ -892,17 +1004,71 @@ def sanitize_prompt(request: PromptRequest):
             for result in sorted(analysis_results, key=lambda r: (r.start, r.end))
         ]
 
+        detected_types = sorted(set(r.entity_type for r in analysis_results))
+        policy_actions = [
+            PolicyAction(
+                entity_type=etype,
+                action=POLICY_ACTIONS_CONFIG.get(etype, "mask")
+            )
+            for etype in detected_types
+        ]
+
+        is_blocked = any(pa.action == "block" for pa in policy_actions)
+        _record_audit_stats(detected_types, request.conversation_id, blocked=is_blocked)
+
+        if is_blocked:
+            return PromptResponse(
+                original_text=request.text,
+                masked_text="",
+                extracted_entities=[
+                    DetectedEntity(
+                        entity_type=result.entity_type,
+                        entity_value="[REDACTED]",
+                        start=result.start,
+                        end=result.end,
+                        score=round(float(result.score), 4),
+                    )
+                    for result in sorted(analysis_results, key=lambda r: (r.start, r.end))
+                ],
+                placeholder_map={},
+                mapping={},
+                policy_actions=policy_actions,
+                blocked=True,
+                block_reason="SECRET_BLOCKED",
+            )
+
         return PromptResponse(
             original_text=request.text,
             masked_text=masked_text,
             extracted_entities=extracted_entities,
             placeholder_map=placeholder_map,
             mapping=placeholder_map,
+            policy_actions=policy_actions,
+            blocked=False,
+            block_reason=None,
         )
     finally:
         _REQUEST_STATE.active_text = None
         _REQUEST_STATE.collected_chunks = None
         _REQUEST_STATE.cache = None
+
+
+@app.get("/audit/stats")
+def get_audit_stats():
+    """Returns aggregated entity counts without any prompt text, entity values, or placeholders."""
+    with _AUDIT_LOCK:
+        return dict(_AUDIT_STATS)
+
+
+@app.post("/audit/reset")
+def reset_audit_stats():
+    """Resets audit stats (for testing)."""
+    with _AUDIT_LOCK:
+        _AUDIT_STATS["total_requests"] = 0
+        _AUDIT_STATS["blocked_requests"] = 0
+        _AUDIT_STATS["entity_counts"].clear()
+        _AUDIT_STATS["by_conversation"].clear()
+        return {"status": "ok"}
 
 
 print(f"Sistem NLP siap! Engine PERSON: {PERSON_ENGINE}. Menunggu request...")
