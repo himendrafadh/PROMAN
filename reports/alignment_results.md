@@ -138,6 +138,28 @@ Sesuai instruksi audit Tahap 5 & Tahap 6 Butir 4, bagian ini menyajikan perbandi
 
 ---
 
+### 3.6 Tabel Penyelarasan Kebijakan Tindakan (*Policy Alignment Table*) terhadap Draf Q1
+
+Sesuai kutipan resmi draf **Q1** (*B.1 hal. 5 & A.6 hal. 3*):  
+> *"Kebijakan tindakan dibagi tiga: mask (data terstruktur dan identitas), warn (dokumen internal atau kode terdeteksi, pengguna memutuskan), dan block (kredensial atau rahasia bernilai tinggi)."*
+
+Tabel di bawah ini merinci perbandingan tindakan yang benar-benar diterapkan oleh implementasi kode aktif (`main.py` dan ekstensi browser) terhadap klausul kebijakan draf:
+
+| Tipe Entitas / Kategori | Klasifikasi Menurut Draf (Q1 / Q3) | Tindakan Menurut Draf (Q1) | Tindakan Aktual Implementasi | Mekanisme Eksekusi Kode | Status Keselarasan | Keterangan & Catatan Khusus |
+|:---|:---|:---:|:---:|:---|:---:|:---|
+| **`PERSON`** | Identitas diri (Q1, Q3) | `mask` | **`mask`** | Presidio transformer/spaCy -> placeholder `{{PERSON_X}}` -> desanitasi balik | **Cocok** | Nama orang disamarkan dengan placeholder konsisten per percakapan. |
+| **`EMAIL_ADDRESS`** | Data terstruktur / kontak (Q1, Q3) | `mask` | **`mask`** | Presidio PatternRecognizer -> placeholder `{{EMAIL_X}}` -> desanitasi balik | **Cocok** | Format email disamarkan dan dipulihkan utuh pada respon AI. |
+| **`ID_NIK`** | Data terstruktur / identitas diri (Q1, Q3) | `mask` | **`mask`** | `NikRecognizer` (16 digit) -> placeholder `{{NIK_X}}` -> desanitasi balik | **Cocok** | NIK 16 digit kontinu maupun berpemisah (titik/spasi/strip) disamarkan. |
+| **`ID_PHONE`** | Data terstruktur / kontak (+62/08) (Q1, Q3) | `mask` | **`mask`** | `PhoneRecognizer` -> placeholder `{{PHONE_X}}` -> desanitasi balik | **Cocok** | Seluruh awalan +62/08 disamarkan dan dipulihkan. |
+| **`ID_NPWP`** | Data terstruktur / finansial (Q1, Q3) | `mask` | **`mask`** | `NpwpRecognizer` (15 & 16 digit) -> placeholder `{{NPWP_X}}` -> desanitasi balik | **Cocok** | Format 15 dan 16 digit disamarkan dengan disambiguasi awalan konteks. |
+| **`ID_ADDRESS`** | Data terstruktur / identitas alamat (Q1, Q3) | `mask` | **`mask`** | Presidio keyword recognizer -> placeholder `{{ADDRESS_X}}` -> desanitasi balik | **Cocok** | Alamat fisik disamarkan. |
+| **`CREDIT_CARD`** | Finansial / data terstruktur nomor kartu (Q1, Q3) | `mask` | **`mask`** | `CreditCardRecognizer` (Luhn) -> placeholder `{{CARD_X}}` -> desanitasi balik | **Cocok** | **Kartu kredit di-mask**: Diklasifikasikan sebagai data terstruktur finansial numerik (Visa, MC, Amex 15-digit 4-6-5, Diners 14-digit); tidak diblokir melainkan disamarkan dan dipulihkan. |
+| **`API_KEY` (Pola AIPS)** | Kredensial bernilai tinggi (Q1, Q3) | `block` | **`block`** | `ApiKeyRecognizer` -> `action="block"`, `block_reason="SECRET_BLOCKED"` | **Cocok** | **API key di-block**: Permintaan langsung dibatalkan (HTTP status atau flag `blocked=True`), banner merah tampil, dan teks tidak dikirim ke LLM. |
+| **Rahasia `detect-secrets`** | Kredensial dan rahasia bernilai tinggi (Q1, Q2) | `block` | **`block`** | `DetectSecretsRecognizer` -> tipe `API_KEY` -> `action="block"` | **Cocok** | 20 plugin vendor regex `detect-secrets` memicu pemutusan request secara *fail-closed*. |
+| **Dokumen Internal / Kode** (`CODE_FENCE`, `INTERNAL_KEYWORD`) | Dokumen internal / kode terdeteksi (Q1, Q2) | `warn` (pengguna memutuskan) | **`warn`** | Payload `warnings: List[str]` -> konfirmasi modal pengguna (`USER_CANCELLED` jika batal) | **Cocok** | Teks tetap `masked_text` (non-destruktif). Pengguna membuat keputusan eksplisit: kirim (*Setuju*) atau batalkan (*Batal*). |
+
+---
+
 ## 4. Tabel-Tabel Hasil Evaluasi Empiris Lengkap
 
 ### 4.1 Tabel Komparatif Variasi Format: Tiga Keadaan Evaluasi (v1 pada v7, v1 pada v8, dan v3 pada v8)
