@@ -334,5 +334,7 @@
       253.08,
       258.12
     ]
-  }
+  },
+  "machine_spec": "LENOVO ThinkPad (21J3A000CD), AMD Ryzen 7 PRO 7840U w/ Radeon 780M Graphics (8C/16T, MaxClockSpeed 3301 MHz), 16 GB LPDDR5x Hynix 6400 MT/s (13.65 GB usable), Microsoft Windows 11 Home 64-bit (Build 26200), ONNX_INTRA_OP_THREADS = 8",
+  "power_condition": "PowerOnline: True (AC Tercolok Listrik), Charging: True, BatteryStatus: 2, Power Scheme: Balanced (GUID: 381b4222-f694-41f0-9685-ff5bb260df2e)"
 }

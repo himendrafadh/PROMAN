@@ -3,7 +3,7 @@
 Tanggal Pembaruan: 5 November 2026  
 Branch: `draft-alignment` (basis `origin/extension-logic`, tag beku `v7-frozen` pada `c161064`)  
 Status: **Selesai Penuh & Terverifikasi (Seluruh Butir Tahap 1–5 Tuntas, Gerbang Regresi & Paritas v7-v8 Lolos 100%, 18 Rangkaian Tes Otomasi Lolos)**  
-Lingkungan Evaluasi: ThinkPad P14s (Intel Core Ultra 7 155H), Tercolok Listrik (AC Power: Online), Mode Kinerja (High Performance Mode), ONNX intra-op threads = 8, Windows 11 Pro.
+Lingkungan Evaluasi: LENOVO ThinkPad (21J3A000CD), AMD Ryzen 7 PRO 7840U w/ Radeon 780M Graphics (8C/16T, 3.3 GHz), RAM 16 GB LPDDR5x (13.65 GB usable), Windows 11 Home (Build 26200), Tercolok Listrik (AC Power: Online, Charging), Skema Daya: Balanced, ONNX intra-op threads = 8.
 
 ---
 
@@ -158,9 +158,18 @@ Evaluasi komparatif antara himpunan eksplorasi awal v1 (`format_variation_test.j
 #### (a) Pengukuran End-to-End Mode B Skenario S2 (500 Prompt `SYNTH-DEV`)
 Pengujian end-to-end dijalankan menggunakan ekstensi browser yang dimuat di Playwright pada Mode B (`aips_enabled = true`, `aips_restore = true`), mengirimkan seluruh 500 prompt `SYNTH-DEV` berurutan melalui service worker ke backend FastAPI dengan model IndoBERT ONNX FP32 aktif:
 
-* **Spesifikasi Mesin**: Lenovo ThinkPad P14s Gen 5, Prosesor Intel Core Ultra 7 155H (16 core / 22 thread), RAM 32 GB, OS Windows 11 Pro.
-* **Kondisi Daya**: Tercolok Listrik (*AC Power: Online*), Skema Daya: *Best Performance* (Mode Kinerja Maksimal).
-* **Konfigurasi Eksekusi**: ONNX intra-op threads = 8, 500 prompt berurutan (non-paralel).
+* **Spesifikasi Mesin**: LENOVO ThinkPad (21J3A000CD), Prosesor AMD Ryzen 7 PRO 7840U w/ Radeon 780M Graphics (8 Core fisik, 16 Thread logika, Max Clock 3301 MHz), RAM 16 GB LPDDR5x Hynix 6400 MT/s (14.661.345.280 byte terpasang, ~13.65 GB usable), OS Microsoft Windows 11 Home 64-bit (Build 26200).
+* **Kondisi Daya**: Tercolok Listrik (*AC Power: Online*, `PowerOnline: True`, `Charging: True`), Skema Daya: *Balanced* (Power Scheme GUID: `381b4222-f694-41f0-9685-ff5bb260df2e`).
+* **Konfigurasi Eksekusi**: ONNX Runtime FP32 CPUExecutionProvider, `ONNX_INTRA_OP_THREADS = 8`, 500 prompt berurutan (non-paralel).
+* **Distribusi Panjang Prompt SYNTH-DEV (500 prompt)**:
+  - Minimum: **28 karakter**
+  - Median: **67.0 karakter** (Kuartil 1: 54 char, Kuartil 3: 82 char)
+  - Maksimum: **128 karakter**
+  - Rerata (Mean): **69.45 karakter**
+* **Definisi Pengukuran Latensi per Prompt S2**:
+  Mengukur **siklus penuh end-to-end peramban web**, dimulai dari pengisian teks ke editor DOM (`#prompt-input`), intersepsi `fetch` di MAIN world, pengiriman pesan service worker ke endpoint `/sanitize` (inferensi IndoBERT ONNX FP32), penggantian body dengan `masked_text`, pengiriman ke Mock AI Server (`http://127.0.0.1:8001/api/chat`), intersepsi pemulihan streaming SSE balasan, hingga resolusi teks akhir peramban (`r.text()`).
+* **Penjelasan Selisih Median S2 (37.85 ms) vs Benchmark Backend 100 Karakter (46.10 ms)**:
+  Kedua pengukuran dijalankan pada **mesin ThinkPad AMD Ryzen 7 PRO 7840U yang sama**. Median latensi S2 lebih rendah (37.85 ms) dibandingkan benchmark backend murni pada teks 100 karakter (46.10 ms) karena prompt pada `SYNTH-DEV` memiliki median panjang hanya **67 karakter** (~14–16 token, dengan 75% prompt $\le 82$ karakter), sedangkan benchmark backend menggunakan teks tetap sepanjang **100 karakter** (~20–25 token). Kompleksitas forward-pass *self-attention* transformer bertambah seiring jumlah token, sehingga inferensi prompt 67 karakter pada ONNX FP32 CPU berjalan lebih cepat dibandingkan prompt 100 karakter.
 
 | Metrik Evaluasi S2 | Nilai Terukur Aktual | Status Ambang Batas |
 |:---|:---:|:---:|

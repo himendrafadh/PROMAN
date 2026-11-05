@@ -177,5 +177,34 @@
     "gate_b_eval_ner_diagnosis_95_tests": "PASSED (95/95 passed)",
     "gate_c_legacy_playwright_10_tests": "PASSED (10/10 passed)",
     "alignment_tests_18_suite": "PASSED (18/18 passed)"
+  },
+  "evaluation_environments": {
+    "thinkpad_host": {
+      "manufacturer_model": "LENOVO ThinkPad (21J3A000CD)",
+      "processor": "AMD Ryzen 7 PRO 7840U w/ Radeon 780M Graphics (8C/16T, MaxClockSpeed 3301 MHz)",
+      "memory_ram": "16 GB LPDDR5x Hynix 6400 MT/s (14,661,345,280 bytes / 13.65 GB usable)",
+      "operating_system": "Microsoft Windows 11 Home 64-bit (Build 26200)",
+      "power_scheme": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e (Balanced)",
+      "power_status_at_measurement": "PowerOnline: True (AC Tercolok Listrik), Charging: True, BatteryStatus: 2",
+      "onnx_intra_op_threads": 8,
+      "measurements_executed": [
+        "S2 Mode B (500 prompts SYNTH-DEV via extension in Playwright)",
+        "S2 sequential backend latency (100, 500, 1000 chars)",
+        "ThinkPad v7 sequential latency (1000 char: med 232.69 ms, p95 251.63 ms)",
+        "ThinkPad v7 Locust load test (10u / 25u)",
+        "All 95 eval_ner_diagnosis tests, 18 alignment tests, 10 Playwright tests",
+        "detect-secrets benchmark and credit card / api key benchmark"
+      ]
+    },
+    "pc_ubuntu_reference": {
+      "processor": "AMD Ryzen 5 3500 (6 Core / 6 Thread)",
+      "operating_system": "Ubuntu Linux",
+      "power_status": "AC Power Online",
+      "onnx_intra_op_threads": 6,
+      "measurements_executed": [
+        "PC v7 latency (pc_r5_3500_v7_latency.json: 100 char med 31.99 ms, 500 char med 52.99 ms, 1000 char med 100.01 ms)",
+        "PC Locust load test (pc_r5_3500_locust_results.json: 10u / 25u)"
+      ]
+    }
   }
 }
