@@ -1,0 +1,102 @@
+{
+  "DEV": {
+    "spacy_raw": {
+      "partial_recall": 71.26,
+      "partial_precision": 55.27,
+      "strict_recall": 57.87,
+      "strict_precision": 44.89
+    },
+    "spacy_rules": {
+      "partial_recall": 71.26,
+      "partial_precision": 60.74,
+      "strict_recall": 65.94,
+      "strict_precision": 56.21
+    },
+    "indobert_rules": {
+      "partial_recall": 87.99,
+      "partial_precision": 98.03,
+      "strict_recall": 77.17,
+      "strict_precision": 85.96
+    }
+  },
+  "TEST-2": {
+    "spacy_raw": {
+      "partial_recall": 67.56,
+      "partial_precision": 50.2,
+      "strict_recall": 54.37,
+      "strict_precision": 40.4
+    },
+    "spacy_rules": {
+      "partial_recall": 67.56,
+      "partial_precision": 54.22,
+      "strict_recall": 59.36,
+      "strict_precision": 47.64
+    },
+    "indobert_rules": {
+      "partial_recall": 86.45,
+      "partial_precision": 93.99,
+      "strict_recall": 76.83,
+      "strict_precision": 83.53
+    }
+  },
+  "TEST-3": {
+    "spacy_raw": {
+      "partial_recall": 72.15,
+      "partial_precision": 35.39,
+      "strict_recall": 47.56,
+      "strict_precision": 23.33
+    },
+    "spacy_rules": {
+      "partial_recall": 72.15,
+      "partial_precision": 39.44,
+      "strict_recall": 62.8,
+      "strict_precision": 34.33
+    },
+    "indobert_rules": {
+      "partial_recall": 94.11,
+      "partial_precision": 93.35,
+      "strict_recall": 86.38,
+      "strict_precision": 85.69
+    }
+  },
+  "LONG-TEST": {
+    "spacy_raw": {
+      "partial_recall": 69.72,
+      "partial_precision": 5.23,
+      "strict_recall": 56.97,
+      "strict_precision": 4.27
+    },
+    "spacy_rules": {
+      "partial_recall": 69.72,
+      "partial_precision": 5.95,
+      "strict_recall": 65.34,
+      "strict_precision": 5.58
+    },
+    "indobert_rules": {
+      "partial_recall": 87.65,
+      "partial_precision": 47.93,
+      "strict_recall": 75.7,
+      "strict_precision": 41.39
+    }
+  },
+  "LONG-TEST-2": {
+    "spacy_raw": {
+      "partial_recall": 88.89,
+      "partial_precision": 9.74,
+      "strict_recall": 88.38,
+      "strict_precision": 9.68
+    },
+    "spacy_rules": {
+      "partial_recall": 88.89,
+      "partial_precision": 9.74,
+      "strict_recall": 88.38,
+      "strict_precision": 9.68
+    },
+    "indobert_rules": {
+      "partial_recall": 95.96,
+      "partial_precision": 98.96,
+      "strict_recall": 95.96,
+      "strict_precision": 98.96
+    }
+  }
+}
