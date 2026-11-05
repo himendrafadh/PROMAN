@@ -1,0 +1,193 @@
+{
+  "description": "False Positive evaluation of detect-secrets HexHighEntropyString, Base64HighEntropyString, and KeywordDetector.",
+  "modes": {
+    "standard_static_mode_quotes_required": {
+      "100 DEV Controls": {
+        "total_prompts": 100,
+        "base64_high_entropy": {
+          "triggered_prompts": 0,
+          "fp_rate_pct": 0.0,
+          "sample_detections": []
+        },
+        "hex_high_entropy": {
+          "triggered_prompts": 0,
+          "fp_rate_pct": 0.0,
+          "sample_detections": []
+        },
+        "keyword_detector": {
+          "triggered_prompts": 0,
+          "fp_rate_pct": 0.0,
+          "sample_detections": []
+        },
+        "combined_any_plugin": {
+          "triggered_prompts": 0,
+          "fp_rate_pct": 0.0
+        }
+      },
+      "105 Fresh Secrets Negatives": {
+        "total_prompts": 105,
+        "base64_high_entropy": {
+          "triggered_prompts": 0,
+          "fp_rate_pct": 0.0,
+          "sample_detections": []
+        },
+        "hex_high_entropy": {
+          "triggered_prompts": 0,
+          "fp_rate_pct": 0.0,
+          "sample_detections": []
+        },
+        "keyword_detector": {
+          "triggered_prompts": 0,
+          "fp_rate_pct": 0.0,
+          "sample_detections": []
+        },
+        "combined_any_plugin": {
+          "triggered_prompts": 0,
+          "fp_rate_pct": 0.0
+        }
+      },
+      "1,200 Consumption Prompts": {
+        "total_prompts": 1200,
+        "base64_high_entropy": {
+          "triggered_prompts": 0,
+          "fp_rate_pct": 0.0,
+          "sample_detections": []
+        },
+        "hex_high_entropy": {
+          "triggered_prompts": 0,
+          "fp_rate_pct": 0.0,
+          "sample_detections": []
+        },
+        "keyword_detector": {
+          "triggered_prompts": 0,
+          "fp_rate_pct": 0.0,
+          "sample_detections": []
+        },
+        "combined_any_plugin": {
+          "triggered_prompts": 0,
+          "fp_rate_pct": 0.0
+        }
+      }
+    },
+    "unquoted_prompt_scan_mode": {
+      "100 DEV Controls": {
+        "total_prompts": 100,
+        "base64_high_entropy": {
+          "triggered_prompts": 0,
+          "fp_rate_pct": 0.0,
+          "sample_detections": []
+        },
+        "hex_high_entropy": {
+          "triggered_prompts": 0,
+          "fp_rate_pct": 0.0,
+          "sample_detections": []
+        },
+        "keyword_detector": {
+          "triggered_prompts": 0,
+          "fp_rate_pct": 0.0,
+          "sample_detections": []
+        },
+        "combined_any_plugin": {
+          "triggered_prompts": 0,
+          "fp_rate_pct": 0.0
+        }
+      },
+      "105 Fresh Secrets Negatives": {
+        "total_prompts": 105,
+        "base64_high_entropy": {
+          "triggered_prompts": 15,
+          "fp_rate_pct": 14.29,
+          "sample_detections": [
+            {
+              "secret_type": "Base64 High Entropy String",
+              "secret_value": "TGFwb3JhbiB0cmFuc2Frc2kgcnV0aW4gYmFnaWFuIGxvZ2lzdGlrIGRhbiBpbnZlbnRhcmlzIG5vbW9yIDEgc2lzdGVtIGluZm9ybWFzaS4=",
+              "line": 1
+            },
+            {
+              "secret_type": "Base64 High Entropy String",
+              "secret_value": "TGFwb3JhbiB0cmFuc2Frc2kgcnV0aW4gYmFnaWFuIGxvZ2lzdGlrIGRhbiBpbnZlbnRhcmlzIG5vbW9yIDIgc2lzdGVtIGluZm9ybWFzaS4=",
+              "line": 1
+            },
+            {
+              "secret_type": "Base64 High Entropy String",
+              "secret_value": "TGFwb3JhbiB0cmFuc2Frc2kgcnV0aW4gYmFnaWFuIGxvZ2lzdGlrIGRhbiBpbnZlbnRhcmlzIG5vbW9yIDMgc2lzdGVtIGluZm9ybWFzaS4=",
+              "line": 1
+            },
+            {
+              "secret_type": "Base64 High Entropy String",
+              "secret_value": "TGFwb3JhbiB0cmFuc2Frc2kgcnV0aW4gYmFnaWFuIGxvZ2lzdGlrIGRhbiBpbnZlbnRhcmlzIG5vbW9yIDQgc2lzdGVtIGluZm9ybWFzaS4=",
+              "line": 1
+            },
+            {
+              "secret_type": "Base64 High Entropy String",
+              "secret_value": "TGFwb3JhbiB0cmFuc2Frc2kgcnV0aW4gYmFnaWFuIGxvZ2lzdGlrIGRhbiBpbnZlbnRhcmlzIG5vbW9yIDUgc2lzdGVtIGluZm9ybWFzaS4=",
+              "line": 1
+            }
+          ]
+        },
+        "hex_high_entropy": {
+          "triggered_prompts": 39,
+          "fp_rate_pct": 37.14,
+          "sample_detections": [
+            {
+              "secret_type": "Hex High Entropy String",
+              "secret_value": "24c054e8f667",
+              "line": 1
+            },
+            {
+              "secret_type": "Hex High Entropy String",
+              "secret_value": "17085756dbfd",
+              "line": 1
+            },
+            {
+              "secret_type": "Hex High Entropy String",
+              "secret_value": "01bd0d4287e7",
+              "line": 1
+            },
+            {
+              "secret_type": "Hex High Entropy String",
+              "secret_value": "37ccb2716ed1",
+              "line": 1
+            },
+            {
+              "secret_type": "Hex High Entropy String",
+              "secret_value": "071123a7de80",
+              "line": 1
+            }
+          ]
+        },
+        "keyword_detector": {
+          "triggered_prompts": 0,
+          "fp_rate_pct": 0.0,
+          "sample_detections": []
+        },
+        "combined_any_plugin": {
+          "triggered_prompts": 54,
+          "fp_rate_pct": 51.43
+        }
+      },
+      "1,200 Consumption Prompts": {
+        "total_prompts": 1200,
+        "base64_high_entropy": {
+          "triggered_prompts": 0,
+          "fp_rate_pct": 0.0,
+          "sample_detections": []
+        },
+        "hex_high_entropy": {
+          "triggered_prompts": 0,
+          "fp_rate_pct": 0.0,
+          "sample_detections": []
+        },
+        "keyword_detector": {
+          "triggered_prompts": 0,
+          "fp_rate_pct": 0.0,
+          "sample_detections": []
+        },
+        "combined_any_plugin": {
+          "triggered_prompts": 0,
+          "fp_rate_pct": 0.0
+        }
+      }
+    }
+  }
+}
