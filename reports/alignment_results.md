@@ -202,6 +202,39 @@ Tabel berikut menyajikan rekonsiliasi tiga kolom evaluasi variasi format dengan 
 > 4. `colloquial_slang`: **80.0%** strict (36/45, CI: `[66.2%, 89.1%]`), **91.1%** partial (41/45, CI: `[79.3%, 96.5%]`).
 > 5. `lowercase_names`: **83.3%** strict (25/30, CI: `[66.4%, 92.7%]`), **86.7%** partial (26/30, CI: `[70.3%, 94.7%]`).
 
+#### Status Skenario Uji S7 Menurut Draf Q4: Status Sebagian & Rincian per Variasi
+Sesuai draf **Q4** (*Tabel 3 Skenario Uji, S7, hal. 9*):  
+> *"Variasi format: NIK dengan spasi/titik/tanda hubung, +62/08/0812-xxxx, NPWP berformat, angka ditulis dengan kata, nama huruf kecil semua, alamat singkatan (Jl., RT/RW, Kel./Kec.), prompt >1.024 karakter, dan teks kolokial."*
+
+Status pencapaian S7 pada basis kode aktif adalah **SEBAGIAN**, dengan rincian per butir variasi pada himpunan uji independen v3 (`format_variation_test_v3.jsonl`, seed `20261105`, 409 prompt):
+
+1. **NIK dengan spasi/titik/tanda hubung (`nik_formatted`)**:
+   - Status: **Terdeteksi (Lolos Target $\ge 95\%$)**
+   - Hasil v3: Strict Recall **97.8% (44/45)** [Wilson 95% CI: 88.4%, 99.6%].
+   - Tingkat Entitas NIK Murni: **30/30 (100.0%)** [Wilson 95% CI: 88.7%, 100.0%]. Seluruh format pemisah NIK berhasil dipulihkan.
+2. **Nomor Telepon +62/08/0812-xxxx (`phone_variations`)**:
+   - Status: **Terdeteksi (Lolos Target $\ge 95\%$)**
+   - Hasil v3: Strict Recall **100.0% (40/40)** [Wilson 95% CI: 91.2%, 100.0%].
+3. **NPWP berformat (`npwp_formatted`)**:
+   - Status: **Terdeteksi (Lolos Target $\ge 95\%$)**
+   - Hasil v3: Tingkat Entitas NPWP Murni: **100.0% (30/30)** [Wilson 95% CI: 88.7%, 100.0%].
+   - Tingkat Kategori Keseluruhan (NPWP + nama pendamping): **97.5% (39/40)** [Wilson 95% CI: 87.1%, 99.6%].
+4. **Angka ditulis dengan kata (`spelled_numbers`)**:
+   - Status: **Tidak Terdeteksi (Gagal / Di bawah 95%)**
+   - Hasil v3: Strict Recall **0.0% (0/29)** [Wilson 95% CI: 0.0%, 11.7%]. Presidio regex dan transformer NER tidak memiliki modul konversi leksikal teks-ke-angka bahasa Indonesia.
+5. **Nama huruf kecil semua (`lowercase_names`)**:
+   - Status: **Sebagian (Di bawah 95%)**
+   - Hasil v3: Strict Recall **83.3% (25/30)** [Wilson 95% CI: 66.4%, 92.7%]; Partial Recall **86.7% (26/30)** [Wilson 95% CI: 70.3%, 94.7%]. Model BERT bergantung kuat pada fitur kapitalisasi (*title-cased*).
+6. **Alamat singkatan (Jl., RT/RW, Kel./Kec.) (`abbreviated_addresses`)**:
+   - Status: **Sebagian (Di bawah 95%)**
+   - Hasil v3: Strict Recall **0.0% (0/30)** [Wilson 95% CI: 0.0%, 11.4%]; Partial Recall **50.0% (15/30)** [Wilson 95% CI: 33.1%, 66.8%].
+7. **Prompt >1.024 karakter (`long_prompt_gt_1024`)**:
+   - Status: **Sebagian (Strict di bawah 95%, Partial Lolos $\ge 95\%$)**
+   - Hasil v3: Strict Recall **75.3% (113/150)** [Wilson 95% CI: 67.9%, 81.5%]; Partial Recall **96.7% (145/150)** [Wilson 95% CI: 92.4%, 98.6%].
+8. **Teks kolokial (`colloquial_slang`)**:
+   - Status: **Sebagian (Di bawah 95%)**
+   - Hasil v3: Strict Recall **80.0% (36/45)** [Wilson 95% CI: 66.2%, 89.1%]; Partial Recall **91.1% (41/45)** [Wilson 95% CI: 79.3%, 96.5%].
+
 ---
 
 ### 4.2 Benchmark Skenario S2 (Mode B) pada ThinkPad P14s (NER IndoBERT Aktif)
