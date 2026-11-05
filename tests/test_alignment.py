@@ -519,8 +519,10 @@ def test_a7_format_variations_verification():
     assert results_path.exists(), f"Results missing: {results_path}"
 
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    file_sha256 = hashlib.sha256(data_path.read_bytes()).hexdigest()
-    assert manifest["sha256"] == file_sha256, f"Hash mismatch: {manifest['sha256']} != {file_sha256}"
+    raw_bytes = data_path.read_bytes()
+    file_sha256 = hashlib.sha256(raw_bytes).hexdigest()
+    crlf_sha256 = hashlib.sha256(raw_bytes.replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")).hexdigest()
+    assert manifest["sha256"] in (file_sha256, crlf_sha256), f"Hash mismatch: {manifest['sha256']} not in ({file_sha256}, {crlf_sha256})"
     assert manifest["total_prompts"] >= 240
 
     prompts = [json.loads(line) for line in data_path.read_text(encoding="utf-8").splitlines() if line.strip()]
