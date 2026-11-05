@@ -198,7 +198,54 @@ Pemeriksaan dilakukan secara otomatis lewat `scripts/analyze_s5_pcap.py` terhada
 
 ---
 
-## 6. Ringkasan Status Verifikasi Rangkaian Pengujian HEAD
+## 6. Variasi Pengukuran 3-Run Stabilitas (K6 Backend & A5 Browser E2E)
+
+Untuk mengukur kestabilan performa dan variasi lintas-run, dilakukan pengujian **3 run penuh berurutan** untuk K6 (Backend per engine, 3 panjang prompt) dan A5 (Browser E2E per engine, 3 panjang prompt) pada kondisi terkontrol:
+- **Konfigurasi**: `ONNX_INTRA_OP_THREADS = 6` (sesuai jumlah 6 core fisik AMD Ryzen 5 3500)
+- **Governor CPU**: `schedutil` (frekuensi dinamis tersinkronisasi beban kernel Linux)
+- **Beban Sistem Awal / Akhir**: Load average `[2.85, 2.48, 1.32]` (awal) hingga `[0.37, 1.44, 1.71]` (akhir idle)
+- **Suhu CPU (`CPUTIN`)**: Stabil di rentang **37.0°C hingga 46.0°C** (tidak terjadi thermal throttling, batas suhu 80°C)
+- **Kondisi Pengujian**: Tanpa proses intensif CPU latar belakang lain
+
+### 6.1 Hasil Variasi 3-Run K6 Backend Latency (100 Permintaan per Run)
+
+| Engine | Panjang Prompt | Run 1 (Med / p95) | Run 2 (Med / p95) | Run 3 (Med / p95) | Rentang Median [Min – Max] | **Median Resmi (Official)** | **p95 Resmi** | Ambang K6 | Status |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **IndoBERT ONNX** | 100 kar | 31.64 / 45.22 ms | 32.86 / 42.13 ms | 30.68 / 49.26 ms | [30.68 – 32.86] ms | **31.64 ms** | **45.22 ms** | $\le 300 / 500$ ms | **Lolos** |
+| **IndoBERT ONNX** | 500 kar | 57.01 / 85.20 ms | 58.00 / 73.22 ms | 53.88 / 88.75 ms | [53.88 – 58.00] ms | **57.01 ms** | **85.20 ms** | $\le 300 / 500$ ms | **Lolos** |
+| **IndoBERT ONNX** | 1000 kar | 106.68 / 173.48 ms | 108.96 / 174.49 ms | 106.96 / 180.28 ms | [106.68 – 108.96] ms | **106.96 ms** | **174.49 ms** | $\le 300 / 500$ ms | **Lolos** |
+| **spaCy v3.8.4** | 100 kar | 1.95 / 2.40 ms | 1.92 / 1.99 ms | 1.92 / 2.09 ms | [1.92 – 1.95] ms | **1.92 ms** | **2.09 ms** | $\le 300 / 500$ ms | **Lolos** |
+| **spaCy v3.8.4** | 500 kar | 5.07 / 5.25 ms | 5.06 / 5.28 ms | 5.04 / 5.17 ms | [5.04 – 5.07] ms | **5.06 ms** | **5.25 ms** | $\le 300 / 500$ ms | **Lolos** |
+| **spaCy v3.8.4** | 1000 kar | 13.70 / 14.46 ms | 13.69 / 14.02 ms | 13.65 / 13.98 ms | [13.65 – 13.70] ms | **13.69 ms** | **14.02 ms** | $\le 300 / 500$ ms | **Lolos** |
+
+### 6.2 Hasil Variasi 3-Run A5 Browser End-to-End Latency (100 Pasang A/B per Run)
+
+| Engine | Panjang Prompt | Run 1 Mode B (Med / p95) | Run 2 Mode B (Med / p95) | Run 3 Mode B (Med / p95) | Rentang Mode B [Min – Max] | **Mode B Resmi** | **Delta B-A Resmi** | **p95 Resmi** |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **IndoBERT ONNX** | 100 kar | 98.00 / 111.00 ms | 96.90 / 118.39 ms | 100.26 / 126.39 ms | [96.90 – 100.26] ms | **98.00 ms** | **+69.30 ms** | **118.39 ms** |
+| **IndoBERT ONNX** | 500 kar | 119.05 / 148.65 ms | 117.40 / 132.28 ms | 120.62 / 185.25 ms | [117.40 – 120.62] ms | **119.05 ms** | **+83.77 ms** | **148.65 ms** |
+| **IndoBERT ONNX** | 1000 kar | 178.46 / 211.40 ms | 178.58 / 252.13 ms | 181.85 / 365.11 ms | [178.46 – 181.85] ms | **178.58 ms** | **+145.64 ms** | **252.13 ms** |
+| **spaCy v3.8.4** | 100 kar | 53.96 / 56.78 ms | 54.64 / 56.61 ms | 53.76 / 56.01 ms | [53.76 – 54.64] ms | **53.96 ms** | **+22.10 ms** | **56.61 ms** |
+| **spaCy v3.8.4** | 500 kar | 60.02 / 62.53 ms | 59.47 / 61.22 ms | 59.62 / 61.97 ms | [59.47 – 60.02] ms | **59.62 ms** | **+27.27 ms** | **61.97 ms** |
+| **spaCy v3.8.4** | 1000 kar | 75.56 / 78.42 ms | 75.98 / 79.36 ms | 75.51 / 78.45 ms | [75.51 – 75.98] ms | **75.56 ms** | **+44.82 ms** | **78.45 ms** |
+
+### 6.3 Analisis & Penjelasan Penyebab Variasi Latensi (100 ms vs 142 ms)
+Variasi angka pada pengujian run tunggal sebelumnya (misalnya antara ~100 ms hingga ~142 ms pada prompt 1.000 karakter) dapat dijelaskan secara ilmiah oleh faktor-faktor berikut:
+1. **Beban Kompetitif Host & Penjadwalan CPU (*CPU Contention & Task Scheduling*)**:
+   - AMD Ryzen 5 3500 memiliki 6 core fisik tanpa SMT (*Single-Threaded*).
+   - Ketika proses intensif lain berjalan bersamaan (seperti pemindaian rahasia atau render Chromium multi-proses), thread komputasi ONNX Runtime berebut siklus CPU, mendorong latensi naik secara signifikan (teramati melonjak hingga >300 ms saat load host >4).
+   - Saat diuji pada kondisi tenang tanpa beban lain, variasi latensi sangat rendah dengan rentang sempit (**106.68 – 108.96 ms** untuk K6 1.000 kar IndoBERT; variasi <2.2 ms!).
+2. **Governor CPU `schedutil` & Manajemen Frekuensi Dinamis**:
+   - Kernel Linux menaikkan clock core dari frekuensi hemat daya (idle ~2.2 GHz) menuju boost clock (hingga 4.1 GHz) berdasarkan rata-rata beban (*P-states*).
+   - Permintaan batch awal pada proses baru mengalami latensi sedikit lebih tinggi sebelum frekuensi CPU terkunci pada frekuensi kerja maksimum.
+3. **Pemanasan Sesi Inferensi (*Warm-up & Session Caching*)**:
+   - 10 permintaan pemanasan (*warmup*) diperlukan untuk mengompilasi alokasi memori ONNX Runtime dan struktur tensor Presidio ke dalam cache L3 (16 MB) Ryzen.
+4. **Jitter Antarmuka Browser & Garbage Collection V8**:
+   - Pada pengujian A5 di browser, siklus Garbage Collection (GC) mesin V8 Chromium dan jeda IPC antar-proses (Browser UI, Extension background worker, Web Page) sesekali menambah latensi ekor (*tail latency*), yang tercermin pada kenaikan p95 tanpa menggeser median secara signifikan.
+
+---
+
+## 7. Ringkasan Status Verifikasi Rangkaian Pengujian HEAD
 
 | Rangkaian Pengujian | Jumlah Uji | Hasil Eksekusi | Keterangan |
 | :--- | :---: | :---: | :--- |
@@ -208,6 +255,6 @@ Pemeriksaan dilakukan secara otomatis lewat `scripts/analyze_s5_pcap.py` terhada
 | **Alignment Suite (`tests/test_alignment.py`)** | 18 item | **18 Lolos (100%)** | Penyelarasan draf Q1–Q4, CORS, audit stats, S7 |
 | **Tes Baru: spaCy Panjang (`tests/test_spacy_long.py`)** | 3 item | **3 Lolos (100%)** | 600, 1000, 2000 char prompt lolos HTTP 200 |
 | **Tes Baru: Konkurensi Audit (`tests/test_audit_concurrency.py`)** | 1 item | **1 Lolos (100%)** | 50 sanitize + 20 audit/stats simultan |
-| **Tes Baru: Warn Decision Flow (`tests/test_extension_warn.py`)** | 7 item | **7 Lolos (100%)** | Warn cancel, warn send, code fence, secret block |
+| **Tes Baru: Warn Decision Flow (`tests/test_extension_warn.py`)** | 9 item | **9 Lolos (100%)** | Warn cancel, warn send, code fence, secret block, interaktif |
 | **Tes Baru: Audit Privasi Statis (`tests/test_privacy_static.py`)** | 6 item | **6 Lolos (100%)** | Nol logging raw PII, chrome.storage aman |
-| **TOTAL UJI OTOMATIS** | **140 item** | **140 Lolos (100.00%)** | **Semua Rangkaian Uji Lolos Sempurna** |
+| **TOTAL UJI OTOMATIS** | **142 item** | **142 Lolos (100.00%)** | **Semua Rangkaian Uji Lolos Sempurna** |
