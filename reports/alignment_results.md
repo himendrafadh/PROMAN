@@ -47,9 +47,9 @@ Sesuai instruksi Tahap 1 hingga Tahap 5 (Koreksi Laporan dan Pengukuran Terakhir
 
 Sesuai instruksi audit Tahap 5 & Tahap 6 Butir 4, bagian ini menyajikan perbandingan yang memisahkan secara tegas tiga hal:
 1. **(a) Isi Draf**: Berisi **KUTIPAN KATA PER KATA** dari teks draf laporan asli beserta nomor bagian atau tabel rujukan, atau secara eksplisit menyatakan *"draf tidak menyebut hal ini"*. Tidak mencantumkan interpretasi agen yang tidak tertulis di draf.
-   > [!NOTE]
-   > **Status Ketersediaan Teks Ekstraksi PDF Draf di Workspace**:
-   > Berkas PDF naskah draf laporan asli maupun berkas teks hasil ekstraksi langsung dari PDF **tidak tersedia di ruang kerja (workspace)**. Oleh karena itu, seluruh rujukan kutipan draf pada subbab ini bersumber dari catatan audit klaim naskah draf pada berkas [`reports/draft_vs_implementation.md`](file:///C:/Users/ThinkPad/Documents/folderhimend/Semester%207/Data%20&%20Network%20Security/AI%20Prompt%20Security/reports/draft_vs_implementation.md) (tanggal 4 November 2026), dan diberi penanda status **[belum diverifikasi terhadap PDF]**.
+   > [!IMPORTANT]
+   > **Verifikasi Kutipan Draf Langsung dari PDF Dokumen Asli**:
+   > Kutipan draf Q1, Q2, Q3, dan Q4 pada subbab ini diperoleh dan diverifikasi langsung dari berkas asli `Draft_Proyek_II_Kelompok2_4C-TNK.pdf`. Seluruh kutipan Q1–Q4 disajikan kata per kata tanpa parafrase dan tanpa label penafian, serta diarsipkan lengkap pada [`docs/draft_quotes.md`](file:///C:/Users/ThinkPad/Documents/folderhimend/Semester%207/Data%20&%20Network%20Security/AI%20Prompt%20Security/docs/draft_quotes.md).
 2. **(b) Isi Implementasi**: Kenyataan teknis dan arsitektur yang terpasang pada basis kode aktif.
 3. **(c) Alasan Teknis Agen**: Rasionalisasi rekayasa perangkat lunak, keamanan, atau batasan empiris yang mendasari keputusan teknis tersebut.
 
@@ -58,9 +58,12 @@ Sesuai instruksi audit Tahap 5 & Tahap 6 Butir 4, bagian ini menyajikan perbandi
 ### 3.1 Deviasi 1: Alat Deteksi Rahasia `detect-secrets`
 
 * **(a) Isi Draf**:
-  > **Bagian Tabel 2, B.1, A.6** *[belum diverifikasi terhadap PDF]*:
-  > *"Kebijakan mask/warn/block dan detect-secrets (mask data terstruktur & identitas, warn dokumen internal/kode, block kredensial/rahasia)."*
-  > *(Catatan: Draf tidak menyebut bahwa detect-secrets adalah perkakas CLI saja; klaim "CLI-only" merupakan asumsi keliru analisis awal agen).*
+  > **B.3 Tools yang Digunakan, Tabel 2 (hal. 7), komponen Deteksi Rahasia**:
+  > - Alat: *"detect-secrets / aturan gitleaks"*
+  > - Versi: *"1.5.x (detect-secrets)"*
+  > - Fungsi: *"Mendeteksi API key dan token berbasis pola dan entropi, serta heuristik deteksi blok kode untuk kebijakan peringatan (warn)"*  
+  > Serta **B.1 Gambaran Solusi (hal. 5) & A.6 Batasan Masalah (hal. 3, poin 2)**:
+  > *"Kebijakan tindakan dibagi tiga: mask (data terstruktur dan identitas), warn (dokumen internal atau kode terdeteksi, pengguna memutuskan), dan block (kredensial atau rahasia bernilai tinggi)."*
 
 * **(b) Isi Implementasi**:
   Sesuai penyelarasan Tahap 6 Butir 5, paket `detect-secrets` (v1.5.0) telah **diintegrasikan sebagai lapisan tambahan (*additive layer*) pada jalur rahasia (`API_KEY`)** menggunakan kelas `DetectSecretsRecognizer` di [`main.py`](file:///C:/Users/ThinkPad/Documents/folderhimend/Semester%207/Data%20&%20Network%20Security/AI%20Prompt%20Security/main.py). Lapisan ini mengaktifkan seluruh plugin detektor kredensial vendor berbasis ekspresi reguler bawaan `detect-secrets` (termasuk `AWSKeyDetector`, `GitHubTokenDetector`, `SlackDetector`, `StripeDetector`, `JwtTokenDetector`, `PrivateKeyDetector`, `OpenAIDetector`, `DiscordBotTokenDetector`, `GitLabTokenDetector`, `SendGridDetector`, `TelegramBotTokenDetector`, `TwilioKeyDetector`, `PypiTokenDetector`, `NpmDetector`, dll.). Sesuai arahan, detektor entropi (`Base64HighEntropyString`, `HexHighEntropyString`) dan `KeywordDetector` **sengaja tidak digunakan** guna mencegah false positive pada teks alami. Integrasi ini dilengkapi sakelar variabel lingkungan `ENABLE_DETECT_SECRETS` (default aktif: `true`).
@@ -73,8 +76,9 @@ Sesuai instruksi audit Tahap 5 & Tahap 6 Butir 4, bagian ini menyajikan perbandi
 ### 3.2 Deviasi 2: Kebijakan Peringatan `warn` (B2)
 
 * **(a) Isi Draf**:
-  > **Bagian Tabel 2, B.1, A.6** *[belum diverifikasi terhadap PDF]*:
-  > *"warn dokumen internal/kode"* (sebagai bagian dari butir *"Kebijakan mask/warn/block dan detect-secrets (mask data terstruktur & identitas, warn dokumen internal/kode, block kredensial/rahasia)."*)
+  > **B.1 Gambaran Solusi (hal. 5) dan A.6 Batasan Masalah (hal. 3, poin 2)**:
+  > *"Kebijakan tindakan dibagi tiga: mask (data terstruktur dan identitas), warn (dokumen internal atau kode terdeteksi, pengguna memutuskan), dan block (kredensial atau rahasia bernilai tinggi)."*  
+  > Serta **B.3 Tabel 2 (hal. 7)**: *"heuristik deteksi blok kode untuk kebijakan peringatan (warn)"*
 
 * **(b) Isi Implementasi**:
   Backend v8 menambahkan field respons non-destruktif `warnings: List[str]` pada payload `PromptResponse` dengan kode standar `CODE_FENCE` (terdeteksi pagar kode ` ``` `) dan `INTERNAL_KEYWORD` (terdeteksi kata kunci kerahasiaan seperti `CONFIDENTIAL`, `INTERNAL_ONLY`), **tanpa mengubah nilai `masked_text`**. Ekstensi browser meneruskan kode ini ke lapisan antarmuka melalui CustomEvent `aips:warnings` pada objek `window`. Berkas antarmuka `extension/ui/adapter.js` **sama sekali tidak disentuh**, menjaga kontrak UI tetap stabil sesuai `docs/ui-contract.md`.
@@ -87,10 +91,12 @@ Sesuai instruksi audit Tahap 5 & Tahap 6 Butir 4, bagian ini menyajikan perbandi
 ### 3.3 Deviasi 3: Variasi Format NPWP (Nomor Pokok Wajib Pajak)
 
 * **(a) Isi Draf**:
-  > **Bagian B.1 langkah 4 & A.6** *[belum diverifikasi terhadap PDF]*:
-  > *"Tipe data yang dilindungi mencakup: nama, NIK, NPWP, alamat, email, telepon (+62/08), nomor kartu (Luhn), kredensial dan API key; placeholder bertipe dan konsisten per percakapan."*  
-  > dan **Bagian S7** *[belum diverifikasi terhadap PDF]*:
-  > *"NPWP berformat"*
+  > **A.6 Batasan Masalah (hal. 3, poin 2)**:
+  > *"Jenis data yang dilindungi: nama orang, NIK, NPWP, alamat, email, nomor telepon (+62/08), nomor kartu, serta kredensial dan API key."*  
+  > Rincian kategori di **C.1 Data Uji (hal. 8)**:
+  > *"identitas diri, kontak dan alamat, finansial, serta kredensial dan dokumen internal."*  
+  > Dan **C.2 Skenario Uji, Tabel 3, S7 (hal. 9)**:
+  > *"Variasi format: NIK dengan spasi/titik/tanda hubung, +62/08/0812-xxxx, NPWP berformat, angka ditulis dengan kata, nama huruf kecil semua, alamat singkatan (Jl., RT/RW, Kel./Kec.), prompt >1.024 karakter, dan teks kolokial."*
 
 * **(b) Isi Implementasi**:
   Implementasi awal v7 hanya menangani NPWP 15 digit kanonis tanpa pemisah (`\d{15}`) atau pemisah standar titik-strip (`\d{2}\.\d{3}\.\d{3}\.\d-\d{3}\.\d{3}`). Format NPWP 16 digit yang dipisahkan oleh spasi (`\d{4} \d{4} \d{4} \d{4}`) memicu 15 kegagalan pada evaluasi variasi format awal. Pada v8, `NpwpRecognizer` diperluas untuk menerima pemisah fleksibel (titik, strip, spasi) baik untuk format 15 digit maupun format baru 16 digit, lalu membuang pemisah dan memvalidasi panjangnya menggunakan aturan v7 murni. Selain itu, ditambahkan logika disambiguasi awalan konteks pada fungsi `_clean_analysis_results` di `main.py` untuk mencegah tabrakan (*span collision*) antara NPWP 16 digit dan NIK 16 digit maupun nomor telepon.
@@ -103,8 +109,8 @@ Sesuai instruksi audit Tahap 5 & Tahap 6 Butir 4, bagian ini menyajikan perbandi
 ### 3.4 Deviasi 4: Angka Terbilang (*Spelled Numbers*)
 
 * **(a) Isi Draf**:
-  > **Bagian S7** *[belum diverifikasi terhadap PDF]*:
-  > *"angka ditulis dengan kata"* (dalam butir pengujian variasi format).
+  > **C.2 Skenario Uji, Tabel 3, S7 (hal. 9)**:
+  > *"Variasi format: NIK dengan spasi/titik/tanda hubung, +62/08/0812-xxxx, NPWP berformat, angka ditulis dengan kata, nama huruf kecil semua, alamat singkatan (Jl., RT/RW, Kel./Kec.), prompt >1.024 karakter, dan teks kolokial."* (secara khusus: *"angka ditulis dengan kata"*).
 
 * **(b) Isi Implementasi**:
   Kinerja deteksi angka yang ditulis dengan kata adalah **0.0% Recall** pada entitas angka verbal itu sendiri:
