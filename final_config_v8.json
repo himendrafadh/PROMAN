@@ -1,0 +1,181 @@
+{
+  "architecture_version": "v8",
+  "inference_backend": "onnx",
+  "ner_engine_switch": {
+    "default": "indobert",
+    "supported_engines": [
+      "indobert",
+      "spacy"
+    ]
+  },
+  "onnx_precision": "fp32",
+  "onnx_intra_op_threads": 8,
+  "long_prompt_strategy": "sentence_segmentation_with_1sentence_overlap",
+  "placeholder_format": "numbered_typed_consistent_with_union_spans",
+  "placeholder_syntax": "{{TYPE_INDEX}}",
+  "supported_entity_types": [
+    "PERSON",
+    "EMAIL_ADDRESS",
+    "ID_NIK",
+    "ID_PHONE",
+    "ID_NPWP",
+    "ID_ADDRESS",
+    "CREDIT_CARD",
+    "API_KEY"
+  ],
+  "type_prefix_map": {
+    "PERSON": "PERSON",
+    "EMAIL_ADDRESS": "EMAIL",
+    "ID_NIK": "NIK",
+    "ID_PHONE": "PHONE",
+    "ID_NPWP": "NPWP",
+    "ID_ADDRESS": "ADDRESS",
+    "CREDIT_CARD": "CARD",
+    "API_KEY": "APIKEY"
+  },
+  "v8_recognizers": {
+    "CreditCardRecognizer": {
+      "name": "IndonesianCreditCardRecognizer",
+      "supported_entity": "CREDIT_CARD",
+      "regex": "\\b(?=(?:\\d[ -]?){13,19}\\b)(?:4[0-9]{12}(?:[0-9]{3})?|5[1-5][0-9]{14}|3[47][0-9]{13}|35[0-9]{14}|(?:\\d{4}[ -]?){3}\\d{4})\\b",
+      "validation_algorithm": "luhn_checksum",
+      "default_policy_action": "mask",
+      "placeholder_type": "CARD"
+    },
+    "ApiKeyRecognizer": {
+      "name": "IndonesianApiKeyRecognizer",
+      "supported_entity": "API_KEY",
+      "patterns": [
+        "\\bsk-[A-Za-z0-9_-]{20,}\\b",
+        "\\bAIza[0-9A-Za-z_-]{35}\\b",
+        "\\bgh[pousr]_[A-Za-z0-9_]{36,}\\b",
+        "\\bxox[bpar]-[0-9A-Za-z-]{10,}\\b",
+        "\\beyJ[A-Za-z0-9_-]{10,}\\.eyJ[A-Za-z0-9_-]{10,}\\.[A-Za-z0-9_-]{10,}\\b",
+        "\\bAKIA[0-9A-Z]{16}\\b",
+        "\\b(?:Bearer\\s+)[A-Za-z0-9_\\-\\.]{20,}\\b"
+      ],
+      "default_policy_action": "block",
+      "block_reason": "SECRET_BLOCKED",
+      "placeholder_type": "APIKEY"
+    },
+    "NikRecognizer": {
+      "name": "IndonesianNikRecognizer",
+      "supported_entity": "ID_NIK",
+      "patterns": [
+        "\\b\\d{16}\\b",
+        "\\b\\d{4}[ .-]?\\d{4}[ .-]?\\d{4}[ .-]?\\d{4}\\b",
+        "\\b\\d{6}[ .-]?\\d{6}[ .-]?\\d{4}\\b",
+        "\\b\\d{2}[ .-]?\\d{4}[ .-]?\\d{6}[ .-]?\\d{4}\\b"
+      ],
+      "validation_algorithm": "is_valid_nik (strips separators, pure v7 validation: length 16, province 11-95, day 1-31/41-71, month 1-12, seq > 0, zero whitelist)",
+      "default_policy_action": "mask",
+      "placeholder_type": "NIK"
+    },
+    "NpwpRecognizer": {
+      "name": "IndonesianNpwpRecognizer",
+      "supported_entity": "ID_NPWP",
+      "patterns": [
+        "\\b\\d{2}\\.\\d{3}\\.\\d{3}\\.\\d-\\d{3}\\.\\d{3}\\b",
+        "\\b\\d{2}\\.\\d{3}\\.\\d{3}\\.\\d{1,2}-\\d{3}\\.\\d{3}\\b",
+        "\\b\\d{15,16}\\b",
+        "\\b\\d{2}[ .-]?\\d{3}[ .-]?\\d{3}[ .-]?\\d[ .-]?\\d{3}[ .-]?\\d{3}\\b",
+        "\\b\\d{4}[ .-]?\\d{4}[ .-]?\\d{4}[ .-]?\\d{4}\\b"
+      ],
+      "validation_algorithm": "is_valid_npwp (strips separators, pure v7 validation: length in (15, 16), prefix context disambiguation against NIK and PHONE)",
+      "default_policy_action": "mask",
+      "placeholder_type": "NPWP"
+    }
+  },
+  "policy_actions_mapping": {
+    "PERSON": "mask",
+    "EMAIL_ADDRESS": "mask",
+    "ID_NIK": "mask",
+    "ID_PHONE": "mask",
+    "ID_NPWP": "mask",
+    "ID_ADDRESS": "mask",
+    "CREDIT_CARD": "mask",
+    "API_KEY": "block"
+  },
+  "warnings_detection": {
+    "enabled": true,
+    "destructive": false,
+    "alters_masked_text": false,
+    "supported_warnings": [
+      {
+        "code": "CODE_FENCE",
+        "pattern": "```"
+      },
+      {
+        "code": "INTERNAL_KEYWORD",
+        "pattern": "\\b(?:CONFIDENTIAL|INTERNAL[_\\s-]?ONLY|RESTRICTED|PROPRIETARY|TOP[_\\s-]?SECRET|INTERNAL[_\\s-]?KEYWORD)\\b"
+      }
+    ],
+    "ui_contract_event": "aips:warnings"
+  },
+  "audit_logging": {
+    "enabled": true,
+    "strategy": "in-memory aggregated counter by entity type and conversation_id",
+    "sensitive_data_storage": false,
+    "conversation_id_hashing": "SHA-256 with salt 'aips_conv_' truncated to 8 hex chars (zero PII)",
+    "endpoints": [
+      "GET /audit/stats",
+      "POST /audit/reset"
+    ]
+  },
+  "cors_configuration": {
+    "policy": "strict_extension_id_only",
+    "allowed_origins": [
+      "chrome-extension://aips-extension-default-id",
+      "chrome-extension://mock-playwright-extension-id"
+    ],
+    "configurable_via_env": "AIPS_EXTENSION_ID",
+    "rejected_origins": [
+      "https://chatgpt.com",
+      "https://gemini.google.com",
+      "https://claude.ai",
+      "http://localhost:*",
+      "chrome-extension://unauthorized-*"
+    ]
+  },
+  "request_model": {
+    "text": "str (required)",
+    "conversation_id": "Optional[str] (derived from SHA-256 8-char hash of origin+pathname)"
+  },
+  "response_model": {
+    "original_text": "str",
+    "masked_text": "str",
+    "extracted_entities": "List[DetectedEntity]",
+    "placeholder_map": "Dict[str, str]",
+    "mapping": "Dict[str, str]",
+    "policy_actions": "List[PolicyAction] (additive field)",
+    "warnings": "List[str] (additive non-destructive field)",
+    "blocked": "bool (additive field)",
+    "block_reason": "Optional[str] (additive field)"
+  },
+  "expansion_rules": {
+    "rule_a1_word_boundary": true,
+    "rule_a2_adjacent_capitalized": true,
+    "tau_expand": 0.02,
+    "rule_b_context_trigger": true,
+    "tau_ctx": 0.08
+  },
+  "file_hashes": {
+    "main_py": "c110cb9446d2b343b481b3b889d4d278d9034523c9992679d02aa21887d1d832",
+    "tests_test_alignment_py": "bcbc3ef9e2521339c234e51be562ca54c767650616b530e2ab740fc315d33222",
+    "docs_ui_contract_md": "8a4f4dddb8483e0d8ec91f2b8d804853ab2ddd16769c7b375009cef0c583816c",
+    "extension_content_main_js": "71b3c05cfd140083b7d70715127e2d3b298de26250d13d7f0e2de659a9aa917b",
+    "extension_content_isolated_js": "02e0362ab9753bf7800584ca08ebc0434b856a98af125de01b847d1dc867cc87",
+    "extension_background_js": "9702218fb209580ef82bd23f1fe5fc31ebddafd15aa7d54dc6ce2c9a3c964d3e",
+    "format_variation_test_v2_jsonl": "d2febea6dbbcd8012da35130c8f0846d29982f13fae326e15ee36af94db577f8",
+    "format_variation_test_v3_jsonl": "9953034383260fc522868d9cf442bdbe47920779f50191be17235fdefc12c36c",
+    "npwp_frozen_dataset_jsonl": "0fb5978b9b2d3cf86e08bb639250b7643c31f69a023905cfe8c2a26e95dd01cd",
+    "secrets_eval_300_jsonl": "345d12d57931ac2895834a39350f28f2cbafb810b7ea21d7da48a78bc901c90c",
+    "english_test_50_prompts_jsonl": "e444e27bd35ee24798d5fb7a852de35615207f5b25c95c417cc813304e32a4a6"
+  },
+  "regression_gates_v8_status": {
+    "gate_a_v7_dataset_parity": "PASSED (SYNTH-TEST-2 500/500 exact, SYNTH-TEST-3 500/500 exact, LONG-TEST 100/100 exact, LONG-TEST-2 100/100 exact, 0 diffs in reports/v7_v8_parity.json)",
+    "gate_b_eval_ner_diagnosis_95_tests": "PASSED (95/95 passed)",
+    "gate_c_legacy_playwright_10_tests": "PASSED (10/10 passed)",
+    "alignment_tests_18_suite": "PASSED (18/18 passed)"
+  }
+}

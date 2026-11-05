@@ -863,23 +863,35 @@ def _is_false_positive_person(entity_type, value):
 
 
 def _clean_analysis_results(results, text):
-    # 1. Disambiguate exact span collisions between ID_NIK and ID_NPWP
+    # 1. Disambiguate exact span collisions between CREDIT_CARD, ID_NIK, and ID_NPWP
     cleaned = []
     nik_spans = {(r.start, r.end): r for r in results if r.entity_type == "ID_NIK"}
     npwp_spans = {(r.start, r.end): r for r in results if r.entity_type == "ID_NPWP"}
+    card_spans = {(r.start, r.end): r for r in results if r.entity_type == "CREDIT_CARD"}
 
     for r in results:
         span = (r.start, r.end)
-        if span in nik_spans and span in npwp_spans:
-            prefix = text[max(0, r.start - 60):r.start].lower()
-            nik_clue = bool(re.search(r"\b(?:nik|ktp|identitas|induk)\b", prefix))
-            npwp_clue = bool(re.search(r"\b(?:npwp|pajak|faktur|spt|djp)\b", prefix))
-            if npwp_clue and not nik_clue:
+        prefix = text[max(0, r.start - 60):r.start].lower()
+        card_clue = bool(re.search(r"\b(?:kartu|kredit|credit|card|visa|mastercard|debit|cvv|exp)\b", prefix))
+        nik_clue = bool(re.search(r"\b(?:nik|ktp|identitas|induk)\b", prefix))
+        npwp_clue = bool(re.search(r"\b(?:npwp|pajak|faktur|spt|djp)\b", prefix))
+
+        conflicting_types = [
+            t for t, s in [("CREDIT_CARD", card_spans), ("ID_NPWP", npwp_spans), ("ID_NIK", nik_spans)]
+            if span in s
+        ]
+        if len(conflicting_types) > 1:
+            if card_clue and "CREDIT_CARD" in conflicting_types:
+                if r.entity_type == "CREDIT_CARD":
+                    cleaned.append(r)
+            elif npwp_clue and not nik_clue and "ID_NPWP" in conflicting_types:
                 if r.entity_type == "ID_NPWP":
                     cleaned.append(r)
-            else:
+            elif "ID_NIK" in conflicting_types:
                 if r.entity_type == "ID_NIK":
                     cleaned.append(r)
+            else:
+                cleaned.append(r)
         else:
             cleaned.append(r)
 

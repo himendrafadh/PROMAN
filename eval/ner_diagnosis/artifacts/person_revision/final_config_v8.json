@@ -3,7 +3,10 @@
   "inference_backend": "onnx",
   "ner_engine_switch": {
     "default": "indobert",
-    "supported_engines": ["indobert", "spacy"]
+    "supported_engines": [
+      "indobert",
+      "spacy"
+    ]
   },
   "onnx_precision": "fp32",
   "onnx_intra_op_threads": 8,
@@ -30,7 +33,7 @@
     "CREDIT_CARD": "CARD",
     "API_KEY": "APIKEY"
   },
-  "new_v8_recognizers": {
+  "v8_recognizers": {
     "CreditCardRecognizer": {
       "name": "IndonesianCreditCardRecognizer",
       "supported_entity": "CREDIT_CARD",
@@ -64,9 +67,23 @@
         "\\b\\d{6}[ .-]?\\d{6}[ .-]?\\d{4}\\b",
         "\\b\\d{2}[ .-]?\\d{4}[ .-]?\\d{6}[ .-]?\\d{4}\\b"
       ],
-      "validation_algorithm": "is_valid_nik (length 16, province 11-95, day 1-31/41-71, month 1-12, seq > 0, legacy fixture whitelist)",
+      "validation_algorithm": "is_valid_nik (strips separators, pure v7 validation: length 16, province 11-95, day 1-31/41-71, month 1-12, seq > 0, zero whitelist)",
       "default_policy_action": "mask",
       "placeholder_type": "NIK"
+    },
+    "NpwpRecognizer": {
+      "name": "IndonesianNpwpRecognizer",
+      "supported_entity": "ID_NPWP",
+      "patterns": [
+        "\\b\\d{2}\\.\\d{3}\\.\\d{3}\\.\\d-\\d{3}\\.\\d{3}\\b",
+        "\\b\\d{2}\\.\\d{3}\\.\\d{3}\\.\\d{1,2}-\\d{3}\\.\\d{3}\\b",
+        "\\b\\d{15,16}\\b",
+        "\\b\\d{2}[ .-]?\\d{3}[ .-]?\\d{3}[ .-]?\\d[ .-]?\\d{3}[ .-]?\\d{3}\\b",
+        "\\b\\d{4}[ .-]?\\d{4}[ .-]?\\d{4}[ .-]?\\d{4}\\b"
+      ],
+      "validation_algorithm": "is_valid_npwp (strips separators, pure v7 validation: length in (15, 16), prefix context disambiguation against NIK and PHONE)",
+      "default_policy_action": "mask",
+      "placeholder_type": "NPWP"
     }
   },
   "policy_actions_mapping": {
@@ -79,6 +96,22 @@
     "CREDIT_CARD": "mask",
     "API_KEY": "block"
   },
+  "warnings_detection": {
+    "enabled": true,
+    "destructive": false,
+    "alters_masked_text": false,
+    "supported_warnings": [
+      {
+        "code": "CODE_FENCE",
+        "pattern": "```"
+      },
+      {
+        "code": "INTERNAL_KEYWORD",
+        "pattern": "\\b(?:CONFIDENTIAL|INTERNAL[_\\s-]?ONLY|RESTRICTED|PROPRIETARY|TOP[_\\s-]?SECRET|INTERNAL[_\\s-]?KEYWORD)\\b"
+      }
+    ],
+    "ui_contract_event": "aips:warnings"
+  },
   "audit_logging": {
     "enabled": true,
     "strategy": "in-memory aggregated counter by entity type and conversation_id",
@@ -90,21 +123,19 @@
     ]
   },
   "cors_configuration": {
+    "policy": "strict_extension_id_only",
     "allowed_origins": [
+      "chrome-extension://aips-extension-default-id",
+      "chrome-extension://mock-playwright-extension-id"
+    ],
+    "configurable_via_env": "AIPS_EXTENSION_ID",
+    "rejected_origins": [
       "https://chatgpt.com",
-      "https://chat.openai.com",
       "https://gemini.google.com",
       "https://claude.ai",
-      "http://localhost",
-      "http://127.0.0.1",
-      "http://localhost:8080",
-      "http://127.0.0.1:8080",
-      "http://localhost:8000",
-      "http://127.0.0.1:8000",
-      "http://localhost:8001",
-      "http://127.0.0.1:8001"
-    ],
-    "allowed_origin_regex": "^(chrome-extension://.*|http://localhost(?::\\d+)?|http://127\\.0\\.0\\.1(?::\\d+)?)$"
+      "http://localhost:*",
+      "chrome-extension://unauthorized-*"
+    ]
   },
   "request_model": {
     "text": "str (required)",
@@ -117,6 +148,7 @@
     "placeholder_map": "Dict[str, str]",
     "mapping": "Dict[str, str]",
     "policy_actions": "List[PolicyAction] (additive field)",
+    "warnings": "List[str] (additive non-destructive field)",
     "blocked": "bool (additive field)",
     "block_reason": "Optional[str] (additive field)"
   },
@@ -128,19 +160,22 @@
     "tau_ctx": 0.08
   },
   "file_hashes": {
-    "main_py": "5210a8a7245318d0f635acb43c0675be480a53e6df01d2ad4341cc48fa8d997d",
-    "tests_test_alignment_py": "d89c3c9524b9fd24aaea4d7feaaad8044b0677354614c068cdc4d63eb8209bee",
-    "docs_ui_contract_md": "03e0d31d540e15aced7143634cb09c1f7ca03460d95d9d8157094b864317c389",
-    "extension_content_main_js": "103fef627807803652896dfa4ecfde29fcfcf3ccf8596c882428596a6d04551f",
+    "main_py": "c110cb9446d2b343b481b3b889d4d278d9034523c9992679d02aa21887d1d832",
+    "tests_test_alignment_py": "bcbc3ef9e2521339c234e51be562ca54c767650616b530e2ab740fc315d33222",
+    "docs_ui_contract_md": "8a4f4dddb8483e0d8ec91f2b8d804853ab2ddd16769c7b375009cef0c583816c",
+    "extension_content_main_js": "71b3c05cfd140083b7d70715127e2d3b298de26250d13d7f0e2de659a9aa917b",
     "extension_content_isolated_js": "02e0362ab9753bf7800584ca08ebc0434b856a98af125de01b847d1dc867cc87",
     "extension_background_js": "9702218fb209580ef82bd23f1fe5fc31ebddafd15aa7d54dc6ce2c9a3c964d3e",
     "format_variation_test_v2_jsonl": "d2febea6dbbcd8012da35130c8f0846d29982f13fae326e15ee36af94db577f8",
-    "secrets_eval_300_jsonl": "345d12d57931ac2895834a39350f28f2cbafb810b7ea21d7da48a78bc901c90c"
+    "format_variation_test_v3_jsonl": "9953034383260fc522868d9cf442bdbe47920779f50191be17235fdefc12c36c",
+    "npwp_frozen_dataset_jsonl": "0fb5978b9b2d3cf86e08bb639250b7643c31f69a023905cfe8c2a26e95dd01cd",
+    "secrets_eval_300_jsonl": "345d12d57931ac2895834a39350f28f2cbafb810b7ea21d7da48a78bc901c90c",
+    "english_test_50_prompts_jsonl": "e444e27bd35ee24798d5fb7a852de35615207f5b25c95c417cc813304e32a4a6"
   },
   "regression_gates_v8_status": {
     "gate_a_v7_dataset_parity": "PASSED (SYNTH-TEST-2 500/500 exact, SYNTH-TEST-3 500/500 exact, LONG-TEST 100/100 exact, LONG-TEST-2 100/100 exact, 0 diffs in reports/v7_v8_parity.json)",
     "gate_b_eval_ner_diagnosis_95_tests": "PASSED (95/95 passed)",
     "gate_c_legacy_playwright_10_tests": "PASSED (10/10 passed)",
-    "alignment_tests_16_suite": "PASSED (16/16 passed)"
+    "alignment_tests_18_suite": "PASSED (18/18 passed)"
   }
 }
