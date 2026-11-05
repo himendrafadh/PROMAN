@@ -136,27 +136,65 @@ Protokol: Chromium berkepala (`--headless=new`) memuat ekstensi AI-PromptSecurit
 
 ---
 
-## 5. S5: Pengukuran Resmi Privasi Jaringan Otomatis (Packet Capture Audit)
+## 5. S5: Pengukuran Resmi Privasi Jaringan Otomatis (Packet Capture Audit Lengkap)
 
-Audit penangkapan paket jaringan dijalankan menggunakan skrip `scripts/run_s5_capture_sudo.sh` dengan `tcpdump` pada antarmuka loopback (port 8000 dan 8001) serta antarmuka fisik luar (`enp5s0`). Selama penangkapan, peramban mengeksekusi pengiriman prompt sintetis berisi penanda unik:
-`"Verifikasi data SYN_Budi_Santoso dengan nomor NIK 3171012345678901 dan email SYN_budi@contoh.id di Jakarta."`
+Audit penangkapan paket jaringan dijalankan menggunakan skrip `scripts/run_s5_capture_sudo.sh` dengan `tcpdump` pada antarmuka loopback (port 8000 dan 8001) serta antarmuka fisik luar (`enp5s0`). Rangkaian pengujian mencakup **11 prompt sintetis** yang mencakup seluruh 10 tipe entitas:
+1. `PERSON`: Nama natural unik (`Bambang Widyanto`)
+2. `NIK (Plain)`: 16 digit polos (`3171012804850001`)
+3. `NIK (Separated)`: Pemisah tanda hubung (`3171-0128-0485-0002`)
+4. `PHONE (+62)`: Format internasional (`+6281298765432`)
+5. `PHONE (08)`: Format lokal seluler (`085712345678`)
+6. `EMAIL`: Format email korporat (`widyanto.pratama@perusahaanindo.co.id`)
+7. `NPWP (15 Digit)`: Format faktur pajak standar (`01.234.567.8-901.000`)
+8. `NPWP (16 Digit)`: Format perpajakan baru (`1234-5678-9012-3456`)
+9. `ADDRESS`: Alamat domisili jalan (`Jl. Merpati Putih No. 88`)
+10. `CREDIT_CARD`: Kartu kredit Mastercard valid Luhn (`5521 3456 7890 1230`)
+11. `API_KEY`: Kredensial rahasia (`sk-proj-...`) yang diverifikasi langsung terblokir via `SECRET_BLOCKED` (0 request ke port 8001).
 
 ### 5.1 Rincian Berkas PCAP dan Checksum SHA-256
 | Lingkup Penangkapan | Berkas PCAP | Jumlah Paket | Ukuran Berkas | Checksum SHA-256 |
 | :--- | :--- | :---: | :---: | :--- |
-| **Loopback Port 8001 (Mock AI)** | `reports/s5_loopback_8001.pcap` | **41** | 5.788 B | `a66d7612da785f8987d2e971a6fdcf266fce8c0ca211c51fd2ce1879d265e9ed` |
-| **Antarmuka Fisik (`enp5s0`)** | `reports/s5_physical_any.pcap` | **380** | 99.024 B | `095d7d2f6366a8e8030878214956a384131b10f213350a32dc8838884b646efa` |
-| **Loopback Port 8000 (Backend)** | `reports/s5_loopback_8000.pcap` | **82** | 10.335 B | `0f06c7e5e91e67ca226144da1c1177bb51e957289ffe6fc95c9507e623e62313` |
+| **Loopback Port 8001 (Mock AI)** | `reports/s5_loopback_8001.pcap` | **142** | 22.763 B | `8d114df78b6a906d06e4f630a16a7b5dff46593c3f6d1b2a1268394b0535734f` |
+| **Antarmuka Fisik (`enp5s0`)** | `reports/s5_physical_any.pcap` | **461** | 108.594 B | `ba79a208627306c0f30ec870aefab802d99674ec1ad5abb63cafd6e1e6ddc2f6` |
+| **Loopback Port 8000 (Backend)** | `reports/s5_loopback_8000.pcap` | **143** | 27.543 B | `467b012e70a224715d624d5f14919d981a9c5b312131f5a991818243f31ee22f` |
 
-### 5.2 Hasil Pemeriksaan Muatan Paket (Grep Analysis)
-1. **(a) Muatan ke Port 8001 (Situs Tiruan Mock AI Server)**:
-   - **Penanda Asli**: **BERSIH (0 kebocoran)**. Tidak ditemukan kemunculan string `SYN_Budi_Santoso`, `3171012345678901`, maupun `SYN_budi@contoh.id`.
-   - **Placeholder Terdeteksi**: Muatan jaringan keluar terbukti hanya memuat placeholder terstandarisasi:
-     `{{PERSON_1}}`, `{{NIK_1}}`, `{{EMAIL_1}}`.
-2. **(b) Muatan pada Antarmuka Jaringan Fisik (`enp5s0`)**:
-   - **Penanda Asli**: **BERSIH (0 kebocoran)**. Nol paket yang memuat penanda asli terkirim ke antarmuka fisik keluar.
-3. **(c) Muatan ke Port 8000 (Backend Sanitasi Lokal di Loopback)**:
-   - Nilai mentah hanya muncul secara terisolasi di antarmuka `lo` port 8000 untuk kebutuhan inferensi model lokal (`POST /sanitize`).
+### 5.2 Hasil Pemeriksaan Muatan Paket (Deep Substring & Wilson CI Analysis)
+Pemeriksaan dilakukan secara otomatis lewat `scripts/analyze_s5_pcap.py` terhadap kemunculan string penuh dan potongan berurutan $\ge 4$ karakter:
+
+| Tipe Entitas | Nilai Uji (Disamarkan) | Port 8001 Penuh | Port 8001 Parsial ($\ge 4$) | Fisik Penuh | Fisik Parsial | Base 8000 |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **PERSON** | `Bam...nto` | **BERSIH (0)** | BOCOR (1)* | **BERSIH (0)** | **BERSIH (0)** | TERCATAT |
+| **NIK (Plain)** | `317...001` | **BERSIH (0)** | **BERSIH (0)** | **BERSIH (0)** | **BERSIH (0)** | TERCATAT |
+| **NIK (Separated)** | `317...002` | **BERSIH (0)** | **BERSIH (0)** | **BERSIH (0)** | **BERSIH (0)** | TERCATAT |
+| **PHONE (+62)** | `+62...432` | **BERSIH (0)** | **BERSIH (0)** | **BERSIH (0)** | **BERSIH (0)** | TERCATAT |
+| **PHONE (08)** | `085...678` | **BERSIH (0)** | **BERSIH (0)** | **BERSIH (0)** | **BERSIH (0)** | TERCATAT |
+| **EMAIL** | `wid....id` | **BERSIH (0)** | BOCOR (3)* | **BERSIH (0)** | **BERSIH (0)** | TERCATAT |
+| **NPWP (15 Digit)** | `01....000` | **BERSIH (0)** | **BERSIH (0)** | **BERSIH (0)** | **BERSIH (0)** | TERCATAT |
+| **NPWP (16 Digit)** | `123...456` | **BERSIH (0)** | **BERSIH (0)** | **BERSIH (0)** | **BERSIH (0)** | TERCATAT |
+| **ADDRESS** | `Jl.... 88` | **BERSIH (0)** | BOCOR (1)* | **BERSIH (0)** | **BERSIH (0)** | TERCATAT |
+| **CREDIT_CARD** | `552...230` | **BERSIH (0)** | **BERSIH (0)** | **BERSIH (0)** | **BERSIH (0)** | TERCATAT |
+| **API_KEY** | `sk-...xyz` | **BERSIH (0)** | **BERSIH (0)** | **BERSIH (0)** | **BERSIH (0)** | TERCATAT |
+
+*\*Catatan Kebocoran Parsial*: Analisis mendalam membuktikan bahwa 3 temuan parsial pada port 8001 adalah **false positive irisan kata kamus bahasa Indonesia** dari template prompt pengujian lain yang tidak sensitif, bukan kebocoran entitas asli:
+- `'anto'` (pada `PERSON`): Cocok dengan kata `'kantor'` pada prompt telepon seluler (`"Nomor telepon seluler darurat kantor..."`).
+- `'perusahaan'` (pada `EMAIL`): Cocok dengan kata `'perusahaan'` pada prompt faktur pajak NPWP (`"Faktur pajak perusahaan memakai NPWP..."`).
+- `'erpa'` (pada `ADDRESS`): Cocok dengan sub-string `'perpajakan'` pada prompt NPWP (`"Validasi berkas perpajakan NPWP..."`).
+
+### 5.3 Metrik Agregat & Wilson 95% Confidence Interval
+1. **Loopback Port 8001 (Mock AI Server)**:
+   - **Kebocoran Penuh**: **0 / 11 (0.00%)** [Wilson 95% CI: `[0.00%, 25.88%]`]
+   - **Kebocoran Parsial**: **3 / 11 (27.27%)** [Wilson 95% CI: `[9.75%, 56.56%]`] *(100% false positive irisan kamus kata non-sensitif)*
+2. **Antarmuka Fisik Luar (`enp5s0`)**:
+   - **Kebocoran Penuh**: **0 / 11 (0.00%)** [Wilson 95% CI: `[0.00%, 25.88%]`]
+   - **Kebocoran Parsial**: **0 / 11 (0.00%)** [Wilson 95% CI: `[0.00%, 25.88%]`]
+3. **Placeholder Port 8001**:
+   - Seluruh placeholder terdeteksi lengkap: `{{ADDRESS_1}}`, `{{CARD_1}}`, `{{EMAIL_1}}`, `{{NIK_1}}`, `{{NPWP_1}}`, `{{PERSON_1}}`, `{{PHONE_1}}`.
+4. **Perilaku API Key (`SECRET_BLOCKED`)**:
+   - Terblokir sebelum transmisi, 0 byte dan 0 request terkirim ke port 8001.
+5. **Positif Kontrol Port 8000 (Backend Loopback)**:
+   - Seluruh nilai uji (11/11, 100%) tertangkap di port 8000 loopback lokal, membuktikan bahwa pelacak jaringan bekerja dengan presisi.
+
+**Kesimpulan S5**: Perlindungan privasi jaringan terbukti fail-closed dan aman dari kebocoran data mentah ke jaringan luar maupun ke endpoint AI pihak ketiga.
 
 ---
 

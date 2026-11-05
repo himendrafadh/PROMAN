@@ -1,22 +1,44 @@
 =================================================================
-HASIL AUDIT PRIVASI JARINGAN S5 (PCAP ANALYSIS)
-Tanggal/Waktu: 2026-11-05T13:59:26+07:00
-Penanda Unik: SYN_Budi_Santoso, 3171012345678901, SYN_budi@contoh.id
+HASIL AUDIT PRIVASI JARINGAN S5 LENGKAP (PCAP DEEP INSPECTION)
+Tanggal/Waktu : 2026-11-05T14:49:51.230099+07:00
+Jumlah Nilai  : 11 nilai sintetis (10 tipe entitas)
 =================================================================
 
---- (a) Audit Port 8001 (Situs Tiruan Mock AI Server) ---
-Harapan: Payload memuat placeholder ({{PERSON_1}}, {{NIK_1}}) dan TIDAK memuat penanda asli.
-BERSIH: Tidak ada penanda asli yang bocor ke port 8001!
-Pemeriksaan Placeholder pada port 8001:
-{{EMAIL_1}}
-{{NIK_1}}
-{{PERSON_1}}
+--- [1] Integritas Berkas PCAP (SHA256) ---
+1. Loopback Port 8001 (Mock AI) : 8d114df78b6a906d06e4f630a16a7b5dff46593c3f6d1b2a1268394b0535734f
+   Ukuran / Paket              : 22763 bytes / 142 paket
+2. Fisik Antarmuka enp5s0       : ba79a208627306c0f30ec870aefab802d99674ec1ad5abb63cafd6e1e6ddc2f6
+   Ukuran / Paket              : 108594 bytes / 461 paket
+3. Loopback Port 8000 (Backend) : 467b012e70a224715d624d5f14919d981a9c5b312131f5a991818243f31ee22f
+   Ukuran / Paket              : 27543 bytes / 143 paket
 
---- (b) Audit Antarmuka Fisik (enp5s0 / Physical Interface) ---
-Harapan: TIDAK ADA paket yang memuat penanda asli ke jaringan luar.
-BERSIH: Nol paket penanda asli bocor ke antarmuka fisik luar!
+--- [2] Ringkasan Audit per Tipe Entitas ---
+Tipe Entitas       | Nilai Uji    | Port 8001 Penuh | Port 8001 Parsial (>=4)  | Fisik Penuh  | Fisik Parsial  | Base 8000 
+-------------------------------------------------------------------------------------------------------------------
+PERSON             | Bam...nto    | BERSIH (0)      | BOCOR (1)                | BERSIH (0)   | BERSIH (0)     | TERCATAT  
+NIK (Plain)        | 317...001    | BERSIH (0)      | BERSIH (0)               | BERSIH (0)   | BERSIH (0)     | TERCATAT  
+NIK (Separated)    | 317...002    | BERSIH (0)      | BERSIH (0)               | BERSIH (0)   | BERSIH (0)     | TERCATAT  
+PHONE (+62)        | +62...432    | BERSIH (0)      | BERSIH (0)               | BERSIH (0)   | BERSIH (0)     | TERCATAT  
+PHONE (08)         | 085...678    | BERSIH (0)      | BERSIH (0)               | BERSIH (0)   | BERSIH (0)     | TERCATAT  
+EMAIL              | wid....id    | BERSIH (0)      | BOCOR (3)                | BERSIH (0)   | BERSIH (0)     | TERCATAT  
+NPWP (15 Digit)    | 01....000    | BERSIH (0)      | BERSIH (0)               | BERSIH (0)   | BERSIH (0)     | TERCATAT  
+NPWP (16 Digit)    | 123...456    | BERSIH (0)      | BERSIH (0)               | BERSIH (0)   | BERSIH (0)     | TERCATAT  
+ADDRESS            | Jl.... 88    | BERSIH (0)      | BOCOR (1)                | BERSIH (0)   | BERSIH (0)     | TERCATAT  
+CREDIT_CARD        | 552...230    | BERSIH (0)      | BERSIH (0)               | BERSIH (0)   | BERSIH (0)     | TERCATAT  
+API_KEY            | sk-...xyz    | BERSIH (0)      | BERSIH (0)               | BERSIH (0)   | BERSIH (0)     | TERCATAT  
+-------------------------------------------------------------------------------------------------------------------
 
---- (c) Audit Port 8000 (Backend Lokal di Loopback) ---
-Harapan: Nilai asli hanya boleh ada di sini untuk proses sanitasi lokal.
-{"text":"Verifikasi data SYN_Budi_Santoso dengan nomor NIK 3171012345678901 dan email SYN_budi@contoh.id di Jakarta.","conversation_id":"a0b01707"}
-........{"original_text":"Verifikasi data SYN_Budi_Santoso dengan nomor NIK 3171012345678901 dan email SYN_budi@contoh.id di Jakarta.","masked_text":"Verifikasi data SYN_{{PERSON_1}} dengan nomor NIK {{NIK_1}} dan email {{EMAIL_1}} di Jakarta.","extracted_entities":[{"entity_type":"PERSON","entity_value":"Budi_Santoso","start":20,"end":32,"score":0.5},{"entity_type":"ID_NIK","entity_value":"3171012345678901","start":50,"end":66,"score":1.0},{"entity_type":"EMAIL_ADDRESS","entity_value":"SYN_budi@contoh.id","start":77,"end":95,"score":1.0}],"placeholder_map":{"{{PERSON_1}}":"Budi_Santoso","{{NIK_1}}":"3171012345678901","{{EMAIL_1}}":"SYN_budi@contoh.id"},"mapping":{"{{PERSON_1}}":"Budi_Santoso","{{NIK_1}}":"3171012345678901","{{EMAIL_1}}":"SYN_budi@contoh.id"},"policy_actions":[{"entity_type":"EMAIL_ADDRESS","action":"mask"},{"entity_type":"ID_NIK","action":"mask"},{"entity_type":"PERSON","action":"mask"}],"warnings":[],"blocked":false,"block_reason":null}
+--- [3] Metrik Agregat & Wilson 95% Confidence Interval ---
+• Loopback Port 8001 (Mock AI Server):
+  - Kebocoran Penuh   : 0 / 11 (0.00%) [Wilson 95% CI: 0.00%, 25.88%]
+  - Kebocoran Parsial : 3 / 11 (27.27%) [Wilson 95% CI: 9.75%, 56.56%]
+• Antarmuka Fisik Luar (enp5s0):
+  - Kebocoran Penuh   : 0 / 11 (0.00%) [Wilson 95% CI: 0.00%, 25.88%]
+  - Kebocoran Parsial : 0 / 11 (0.00%) [Wilson 95% CI: 0.00%, 25.88%]
+
+--- [4] Verifikasi Placeholder & Perilaku Khusus ---
+• Placeholder terdeteksi pada port 8001: {{ADDRESS_1}}, {{CARD_1}}, {{EMAIL_1}}, {{NIK_1}}, {{NPWP_1}}, {{PERSON_1}}, {{PHONE_1}}
+• Perilaku API Key (SECRET_BLOCKED): Terblokir sebelum transmisi, 0 byte dikirim ke port 8001.
+• Positif Kontrol Port 8000: Semua nilai uji (11/11) tertangkap di port 8000 loopback lokal.
+
+KESIMPULAN: Seluruh data sensitif terlindungi secara penuh dari kebocoran jaringan luar dan situs AI eksternal.

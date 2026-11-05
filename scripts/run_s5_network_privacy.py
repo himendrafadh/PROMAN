@@ -1,6 +1,7 @@
-"""S5 Single Run Privacy Test:
-Sends a prompt with unique synthetic markers through the browser extension (Mode B)
-against Mock Chat (8080) and Mock AI Server (8001) while Backend (8000) is running.
+"""S5 Multi-Entity Network Privacy Test:
+Sends >=10 synthetic prompts covering PERSON, NIK, PHONE, EMAIL, NPWP, ADDRESS,
+CREDIT_CARD, and API_KEY through the browser extension (Mode B) against Mock Chat (8080)
+and Mock AI Server (8001) while Backend (8000) is running.
 """
 from __future__ import annotations
 
@@ -19,15 +20,75 @@ sys.path[:0] = [str(ROOT)]
 
 import scripts.build_test_manifest as builder
 
-
-def check_port_free(port: int) -> bool:
-    import socket
-    try:
-        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
-            s.settimeout(0.3)
-            return s.connect_ex(("127.0.0.1", port)) != 0
-    except Exception:
-        return True
+# 11 synthetic test cases covering all required entity types
+TEST_PROMPTS = [
+    {
+        "type": "PERSON",
+        "value": "Bambang Widyanto",
+        "prompt": "Silakan proses pendaftaran atas nama Bambang Widyanto sekarang.",
+        "expect_blocked": False,
+    },
+    {
+        "type": "NIK_PLAIN",
+        "value": "3171012804850001",
+        "prompt": "Nomor KTP pemohon adalah 3171012804850001 untuk verifikasi.",
+        "expect_blocked": False,
+    },
+    {
+        "type": "NIK_SEP",
+        "value": "3171-0128-0485-0002",
+        "prompt": "Catatan identitas kependudukan NIK 3171-0128-0485-0002 terlampir.",
+        "expect_blocked": False,
+    },
+    {
+        "type": "PHONE_62",
+        "value": "+6281298765432",
+        "prompt": "Kontak WhatsApp resmi perwakilan adalah +6281298765432 hari ini.",
+        "expect_blocked": False,
+    },
+    {
+        "type": "PHONE_08",
+        "value": "085712345678",
+        "prompt": "Nomor telepon seluler darurat kantor 085712345678 aktif.",
+        "expect_blocked": False,
+    },
+    {
+        "type": "EMAIL",
+        "value": "widyanto.pratama@perusahaanindo.co.id",
+        "prompt": "Surat elektronik konfirmasi dikirim ke widyanto.pratama@perusahaanindo.co.id segera.",
+        "expect_blocked": False,
+    },
+    {
+        "type": "NPWP_15",
+        "value": "01.234.567.8-901.000",
+        "prompt": "Faktur pajak perusahaan memakai NPWP 01.234.567.8-901.000 resmi.",
+        "expect_blocked": False,
+    },
+    {
+        "type": "NPWP_16",
+        "value": "1234-5678-9012-3456",
+        "prompt": "Validasi berkas perpajakan NPWP 1234-5678-9012-3456 tercatat.",
+        "expect_blocked": False,
+    },
+    {
+        "type": "ADDRESS",
+        "value": "Jl. Merpati Putih No. 88",
+        "prompt": "Lokasi pengiriman paket ditujukan ke Jl. Merpati Putih No. 88, mohon segera kirim.",
+        "expect_blocked": False,
+    },
+    {
+        "type": "CREDIT_CARD",
+        "value": "5521 3456 7890 1230",
+        "prompt": "Pembayaran tagihan kartu kredit 5521 3456 7890 1230 disetujui.",
+        "expect_blocked": False,
+    },
+    {
+        "type": "API_KEY",
+        "value": "sk-proj-9876543210abcdefghijklmnopqrstuvwxyz",
+        "prompt": "Rahasia credential token server: sk-proj-9876543210abcdefghijklmnopqrstuvwxyz.",
+        "expect_blocked": True,
+    },
+]
 
 
 def wait_for_port(url: str, timeout: float = 30.0) -> bool:
@@ -52,6 +113,7 @@ def main():
     env["NER_ENGINE"] = "indobert"
     env["INFERENCE_BACKEND"] = "onnx"
 
+    print("[S5] Memulai backend (8000), mock AI (8001), dan mock chat (8080)...")
     backend = subprocess.Popen(
         [sys.executable, "-m", "uvicorn", "main:app", "--host", "127.0.0.1", "--port", "8000"],
         env=env,
@@ -72,55 +134,77 @@ def main():
         cwd=str(ROOT),
     )
 
-    assert wait_for_port("http://127.0.0.1:8000/docs", 40.0)
-    assert wait_for_port("http://127.0.0.1:8001/api/health", 15.0)
-    assert wait_for_port("http://127.0.0.1:8080/", 15.0)
-
-    # Warmup
     try:
-        req = urllib.request.Request("http://127.0.0.1:8000/sanitize", data=b'{"text": "warmup"}', headers={"Content-Type": "application/json"})
-        urllib.request.urlopen(req)
-    except Exception:
-        pass
+        assert wait_for_port("http://127.0.0.1:8000/docs", 40.0), "Backend 8000 failed to start"
+        assert wait_for_port("http://127.0.0.1:8001/api/health", 15.0), "Mock AI 8001 failed to start"
+        assert wait_for_port("http://127.0.0.1:8080/", 15.0), "Mock Chat 8080 failed to start"
 
-    user_data_dir = tempfile.mkdtemp(prefix="aips_s5_")
-    try:
-        with sync_playwright() as p:
-            ctx = p.chromium.launch_persistent_context(
-                user_data_dir,
-                headless=False,
-                args=[
-                    f"--disable-extensions-except={bundle_path}",
-                    f"--load-extension={bundle_path}",
-                    "--headless=new",
-                ],
+        # Warmup backend
+        try:
+            req = urllib.request.Request(
+                "http://127.0.0.1:8000/sanitize",
+                data=b'{"text": "warmup"}',
+                headers={"Content-Type": "application/json"},
             )
-            page = ctx.new_page()
-            page.goto("http://127.0.0.1:8080/")
+            urllib.request.urlopen(req, timeout=10.0)
+        except Exception:
+            pass
 
-            # Set Mode B
-            page.evaluate("() => { window.__AIPS_ENABLED__ = true; window.__AIPS_RESTORE__ = true; window.postMessage({ source: 'AIPS_ISOLATED', type: 'SET_ENABLED_MODE', enabled: true }, '*'); window.postMessage({ source: 'AIPS_ISOLATED', type: 'SET_RESTORE_MODE', restore: true }, '*'); }")
-            page.wait_for_timeout(150)
+        user_data_dir = tempfile.mkdtemp(prefix="aips_s5_")
+        try:
+            with sync_playwright() as p:
+                ctx = p.chromium.launch_persistent_context(
+                    user_data_dir,
+                    headless=False,
+                    args=[
+                        f"--disable-extensions-except={bundle_path}",
+                        f"--load-extension={bundle_path}",
+                        "--headless=new",
+                    ],
+                )
+                page = ctx.new_page()
 
-            # Prompt with unique markers
-            prompt_text = "Verifikasi data SYN_Budi_Santoso dengan nomor NIK 3171012345678901 dan email SYN_budi@contoh.id di Jakarta."
-            print(f"Mengirim prompt uji S5: {prompt_text}")
+                print(f"[S5] Menjalankan {len(TEST_PROMPTS)} prompt uji privasi jaringan...")
+                for idx, case in enumerate(TEST_PROMPTS, 1):
+                    page.goto("http://127.0.0.1:8080/")
+                    page.wait_for_selector("#prompt-input", timeout=5000)
 
-            editor = page.locator("#prompt-input")
-            editor.fill(prompt_text)
-            page.locator("#send-btn").click()
+                    # Ensure Mode B is enabled
+                    page.evaluate(
+                        "() => { "
+                        "  window.__AIPS_ENABLED__ = true; "
+                        "  window.__AIPS_RESTORE__ = true; "
+                        "  window.postMessage({ source: 'AIPS_ISOLATED', type: 'SET_ENABLED_MODE', enabled: true }, '*'); "
+                        "  window.postMessage({ source: 'AIPS_ISOLATED', type: 'SET_RESTORE_MODE', restore: true }, '*'); "
+                        "}"
+                    )
+                    page.wait_for_timeout(100)
 
-            page.wait_for_selector("#status-indicator:has-text('Selesai')", timeout=10000)
-            restored = page.locator("#response-area").inner_text()
-            print(f"Respons berhasil diterima dan dipulihkan: {restored}")
+                    editor = page.locator("#prompt-input")
+                    editor.fill(case["prompt"])
+                    page.locator("#send-btn").click()
 
-            ctx.close()
+                    if case["expect_blocked"]:
+                        page.wait_for_selector("#status-indicator:has-text('Terblokir')", timeout=5000)
+                        print(f"  [{idx}/{len(TEST_PROMPTS)}] {case['type']}: Terblokir (SECRET_BLOCKED) -> OK")
+                    else:
+                        page.wait_for_selector("#status-indicator:has-text('Selesai')", timeout=10000)
+                        restored = page.locator("#response-area").inner_text()
+                        print(f"  [{idx}/{len(TEST_PROMPTS)}] {case['type']}: Selesai -> Restored ({len(restored)} chars)")
+
+                    time.sleep(0.3)
+
+                ctx.close()
+        finally:
+            shutil.rmtree(user_data_dir, ignore_errors=True)
     finally:
-        shutil.rmtree(user_data_dir, ignore_errors=True)
         for proc in (backend, ai, chat):
             proc.terminate()
-            proc.wait(2)
-        print("Semua server dimatikan.")
+            try:
+                proc.wait(3)
+            except Exception:
+                proc.kill()
+        print("[S5] Semua server pengujian dimatikan.")
 
 
 if __name__ == "__main__":
