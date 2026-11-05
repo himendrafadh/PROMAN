@@ -311,7 +311,15 @@ Bagian ini mencatat status penyusunan dokumen laporan akhir proyek (*final repor
       * *Mode A (Passthrough)*: `aips_enabled = false`. Seluruh prompt dikirim langsung ke LLM tanpa sanitasi (0 overhead).
       * *Mode B (Proteksi Penuh)*: `aips_enabled = true`, `aips_restore = true`. Sanitasi sisi keluar ke LLM aktif dan desanitasi balasan AI aktif secara real-time.
       * *Mode B-Ketat (Strict Sanitization)*: `aips_enabled = true`, `aips_restore = false`. Sanitasi sisi keluar ke LLM aktif, namun desanitasi respons AI dinonaktifkan (menampilkan placeholder mentah seperti `{{PERSON_1}}`).
-    - **Rujukan Git SHA & Tag**: Tag dasar v7 beku `v7-frozen` (`c161064`), tag beku rekonsiliasi draf `v8.1-final` (`0a7b97a`), dan tag final penyelesaian PC `v8.2-final` pada branch `pc-final`.
+    - **Rujukan Git SHA & Tag**: Tag dasar v7 beku `v7-frozen` (`c161064`), tag beku rekonsiliasi draf `v8.1-final` (`0a7b97a`), tag penyelesaian PC Tahap 8 `v8.2-final` (`9c04a62`), dan tag rilis penyelesaian penuh Tahap 9 `v8.2.1-final` pada branch `pc-final`.
+    - **Penyelesaian Tahap 9 PC (v8.2.1-final)**:
+      * Audit integritas tag v8.2-final: membuktikan selisih c32aac5 dan 9c04a62 adalah 0 baris kode.
+      * Pengujian privasi jaringan S5 lengkap 11 prompt sintetis dengan packet capture fisik & loopback serta analisis Wilson 95% CI (0 bocor penuh di 8001, 0 bocor fisik, SECRET_BLOCKED terverifikasi).
+      * Keputusan interaktif peringatan default pada `extension/ui/stub.js` (menunggu klik pengguna sebelum mengirim) dengan 2 tes Playwright baru (`tests/test_extension_warn.py`).
+      * Pengukuran variasi latensi 3-run stabil pada K6 dan A5, serta karakterisasi jitter komputasi.
+      * Pengukuran resmi S2 ekstensi browser pada 500 prompt SYNTH-DEV di PC host (median 81.14 ms, 0 kegagalan).
+      * Laporan inventarisasi rahasia lengkap `reports/secret_scan_inventory.md` memindai 433 berkas (1.515 token sintetis terklasifikasi, 0 kredensial asli).
+      * Penuntasan seluruh gerbang pengujian: 142/142 tes otomatis lolos 100% dan verifikasi paritas mutlak v7 pada 1.200 prompt.
     - **Penyelesaian Tahap 8 PC (v8.2-final)**:
       * Fallback segmentasi kalimat spaCy pada prompt >500 char (`tests/test_spacy_long.py`).
       * Penggantian `_AUDIT_LOCK` ke `threading.RLock()` dengan salinan dalam kunci dan uji stres konkurensi (`tests/test_audit_concurrency.py`).

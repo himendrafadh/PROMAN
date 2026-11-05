@@ -1,12 +1,12 @@
 # Laporan Pengukuran Resmi PC (AMD Ryzen 5 3500)
-## Proyek AI Privacy Shield (v8.2-final)
+## Proyek AI Privacy Shield (v8.2.1-final)
 
 **Tanggal/Waktu Pengukuran**: 5 November 2026  
 **Host Mesin**: PC Desktop Ubuntu (`xihanzuang-desktop`)  
-**Basis Kode**: Tag `v8.2-final` (Commit awal: `c32aac59c87893c52e469d4538d58c8942b03d21`, commit akhir: `9c04a629273104796b016dae3fb51934dbb5879e`)  
+**Basis Kode**: Tag `v8.2.1-final` (basis `v8.2-final` commit `9c04a62` dan `c32aac5`, basis rekonsiliasi `v8.1-final` commit `0a7b97a`, basis beku `v7-frozen` commit `c161064`)  
 **Branch Git**: `pc-final`  
-**Status Pengukuran**: **PENGUKURAN RESMI PADA v8.2-final**  
-**Catatan Integritas Tag**: Tag `v8.2-final` semula disematkan pada `c32aac5` lalu dipindahkan ke `9c04a62` untuk menyertakan laporan audit tangkapan paket S5. Berdasarkan hasil `git diff c32aac5 9c04a62 -- main.py extension tests`, selisih kedua commit adalah 0 baris kode (hanya pembaruan berkas dokumen laporan). Pernyataan resmi: **pengukuran resmi K6, K7, A5 berjalan di c32aac5; selisih ke 9c04a62 hanya dokumen**. Tag sempat dipindahkan untuk melengkapi pelaporan empiris S5. Mulai Tahap 9, tidak ada lagi tag yang dipindahkan.  
+**Status Pengukuran**: **PENGUKURAN RESMI PADA v8.2.1-final (Menuntaskan Tahap 9 PC)**  
+**Catatan Integritas Tag**: Tag `v8.2-final` semula disematkan pada `c32aac5` lalu dipindahkan ke `9c04a62` untuk menyertakan laporan audit tangkapan paket S5. Berdasarkan hasil `git diff c32aac5 9c04a62 -- main.py extension tests`, selisih kedua commit adalah 0 baris kode (hanya pembaruan berkas dokumen laporan). Pernyataan resmi: **pengukuran resmi K6, K7, A5 berjalan di c32aac5; selisih ke 9c04a62 hanya dokumen**. Tag sempat dipindahkan untuk melengkapi pelaporan empiris S5. Mulai Tahap 9, kebijakan tag beku permanen (immutable tag policy) ditegakkan secara mutlak: tag `v8.2-final` tetap pada `9c04a62`, dan seluruh penuntasan Tahap 9 dirilis pada tag baru `v8.2.1-final`.  
 **Integritas Kode**: Kode sumber, tes beku (`tests/test_extension.py`), dan artefak acuan tersimpan 100% utuh tanpa modifikasi (*read-only verification*). Data sintetis saja, tanpa operasi push ke repositori *remote*.
 
 ---
