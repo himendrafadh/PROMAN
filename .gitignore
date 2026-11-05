@@ -103,6 +103,7 @@ reports/
 !/reports/detect_secrets_latency_toggle.json
 !/reports/fresh_secrets_evaluation_report.json
 !/reports/entropy_keyword_fp_audit.json
+!/reports/secrets_side_effects_audit.json
 !/reports/spacy_rule_filtered_full_counts.json
 
 # ==========================================

@@ -361,6 +361,34 @@ Pengukuran dilakukan pada prompt 1000 karakter (100 permintaan sekuensial, warm-
 
 ---
 
+### 4.6 Audit Efek Samping Lapisan Rahasia (*Zero Side-Effects Audit*) pada 1.700 Prompt
+
+Audit sistematis dijalankan untuk memverifikasi bahwa penambahan recognizer rahasia (`CreditCardRecognizer` dan `DetectSecretsRecognizer`) pada pipeline v8 **sama sekali tidak menimbulkan efek samping (*zero side-effects*)** pada teks umum yang tidak memuat rahasia sejati.
+
+Audit mengevaluasi **1.700 prompt non-rahasia** yang mencakup seluruh 5 himpunan data evaluasi backend:
+1. `SYNTH-DEV` (500 prompt)
+2. `SYNTH-TEST-2` (500 prompt)
+3. `SYNTH-TEST-3` (500 prompt)
+4. `LONG-TEST` (100 prompt)
+5. `LONG-TEST-2` (100 prompt)
+
+Berkas laporan: [`reports/secrets_side_effects_audit.json`](file:///C:/Users/ThinkPad/Documents/folderhimend/Semester%207/Data%20&%20Network%20Security/AI%20Prompt%20Security/reports/secrets_side_effects_audit.json).
+
+| Himpunan Data | Jumlah Prompt | v8 `CARD` False Positives | v8 `APIKEY` False Positives | Prompt dengan `masked_text` Berbeda (v7 vs v8) | Status Paritas Masking |
+|:---|:---:|:---:|:---:|:---:|:---:|
+| **`SYNTH-DEV`** | 500 | 0 | 0 | **0 / 500** | **100.00% Identik** |
+| **`SYNTH-TEST-2`** | 500 | 0 | 0 | **0 / 500** | **100.00% Identik** |
+| **`SYNTH-TEST-3`** | 500 | 0 | 0 | **0 / 500** | **100.00% Identik** |
+| **`LONG-TEST`** | 100 | 0 | 0 | **0 / 100** | **100.00% Identik** |
+| **`LONG-TEST-2`** | 100 | 0 | 0 | **0 / 100** | **100.00% Identik** |
+| **Total Keseluruhan** | **1.700** | **0** | **0** | **0 / 1.700** | **100.00% IDENTIK MUTLAK** |
+
+**Temuan Kunci Audit**:
+1. **0 False Positive**: Tidak ada satupun string teks biasa, nama, alamat, nomor telepon, atau NIK pada 1.700 prompt yang salah terdeteksi sebagai kartu kredit maupun token API key.
+2. **0 Alterasi Masking**: Nilai hash SHA-256 dari `masked_text` yang dihasilkan v8 persis identik 100% dengan v7 pada setiap prompt, membuktikan bahwa pipeline sanitasi v8 mempertahankan kompatibilitas dan determinisme penuh terhadap v7.
+
+---
+
 ## 5. Ringkasan Konfigurasi v8 Aktif (`final_config_v8.json`)
 
 Konfigurasi v8 definitif tersimpan pada `eval/ner_diagnosis/artifacts/person_revision/final_config_v8.json` dan `final_config_v8.json`:
