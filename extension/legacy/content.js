@@ -325,7 +325,7 @@
 
     placeholderMapping = mapping;
     restoreCursor = {};
-    log("Pemetaan placeholder:", placeholderMapping);
+    log("Pemetaan placeholder berhasil disimpan.");
   }
 
   function deAnonymizeText(text) {
