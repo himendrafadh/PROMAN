@@ -1,0 +1,10 @@
+{
+  "dataset_name": "NPWP_EVAL_FROZEN_210",
+  "description": "Evaluation dataset for separated NPWP formats (15-digit and 16-digit) and anti-collision checks",
+  "seed": 20261105,
+  "total_prompts": 210,
+  "categories_count": 7,
+  "prompts_per_category": 30,
+  "sha256": "0fb5978b9b2d3cf86e08bb639250b7643c31f69a023905cfe8c2a26e95dd01cd",
+  "file": "npwp_frozen_dataset.jsonl"
+}

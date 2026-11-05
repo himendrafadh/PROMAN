@@ -92,6 +92,8 @@ reports/
 !/reports/latency_optimization.md
 !/reports/onnx_latency.md
 !/reports/person_expansion.md
+!/reports/format_variation_honest_comparison.json
+!/reports/npwp_evaluation_report.json
 !/reports/s2_benchmark_report.json
 !/reports/spacy_rule_filtered_comparison.json
 !/reports/v7_v8_parity.json

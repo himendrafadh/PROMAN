@@ -225,6 +225,11 @@ class PhoneRecognizer(PatternRecognizer):
         )
 
 
+def is_valid_npwp(pattern_text: str) -> bool:
+    digits = re.sub(r"[\s.-]", "", pattern_text)
+    return digits.isdigit() and len(digits) in (15, 16)
+
+
 class NpwpRecognizer(PatternRecognizer):
     def __init__(self):
         super().__init__(
@@ -233,9 +238,14 @@ class NpwpRecognizer(PatternRecognizer):
             name="IndonesianNpwpRecognizer",
             patterns=[
                 Pattern(
-                    name="npwp_old_15_digit",
-                    regex=r"\b\d{2}\.\d{3}\.\d{3}\.\d{1}-\d{3}\.\d{3}\b",
+                    name="npwp_15_digit",
+                    regex=r"\b\d{2}[ .-]?\d{3}[ .-]?\d{3}[ .-]?\d{1}[ .-]?\d{3}[ .-]?\d{3}\b",
                     score=0.85,
+                ),
+                Pattern(
+                    name="npwp_16_digit_separated",
+                    regex=r"\b\d{4}[ .-]\d{4}[ .-]\d{4}[ .-]\d{4}\b",
+                    score=0.60,
                 ),
                 Pattern(
                     name="npwp_new_16_digit",
@@ -243,8 +253,19 @@ class NpwpRecognizer(PatternRecognizer):
                     score=0.60,
                 ),
             ],
-            context=["npwp", "pajak", "nomor pokok wajib pajak"],
+            context=[
+                "npwp",
+                "pajak",
+                "nomor pokok wajib pajak",
+                "wajib pajak",
+                "faktur",
+                "spt",
+                "djp",
+            ],
         )
+
+    def validate_result(self, pattern_text: str) -> bool:
+        return is_valid_npwp(pattern_text)
 
 
 class AddressRecognizer(PatternRecognizer):
@@ -841,6 +862,28 @@ def _is_false_positive_person(entity_type, value):
 
 
 def _clean_analysis_results(results, text):
+    # 1. Disambiguate exact span collisions between ID_NIK and ID_NPWP
+    cleaned = []
+    nik_spans = {(r.start, r.end): r for r in results if r.entity_type == "ID_NIK"}
+    npwp_spans = {(r.start, r.end): r for r in results if r.entity_type == "ID_NPWP"}
+
+    for r in results:
+        span = (r.start, r.end)
+        if span in nik_spans and span in npwp_spans:
+            prefix = text[max(0, r.start - 60):r.start].lower()
+            nik_clue = bool(re.search(r"\b(?:nik|ktp|identitas|induk)\b", prefix))
+            npwp_clue = bool(re.search(r"\b(?:npwp|pajak|faktur|spt|djp)\b", prefix))
+            if npwp_clue and not nik_clue:
+                if r.entity_type == "ID_NPWP":
+                    cleaned.append(r)
+            else:
+                if r.entity_type == "ID_NIK":
+                    cleaned.append(r)
+        else:
+            cleaned.append(r)
+
+    results = cleaned
+
     protected_spans = [
         (result.start, result.end)
         for result in results
