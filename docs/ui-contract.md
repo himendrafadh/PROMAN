@@ -39,6 +39,37 @@ Logika inti hanya berkomunikasi dengan lapisan tampilan melalui adaptor seragam 
     * `'send'`: Pengguna menyetujui pengiriman prompt tersanitasi (*masked_text*).
     * `'cancel'`: Pengguna membatalkan pengiriman. Permintaan fetch ke server AI akan dibatalkan seketika tanpa ada request keluar.
 
+### Kebutuhan Perubahan Adaptor untuk Kebijakan Warn dengan Keputusan Pengguna (Q1)
+
+Sesuai kutipan draf **Q1** (*B.1 hal. 5 & A.6 hal. 3*):
+> *"Kebijakan tindakan dibagi tiga: mask (data terstruktur dan identitas), warn (dokumen internal atau kode terdeteksi, pengguna memutuskan), dan block (kredensial atau rahasia bernilai tinggi)."*
+
+Pada implementasi saat ini, `extension/ui/adapter.js` hanya menerima `{ entities, mode }` dan secara eksplisit meneruskan objek literal `{ entities: safePreviewList, mode }` ke implementasi UI tanpa menyertakan `warnings`. Sesuai aturan batas kepemilikan kode (rekan tim UI [Raihan] adalah pemilik tunggal direktori `ui/` dan agen backend dilarang memodifikasi `extension/ui/adapter.js`), butir eksekusi runtime warn-decision dihentikan dan perubahan kontrak berikut didefinisikan secara presisi untuk diimplementasikan oleh Raihan:
+
+1. **Perubahan Tanda Tangan & Penerusan Argumen pada `extension/ui/adapter.js` (Baris 92 & 105)**:
+   ```javascript
+   // Sebelum:
+   async showPreview({ entities, mode = "standard" } = {}) {
+     ...
+     return impl.showPreview({ entities: safePreviewList, mode });
+   }
+
+   // Perubahan yang Dibutuhkan dari Raihan:
+   async showPreview({ entities, warnings = [], mode = "standard" } = {}) {
+     ...
+     return impl.showPreview({
+       entities: safePreviewList,
+       warnings: Array.isArray(warnings) ? warnings.slice() : [],
+       mode
+     });
+   }
+   ```
+2. **Perilaku Pengambilan Keputusan oleh Pengguna**:
+   - Jika respons backend memuat `warnings` (misalnya `["CODE_FENCE"]` atau `["INTERNAL_KEYWORD"]`), UI menampilkan dialog peringatan kebijakan.
+   - **Opsi Batal (*Cancel*)**: Mengembalikan `'cancel'`. Ekstensi memblokir pengiriman keluar dengan kode alasan `USER_CANCELLED` dan menampilkan banner blokir.
+   - **Opsi Setuju (*Send*)**: Mengembalikan `'send'`. Ekstensi meneruskan `masked_text` ke LLM tanpa perubahan tambahan.
+   - **Tanpa Peringatan (`warnings: []`)**: Jika tidak ada entitas PII dan tidak ada warnings, pengiriman berlangsung *unmodified pass-through* tanpa dialog konfirmasi.
+
 ### B. `showBlockedBanner(reason)`
 * **Deskripsi**: Dipanggil saat mekanisme *fail-closed* terpicu. Parameter `reason` menggunakan kode string tetap terstandarisasi.
 * **Kode Alasan Blokir Tetap & Pesan Rekomendasi**:
