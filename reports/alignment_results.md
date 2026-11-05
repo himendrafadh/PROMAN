@@ -186,7 +186,7 @@ Tabel berikut menyajikan rekonsiliasi tiga kolom evaluasi variasi format dengan 
 |:---|:---:|:---:|:---:|:---:|:---:|:---:|:---|
 | **`phone_variations`** | 97.5% (97.5%)<br>(39/40) | 97.5% (97.5%)<br>(39/40) | **100.0%** (40/40) | [91.2%, 100.0%] | **100.0%** [91.2%, 100.0%]<br>(40/40) | **Lolos ($\ge 95\%$)** | Format nomor seluler (+62/08) konsisten stabil di semua versi |
 | **`nik_formatted`** | 33.3% (33.3%)<br>(15/45) | **100.0%** (100.0%)<br>(45/45) | **97.8%** (44/45) | [88.4%, 99.6%] | **97.8%** [88.4%, 99.6%]<br>(44/45) | **Lolos ($\ge 95\%$)** | Pada v7, 0/30 NIK berpemisah dikenali (hanya 15 nama lolos = 15/45); pada v8, 30/30 NIK lolos |
-| **`npwp_formatted`** | 100.0% (100.0%)<br>(35/35) | 100.0% (100.0%)<br>(35/35) | **97.5%** (39/40) | [87.1%, 99.6%] | **97.5%** [87.1%, 99.6%]<br>(39/40) | **Lolos ($\ge 95\%$)** | v1 hanya memuat NPWP 15-digit kanonis (30/30 NPWP, 5/5 nama). v3 memuat NPWP 15 & 16 digit (30/30 NPWP lolos) |
+| **`npwp_formatted`** | 100.0% (100.0%)<br>(35/35) | 100.0% (100.0%)<br>(35/35) | **97.5%** (39/40) | [87.1%, 99.6%] | **97.5%** [87.1%, 99.6%]<br>(39/40) | **Lolos ($\ge 95\%$)** | **Tingkat Entitas NPWP Murni: 100.0% (30/30)** [Wilson 95% CI: 88.7%, 100.0%]. **Tingkat Kategori Keseluruhan: 97.5% (39/40)** [87.1%, 99.6%] karena 1 dari 10 nama orang pendamping lolos. v1: 30/30 NPWP kanonis + 5/5 nama. |
 | **`colloquial_slang`** | 97.8% (100.0%)<br>(44/45) | 97.8% (100.0%)<br>(44/45) | **80.0%** (36/45) | [66.2%, 89.1%] | **91.1%** [79.3%, 96.5%]<br>(41/45) | **DI BAWAH 95%** | Slang informal baru pada v3 menurunkan atensi konteks nama |
 | **`long_prompt_gt_1024`** | 80.0% (100.0%)<br>(120/150) | 80.0% (100.0%)<br>(120/150) | **75.3%** (113/150) | [67.9%, 81.5%] | **96.7%** [92.4%, 98.6%]<br>(145/150) | **DI BAWAH 95%** | Strict terpotong batas chunk; Partial Recall v3 mencapai 96.7% |
 | **`lowercase_names`** | 96.7% (100.0%)<br>(29/30) | 96.7% (100.0%)<br>(29/30) | **83.3%** (25/30) | [66.4%, 92.7%] | **86.7%** [70.3%, 94.7%]<br>(26/30) | **DI BAWAH 95%** | Model BERT cased kehilangan fitur kapitalisasi pada nama baru |
@@ -220,7 +220,7 @@ Pengujian end-to-end dijalankan menggunakan ekstensi browser yang dimuat di Play
 * **Definisi Pengukuran Latensi per Prompt S2**:
   Mengukur **siklus penuh end-to-end peramban web**, dimulai dari pengisian teks ke editor DOM (`#prompt-input`), intersepsi `fetch` di MAIN world, pengiriman pesan service worker ke endpoint `/sanitize` (inferensi IndoBERT ONNX FP32), penggantian body dengan `masked_text`, pengiriman ke Mock AI Server (`http://127.0.0.1:8001/api/chat`), intersepsi pemulihan streaming SSE balasan, hingga resolusi teks akhir peramban (`r.text()`).
 * **Penjelasan Selisih Median S2 (37.85 ms) vs Benchmark Backend 100 Karakter (46.10 ms)**:
-  Kedua pengukuran dijalankan pada **mesin ThinkPad AMD Ryzen 7 PRO 7840U yang sama**. Median latensi S2 lebih rendah (37.85 ms) dibandingkan benchmark backend murni pada teks 100 karakter (46.10 ms) karena prompt pada `SYNTH-DEV` memiliki median panjang hanya **67 karakter** (~14–16 token, dengan 75% prompt $\le 82$ karakter), sedangkan benchmark backend menggunakan teks tetap sepanjang **100 karakter** (~20–25 token). Kompleksitas forward-pass *self-attention* transformer bertambah seiring jumlah token, sehingga inferensi prompt 67 karakter pada ONNX FP32 CPU berjalan lebih cepat dibandingkan prompt 100 karakter.
+  Kedua pengukuran dijalankan pada **mesin ThinkPad AMD Ryzen 7 PRO 7840U yang sama**. Median latensi S2 lebih rendah (37.85 ms) dibandingkan benchmark backend murni pada teks 100 karakter (46.10 ms) karena prompt pada `SYNTH-DEV` memiliki median panjang hanya **67 karakter** (~14–16 token, dengan 75% prompt $\le 82$ karakter), sedangkan benchmark backend menggunakan teks tetap sepanjang **100 karakter** (~20–25 token). Kompleksitas forward-pass *self-attention* transformer bertambah seiring jumlah token, sehingga inferensi prompt 67 karakter pada ONNX FP32 CPU berjalan lebih cepat dibandingkan prompt 100 karakter. **Catatan Metodologis**: Median panjang prompt S2 sebesar 67 karakter ini **tidak sebanding secara langsung (*not directly comparable*)** dengan panjang tetap evaluasi K6 (100, 500, dan 1.000 karakter).
 
 | Metrik Evaluasi S2 | Nilai Terukur Aktual | Status Ambang Batas |
 |:---|:---:|:---:|
@@ -331,7 +331,12 @@ Kondisi pembuatan: Dibuat menggunakan generator mandiri `generate_npwp_frozen_da
 *Analisis 5 FN Kartu Kredit Awal*: Seluruh 5 kasus False Negative awal (`sec_cc_081`, `sec_cc_083`, `sec_cc_085`, `sec_cc_087`, `sec_cc_089`) terjadi pada kartu **American Express (Amex) 15-digit berpemisah spasi 4-6-5** (`3[47]xx xxxxxx xxxxx`).
 
 #### (b) Evaluasi Satu Kali Himpunan Beku Segar Baru Tahap 6 (`fresh_secrets_frozen_dataset.jsonl`)
-Sesuai arahan Tahap 6 Butir 5, disusun himpunan beku independen baru yang dibuat tanpa melihat kode recognizer:
+
+> [!IMPORTANT]
+> **Relabeling Metodologis: Uji Kepatuhan Sintaksis (*Vendor Compliance Test*)**:
+> Himpunan uji beku 285 prompt (`fresh_secrets_frozen_dataset.jsonl`) adalah **uji kepatuhan sintaksis format vendor (*syntax/vendor compliance test*)**. Token kredensial dan kartu kredit disintesis menggunakan generator pola format vendor yang selaras dengan pola regex plugin `detect-secrets` dan `CreditCardRecognizer`. Oleh karena itu, capaian **Recall 100.0%** (120/120 API key, 60/60 kartu) adalah hasil yang memang sudah diharapkan secara desain (*expected by design*) dan **BUKAN estimasi generalisasi (*not a generalizability estimate*)** untuk token atau rahasia di luar pola vendor yang terdaftar.
+
+Sesuai arahan Tahap 6 Butir 5, disusun himpunan beku baru yang dibuat tanpa melihat implementasi internal fungsi validator:
 - **Dataset**: [`eval/ner_diagnosis/artifacts/fresh_secrets_frozen_dataset.jsonl`](file:///C:/Users/ThinkPad/Documents/folderhimend/Semester%207/Data%20&%20Network%20Security/AI%20Prompt%20Security/eval/ner_diagnosis/artifacts/fresh_secrets_frozen_dataset.jsonl) (SHA-256: `1e2c2f14c75eb9fd424f1b4de8dc95fb5c1622aefd46b12457bfa48cceedc32f`, seed `202611059`).
 - **Komposisi (285 prompt)**:
   * 120 token kredensial vendor (20 AWS, 20 GitHub `ghp_/gho_/ghs_`, 20 Slack `xoxb-/xoxp-`, 20 Stripe `sk_live_/rk_live_`, 20 JWT valid, 20 Private Key header).
