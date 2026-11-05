@@ -62,9 +62,6 @@ def main():
     print("GENERATING EXACT v7 vs v8 ENTITY PARITY REPORT (SHA-256 VERIFICATION)")
     print("=" * 80)
 
-    # Load frozen v7 module for test3 and longtest2
-    import main_v7_baseline as api_v7
-
     datasets_spec = [
         {
             "name": "SYNTH-TEST-2",
@@ -107,6 +104,26 @@ def main():
         num_prompts = len(records)
         print(f"  Loaded {num_prompts} prompts.")
 
+        # If v7_src == "v7_baseline_code", run isolated v7 predictor subprocess
+        v7_preds_map = {}
+        if v7_src == "v7_baseline_code":
+            import subprocess
+            tmp_preds = ART / f"{dname.lower()}_v7_generated_preds.jsonl"
+            if not tmp_preds.exists():
+                print(f"  Generating v7 baseline predictions via isolated subprocess for {dname}...")
+                cmd = [
+                    sys.executable,
+                    str(ROOT / "eval/ner_diagnosis/run_v7_predict.py"),
+                    str(pfile),
+                    str(tmp_preds),
+                ]
+                subprocess.run(cmd, check=True)
+            with open(tmp_preds, "r", encoding="utf-8") as pf:
+                for line in pf:
+                    if line.strip():
+                        item = json.loads(line)
+                        v7_preds_map[str(item["id"])] = item["preds"]
+
         different_prompts = []
         prompt_hashes_v7 = []
         prompt_hashes_v8 = []
@@ -121,16 +138,7 @@ def main():
             if v7_src == "stored_predictions":
                 v7_raw_preds = r["pred_all"]
             else:
-                resp_v7 = api_v7.sanitize_prompt(api_v7.PromptRequest(text=text))
-                v7_raw_preds = [
-                    {
-                        "entity_type": e.entity_type,
-                        "start": e.start,
-                        "end": e.end,
-                        "value": text[e.start : e.end],
-                    }
-                    for e in resp_v7.extracted_entities
-                ]
+                v7_raw_preds = v7_preds_map.get(pid, [])
 
             v7_norm = normalize_entities(v7_raw_preds)
             h_v7 = hash_entity_list(v7_raw_preds)

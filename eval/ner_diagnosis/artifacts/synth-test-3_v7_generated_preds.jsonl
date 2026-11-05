@@ -1,0 +1,500 @@
+{"id": "0", "preds": [{"entity_type": "PERSON", "start": 79, "end": 93, "value": "Bagas Ginanjar"}]}
+{"id": "1", "preds": [{"entity_type": "PERSON", "start": 49, "end": 69, "value": "Zaskia Mahendradatta"}, {"entity_type": "PERSON", "start": 71, "end": 86, "value": "Satria Chaniago"}, {"entity_type": "PERSON", "start": 92, "end": 109, "value": "Tegar Tedjokusumo"}]}
+{"id": "2", "preds": [{"entity_type": "PERSON", "start": 53, "end": 58, "value": "Haris"}]}
+{"id": "3", "preds": [{"entity_type": "PERSON", "start": 40, "end": 53, "value": "Rania Rachman"}]}
+{"id": "4", "preds": [{"entity_type": "PERSON", "start": 53, "end": 67, "value": "Kamal Ramadhan"}]}
+{"id": "5", "preds": [{"entity_type": "PERSON", "start": 5, "end": 18, "value": "Satria Qomari"}]}
+{"id": "6", "preds": [{"entity_type": "PERSON", "start": 33, "end": 46, "value": "Nizam Anugrah"}]}
+{"id": "7", "preds": [{"entity_type": "PERSON", "start": 40, "end": 53, "value": "Zaki Batubara"}]}
+{"id": "8", "preds": [{"entity_type": "PERSON", "start": 59, "end": 80, "value": "Rania Purnama Saputro"}]}
+{"id": "9", "preds": [{"entity_type": "PERSON", "start": 50, "end": 55, "value": "Ilham"}, {"entity_type": "PERSON", "start": 57, "end": 74, "value": "Tegar Tedjokusumo"}, {"entity_type": "PERSON", "start": 80, "end": 93, "value": "Jihan Febrian"}]}
+{"id": "10", "preds": [{"entity_type": "PERSON", "start": 53, "end": 60, "value": "Cantika"}]}
+{"id": "11", "preds": [{"entity_type": "PERSON", "start": 31, "end": 47, "value": "Bramantyo Qomari"}]}
+{"id": "12", "preds": [{"entity_type": "PERSON", "start": 59, "end": 73, "value": "Jihan Fadillah"}]}
+{"id": "13", "preds": [{"entity_type": "PERSON", "start": 30, "end": 43, "value": "Bunga Baskoro"}]}
+{"id": "14", "preds": [{"entity_type": "PERSON", "start": 53, "end": 69, "value": "Alif Jayaningrat"}]}
+{"id": "15", "preds": [{"entity_type": "PERSON", "start": 31, "end": 46, "value": "Daffa Adiwijaya"}]}
+{"id": "16", "preds": [{"entity_type": "PERSON", "start": 41, "end": 52, "value": "Fadli Utomo"}]}
+{"id": "17", "preds": [{"entity_type": "PERSON", "start": 44, "end": 66, "value": "Nizam Mahasura Pambudi"}, {"entity_type": "PERSON", "start": 68, "end": 87, "value": "Nizam Mahendradatta"}, {"entity_type": "PERSON", "start": 93, "end": 112, "value": "Pramono Tedjokusumo"}]}
+{"id": "18", "preds": [{"entity_type": "PERSON", "start": 74, "end": 101, "value": "Haekal Satrianegara Tanjung"}]}
+{"id": "19", "preds": [{"entity_type": "PERSON", "start": 53, "end": 60, "value": "Cantika"}]}
+{"id": "20", "preds": [{"entity_type": "PERSON", "start": 41, "end": 55, "value": "Krisna Tanjung"}]}
+{"id": "21", "preds": [{"entity_type": "PERSON", "start": 66, "end": 94, "value": "Naufal Satrianegara Indrawan"}]}
+{"id": "22", "preds": [{"entity_type": "PERSON", "start": 28, "end": 42, "value": "Kenji Chaniago"}]}
+{"id": "23", "preds": [{"entity_type": "PERSON", "start": 64, "end": 77, "value": "Hesti Saputro"}]}
+{"id": "24", "preds": [{"entity_type": "PERSON", "start": 53, "end": 58, "value": "Daffa"}]}
+{"id": "25", "preds": [{"entity_type": "PERSON", "start": 33, "end": 47, "value": "Sandi Kuswanto"}]}
+{"id": "26", "preds": [{"entity_type": "PERSON", "start": 74, "end": 90, "value": "Rania Zulkarnaen"}]}
+{"id": "27", "preds": [{"entity_type": "PERSON", "start": 76, "end": 82, "value": "Yasmin"}]}
+{"id": "28", "preds": [{"entity_type": "PERSON", "start": 60, "end": 74, "value": "Zaki Zainuddin"}]}
+{"id": "29", "preds": [{"entity_type": "PERSON", "start": 79, "end": 92, "value": "Agung Gunardi"}]}
+{"id": "30", "preds": [{"entity_type": "PERSON", "start": 31, "end": 45, "value": "Bagas Darmawan"}]}
+{"id": "31", "preds": [{"entity_type": "PERSON", "start": 76, "end": 90, "value": "Hesti Batubara"}]}
+{"id": "32", "preds": [{"entity_type": "PERSON", "start": 31, "end": 43, "value": "Danu Gunardi"}]}
+{"id": "33", "preds": [{"entity_type": "PERSON", "start": 48, "end": 61, "value": "Zaki Tambunan"}, {"entity_type": "PERSON", "start": 63, "end": 77, "value": "Yasmin Saputro"}, {"entity_type": "PERSON", "start": 83, "end": 95, "value": "Hesti Xavier"}]}
+{"id": "34", "preds": [{"entity_type": "PERSON", "start": 35, "end": 47, "value": "Alif Lesmana"}]}
+{"id": "35", "preds": [{"entity_type": "PERSON", "start": 36, "end": 60, "value": "Yasmin Bintang Mahardika"}]}
+{"id": "36", "preds": [{"entity_type": "PERSON", "start": 61, "end": 75, "value": "Hesti Iskandar"}]}
+{"id": "37", "preds": [{"entity_type": "PERSON", "start": 29, "end": 42, "value": "Tegar Rachman"}]}
+{"id": "38", "preds": [{"entity_type": "PERSON", "start": 79, "end": 106, "value": "Zaki Wijayakusuma Mahardika"}]}
+{"id": "39", "preds": [{"entity_type": "PERSON", "start": 42, "end": 54, "value": "Tegar Nurdin"}]}
+{"id": "40", "preds": [{"entity_type": "PERSON", "start": 0, "end": 6, "value": "Naufal"}]}
+{"id": "41", "preds": [{"entity_type": "PERSON", "start": 50, "end": 54, "value": "Arya"}, {"entity_type": "PERSON", "start": 56, "end": 70, "value": "Fikri Batubara"}, {"entity_type": "PERSON", "start": 76, "end": 90, "value": "Nizam Kuswanto"}]}
+{"id": "42", "preds": [{"entity_type": "PERSON", "start": 33, "end": 45, "value": "Danu Gunardi"}]}
+{"id": "43", "preds": [{"entity_type": "PERSON", "start": 26, "end": 38, "value": "Alya Febrian"}]}
+{"id": "44", "preds": [{"entity_type": "PERSON", "start": 33, "end": 53, "value": "Daffa Bintang Arifin"}]}
+{"id": "45", "preds": [{"entity_type": "PERSON", "start": 26, "end": 30, "value": "Ulfa"}]}
+{"id": "46", "preds": [{"entity_type": "PERSON", "start": 60, "end": 75, "value": "Yasmin Ginanjar"}]}
+{"id": "47", "preds": [{"entity_type": "PERSON", "start": 74, "end": 87, "value": "Rania Gunardi"}]}
+{"id": "48", "preds": [{"entity_type": "PERSON", "start": 61, "end": 78, "value": "Adnan Tedjokusumo"}]}
+{"id": "49", "preds": [{"entity_type": "PERSON", "start": 49, "end": 73, "value": "Ulfa Bintang Jayaningrat"}, {"entity_type": "PERSON", "start": 75, "end": 94, "value": "Oki Djojohadikusumo"}, {"entity_type": "PERSON", "start": 100, "end": 114, "value": "Faris Fadillah"}]}
+{"id": "50", "preds": [{"entity_type": "PERSON", "start": 59, "end": 71, "value": "Sandi Lukito"}]}
+{"id": "51", "preds": []}
+{"id": "52", "preds": [{"entity_type": "PERSON", "start": 4, "end": 32, "value": "Tegar Prawironegoro Ginanjar"}]}
+{"id": "53", "preds": [{"entity_type": "PERSON", "start": 26, "end": 40, "value": "Hafiz Ginanjar"}]}
+{"id": "54", "preds": [{"entity_type": "PERSON", "start": 0, "end": 15, "value": "Faris Mahardika"}]}
+{"id": "55", "preds": [{"entity_type": "PERSON", "start": 40, "end": 54, "value": "Satria Sadikin"}]}
+{"id": "56", "preds": [{"entity_type": "PERSON", "start": 33, "end": 47, "value": "Iqbal Hasibuan"}]}
+{"id": "57", "preds": [{"entity_type": "PERSON", "start": 6, "end": 12, "value": "Annisa"}]}
+{"id": "58", "preds": [{"entity_type": "PERSON", "start": 53, "end": 84, "value": "Satria Prawironegoro Octavianus"}]}
+{"id": "59", "preds": [{"entity_type": "PERSON", "start": 53, "end": 67, "value": "Iqbal Alamsyah"}]}
+{"id": "60", "preds": [{"entity_type": "PERSON", "start": 53, "end": 69, "value": "Erlangga Gunardi"}]}
+{"id": "61", "preds": [{"entity_type": "PERSON", "start": 27, "end": 51, "value": "Ilham Ciptaning Indrawan"}]}
+{"id": "62", "preds": [{"entity_type": "PERSON", "start": 27, "end": 52, "value": "Ghaisan Purnama Adiwijaya"}]}
+{"id": "63", "preds": [{"entity_type": "PERSON", "start": 4, "end": 8, "value": "Arya"}]}
+{"id": "64", "preds": [{"entity_type": "PERSON", "start": 66, "end": 80, "value": "Widya Hasibuan"}]}
+{"id": "65", "preds": [{"entity_type": "PERSON", "start": 77, "end": 84, "value": "Cantika"}]}
+{"id": "66", "preds": [{"entity_type": "PERSON", "start": 42, "end": 63, "value": "Kenji Kencana Sadikin"}]}
+{"id": "67", "preds": [{"entity_type": "PERSON", "start": 31, "end": 36, "value": "Ilham"}]}
+{"id": "68", "preds": [{"entity_type": "PERSON", "start": 74, "end": 79, "value": "Faris"}]}
+{"id": "69", "preds": [{"entity_type": "PERSON", "start": 59, "end": 72, "value": "Alya Yulianto"}]}
+{"id": "70", "preds": [{"entity_type": "PERSON", "start": 4, "end": 21, "value": "Bramantyo Kuntoro"}]}
+{"id": "71", "preds": [{"entity_type": "PERSON", "start": 79, "end": 85, "value": "Krisna"}]}
+{"id": "72", "preds": [{"entity_type": "PERSON", "start": 61, "end": 66, "value": "Kenji"}]}
+{"id": "73", "preds": [{"entity_type": "PERSON", "start": 33, "end": 46, "value": "Haekal Lukito"}]}
+{"id": "74", "preds": [{"entity_type": "PERSON", "start": 31, "end": 47, "value": "Pramono Chaniago"}]}
+{"id": "75", "preds": [{"entity_type": "PERSON", "start": 35, "end": 51, "value": "Cantika Yulianto"}]}
+{"id": "76", "preds": [{"entity_type": "PERSON", "start": 53, "end": 66, "value": "Daffa Junaedi"}]}
+{"id": "77", "preds": [{"entity_type": "PERSON", "start": 31, "end": 36, "value": "Faris"}]}
+{"id": "78", "preds": [{"entity_type": "PERSON", "start": 50, "end": 76, "value": "Bramantyo Mahasura Tanjung"}, {"entity_type": "PERSON", "start": 78, "end": 93, "value": "Hafiz Yudhoyono"}, {"entity_type": "PERSON", "start": 99, "end": 113, "value": "Daffa Yulianto"}]}
+{"id": "79", "preds": [{"entity_type": "PERSON", "start": 6, "end": 12, "value": "Zaskia"}]}
+{"id": "80", "preds": [{"entity_type": "PERSON", "start": 35, "end": 40, "value": "Fikri"}]}
+{"id": "81", "preds": [{"entity_type": "PERSON", "start": 53, "end": 60, "value": "Pramono"}]}
+{"id": "82", "preds": [{"entity_type": "PERSON", "start": 33, "end": 45, "value": "Fadli Lukito"}]}
+{"id": "83", "preds": [{"entity_type": "PERSON", "start": 74, "end": 101, "value": "Jihan Wijayakusuma Chaniago"}]}
+{"id": "84", "preds": [{"entity_type": "PERSON", "start": 59, "end": 74, "value": "Yasmin Batubara"}]}
+{"id": "85", "preds": [{"entity_type": "PERSON", "start": 77, "end": 90, "value": "Ulfa Ramadhan"}]}
+{"id": "86", "preds": [{"entity_type": "PERSON", "start": 42, "end": 55, "value": "Oki Rahardian"}]}
+{"id": "87", "preds": [{"entity_type": "PERSON", "start": 64, "end": 78, "value": "Gita Zainuddin"}]}
+{"id": "88", "preds": [{"entity_type": "PERSON", "start": 33, "end": 45, "value": "Ulfa Baskoro"}]}
+{"id": "89", "preds": [{"entity_type": "PERSON", "start": 48, "end": 62, "value": "Zaskia Saputro"}, {"entity_type": "PERSON", "start": 64, "end": 75, "value": "Ulfa Xavier"}, {"entity_type": "PERSON", "start": 81, "end": 94, "value": "Arya Gumilang"}]}
+{"id": "90", "preds": [{"entity_type": "PERSON", "start": 5, "end": 30, "value": "Ghaisan Danendra Ginanjar"}]}
+{"id": "91", "preds": [{"entity_type": "PERSON", "start": 48, "end": 64, "value": "Daffa Octavianus"}, {"entity_type": "PERSON", "start": 66, "end": 80, "value": "Nabil Fadillah"}, {"entity_type": "PERSON", "start": 86, "end": 102, "value": "Ghaisan Iskandar"}]}
+{"id": "92", "preds": [{"entity_type": "PERSON", "start": 49, "end": 60, "value": "Tegar Utomo"}, {"entity_type": "PERSON", "start": 62, "end": 78, "value": "Ulfa Jayaningrat"}, {"entity_type": "PERSON", "start": 84, "end": 99, "value": "Naufal Alamsyah"}]}
+{"id": "93", "preds": [{"entity_type": "PERSON", "start": 34, "end": 48, "value": "Widya Chaniago"}]}
+{"id": "94", "preds": [{"entity_type": "PERSON", "start": 77, "end": 90, "value": "Kenji Tanjung"}]}
+{"id": "95", "preds": [{"entity_type": "PERSON", "start": 33, "end": 49, "value": "Erlangga Junaedi"}]}
+{"id": "96", "preds": [{"entity_type": "PERSON", "start": 60, "end": 66, "value": "Naufal"}]}
+{"id": "97", "preds": [{"entity_type": "PERSON", "start": 48, "end": 62, "value": "Hafiz Ramadhan"}, {"entity_type": "PERSON", "start": 64, "end": 79, "value": "Bunga Dewantara"}, {"entity_type": "PERSON", "start": 85, "end": 99, "value": "Vina Zainuddin"}]}
+{"id": "98", "preds": [{"entity_type": "PERSON", "start": 48, "end": 64, "value": "Ilham Zulkarnaen"}, {"entity_type": "PERSON", "start": 66, "end": 80, "value": "Pramono Nurdin"}, {"entity_type": "PERSON", "start": 86, "end": 101, "value": "Qonita Hasibuan"}]}
+{"id": "99", "preds": [{"entity_type": "PERSON", "start": 31, "end": 43, "value": "Vina Sadikin"}]}
+{"id": "100", "preds": [{"entity_type": "PERSON", "start": 0, "end": 25, "value": "eh Nabil Bintang Zulkifli"}]}
+{"id": "101", "preds": [{"entity_type": "PERSON", "start": 12, "end": 27, "value": "Kenji Dewantara"}]}
+{"id": "102", "preds": [{"entity_type": "PERSON", "start": 12, "end": 31, "value": "Agung Mahendradatta"}]}
+{"id": "103", "preds": [{"entity_type": "PERSON", "start": 0, "end": 27, "value": "eh Zaskia Prameswari Qomari"}]}
+{"id": "104", "preds": [{"entity_type": "PERSON", "start": 45, "end": 58, "value": "Ilham Febrian"}, {"entity_type": "PERSON", "start": 60, "end": 74, "value": "Ilham Fadillah"}, {"entity_type": "PERSON", "start": 81, "end": 99, "value": "Zaki Mahendradatta"}]}
+{"id": "105", "preds": []}
+{"id": "106", "preds": [{"entity_type": "PERSON", "start": 0, "end": 13, "value": "Kamal Triyono"}]}
+{"id": "107", "preds": [{"entity_type": "PERSON", "start": 27, "end": 40, "value": "Haris Lesmana"}]}
+{"id": "108", "preds": [{"entity_type": "PERSON", "start": 0, "end": 5, "value": "Ilham"}]}
+{"id": "109", "preds": []}
+{"id": "110", "preds": [{"entity_type": "PERSON", "start": 27, "end": 44, "value": "Hafiz Arifin udah"}]}
+{"id": "111", "preds": [{"entity_type": "PERSON", "start": 27, "end": 45, "value": "Agung Baskoro udah"}]}
+{"id": "112", "preds": [{"entity_type": "PERSON", "start": 25, "end": 30, "value": "Fikri"}]}
+{"id": "113", "preds": [{"entity_type": "PERSON", "start": 25, "end": 55, "value": "Jihan Danendra Djojohadikusumo"}]}
+{"id": "114", "preds": []}
+{"id": "115", "preds": [{"entity_type": "PERSON", "start": 45, "end": 58, "value": "Tegar Wardana"}, {"entity_type": "PERSON", "start": 60, "end": 74, "value": "Faris Oktavian"}, {"entity_type": "PERSON", "start": 81, "end": 96, "value": "Nizam Dananjaya"}]}
+{"id": "116", "preds": [{"entity_type": "PERSON", "start": 30, "end": 40, "value": "Oki Nurdin"}]}
+{"id": "117", "preds": [{"entity_type": "PERSON", "start": 49, "end": 63, "value": "Qonita Febrian"}]}
+{"id": "118", "preds": [{"entity_type": "PERSON", "start": 27, "end": 41, "value": "Fikri Ginanjar"}]}
+{"id": "119", "preds": [{"entity_type": "PERSON", "start": 13, "end": 46, "value": "Bunga Laksmitadewi Wardana untung"}]}
+{"id": "120", "preds": [{"entity_type": "PERSON", "start": 45, "end": 71, "value": "Pramono Ciptaning Yulianto"}, {"entity_type": "PERSON", "start": 73, "end": 92, "value": "Ghaisan Tedjokusumo"}, {"entity_type": "PERSON", "start": 99, "end": 113, "value": "Agung Yulianto"}]}
+{"id": "121", "preds": [{"entity_type": "PERSON", "start": 27, "end": 45, "value": "Bramantyo Chaniago"}]}
+{"id": "122", "preds": [{"entity_type": "PERSON", "start": 44, "end": 63, "value": "sama Rania Ramadhan"}]}
+{"id": "123", "preds": [{"entity_type": "PERSON", "start": 0, "end": 5, "value": "Fadli"}]}
+{"id": "124", "preds": [{"entity_type": "PERSON", "start": 27, "end": 41, "value": "Bagas Kuswanto"}]}
+{"id": "125", "preds": [{"entity_type": "PERSON", "start": 49, "end": 67, "value": "Arya Mahendradatta"}]}
+{"id": "126", "preds": [{"entity_type": "PERSON", "start": 30, "end": 42, "value": "Hesti Efendi"}]}
+{"id": "127", "preds": [{"entity_type": "PERSON", "start": 0, "end": 14, "value": "Hafiz Ginanjar"}, {"entity_type": "PERSON", "start": 44, "end": 47, "value": "otw"}]}
+{"id": "128", "preds": [{"entity_type": "PERSON", "start": 44, "end": 55, "value": "sama Haekal"}]}
+{"id": "129", "preds": [{"entity_type": "PERSON", "start": 30, "end": 45, "value": "Mukhlis Prawiro"}]}
+{"id": "130", "preds": [{"entity_type": "PERSON", "start": 0, "end": 27, "value": "Rasyid Satrianegara Rachman"}]}
+{"id": "131", "preds": [{"entity_type": "PERSON", "start": 0, "end": 17, "value": "eh Alya Zainuddin"}]}
+{"id": "132", "preds": [{"entity_type": "PERSON", "start": 3, "end": 30, "value": "Adnan Satrianegara Kuswanto"}]}
+{"id": "133", "preds": [{"entity_type": "PERSON", "start": 45, "end": 65, "value": "Vina Djojohadikusumo"}, {"entity_type": "PERSON", "start": 67, "end": 81, "value": "Hesti Hasibuan"}, {"entity_type": "PERSON", "start": 88, "end": 105, "value": "Iqbal Tedjokusumo"}]}
+{"id": "134", "preds": [{"entity_type": "PERSON", "start": 0, "end": 12, "value": "Nabil Efendi"}]}
+{"id": "135", "preds": [{"entity_type": "PERSON", "start": 0, "end": 11, "value": "gue semalem"}, {"entity_type": "PERSON", "start": 33, "end": 60, "value": "Zaskia Wijayakusuma Subagyo"}]}
+{"id": "136", "preds": [{"entity_type": "PERSON", "start": 0, "end": 17, "value": "eh Rasyid Pambudi"}]}
+{"id": "137", "preds": [{"entity_type": "PERSON", "start": 44, "end": 70, "value": "sama Rania Bintang Kuntoro"}]}
+{"id": "138", "preds": [{"entity_type": "PERSON", "start": 0, "end": 25, "value": "eh Adnan Mahasura Irawadi"}]}
+{"id": "139", "preds": [{"entity_type": "PERSON", "start": 25, "end": 29, "value": "Vina"}]}
+{"id": "140", "preds": [{"entity_type": "PERSON", "start": 0, "end": 5, "value": "Hesti"}, {"entity_type": "PERSON", "start": 35, "end": 38, "value": "otw"}]}
+{"id": "141", "preds": [{"entity_type": "PERSON", "start": 27, "end": 40, "value": "Tegar Haryono"}]}
+{"id": "142", "preds": []}
+{"id": "143", "preds": [{"entity_type": "PERSON", "start": 0, "end": 16, "value": "eh Kamal Sadikin"}]}
+{"id": "144", "preds": [{"entity_type": "PERSON", "start": 0, "end": 16, "value": "eh Nabil Junaedi"}]}
+{"id": "145", "preds": [{"entity_type": "PERSON", "start": 49, "end": 72, "value": "Satria Bintang Chaniago"}]}
+{"id": "146", "preds": [{"entity_type": "PERSON", "start": 33, "end": 65, "value": "Tiara Satrianegara Mahendradatta"}]}
+{"id": "147", "preds": [{"entity_type": "PERSON", "start": 0, "end": 9, "value": "eh Yasmin"}]}
+{"id": "148", "preds": []}
+{"id": "149", "preds": [{"entity_type": "PERSON", "start": 49, "end": 62, "value": "Tiara Subagyo"}]}
+{"id": "150", "preds": []}
+{"id": "151", "preds": [{"entity_type": "PERSON", "start": 41, "end": 66, "value": "Zaskia Ciptaning Zulkifli"}]}
+{"id": "152", "preds": [{"entity_type": "PERSON", "start": 49, "end": 65, "value": "Rasyid Rahardian"}]}
+{"id": "153", "preds": [{"entity_type": "PERSON", "start": 25, "end": 41, "value": "Kenji Zulkarnaen"}]}
+{"id": "154", "preds": [{"entity_type": "PERSON", "start": 41, "end": 57, "value": "Nizam Zulkarnaen"}]}
+{"id": "155", "preds": [{"entity_type": "PERSON", "start": 27, "end": 42, "value": "Bagas Yudhoyono"}]}
+{"id": "156", "preds": [{"entity_type": "PERSON", "start": 44, "end": 53, "value": "sama Zaki"}]}
+{"id": "157", "preds": [{"entity_type": "PERSON", "start": 33, "end": 47, "value": "Widya Hasibuan"}]}
+{"id": "158", "preds": []}
+{"id": "159", "preds": [{"entity_type": "PERSON", "start": 49, "end": 63, "value": "Kamal Oktavian"}]}
+{"id": "160", "preds": [{"entity_type": "PERSON", "start": 13, "end": 31, "value": "Erlangga Zainuddin"}]}
+{"id": "161", "preds": [{"entity_type": "PERSON", "start": 0, "end": 11, "value": "gue semalem"}, {"entity_type": "PERSON", "start": 33, "end": 48, "value": "Vina Natakusuma"}]}
+{"id": "162", "preds": [{"entity_type": "PERSON", "start": 13, "end": 26, "value": "Bagas Prawiro"}]}
+{"id": "163", "preds": [{"entity_type": "PERSON", "start": 0, "end": 15, "value": "eh Agung Nurdin"}]}
+{"id": "164", "preds": [{"entity_type": "PERSON", "start": 25, "end": 31, "value": "Yasmin"}]}
+{"id": "165", "preds": [{"entity_type": "PERSON", "start": 27, "end": 44, "value": "Faris Tedjokusumo"}]}
+{"id": "166", "preds": [{"entity_type": "PERSON", "start": 49, "end": 71, "value": "Iqbal Purnama Hasibuan"}]}
+{"id": "167", "preds": [{"entity_type": "PERSON", "start": 12, "end": 25, "value": "Kenji Bintoro"}]}
+{"id": "168", "preds": [{"entity_type": "PERSON", "start": 0, "end": 11, "value": "Tiara Utomo"}, {"entity_type": "PERSON", "start": 41, "end": 44, "value": "otw"}]}
+{"id": "169", "preds": [{"entity_type": "PERSON", "start": 45, "end": 57, "value": "Qonita Utomo"}, {"entity_type": "PERSON", "start": 59, "end": 71, "value": "Alya Haryono"}, {"entity_type": "PERSON", "start": 78, "end": 91, "value": "Sandi Saputro"}]}
+{"id": "170", "preds": []}
+{"id": "171", "preds": [{"entity_type": "PERSON", "start": 13, "end": 23, "value": "Oki Arifin"}]}
+{"id": "172", "preds": []}
+{"id": "173", "preds": [{"entity_type": "PERSON", "start": 12, "end": 26, "value": "Bagas Chaniago"}]}
+{"id": "174", "preds": [{"entity_type": "PERSON", "start": 27, "end": 37, "value": "Nizam udah"}]}
+{"id": "175", "preds": [{"entity_type": "PERSON", "start": 30, "end": 58, "value": "Mukhlis Satrianegara Subagyo"}]}
+{"id": "176", "preds": [{"entity_type": "PERSON", "start": 45, "end": 59, "value": "Hesti Cendekia"}, {"entity_type": "PERSON", "start": 61, "end": 74, "value": "Widya Baskoro"}, {"entity_type": "PERSON", "start": 81, "end": 95, "value": "Satria Junaedi"}]}
+{"id": "177", "preds": [{"entity_type": "PERSON", "start": 49, "end": 63, "value": "Bagas Cendekia"}]}
+{"id": "178", "preds": [{"entity_type": "PERSON", "start": 41, "end": 54, "value": "Ulfa Ginanjar"}]}
+{"id": "179", "preds": [{"entity_type": "PERSON", "start": 27, "end": 55, "value": "Sandi Prawironegoro Gumilang"}]}
+{"id": "180", "preds": [{"entity_type": "PERSON", "start": 12, "end": 25, "value": "Ilham Saputro"}]}
+{"id": "181", "preds": [{"entity_type": "PERSON", "start": 33, "end": 45, "value": "Alya Subagyo"}]}
+{"id": "182", "preds": [{"entity_type": "PERSON", "start": 41, "end": 63, "value": "Hesti Bintang Kuswanto"}]}
+{"id": "183", "preds": [{"entity_type": "PERSON", "start": 45, "end": 73, "value": "Ghaisan Danendra Tedjokusumo"}, {"entity_type": "PERSON", "start": 75, "end": 87, "value": "Oki Ramadhan"}, {"entity_type": "PERSON", "start": 94, "end": 110, "value": "Faris Natakusuma"}]}
+{"id": "184", "preds": [{"entity_type": "PERSON", "start": 0, "end": 27, "value": "eh Annisa Mahasura Alamsyah"}]}
+{"id": "185", "preds": [{"entity_type": "PERSON", "start": 33, "end": 57, "value": "Zaki Wijayakusuma Lukito"}]}
+{"id": "186", "preds": [{"entity_type": "PERSON", "start": 41, "end": 53, "value": "Zaki Febrian"}]}
+{"id": "187", "preds": [{"entity_type": "PERSON", "start": 12, "end": 26, "value": "Pramono Arifin"}]}
+{"id": "188", "preds": [{"entity_type": "PERSON", "start": 0, "end": 28, "value": "Qonita Wijayakusuma Ginanjar"}, {"entity_type": "PERSON", "start": 58, "end": 61, "value": "otw"}]}
+{"id": "189", "preds": [{"entity_type": "PERSON", "start": 0, "end": 13, "value": "Agung Febrian"}, {"entity_type": "PERSON", "start": 43, "end": 46, "value": "otw"}]}
+{"id": "190", "preds": [{"entity_type": "PERSON", "start": 45, "end": 59, "value": "Fikri Alamsyah"}, {"entity_type": "PERSON", "start": 61, "end": 76, "value": "Ghaisan Pambudi"}, {"entity_type": "PERSON", "start": 83, "end": 98, "value": "Nabil Yudistira"}]}
+{"id": "191", "preds": [{"entity_type": "PERSON", "start": 45, "end": 50, "value": "Fikri"}, {"entity_type": "PERSON", "start": 52, "end": 64, "value": "Alya Tanjung"}, {"entity_type": "PERSON", "start": 71, "end": 85, "value": "Tegar Wiranata"}]}
+{"id": "192", "preds": [{"entity_type": "PERSON", "start": 45, "end": 63, "value": "Vina Kencana Utomo"}, {"entity_type": "PERSON", "start": 65, "end": 80, "value": "Mukhlis Saputro"}, {"entity_type": "PERSON", "start": 87, "end": 102, "value": "Cantika Sadikin"}]}
+{"id": "193", "preds": [{"entity_type": "PERSON", "start": 30, "end": 45, "value": "Faris Dewantara"}]}
+{"id": "194", "preds": [{"entity_type": "PERSON", "start": 12, "end": 29, "value": "Ilham Jayaningrat"}]}
+{"id": "195", "preds": [{"entity_type": "PERSON", "start": 33, "end": 45, "value": "Zaki Kuntoro"}]}
+{"id": "196", "preds": [{"entity_type": "PERSON", "start": 33, "end": 45, "value": "Arya Junaedi"}]}
+{"id": "197", "preds": [{"entity_type": "PERSON", "start": 45, "end": 63, "value": "Erlangga Dananjaya"}, {"entity_type": "PERSON", "start": 65, "end": 82, "value": "Pramono Yudhoyono"}, {"entity_type": "PERSON", "start": 89, "end": 103, "value": "Rania Fadillah"}]}
+{"id": "198", "preds": []}
+{"id": "199", "preds": [{"entity_type": "PERSON", "start": 25, "end": 38, "value": "Ilham Febrian"}]}
+{"id": "200", "preds": [{"entity_type": "PERSON", "start": 3, "end": 18, "value": "Fadli Zainuddin"}]}
+{"id": "201", "preds": [{"entity_type": "PERSON", "start": 58, "end": 70, "value": "Adnan Nurdin"}]}
+{"id": "202", "preds": [{"entity_type": "PERSON", "start": 38, "end": 44, "value": "bareng"}, {"entity_type": "PERSON", "start": 49, "end": 74, "value": "Bramantyo Danendra Qomari"}, {"entity_type": "PERSON", "start": 76, "end": 91, "value": "Rania Zainuddin"}, {"entity_type": "PERSON", "start": 97, "end": 108, "value": "Alif Qomari"}]}
+{"id": "203", "preds": [{"entity_type": "PERSON", "start": 8, "end": 34, "value": "Alif Prameswari Natakusuma"}]}
+{"id": "204", "preds": [{"entity_type": "PERSON", "start": 15, "end": 20, "value": "Widya"}]}
+{"id": "205", "preds": [{"entity_type": "PERSON", "start": 45, "end": 58, "value": "Arya Fadillah"}]}
+{"id": "206", "preds": [{"entity_type": "PERSON", "start": 0, "end": 20, "value": "Sandi Purnama Efendi"}]}
+{"id": "207", "preds": [{"entity_type": "PERSON", "start": 0, "end": 33, "value": "FYI Mr. Erlangga Bintang Zulkifli"}]}
+{"id": "208", "preds": [{"entity_type": "PERSON", "start": 0, "end": 25, "value": "FYI Gita Bintang Fadillah"}]}
+{"id": "209", "preds": [{"entity_type": "PERSON", "start": 58, "end": 72, "value": "Lucky Zulkifli"}]}
+{"id": "210", "preds": [{"entity_type": "PERSON", "start": 38, "end": 54, "value": "bareng Bu Haekal"}, {"entity_type": "PERSON", "start": 56, "end": 71, "value": "Widya Yudhoyono"}, {"entity_type": "PERSON", "start": 77, "end": 93, "value": "Rania Octavianus"}]}
+{"id": "211", "preds": [{"entity_type": "PERSON", "start": 4, "end": 31, "value": "Gita Laksmitadewi Adiwijaya"}]}
+{"id": "212", "preds": [{"entity_type": "PERSON", "start": 14, "end": 41, "value": "Kamal Satrianegara Cendekia"}]}
+{"id": "213", "preds": [{"entity_type": "PERSON", "start": 59, "end": 75, "value": "Annisa Yudistira"}]}
+{"id": "214", "preds": [{"entity_type": "PERSON", "start": 27, "end": 46, "value": "Arya Adiwijaya udah"}]}
+{"id": "215", "preds": [{"entity_type": "PERSON", "start": 46, "end": 58, "value": "Gita Wardana"}]}
+{"id": "216", "preds": [{"entity_type": "PERSON", "start": 55, "end": 68, "value": "Nabil Lesmana"}]}
+{"id": "217", "preds": [{"entity_type": "PERSON", "start": 46, "end": 59, "value": "Oki Adiwijaya"}]}
+{"id": "218", "preds": [{"entity_type": "PERSON", "start": 38, "end": 44, "value": "bareng"}, {"entity_type": "PERSON", "start": 48, "end": 60, "value": "Haekal Utomo"}, {"entity_type": "PERSON", "start": 62, "end": 73, "value": "Sandi Utomo"}, {"entity_type": "PERSON", "start": 79, "end": 97, "value": "Bramantyo Tambunan"}]}
+{"id": "219", "preds": [{"entity_type": "PERSON", "start": 55, "end": 81, "value": "Naufal Prameswari Kuswanto"}]}
+{"id": "220", "preds": [{"entity_type": "PERSON", "start": 47, "end": 60, "value": "Nabil Tanjung"}]}
+{"id": "221", "preds": [{"entity_type": "PERSON", "start": 28, "end": 42, "value": "Krisna Subagyo"}]}
+{"id": "222", "preds": [{"entity_type": "PERSON", "start": 33, "end": 47, "value": "Iqbal Kuswanto"}]}
+{"id": "223", "preds": [{"entity_type": "PERSON", "start": 58, "end": 69, "value": "Arya Nurdin"}]}
+{"id": "224", "preds": [{"entity_type": "PERSON", "start": 14, "end": 30, "value": "Tegar Natakusuma"}]}
+{"id": "225", "preds": [{"entity_type": "PERSON", "start": 0, "end": 14, "value": "FYI Bu Cantika"}]}
+{"id": "226", "preds": [{"entity_type": "PERSON", "start": 47, "end": 69, "value": "Danu Danendra Gumilang"}]}
+{"id": "227", "preds": [{"entity_type": "PERSON", "start": 55, "end": 67, "value": "Faris Arifin"}]}
+{"id": "228", "preds": []}
+{"id": "229", "preds": [{"entity_type": "PERSON", "start": 38, "end": 44, "value": "bareng"}, {"entity_type": "PERSON", "start": 48, "end": 61, "value": "Hesti Haryono"}, {"entity_type": "PERSON", "start": 63, "end": 77, "value": "Alya Yudistira"}, {"entity_type": "PERSON", "start": 83, "end": 96, "value": "Fadli Prawiro"}]}
+{"id": "230", "preds": [{"entity_type": "PERSON", "start": 55, "end": 59, "value": "Alif"}]}
+{"id": "231", "preds": [{"entity_type": "PERSON", "start": 46, "end": 61, "value": "Kenji Adiwijaya"}]}
+{"id": "232", "preds": []}
+{"id": "233", "preds": [{"entity_type": "PERSON", "start": 55, "end": 66, "value": "Alya Xavier"}]}
+{"id": "234", "preds": [{"entity_type": "PERSON", "start": 49, "end": 63, "value": "Kenji Kuswanto"}, {"entity_type": "PERSON", "start": 65, "end": 75, "value": "Oki Nurdin"}, {"entity_type": "PERSON", "start": 81, "end": 94, "value": "Adnan Rachman"}]}
+{"id": "235", "preds": [{"entity_type": "PERSON", "start": 27, "end": 40, "value": "Alya Batubara"}]}
+{"id": "236", "preds": [{"entity_type": "PERSON", "start": 47, "end": 70, "value": "Qonita Mahasura Sadikin"}]}
+{"id": "237", "preds": []}
+{"id": "238", "preds": [{"entity_type": "PERSON", "start": 55, "end": 69, "value": "Rasyid Rachman"}]}
+{"id": "239", "preds": [{"entity_type": "PERSON", "start": 46, "end": 51, "value": "Adnan"}]}
+{"id": "240", "preds": [{"entity_type": "PERSON", "start": 0, "end": 22, "value": "Zaskia Mahasura Lukito"}]}
+{"id": "241", "preds": [{"entity_type": "PERSON", "start": 4, "end": 17, "value": "Haris Saputro"}]}
+{"id": "242", "preds": [{"entity_type": "PERSON", "start": 38, "end": 44, "value": "bareng"}, {"entity_type": "PERSON", "start": 49, "end": 64, "value": "Faris Yudistira"}, {"entity_type": "PERSON", "start": 66, "end": 79, "value": "Alif Yulianto"}, {"entity_type": "PERSON", "start": 85, "end": 103, "value": "Zaskia Jayaningrat"}]}
+{"id": "243", "preds": [{"entity_type": "PERSON", "start": 33, "end": 46, "value": "Bagas Anugrah"}]}
+{"id": "244", "preds": [{"entity_type": "PERSON", "start": 0, "end": 28, "value": "Yasmin Wijayakusuma Oktavian"}]}
+{"id": "245", "preds": [{"entity_type": "PERSON", "start": 4, "end": 24, "value": "Arya Purnama Gunardi"}]}
+{"id": "246", "preds": [{"entity_type": "PERSON", "start": 0, "end": 29, "value": "FYI Pak Bramantyo Tedjokusumo"}]}
+{"id": "247", "preds": [{"entity_type": "PERSON", "start": 38, "end": 44, "value": "bareng"}, {"entity_type": "PERSON", "start": 48, "end": 72, "value": "Qonita Mahasura Hasibuan"}, {"entity_type": "PERSON", "start": 74, "end": 88, "value": "Agung Tambunan"}, {"entity_type": "PERSON", "start": 94, "end": 108, "value": "Kamal Ginanjar"}]}
+{"id": "248", "preds": [{"entity_type": "PERSON", "start": 15, "end": 45, "value": "Bramantyo Prawironegoro Arifin"}]}
+{"id": "249", "preds": [{"entity_type": "PERSON", "start": 55, "end": 76, "value": "Zaki Ciptaning Nurdin"}]}
+{"id": "250", "preds": [{"entity_type": "PERSON", "start": 59, "end": 74, "value": "Qonita Batubara"}]}
+{"id": "251", "preds": [{"entity_type": "PERSON", "start": 17, "end": 32, "value": "Nizam Yudistira"}]}
+{"id": "252", "preds": [{"entity_type": "PERSON", "start": 15, "end": 29, "value": "Hafiz Indrawan"}]}
+{"id": "253", "preds": [{"entity_type": "PERSON", "start": 45, "end": 74, "value": "Naufal Kusumawardhani Bintoro"}]}
+{"id": "254", "preds": [{"entity_type": "PERSON", "start": 45, "end": 53, "value": "Erlangga"}]}
+{"id": "255", "preds": [{"entity_type": "PERSON", "start": 47, "end": 52, "value": "Agung"}]}
+{"id": "256", "preds": [{"entity_type": "PERSON", "start": 27, "end": 35, "value": "Erlangga"}]}
+{"id": "257", "preds": [{"entity_type": "PERSON", "start": 54, "end": 77, "value": "Daffa Ciptaning Anugrah"}]}
+{"id": "258", "preds": [{"entity_type": "PERSON", "start": 4, "end": 28, "value": "Agung Prameswari Irawadi"}]}
+{"id": "259", "preds": [{"entity_type": "PERSON", "start": 28, "end": 38, "value": "Haris udah"}]}
+{"id": "260", "preds": [{"entity_type": "PERSON", "start": 53, "end": 67, "value": "Satria Rachman"}]}
+{"id": "261", "preds": [{"entity_type": "PERSON", "start": 38, "end": 44, "value": "bareng"}, {"entity_type": "PERSON", "start": 48, "end": 67, "value": "Bramantyo Rahardian"}, {"entity_type": "PERSON", "start": 69, "end": 83, "value": "Daffa Fadillah"}, {"entity_type": "PERSON", "start": 89, "end": 102, "value": "Gita Alamsyah"}]}
+{"id": "262", "preds": [{"entity_type": "PERSON", "start": 47, "end": 61, "value": "Satria Pambudi"}]}
+{"id": "263", "preds": [{"entity_type": "PERSON", "start": 15, "end": 28, "value": "Fadli Haryono"}]}
+{"id": "264", "preds": [{"entity_type": "PERSON", "start": 27, "end": 37, "value": "Lucky udah"}]}
+{"id": "265", "preds": []}
+{"id": "266", "preds": [{"entity_type": "PERSON", "start": 42, "end": 55, "value": "Iqbal Tanjung"}]}
+{"id": "267", "preds": [{"entity_type": "PERSON", "start": 54, "end": 69, "value": "Haekal Yulianto"}]}
+{"id": "268", "preds": [{"entity_type": "PERSON", "start": 4, "end": 9, "value": "Sandi"}]}
+{"id": "269", "preds": [{"entity_type": "PERSON", "start": 44, "end": 61, "value": "Widya Tedjokusumo"}]}
+{"id": "270", "preds": [{"entity_type": "PERSON", "start": 17, "end": 38, "value": "Bunga Djojohadikusumo"}]}
+{"id": "271", "preds": [{"entity_type": "PERSON", "start": 54, "end": 68, "value": "Lucky Zulkifli"}]}
+{"id": "272", "preds": [{"entity_type": "PERSON", "start": 0, "end": 21, "value": "FYI Bu Bagas Gumilang"}]}
+{"id": "273", "preds": []}
+{"id": "274", "preds": [{"entity_type": "PERSON", "start": 18, "end": 31, "value": "Daffa Irawadi"}]}
+{"id": "275", "preds": [{"entity_type": "PERSON", "start": 59, "end": 63, "value": "Vina"}]}
+{"id": "276", "preds": [{"entity_type": "PERSON", "start": 59, "end": 64, "value": "Ilham"}]}
+{"id": "277", "preds": [{"entity_type": "PERSON", "start": 0, "end": 20, "value": "FYI Dr. Qonita Utomo"}]}
+{"id": "278", "preds": [{"entity_type": "PERSON", "start": 17, "end": 21, "value": "Alif"}]}
+{"id": "279", "preds": []}
+{"id": "280", "preds": [{"entity_type": "PERSON", "start": 49, "end": 72, "value": "Oki Wijayakusuma Nurdin"}, {"entity_type": "PERSON", "start": 74, "end": 88, "value": "Mukhlis Nurdin"}, {"entity_type": "PERSON", "start": 94, "end": 106, "value": "Agung Arifin"}]}
+{"id": "281", "preds": [{"entity_type": "PERSON", "start": 47, "end": 59, "value": "Oki Yulianto"}]}
+{"id": "282", "preds": [{"entity_type": "PERSON", "start": 38, "end": 47, "value": "bareng Ms"}, {"entity_type": "PERSON", "start": 49, "end": 65, "value": "Tiara Zulkarnaen"}, {"entity_type": "PERSON", "start": 67, "end": 78, "value": "Arya Xavier"}, {"entity_type": "PERSON", "start": 84, "end": 99, "value": "Haekal Cendekia"}]}
+{"id": "283", "preds": [{"entity_type": "PERSON", "start": 58, "end": 71, "value": "Nabil Junaedi"}]}
+{"id": "284", "preds": [{"entity_type": "PERSON", "start": 53, "end": 67, "value": "Jihan Darmawan"}]}
+{"id": "285", "preds": [{"entity_type": "PERSON", "start": 54, "end": 71, "value": "Cantika Yudhoyono"}]}
+{"id": "286", "preds": [{"entity_type": "PERSON", "start": 48, "end": 77, "value": "Cantika Laksmitadewi Iskandar"}, {"entity_type": "PERSON", "start": 79, "end": 96, "value": "Pramono Dewantara"}, {"entity_type": "PERSON", "start": 102, "end": 116, "value": "Lucky Gumilang"}]}
+{"id": "287", "preds": [{"entity_type": "PERSON", "start": 45, "end": 59, "value": "Nabil Ramadhan"}, {"entity_type": "PERSON", "start": 61, "end": 74, "value": "Krisna Lukito"}, {"entity_type": "PERSON", "start": 80, "end": 98, "value": "Qonita Tedjokusumo"}]}
+{"id": "288", "preds": []}
+{"id": "289", "preds": [{"entity_type": "PERSON", "start": 54, "end": 67, "value": "Lucky Irawadi"}]}
+{"id": "290", "preds": [{"entity_type": "PERSON", "start": 54, "end": 59, "value": "Hesti"}]}
+{"id": "291", "preds": [{"entity_type": "PERSON", "start": 18, "end": 44, "value": "Lucky Satrianegara Sadikin"}]}
+{"id": "292", "preds": [{"entity_type": "PERSON", "start": 24, "end": 42, "value": "Lucky Subagyo udah"}]}
+{"id": "293", "preds": [{"entity_type": "PERSON", "start": 59, "end": 87, "value": "Pramono Laksmitadewi Kuntoro"}]}
+{"id": "294", "preds": [{"entity_type": "PERSON", "start": 48, "end": 53, "value": "Fadli"}]}
+{"id": "295", "preds": [{"entity_type": "PERSON", "start": 4, "end": 18, "value": "Cantika Qomari"}]}
+{"id": "296", "preds": [{"entity_type": "PERSON", "start": 55, "end": 71, "value": "Tiara Octavianus"}]}
+{"id": "297", "preds": [{"entity_type": "PERSON", "start": 0, "end": 35, "value": "FYI Ms. Hafiz Kusumawardhani Efendi"}]}
+{"id": "298", "preds": [{"entity_type": "PERSON", "start": 47, "end": 61, "value": "Haekal Haryono"}]}
+{"id": "299", "preds": [{"entity_type": "PERSON", "start": 0, "end": 3, "value": "FYI"}, {"entity_type": "PERSON", "start": 8, "end": 21, "value": "Sandi Subagyo"}]}
+{"id": "300", "preds": [{"entity_type": "PERSON", "start": 65, "end": 79, "value": "tegar fadillah"}]}
+{"id": "301", "preds": [{"entity_type": "PERSON", "start": 27, "end": 34, "value": "cantika"}]}
+{"id": "302", "preds": [{"entity_type": "PERSON", "start": 59, "end": 63, "value": "alif"}]}
+{"id": "303", "preds": [{"entity_type": "PERSON", "start": 27, "end": 55, "value": "hesti prawironegoro tambunan"}]}
+{"id": "304", "preds": [{"entity_type": "PERSON", "start": 44, "end": 70, "value": "zaskia danendra zulkarnaen"}, {"entity_type": "PERSON", "start": 72, "end": 87, "value": "cantika gunardi"}, {"entity_type": "PERSON", "start": 93, "end": 109, "value": "cantika ginanjar"}]}
+{"id": "305", "preds": []}
+{"id": "306", "preds": [{"entity_type": "PERSON", "start": 77, "end": 82, "value": "haris"}]}
+{"id": "307", "preds": [{"entity_type": "PERSON", "start": 65, "end": 80, "value": "krisna indrawan"}]}
+{"id": "308", "preds": [{"entity_type": "PERSON", "start": 0, "end": 17, "value": "eh naufal prawiro"}]}
+{"id": "309", "preds": [{"entity_type": "PERSON", "start": 12, "end": 26, "value": "vina dananjaya"}]}
+{"id": "310", "preds": [{"entity_type": "PERSON", "start": 30, "end": 58, "value": "kenji prawironegoro darmawan"}]}
+{"id": "311", "preds": [{"entity_type": "PERSON", "start": 31, "end": 38, "value": "cantika"}]}
+{"id": "312", "preds": [{"entity_type": "PERSON", "start": 12, "end": 17, "value": "hesti"}]}
+{"id": "313", "preds": [{"entity_type": "PERSON", "start": 33, "end": 49, "value": "erlangga irawadi"}]}
+{"id": "314", "preds": [{"entity_type": "PERSON", "start": 0, "end": 13, "value": "nizam baskoro"}, {"entity_type": "PERSON", "start": 43, "end": 46, "value": "otw"}]}
+{"id": "315", "preds": [{"entity_type": "PERSON", "start": 28, "end": 33, "value": "nizam"}]}
+{"id": "316", "preds": [{"entity_type": "PERSON", "start": 0, "end": 14, "value": "eh ulfa xavier"}]}
+{"id": "317", "preds": [{"entity_type": "PERSON", "start": 33, "end": 47, "value": "zaki adiwijaya"}]}
+{"id": "318", "preds": [{"entity_type": "PERSON", "start": 45, "end": 59, "value": "tegar oktavian"}, {"entity_type": "PERSON", "start": 61, "end": 75, "value": "annisa febrian"}, {"entity_type": "PERSON", "start": 82, "end": 104, "value": "krisna djojohadikusumo"}]}
+{"id": "319", "preds": [{"entity_type": "PERSON", "start": 48, "end": 63, "value": "tiara adiwijaya"}, {"entity_type": "PERSON", "start": 65, "end": 77, "value": "ulfa saputro"}, {"entity_type": "PERSON", "start": 83, "end": 95, "value": "nizam qomari"}]}
+{"id": "320", "preds": [{"entity_type": "PERSON", "start": 49, "end": 84, "value": "alif kusumawardhani djojohadikusumo"}]}
+{"id": "321", "preds": [{"entity_type": "PERSON", "start": 50, "end": 55, "value": "bagas"}, {"entity_type": "PERSON", "start": 57, "end": 72, "value": "zaskia iskandar"}, {"entity_type": "PERSON", "start": 78, "end": 93, "value": "bagas mahardika"}]}
+{"id": "322", "preds": [{"entity_type": "PERSON", "start": 13, "end": 41, "value": "naufal kusumawardhani arifin"}]}
+{"id": "323", "preds": [{"entity_type": "PERSON", "start": 64, "end": 76, "value": "sandi lukito"}]}
+{"id": "324", "preds": [{"entity_type": "PERSON", "start": 25, "end": 31, "value": "krisna"}]}
+{"id": "325", "preds": [{"entity_type": "PERSON", "start": 0, "end": 11, "value": "gue semalem"}, {"entity_type": "PERSON", "start": 33, "end": 50, "value": "bramantyo kuntoro"}]}
+{"id": "326", "preds": [{"entity_type": "PERSON", "start": 0, "end": 15, "value": "alif octavianus"}]}
+{"id": "327", "preds": [{"entity_type": "PERSON", "start": 33, "end": 39, "value": "naufal"}]}
+{"id": "328", "preds": [{"entity_type": "PERSON", "start": 64, "end": 78, "value": "nizam kuswanto"}]}
+{"id": "329", "preds": [{"entity_type": "PERSON", "start": 25, "end": 37, "value": "iqbal arifin"}]}
+{"id": "330", "preds": [{"entity_type": "PERSON", "start": 0, "end": 13, "value": "bunga anugrah"}]}
+{"id": "331", "preds": [{"entity_type": "PERSON", "start": 6, "end": 20, "value": "iqbal yulianto"}]}
+{"id": "332", "preds": [{"entity_type": "PERSON", "start": 49, "end": 77, "value": "ilham wijayakusuma dewantara"}]}
+{"id": "333", "preds": [{"entity_type": "PERSON", "start": 0, "end": 15, "value": "tiara yudhoyono"}]}
+{"id": "334", "preds": [{"entity_type": "PERSON", "start": 4, "end": 19, "value": "tiara dananjaya"}]}
+{"id": "335", "preds": []}
+{"id": "336", "preds": [{"entity_type": "PERSON", "start": 76, "end": 88, "value": "tegar qomari"}]}
+{"id": "337", "preds": [{"entity_type": "PERSON", "start": 25, "end": 38, "value": "kamal wardana"}]}
+{"id": "338", "preds": []}
+{"id": "339", "preds": [{"entity_type": "PERSON", "start": 0, "end": 11, "value": "gue semalem"}, {"entity_type": "PERSON", "start": 33, "end": 46, "value": "faris lesmana"}]}
+{"id": "340", "preds": [{"entity_type": "PERSON", "start": 27, "end": 37, "value": "adnan udah"}]}
+{"id": "341", "preds": [{"entity_type": "PERSON", "start": 41, "end": 54, "value": "widya baskoro"}]}
+{"id": "342", "preds": [{"entity_type": "PERSON", "start": 29, "end": 44, "value": "ilham dananjaya"}]}
+{"id": "343", "preds": [{"entity_type": "PERSON", "start": 0, "end": 11, "value": "gue semalem"}, {"entity_type": "PERSON", "start": 33, "end": 60, "value": "bagas wijayakusuma cendekia"}]}
+{"id": "344", "preds": [{"entity_type": "PERSON", "start": 4, "end": 9, "value": "kenji"}]}
+{"id": "345", "preds": [{"entity_type": "PERSON", "start": 53, "end": 74, "value": "daffa bintang junaedi"}]}
+{"id": "346", "preds": [{"entity_type": "PERSON", "start": 49, "end": 53, "value": "gita"}, {"entity_type": "PERSON", "start": 55, "end": 66, "value": "arya lukito"}, {"entity_type": "PERSON", "start": 72, "end": 90, "value": "bramantyo ramadhan"}]}
+{"id": "347", "preds": [{"entity_type": "PERSON", "start": 27, "end": 44, "value": "cantika adiwijaya"}]}
+{"id": "348", "preds": [{"entity_type": "PERSON", "start": 0, "end": 16, "value": "bramantyo qomari"}]}
+{"id": "349", "preds": [{"entity_type": "PERSON", "start": 51, "end": 66, "value": "naufal ginanjar"}, {"entity_type": "PERSON", "start": 73, "end": 93, "value": "haekal mahendradatta"}]}
+{"id": "350", "preds": [{"entity_type": "PERSON", "start": 0, "end": 15, "value": "fadli rahardian"}]}
+{"id": "351", "preds": [{"entity_type": "PERSON", "start": 31, "end": 45, "value": "rania darmawan"}]}
+{"id": "352", "preds": [{"entity_type": "PERSON", "start": 6, "end": 20, "value": "qonita sadikin"}]}
+{"id": "353", "preds": [{"entity_type": "PERSON", "start": 52, "end": 68, "value": "yasmin adiwijaya"}, {"entity_type": "PERSON", "start": 75, "end": 90, "value": "lucky dananjaya"}]}
+{"id": "354", "preds": []}
+{"id": "355", "preds": [{"entity_type": "PERSON", "start": 0, "end": 31, "value": "eh naufal wijayakusuma tambunan"}, {"entity_type": "PERSON", "start": 85, "end": 89, "value": "dong"}]}
+{"id": "356", "preds": [{"entity_type": "PERSON", "start": 25, "end": 52, "value": "kenji purnama mahendradatta"}]}
+{"id": "357", "preds": [{"entity_type": "PERSON", "start": 64, "end": 78, "value": "tiara yulianto"}]}
+{"id": "358", "preds": [{"entity_type": "PERSON", "start": 27, "end": 40, "value": "kenji prawiro"}]}
+{"id": "359", "preds": [{"entity_type": "PERSON", "start": 48, "end": 52, "value": "alif"}, {"entity_type": "PERSON", "start": 54, "end": 68, "value": "sandi ramadhan"}, {"entity_type": "PERSON", "start": 74, "end": 87, "value": "bagas irawadi"}]}
+{"id": "360", "preds": [{"entity_type": "PERSON", "start": 53, "end": 68, "value": "daffa yudhoyono"}]}
+{"id": "361", "preds": [{"entity_type": "PERSON", "start": 66, "end": 71, "value": "daffa"}]}
+{"id": "362", "preds": [{"entity_type": "PERSON", "start": 12, "end": 25, "value": "adnan junaedi"}]}
+{"id": "363", "preds": []}
+{"id": "364", "preds": [{"entity_type": "PERSON", "start": 27, "end": 45, "value": "bunga junaedi udah"}]}
+{"id": "365", "preds": [{"entity_type": "PERSON", "start": 33, "end": 38, "value": "sandi"}]}
+{"id": "366", "preds": [{"entity_type": "PERSON", "start": 4, "end": 9, "value": "widya"}]}
+{"id": "367", "preds": [{"entity_type": "PERSON", "start": 50, "end": 63, "value": "krisna arifin"}, {"entity_type": "PERSON", "start": 65, "end": 78, "value": "ulfa hasibuan"}, {"entity_type": "PERSON", "start": 84, "end": 101, "value": "bramantyo lesmana"}]}
+{"id": "368", "preds": [{"entity_type": "PERSON", "start": 29, "end": 42, "value": "lucky junaedi"}]}
+{"id": "369", "preds": [{"entity_type": "PERSON", "start": 30, "end": 47, "value": "ghaisan yudistira"}]}
+{"id": "370", "preds": [{"entity_type": "PERSON", "start": 44, "end": 59, "value": "lucky dewantara"}, {"entity_type": "PERSON", "start": 61, "end": 79, "value": "cantika octavianus"}, {"entity_type": "PERSON", "start": 85, "end": 100, "value": "alya zulkarnaen"}]}
+{"id": "371", "preds": [{"entity_type": "PERSON", "start": 75, "end": 81, "value": "zaskia"}]}
+{"id": "372", "preds": []}
+{"id": "373", "preds": [{"entity_type": "PERSON", "start": 49, "end": 66, "value": "tiara jayaningrat"}]}
+{"id": "374", "preds": [{"entity_type": "PERSON", "start": 33, "end": 45, "value": "tiara arifin"}]}
+{"id": "375", "preds": [{"entity_type": "PERSON", "start": 19, "end": 32, "value": "mahendradatta"}]}
+{"id": "376", "preds": [{"entity_type": "PERSON", "start": 64, "end": 78, "value": "iqbal fadillah"}]}
+{"id": "377", "preds": [{"entity_type": "PERSON", "start": 41, "end": 58, "value": "bramantyo febrian"}]}
+{"id": "378", "preds": [{"entity_type": "PERSON", "start": 34, "end": 40, "value": "yasmin"}]}
+{"id": "379", "preds": [{"entity_type": "PERSON", "start": 4, "end": 15, "value": "oki gunardi"}]}
+{"id": "380", "preds": [{"entity_type": "PERSON", "start": 35, "end": 50, "value": "hafiz yudistira"}]}
+{"id": "381", "preds": [{"entity_type": "PERSON", "start": 49, "end": 53, "value": "alya"}]}
+{"id": "382", "preds": [{"entity_type": "PERSON", "start": 0, "end": 19, "value": "cantika tedjokusumo"}]}
+{"id": "383", "preds": [{"entity_type": "PERSON", "start": 70, "end": 84, "value": "rania fadillah"}]}
+{"id": "384", "preds": [{"entity_type": "PERSON", "start": 48, "end": 54, "value": "naufal"}, {"entity_type": "PERSON", "start": 56, "end": 69, "value": "hafiz prawiro"}, {"entity_type": "PERSON", "start": 75, "end": 88, "value": "adnan wardana"}]}
+{"id": "385", "preds": [{"entity_type": "PERSON", "start": 5, "end": 18, "value": "jihan prawiro"}]}
+{"id": "386", "preds": [{"entity_type": "PERSON", "start": 33, "end": 45, "value": "nabil efendi"}]}
+{"id": "387", "preds": [{"entity_type": "PERSON", "start": 66, "end": 82, "value": "cantika gumilang"}]}
+{"id": "388", "preds": []}
+{"id": "389", "preds": []}
+{"id": "390", "preds": [{"entity_type": "PERSON", "start": 12, "end": 17, "value": "kenji"}]}
+{"id": "391", "preds": [{"entity_type": "PERSON", "start": 75, "end": 83, "value": "erlangga"}]}
+{"id": "392", "preds": [{"entity_type": "PERSON", "start": 26, "end": 47, "value": "alya purnama alamsyah"}]}
+{"id": "393", "preds": [{"entity_type": "PERSON", "start": 61, "end": 74, "value": "hafiz bintoro"}]}
+{"id": "394", "preds": [{"entity_type": "PERSON", "start": 12, "end": 25, "value": "kenji triyono"}]}
+{"id": "395", "preds": [{"entity_type": "PERSON", "start": 49, "end": 62, "value": "mukhlis utomo"}]}
+{"id": "396", "preds": []}
+{"id": "397", "preds": [{"entity_type": "PERSON", "start": 0, "end": 5, "value": "jihan"}, {"entity_type": "PERSON", "start": 35, "end": 38, "value": "otw"}]}
+{"id": "398", "preds": [{"entity_type": "PERSON", "start": 0, "end": 15, "value": "eh gita haryono"}]}
+{"id": "399", "preds": [{"entity_type": "PERSON", "start": 13, "end": 23, "value": "danu utomo"}]}
+{"id": "400", "preds": []}
+{"id": "401", "preds": []}
+{"id": "402", "preds": []}
+{"id": "403", "preds": []}
+{"id": "404", "preds": []}
+{"id": "405", "preds": []}
+{"id": "406", "preds": []}
+{"id": "407", "preds": []}
+{"id": "408", "preds": []}
+{"id": "409", "preds": []}
+{"id": "410", "preds": []}
+{"id": "411", "preds": []}
+{"id": "412", "preds": []}
+{"id": "413", "preds": []}
+{"id": "414", "preds": []}
+{"id": "415", "preds": []}
+{"id": "416", "preds": []}
+{"id": "417", "preds": []}
+{"id": "418", "preds": []}
+{"id": "419", "preds": []}
+{"id": "420", "preds": []}
+{"id": "421", "preds": []}
+{"id": "422", "preds": []}
+{"id": "423", "preds": []}
+{"id": "424", "preds": []}
+{"id": "425", "preds": []}
+{"id": "426", "preds": []}
+{"id": "427", "preds": []}
+{"id": "428", "preds": []}
+{"id": "429", "preds": []}
+{"id": "430", "preds": []}
+{"id": "431", "preds": []}
+{"id": "432", "preds": []}
+{"id": "433", "preds": []}
+{"id": "434", "preds": []}
+{"id": "435", "preds": []}
+{"id": "436", "preds": []}
+{"id": "437", "preds": []}
+{"id": "438", "preds": []}
+{"id": "439", "preds": []}
+{"id": "440", "preds": []}
+{"id": "441", "preds": []}
+{"id": "442", "preds": []}
+{"id": "443", "preds": []}
+{"id": "444", "preds": []}
+{"id": "445", "preds": []}
+{"id": "446", "preds": []}
+{"id": "447", "preds": []}
+{"id": "448", "preds": []}
+{"id": "449", "preds": []}
+{"id": "450", "preds": []}
+{"id": "451", "preds": []}
+{"id": "452", "preds": []}
+{"id": "453", "preds": []}
+{"id": "454", "preds": []}
+{"id": "455", "preds": []}
+{"id": "456", "preds": []}
+{"id": "457", "preds": []}
+{"id": "458", "preds": []}
+{"id": "459", "preds": []}
+{"id": "460", "preds": []}
+{"id": "461", "preds": []}
+{"id": "462", "preds": []}
+{"id": "463", "preds": []}
+{"id": "464", "preds": []}
+{"id": "465", "preds": []}
+{"id": "466", "preds": []}
+{"id": "467", "preds": []}
+{"id": "468", "preds": []}
+{"id": "469", "preds": []}
+{"id": "470", "preds": []}
+{"id": "471", "preds": []}
+{"id": "472", "preds": []}
+{"id": "473", "preds": []}
+{"id": "474", "preds": []}
+{"id": "475", "preds": []}
+{"id": "476", "preds": []}
+{"id": "477", "preds": []}
+{"id": "478", "preds": []}
+{"id": "479", "preds": []}
+{"id": "480", "preds": [{"entity_type": "PERSON", "start": 12, "end": 19, "value": "arunika"}]}
+{"id": "481", "preds": []}
+{"id": "482", "preds": []}
+{"id": "483", "preds": [{"entity_type": "PERSON", "start": 25, "end": 32, "value": "arunika"}]}
+{"id": "484", "preds": []}
+{"id": "485", "preds": [{"entity_type": "PERSON", "start": 38, "end": 44, "value": "kelana"}]}
+{"id": "486", "preds": [{"entity_type": "PERSON", "start": 38, "end": 47, "value": "lembayung"}]}
+{"id": "487", "preds": [{"entity_type": "PERSON", "start": 16, "end": 22, "value": "derana"}]}
+{"id": "488", "preds": []}
+{"id": "489", "preds": [{"entity_type": "PERSON", "start": 20, "end": 27, "value": "renjana"}, {"entity_type": "PERSON", "start": 37, "end": 44, "value": "saujana"}]}
+{"id": "490", "preds": [{"entity_type": "PERSON", "start": 38, "end": 45, "value": "renjana"}]}
+{"id": "491", "preds": [{"entity_type": "PERSON", "start": 25, "end": 35, "value": "swastamita"}]}
+{"id": "492", "preds": []}
+{"id": "493", "preds": []}
+{"id": "494", "preds": []}
+{"id": "495", "preds": []}
+{"id": "496", "preds": [{"entity_type": "PERSON", "start": 38, "end": 45, "value": "saujana"}]}
+{"id": "497", "preds": []}
+{"id": "498", "preds": [{"entity_type": "PERSON", "start": 59, "end": 69, "value": "swastamita"}]}
+{"id": "499", "preds": [{"entity_type": "PERSON", "start": 59, "end": 66, "value": "saujana"}]}

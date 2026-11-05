@@ -48,27 +48,24 @@ MAX_SEGMENT_SIZE = 500
 # =====================================================================
 # 1. INISIALISASI APLIKASI FASTAPI + CORS
 # =====================================================================
+# Allowed Chrome Extension IDs (configured via env var or list).
+# Only explicitly authorized extension IDs are granted CORS access.
+# Web origins (ChatGPT, Claude, Gemini, localhost) and wildcard extension regex are disallowed.
+ALLOWED_EXTENSION_IDS = [
+    ext_id.strip()
+    for ext_id in os.getenv("ALLOWED_EXTENSION_IDS", "abcdefghijklmnopqrstuvwxyz").split(",")
+    if ext_id.strip()
+]
+ALLOWED_CORS_ORIGINS = [f"chrome-extension://{ext_id}" for ext_id in ALLOWED_EXTENSION_IDS]
+
 app = FastAPI(title="Privacy Protection API", version="1.0")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "https://chatgpt.com",
-        "https://chat.openai.com",
-        "https://gemini.google.com",
-        "https://claude.ai",
-        "http://localhost",
-        "http://127.0.0.1",
-        "http://localhost:8080",
-        "http://127.0.0.1:8080",
-        "http://localhost:8000",
-        "http://127.0.0.1:8000",
-        "http://localhost:8001",
-        "http://127.0.0.1:8001",
-    ],
-    allow_origin_regex=r"^(chrome-extension://.*|http://localhost(?::\d+)?|http://127\.0\.0\.1(?::\d+)?)$",
+    allow_origins=ALLOWED_CORS_ORIGINS,
+    allow_origin_regex=None,
     allow_credentials=True,
-    allow_methods=["*"],
+    allow_methods=["GET", "POST", "OPTIONS"],
     allow_headers=["*"],
     allow_private_network=True,
 )

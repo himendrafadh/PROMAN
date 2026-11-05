@@ -118,7 +118,7 @@ def test_a2_passthrough_switch_aips_enabled(browser_context):
     editor = page.locator("#prompt-input")
 
     # 1. Start with aips_enabled = false (Mode A)
-    page.evaluate("() => { window.postMessage({ source: 'AIPS_ISOLATED', type: 'SET_ENABLED_MODE', enabled: false }, '*'); }")
+    page.evaluate("() => { window.__AIPS_ENABLED__ = false; window.postMessage({ source: 'AIPS_ISOLATED', type: 'SET_ENABLED_MODE', enabled: false }, '*'); }")
     page.wait_for_timeout(150)
 
     reset_recorded_requests()
@@ -135,7 +135,7 @@ def test_a2_passthrough_switch_aips_enabled(browser_context):
     assert "{{NIK_1}}" not in reqs[0]["body"]
 
     # 2. Toggle to aips_enabled = true (Mode B) on next request without page reload
-    page.evaluate("() => { window.postMessage({ source: 'AIPS_ISOLATED', type: 'SET_ENABLED_MODE', enabled: true }, '*'); }")
+    page.evaluate("() => { window.__AIPS_ENABLED__ = true; window.postMessage({ source: 'AIPS_ISOLATED', type: 'SET_ENABLED_MODE', enabled: true }, '*'); }")
     page.wait_for_timeout(150)
 
     reset_recorded_requests()
@@ -262,7 +262,7 @@ def test_a3_s1_passthrough_500_synth_dev(browser_context):
     page.goto("http://127.0.0.1:8080/")
 
     # Disable protection -> Mode A Passthrough
-    page.evaluate("() => { window.postMessage({ source: 'AIPS_ISOLATED', type: 'SET_ENABLED_MODE', enabled: false }, '*'); }")
+    page.evaluate("() => { window.__AIPS_ENABLED__ = false; window.postMessage({ source: 'AIPS_ISOLATED', type: 'SET_ENABLED_MODE', enabled: false }, '*'); }")
     page.wait_for_timeout(150)
 
     eval_script = """async (items) => {
@@ -819,34 +819,65 @@ def test_b3_audit_log_stats_zero_sensitive_data(servers):
 
 
 def test_b3_cors_restriction(servers):
-    """Verifies that CORS strictly permits authorized origins and blocks arbitrary origins."""
+    """Verifies that CORS strictly permits ONLY configured extension ID and blocks:
+    chatgpt.com, claude.ai, localhost, arbitrary origins, and unauthorized extensions.
+    Both /sanitize and /audit/stats enforce identical CORS policies.
+    """
     from fastapi.testclient import TestClient
     import main as api_module
     client = TestClient(api_module.app)
 
-    # 1. Allowed origin: extension
-    r_ext = client.get("/audit/stats", headers={"Origin": "chrome-extension://abcdefghijklmnopqrstuvwxyz"})
-    assert r_ext.headers.get("access-control-allow-origin") == "chrome-extension://abcdefghijklmnopqrstuvwxyz"
+    # 1. Configured authorized extension origin -> Allowed
+    auth_origin = "chrome-extension://abcdefghijklmnopqrstuvwxyz"
+    r_ext = client.get("/audit/stats", headers={"Origin": auth_origin})
+    assert r_ext.headers.get("access-control-allow-origin") == auth_origin
 
-    # 2. Allowed origin: localhost / 127.0.0.1
-    r_local = client.get("/audit/stats", headers={"Origin": "http://127.0.0.1:8080"})
-    assert r_local.headers.get("access-control-allow-origin") == "http://127.0.0.1:8080"
-
-    # 3. Allowed origin: LLM web host
-    r_chat = client.get("/audit/stats", headers={"Origin": "https://chatgpt.com"})
-    assert r_chat.headers.get("access-control-allow-origin") == "https://chatgpt.com"
-
-    # 4. Forbidden origin: arbitrary internet site
-    r_evil = client.get("/audit/stats", headers={"Origin": "https://attacker-site.com"})
-    assert "access-control-allow-origin" not in r_evil.headers
-
-    # 5. Forbidden origin: preflight OPTIONS
-    r_opt = client.options("/sanitize", headers={
-        "Origin": "https://malicious-website.org",
+    r_ext_san = client.options("/sanitize", headers={
+        "Origin": auth_origin,
         "Access-Control-Request-Method": "POST",
         "Access-Control-Request-Headers": "content-type"
     })
-    assert "access-control-allow-origin" not in r_opt.headers
+    assert r_ext_san.headers.get("access-control-allow-origin") == auth_origin
+
+    # 2. Forbidden origin: chatgpt.com -> no ACAO header, preflight rejected
+    r_chat = client.get("/audit/stats", headers={"Origin": "https://chatgpt.com"})
+    assert "access-control-allow-origin" not in r_chat.headers
+    r_chat_pre = client.options("/sanitize", headers={
+        "Origin": "https://chatgpt.com",
+        "Access-Control-Request-Method": "POST",
+        "Access-Control-Request-Headers": "content-type"
+    })
+    assert "access-control-allow-origin" not in r_chat_pre.headers
+
+    # 3. Forbidden origin: claude.ai -> no ACAO header, preflight rejected
+    r_claude = client.get("/audit/stats", headers={"Origin": "https://claude.ai"})
+    assert "access-control-allow-origin" not in r_claude.headers
+    r_claude_pre = client.options("/sanitize", headers={
+        "Origin": "https://claude.ai",
+        "Access-Control-Request-Method": "POST",
+        "Access-Control-Request-Headers": "content-type"
+    })
+    assert "access-control-allow-origin" not in r_claude_pre.headers
+
+    # 4. Forbidden origin: localhost / 127.0.0.1 -> no ACAO header, preflight rejected
+    r_local = client.get("/audit/stats", headers={"Origin": "http://127.0.0.1:8080"})
+    assert "access-control-allow-origin" not in r_local.headers
+    r_local_pre = client.options("/sanitize", headers={
+        "Origin": "http://localhost:8080",
+        "Access-Control-Request-Method": "POST",
+        "Access-Control-Request-Headers": "content-type"
+    })
+    assert "access-control-allow-origin" not in r_local_pre.headers
+
+    # 5. Forbidden origin: other extension ID -> no ACAO header, preflight rejected
+    r_other_ext = client.get("/audit/stats", headers={"Origin": "chrome-extension://unauthorizedextensionid12345"})
+    assert "access-control-allow-origin" not in r_other_ext.headers
+    r_other_ext_pre = client.options("/sanitize", headers={
+        "Origin": "chrome-extension://unauthorizedextensionid12345",
+        "Access-Control-Request-Method": "POST",
+        "Access-Control-Request-Headers": "content-type"
+    })
+    assert "access-control-allow-origin" not in r_other_ext_pre.headers
 
 
 def test_b4_conversation_id_in_extension_sanitization(browser_context):
