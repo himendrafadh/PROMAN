@@ -1139,26 +1139,45 @@ def sanitize_prompt(request: PromptRequest):
                 seg_texts = [s[2] for s in segments]
                 pipe, per_indices, org_loc_indices = _get_hf_pipe_components()
 
-                with _INFERENCE_SEMAPHORE, torch.inference_mode():
-                    seg_preds = pipe(seg_texts, batch_size=len(seg_texts))
-                    if isinstance(seg_preds, dict):
-                        seg_preds = [seg_preds]
-
                 candidates = list(structured_results)
-                for (seg_start, seg_end, seg_txt), p_list in zip(segments, seg_preds):
-                    if isinstance(p_list, dict):
-                        p_list = [p_list]
-                    for ent in p_list:
-                        grp = ent.get("entity_group", ent.get("entity", ""))
-                        if grp in ("PER", "PERSON"):
-                            candidates.append(
-                                RecognizerResult(
-                                    entity_type="PERSON",
-                                    start=seg_start + ent["start"],
-                                    end=seg_start + ent["end"],
-                                    score=float(ent["score"]),
+                if pipe is not None:
+                    with _INFERENCE_SEMAPHORE, torch.inference_mode():
+                        seg_preds = pipe(seg_texts, batch_size=len(seg_texts))
+                        if isinstance(seg_preds, dict):
+                            seg_preds = [seg_preds]
+
+                    for (seg_start, seg_end, seg_txt), p_list in zip(segments, seg_preds):
+                        if isinstance(p_list, dict):
+                            p_list = [p_list]
+                        for ent in p_list:
+                            grp = ent.get("entity_group", ent.get("entity", ""))
+                            if grp in ("PER", "PERSON"):
+                                candidates.append(
+                                    RecognizerResult(
+                                        entity_type="PERSON",
+                                        start=seg_start + ent["start"],
+                                        end=seg_start + ent["end"],
+                                        score=float(ent["score"]),
+                                    )
                                 )
+                else:
+                    with _INFERENCE_SEMAPHORE:
+                        for seg_start, seg_end, seg_txt in segments:
+                            spacy_results = analyzer.analyze(
+                                text=seg_txt,
+                                entities=["PERSON"],
+                                language=LANGUAGE,
+                                score_threshold=0.0,
                             )
+                            for ent in spacy_results:
+                                candidates.append(
+                                    RecognizerResult(
+                                        entity_type="PERSON",
+                                        start=seg_start + ent.start,
+                                        end=seg_start + ent.end,
+                                        score=float(ent.score),
+                                    )
+                                )
 
                 # C. P3 Recovery for segments using captured chunks
                 collected = getattr(_REQUEST_STATE, "collected_chunks", [])
