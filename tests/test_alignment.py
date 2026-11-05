@@ -967,8 +967,9 @@ def test_b2_minimal_extension_warnings_contract_event(browser_context):
     page = browser_context.new_page()
     page.goto("http://127.0.0.1:8080/")
 
-    # Setup listener for aips:warnings custom event in page context
+    # Setup listener for aips:warnings custom event in page context and hook test decision
     page.evaluate("""() => {
+        window.__aipsStubDecision = "send";
         window.__TEST_WARNINGS_RECEIVED__ = [];
         window.addEventListener("aips:warnings", (e) => {
             window.__TEST_WARNINGS_RECEIVED__.push(e.detail);
