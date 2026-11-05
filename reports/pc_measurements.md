@@ -245,7 +245,41 @@ Variasi angka pada pengujian run tunggal sebelumnya (misalnya antara ~100 ms hin
 
 ---
 
-## 7. Ringkasan Status Verifikasi Rangkaian Pengujian HEAD
+## 7. S2: Pengukuran Resmi Ekstensi Browser Mode B (500 Prompt SYNTH-DEV di PC)
+
+Pengukuran S2 resmi pada PC host dijalankan menggunakan skrip `scripts/measure_s2_official_pc.py` dengan mengeksekusi seluruh **500 prompt** dari himpunan data `SYNTH-DEV` (`eval/ner_diagnosis/artifacts/synthetic_person_prompts.jsonl`) secara berurutan (*sequential*) melalui peramban Chromium dengan ekstensi AI Privacy Shield pada Mode B (`aips_enabled=true`, `aips_restore=true`).
+
+### 7.1 Bukti Runtime & Konfigurasi Eksekusi
+- **Inference Runtime**: `ONNX Runtime FP32 CPU` (terbukti dari log startup backend: `NER Startup: runtime=onnx, model_path=/home/himendra/Documents/folderhimend/code/AI-PromptSecurity/eval/ner_diagnosis/artifacts/onnx_models/bert_ner_fp32.onnx, threads=6`)
+- **Intra-op Threads**: `6` (sesuai rekomendasi 6 core fisik PC)
+- **Mesin & Daya**: AMD Ryzen 5 3500 (6 Core, 6 Thread, 3.60-4.10 GHz), 16 GB DDR4, Ubuntu 24.04 LTS, Desktop AC Power
+- **Backend Logging**: `reports/s2_backend_startup.log`
+
+### 7.2 Distribusi Panjang Prompt Uji (SYNTH-DEV)
+| Metrik Panjang | Karakter |
+| :--- | :---: |
+| **Minimum** | **28** karakter |
+| **Median** | **67.0** karakter |
+| **Rata-rata (Mean)** | **69.5** karakter |
+| **Maksimum** | **128** karakter |
+
+### 7.3 Hasil Pengukuran Latensi & Keandalan S2 PC
+| Parameter Evaluasi | Nilai Hasil Pengukuran | Target / Ambang Batas | Status |
+| :--- | :---: | :---: | :---: |
+| **Total Prompt Diuji** | **500 prompt** | 500 prompt | **Lengkap** |
+| **Jumlah Permintaan Gagal** | **0 prompt (0.00%)** | 0 gagal | **Sempurna (100% Berhasil)** |
+| **Total Durasi Eksekusi** | **41.75 detik** | - | **Throughput ~12.0 req/s** |
+| **Median Latensi E2E** | **81.14 ms** | $\le 300$ ms | **Sangat Cepat (Lolos)** |
+| **p95 Latensi E2E** | **97.27 ms** | $\le 500$ ms | **Sangat Cepat (Lolos)** |
+| **p99 Latensi E2E** | **120.33 ms** | - | **Stabil** |
+| **Rata-rata (Mean)** | **81.74 ms** | - | **Konsisten** |
+| **Rentang [Min – Max]** | **[64.23 – 157.14] ms** | - | **Jitter Rendah** |
+
+*Laporan mentah tersimpan di: `reports/s2_mode_b_500_pc.json`.*
+
+---
+
+## 8. Ringkasan Status Verifikasi Rangkaian Pengujian HEAD
 
 | Rangkaian Pengujian | Jumlah Uji | Hasil Eksekusi | Keterangan |
 | :--- | :---: | :---: | :--- |
