@@ -3,9 +3,10 @@
 
 **Tanggal/Waktu Pengukuran**: 5 November 2026  
 **Host Mesin**: PC Desktop Ubuntu (`xihanzuang-desktop`)  
-**Basis Kode**: Tag `v8.2-final` (Commit `8993bdf6e797acc5ad7ed8c86d13ddfa4fe9b4af`)  
+**Basis Kode**: Tag `v8.2-final` (Commit awal: `c32aac59c87893c52e469d4538d58c8942b03d21`, commit akhir: `9c04a629273104796b016dae3fb51934dbb5879e`)  
 **Branch Git**: `pc-final`  
 **Status Pengukuran**: **PENGUKURAN RESMI PADA v8.2-final**  
+**Catatan Integritas Tag**: Tag `v8.2-final` semula disematkan pada `c32aac5` lalu dipindahkan ke `9c04a62` untuk menyertakan laporan audit tangkapan paket S5. Berdasarkan hasil `git diff c32aac5 9c04a62 -- main.py extension tests`, selisih kedua commit adalah 0 baris kode (hanya pembaruan berkas dokumen laporan). Pernyataan resmi: **pengukuran resmi K6, K7, A5 berjalan di c32aac5; selisih ke 9c04a62 hanya dokumen**. Tag sempat dipindahkan untuk melengkapi pelaporan empiris S5. Mulai Tahap 9, tidak ada lagi tag yang dipindahkan.  
 **Integritas Kode**: Kode sumber, tes beku (`tests/test_extension.py`), dan artefak acuan tersimpan 100% utuh tanpa modifikasi (*read-only verification*). Data sintetis saja, tanpa operasi push ke repositori *remote*.
 
 ---

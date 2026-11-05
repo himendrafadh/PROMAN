@@ -295,5 +295,13 @@
       "tests/test_privacy_static.py: audit statis nol kebocoran PII pada extension/ dan berkas backend",
       "reports/alignment_results.md & docs/ui-contract.md: pembaruan tabel kebijakan menjadi Cocok, penghapusan klaim JCB, pemisahan KeywordDetector, dan catatan adversarial 105 negatif"
     ]
+  },
+  "tag_integrity_note": {
+    "tag": "v8.2-final",
+    "initial_commit": "c32aac59c87893c52e469d4538d58c8942b03d21",
+    "final_commit": "9c04a629273104796b016dae3fb51934dbb5879e",
+    "statement": "pengukuran resmi K6, K7, A5 berjalan di c32aac5; selisih ke 9c04a62 hanya dokumen",
+    "code_difference": "none (0 differences across main.py, extension/, and tests/)",
+    "documentation": "Tag sempat dipindahkan dari c32aac5 ke 9c04a62 untuk menyertakan berkas laporan audit PCAP S5."
   }
 }
