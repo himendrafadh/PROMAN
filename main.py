@@ -754,16 +754,20 @@ def _get_hf_pipe_components():
             )
 
             # Initialize ONNX session if configured
-            if INFERENCE_BACKEND == "onnx" and ONNX_MODEL_PATH.exists():
-                try:
-                    import onnxruntime as ort
-                    sess_opts = ort.SessionOptions()
-                    sess_opts.intra_op_num_threads = ONNX_INTRA_OP_THREADS
-                    sess_opts.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_ALL
-                    _ONNX_SESSION = ort.InferenceSession(str(ONNX_MODEL_PATH), sess_opts, providers=["CPUExecutionProvider"])
-                    logger.info("ONNX Runtime session loaded successfully (threads=%d).", ONNX_INTRA_OP_THREADS)
-                except Exception as ort_err:
-                    logger.exception("Gagal memuat ONNX session (%s); fallback ke PyTorch.", ort_err)
+            if INFERENCE_BACKEND == "onnx":
+                if ONNX_MODEL_PATH.exists():
+                    try:
+                        import onnxruntime as ort
+                        sess_opts = ort.SessionOptions()
+                        sess_opts.intra_op_num_threads = ONNX_INTRA_OP_THREADS
+                        sess_opts.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_ALL
+                        _ONNX_SESSION = ort.InferenceSession(str(ONNX_MODEL_PATH), sess_opts, providers=["CPUExecutionProvider"])
+                        logger.info("ONNX Runtime session loaded successfully (threads=%d).", ONNX_INTRA_OP_THREADS)
+                    except Exception as ort_err:
+                        logger.warning("Gagal memuat ONNX session (%s); fallback ke PyTorch.", ort_err)
+                        _ONNX_SESSION = None
+                else:
+                    logger.warning("ONNX model path %s tidak ditemukan; fallback ke PyTorch.", ONNX_MODEL_PATH)
                     _ONNX_SESSION = None
 
             # Hook pipeline forward pass to capture chunks in thread-local storage per request
@@ -1326,5 +1330,15 @@ def reset_audit_stats():
         _AUDIT_STATS["by_conversation"].clear()
         return {"status": "ok"}
 
+
+if PERSON_ENGINE == PERSON_MODEL:
+    _get_hf_pipe_components()
+    active_runtime = "onnx" if (_ONNX_SESSION is not None and INFERENCE_BACKEND == "onnx") else "torch"
+    model_path_str = str(ONNX_MODEL_PATH) if active_runtime == "onnx" else PERSON_MODEL
+    logger.info("NER Startup: runtime=%s, model_path=%s, threads=%d", active_runtime, model_path_str, ONNX_INTRA_OP_THREADS)
+    print(f"NER Startup: runtime={active_runtime}, model_path={model_path_str}, threads={ONNX_INTRA_OP_THREADS}")
+else:
+    logger.info("NER Startup: runtime=spacy, model_path=%s", PERSON_ENGINE)
+    print(f"NER Startup: runtime=spacy, model_path={PERSON_ENGINE}")
 
 print(f"Sistem NLP siap! Engine PERSON: {PERSON_ENGINE}. Menunggu request...")
