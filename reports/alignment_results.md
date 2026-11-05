@@ -17,7 +17,7 @@ Sesuai instruksi Tahap 1 hingga Tahap 5 (Koreksi Laporan dan Pengukuran Terakhir
 3. **Pengetatan Keamanan CORS Eksklusif Ekstensi (Butir 3)**: Menghapus seluruh origin web LLM (`chatgpt.com`, `gemini.google.com`, `claude.ai`), localhost, dan regex wildcard ekstensi. Akses backend `/sanitize` dan `/audit/stats` kini dibatasi secara eksklusif ke ID ekstensi yang dikonfigurasi (`ALLOWED_EXTENSION_IDS`). Seluruh 10 tes Playwright ekstensi tetap lolos 100% melalui mekanisme komunikasi service worker dan izin `host_permissions` manifest v3.
 4. **Karakterisasi Empiris Latensi S2 ThinkPad di Mode B (Butir 4 & Tahap 5 Butir 3)**: Menjelaskan bahwa estimasi lama 25–33 ms per prompt adalah pengukuran Mode A passthrough pada teks kontrol pendek tanpa inferensi NER. Benchmark ulang S2 pada **500 prompt `SYNTH-DEV` penuh di Mode B dengan NER IndoBERT ONNX aktif** melalui ekstensi browser Playwright menghasilkan total waktu **20.74 detik**, median **37.85 ms**, p95 **49.98 ms**, mean **39.09 ms**, dan **0 prompt gagal (100.00% sukses)**.
 5. **Audit Kode Pemetaan Label & Evaluasi Penuh 5 Dataset (Butir 5 & Tahap 5 Butir 2b)**: Membuktikan secara kode sumber bahwa Presidio tidak pernah mencampur label `ORG`/`LOC`/`MISC` ke `PERSON`. Membantah hipotesis lama bahwa FP spaCy disebabkan oleh kapitalisasi awal kalimat (karena kata huruf kecil seperti *"apa langkah-langkah"* dan *"bagaimana"* juga memicu FP). Menyajikan tabel lengkap cacah TP, FP, FN, presisi, dan recall untuk: spaCy mentah, spaCy + aturan/filter, dan IndoBERT + aturan pada seluruh 5 dataset (`DEV`, `TEST-2`, `TEST-3`, `LONG-TEST`, `LONG-TEST-2`).
-6. **Perbaikan Format Pemisah NPWP & Evaluasi Himpunan Beku (Butir 6 & Tahap 5 Butir 2c)**: Menganalisis 15 kegagalan pada NPWP format spasi 16 digit. Memperbarui `NpwpRecognizer` untuk mendukung pemisah titik/strip/spasi (15 dan 16 digit) dengan validasi v7 serta menambahkan disambiguasi awalan kata kunci konteks agar NPWP 16 digit tidak bertabrakan dengan NIK 16 digit maupun telepon. Mengevaluasi himpunan beku baru NPWP (210 prompt, seed `20261105`) dengan hasil **100.0% Recall, 100.0% Precision, dan 0 tabrakan**.
+6. **Perbaikan Format Pemisah NPWP & Uji Regresi Tabrakan NPWP-210 (Butir 6 & Tahap 6 Butir 3)**: Menganalisis 15 kegagalan pada NPWP format spasi 16 digit. Memperbarui `NpwpRecognizer` untuk mendukung pemisah titik/strip/spasi (15 dan 16 digit) dengan validasi v7 serta menambahkan disambiguasi awalan kata kunci konteks agar NPWP 16 digit tidak bertabrakan dengan NIK 16 digit maupun telepon. Melakukan uji regresi tabrakan NPWP-210 (210 prompt, seed `20261105`, dibuat pasca-analisis kegagalan, bukan bukti independen; bukti independen adalah himpunan v3) dengan hasil **100.0% Recall, 100.0% Precision, dan 0 tabrakan**.
 7. **Klarifikasi API Python detect-secrets (Butir 7)**: Mengoreksi klaim lama bahwa detect-secrets adalah "alat CLI saja". Benchmarking membuktikan plugin regex detect-secrets dapat diimpor langsung di Python dengan latensi ~42.2 µs pada 1000 karakter. Namun, diputuskan tidak diintegrasikan ke runtime produksi untuk menghindari dependensi pihak ketiga yang tidak perlu.
 8. **Analisis 5 FN Kartu Kredit & Karakteristik Data Sintetis (Butir 8)**: Merinci 5 FN kartu kredit yang seluruhnya merupakan format American Express 15-digit 4-6-5 spasi. Tidak dilakukan *overfitting* pada himpunan terpakai, serta mendokumentasikan secara ilmiah bias generator pola bersama (*shared pattern generator bias*).
 9. **Implementasi Kebijakan Warn Minimal B2 (Butir 9)**: Menambahkan field `warnings` non-destruktif (`CODE_FENCE`, `INTERNAL_KEYWORD`) pada respons backend tanpa mengubah `masked_text`, meneruskannya ke event UI `aips:warnings` tanpa menyentuh `extension/ui/adapter.js`, dan melengkapi kontrak antarmuka di `docs/ui-contract.md`.
@@ -231,10 +231,15 @@ Tabel perbandingan kinerja entitas `PERSON` antara spaCy mentah (`xx_ent_wiki_sm
 
 ---
 
-### 4.4 Evaluasi Satu Kali Himpunan Beku NPWP (210 Prompt, 7 Format)
+### 4.4 Uji Regresi Tabrakan NPWP-210 (Dibuat Setelah Analisis Kegagalan, Seed Sama dengan v3, Bukan Bukti Independen)
 
-Dataset beku: `eval/ner_diagnosis/artifacts/npwp_frozen_dataset.jsonl` (SHA-256: `0fb5978b9b2d3cf86e08bb639250b7643c31f69a023905cfe8c2a26e95dd01cd`).  
-Kondisi pembuatan: Dibuat menggunakan generator mandiri `generate_npwp_frozen_dataset.py` dengan **seed `20261105`**, disusun **setelah menganalisis 15 kegagalan format spasi 16-digit**, dan dievaluasi **SEKALI (*one-shot*)** tanpa penyesuaian ulang parameter.
+> [!WARNING]
+> **Status Metodologis Himpunan NPWP-210**:
+> Himpunan NPWP-210 ini disusun secara khusus sebagai **uji regresi tabrakan (*collision regression test*)** setelah menganalisis 15 kegagalan format spasi 16-digit pada himpunan uji awal. Generator dataset menggunakan **seed `20261105`** (seed yang sama dengan himpunan variasi format v3). Oleh karena itu, himpunan ini **BUKAN bukti independen**.  
+> **Bukti independen evaluasi NPWP adalah himpunan variasi format v3** (`format_variation_test_v3.jsonl`, kategori `npwp_formatted`: Strict Recall **97.5% (39/40)** [Wilson 95% CI: 87.1%, 99.6%], di mana seluruh 30/30 NPWP berpemisah 15 & 16 digit terdeteksi sempurna).
+
+Dataset uji regresi: [`eval/ner_diagnosis/artifacts/npwp_frozen_dataset.jsonl`](file:///C:/Users/ThinkPad/Documents/folderhimend/Semester%207/Data%20&%20Network%20Security/AI%20Prompt%20Security/eval/ner_diagnosis/artifacts/npwp_frozen_dataset.jsonl) (SHA-256: `0fb5978b9b2d3cf86e08bb639250b7643c31f69a023905cfe8c2a26e95dd01cd`).  
+Kondisi pembuatan: Dibuat menggunakan generator mandiri `generate_npwp_frozen_dataset.py` dengan seed tetap `20261105` pasca-analisis 15 kegagalan format spasi 16-digit, dan dievaluasi satu kali untuk memvalidasi ketiadaan tabrakan (*zero-collision*).
 
 | Format NPWP yang Diuji | Jumlah Prompt | Gold NPWP | Deteksi Benar | Recall [%] | Wilson 95% CI Recall | Presisi [%] | Tabrakan NIK | Tabrakan Phone | Tabrakan Card |
 |:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
@@ -244,10 +249,13 @@ Kondisi pembuatan: Dibuat menggunakan generator mandiri `generate_npwp_frozen_da
 | `npwp_16_spaces` (9999 9999 9999 9999) | 30 | 30 | 30 | 100.0% | [88.7%, 100.0%] | 100.0% | 0 | 0 | 0 |
 | `npwp_16_dots` (9999.9999.9999.9999) | 30 | 30 | 30 | 100.0% | [88.7%, 100.0%] | 100.0% | 0 | 0 | 0 |
 | `npwp_16_hyphens` (9999-9999-9999-9999) | 30 | 30 | 30 | 100.0% | [88.7%, 100.0%] | 100.0% | 0 | 0 | 0 |
-| `collision_controls` (NPWP, NIK, Phone) | 30 | 10 | 10 | 100.0% | [72.3%, 100.0%] | 100.0% | 0 | 0 | 0 |
+| `collision_controls` (10 NPWP + 20 NIK + 20 Phone) | 30 | 10 | 10 | 100.0% | [72.3%, 100.0%] | 100.0% | 0 | 0 | 0 |
 | **TOTAL KESELURUHAN** | **210** | **190** | **190** | **100.0%** | **[98.0%, 100.0%]**| **100.0%** | **0** | **0** | **0** |
 
-*Catatan Disambiguasi*: Pada kategori `collision_controls`, sebanyak 20 NIK 16 digit dan 20 nomor telepon yang diletakkan berdampingan dengan NPWP dalam satu prompt terdeteksi dengan benar (20/20 NIK, 20/20 Phone) dengan **0 tabrakan klasifikasi**.
+*Rincian Rekonsiliasi Kategori `collision_controls` (30 prompt total)*:
+- **10 prompt** memuat NPWP berdampingan langsung dengan NIK 16-digit, nomor telepon, dan nama (10 gold NPWP, 10 gold NIK, 10 gold Telepon, 10 gold PERSON). Seluruh 10 NPWP terdeteksi benar (10/10) tanpa tertukar.
+- **20 prompt** adalah kontrol negatif tanpa NPWP, memuat NIK 16-digit, nomor telepon, dan nama (10 prompt memuat NIK + Telepon + PERSON; 10 prompt memuat NIK + PERSON). Keduanya berfungsi memvalidasi bahwa NIK 16-digit tidak salah terdeteksi sebagai NPWP 16-digit (*zero false-NPWP*).
+- **Hasil Total Entitas Pendamping**: Dari 20 gold NIK, terdeteksi **20/20 (100.0%)** sebagai `ID_NIK`. Dari 20 gold Telepon, terdeteksi **20/20 (100.0%)** sebagai `ID_PHONE`. Dari 30 gold PERSON, terdeteksi **30/30 (100.0%)** sebagai `PERSON`. Terbukti terjadi **0 tabrakan klasifikasi**.
 
 ---
 
