@@ -311,7 +311,14 @@ Bagian ini mencatat status penyusunan dokumen laporan akhir proyek (*final repor
       * *Mode A (Passthrough)*: `aips_enabled = false`. Seluruh prompt dikirim langsung ke LLM tanpa sanitasi (0 overhead).
       * *Mode B (Proteksi Penuh)*: `aips_enabled = true`, `aips_restore = true`. Sanitasi sisi keluar ke LLM aktif dan desanitasi balasan AI aktif secara real-time.
       * *Mode B-Ketat (Strict Sanitization)*: `aips_enabled = true`, `aips_restore = false`. Sanitasi sisi keluar ke LLM aktif, namun desanitasi respons AI dinonaktifkan (menampilkan placeholder mentah seperti `{{PERSON_1}}`).
-    - **Rujukan Git SHA & Tag**: Tag dasar v7 beku `v7-frozen` pada commit `c161064`, branch kerja `draft-alignment`.
+    - **Rujukan Git SHA & Tag**: Tag dasar v7 beku `v7-frozen` (`c161064`), tag beku rekonsiliasi draf `v8.1-final` (`0a7b97a`), dan tag final penyelesaian PC `v8.2-final` pada branch `pc-final`.
+    - **Penyelesaian Tahap 8 PC (v8.2-final)**:
+      * Fallback segmentasi kalimat spaCy pada prompt >500 char (`tests/test_spacy_long.py`).
+      * Penggantian `_AUDIT_LOCK` ke `threading.RLock()` dengan salinan dalam kunci dan uji stres konkurensi (`tests/test_audit_concurrency.py`).
+      * Log startup runtime NER aktif (`runtime=onnx/torch/spacy`, `model_path`, `threads`) dan pembuktian paritas 1.200 prompt identik 100% pada threads=6 dan threads=8.
+      * Penerusan warnings pada `extension/ui/adapter.js` dan penegakan keputusan pengguna (kirim/batal) pada `extension/content_main.js` serta `extension/ui/stub.js` (`tests/test_extension_warn.py`).
+      * Audit privasi statis nol kebocoran PII dan sanitasi `extension/legacy/content.js` (`tests/test_privacy_static.py`).
+      * Pembaruan tabel kebijakan draf menjadi "Cocok", penghapusan klaim JCB, pemisahan KeywordDetector, dan catatan himpunan adversarial 105 negatif.
   - **Syarat Selesai**: Spesifikasi versi aktual dan mode operasi tercatat lengkap pada dokumentasi tugas.
 
 ---

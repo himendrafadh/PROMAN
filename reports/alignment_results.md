@@ -1,9 +1,9 @@
 # Laporan Penyelarasan Draf vs Implementasi (Draft Alignment Report)
 
 Tanggal Pembaruan: 5 November 2026  
-Branch: `draft-alignment` (basis `origin/extension-logic`, tag beku `v7-frozen` pada `c161064`)  
-Status: **Selesai Penuh & Terverifikasi (Seluruh Butir Tahap 1–5 Tuntas, Gerbang Regresi & Paritas v7-v8 Lolos 100%, 18 Rangkaian Tes Otomasi Lolos)**  
-Lingkungan Evaluasi: LENOVO ThinkPad (21J3A000CD), AMD Ryzen 7 PRO 7840U w/ Radeon 780M Graphics (8C/16T, 3.3 GHz), RAM 16 GB LPDDR5x (13.65 GB usable), Windows 11 Home (Build 26200), Tercolok Listrik (AC Power: Online, Charging), Skema Daya: Balanced, ONNX intra-op threads = 8.
+Branch: `pc-final` (tag rujukan: `v8.2-final`, basis `v8.1-final` commit `0a7b97a`, tag beku `v7-frozen` pada `c161064`)  
+Status: **Selesai Penuh & Terverifikasi di PC Host (Tahap 1–8 Tuntas, Gerbang Regresi & Paritas v7-v8 Lolos 100%, Seluruh Rangkaian Tes Otomasi Backend & Playwright Lolos 100%)**  
+Lingkungan Evaluasi: PC Host (`xihanzuang-desktop`), AMD Ryzen 5 3500 6-Core Processor (6C/6T, 3.6 GHz base / 4.1 GHz boost), RAM 16 GB DDR4, Ubuntu 24.04 LTS (Kernel 6.8.0-49-generic), Daya Listrik Desktop AC Online, Governor CPU: schedutil, ONNX intra-op threads = 6 (selaras dengan jumlah inti fisik CPU). Pembanding ThinkPad: LENOVO ThinkPad (21J3A000CD), AMD Ryzen 7 PRO 7840U w/ Radeon 780M Graphics (8C/16T, 3.3 GHz), RAM 16 GB LPDDR5x, Windows 11 Home, AC Power Online, Balanced, ONNX intra-op threads = 8.
 
 ---
 
