@@ -85,8 +85,17 @@ def main():
         },
     ]
 
+    import subprocess
+    from datetime import datetime, timezone
+
+    commit_sha = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=str(ROOT)).decode("utf-8").strip()
+    main_py_sha256 = hashlib.sha256((ROOT / "main.py").read_bytes()).hexdigest()
+    ts = datetime.now(timezone.utc).isoformat()
+
     report = {
-        "timestamp": "2026-11-04T22:00:00",
+        "commit_sha": commit_sha,
+        "main_py_sha256": main_py_sha256,
+        "timestamp": ts,
         "methodology": "Normalized (entity_type, start, end, value) for PERSON, NIK, PHONE, EMAIL, NPWP, ADDRESS, SHA256 hashed per prompt.",
         "datasets": {},
         "overall_parity_verified": True,

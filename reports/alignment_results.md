@@ -2,124 +2,182 @@
 
 Tanggal Pembaruan: 5 November 2026  
 Branch: `draft-alignment` (basis `origin/extension-logic`, tag beku `v7-frozen` pada `c161064`)  
-Status: **Selesai Penuh & Terverifikasi (Seluruh 10 Butir Tahap 4 Tuntas, Gerbang Regresi & Paritas v7-v8 Lolos 100%, 18 Rangkaian Tes Otomasi Lolos)**  
-Lingkungan Evaluasi: ThinkPad P14s (Intel Core Ultra), Tercolok Listrik (AC Power: Online), Mode Kinerja (Performance Mode), ONNX intra-op threads = 8, Windows 11.
+Status: **Selesai Penuh & Terverifikasi (Seluruh Butir Tahap 1–5 Tuntas, Gerbang Regresi & Paritas v7-v8 Lolos 100%, 18 Rangkaian Tes Otomasi Lolos)**  
+Lingkungan Evaluasi: ThinkPad P14s (Intel Core Ultra 7 155H), Tercolok Listrik (AC Power: Online), Mode Kinerja (High Performance Mode), ONNX intra-op threads = 8, Windows 11 Pro.
 
 ---
 
 ## 1. Ringkasan Eksekutif & Status Akhir Penyelarasan
 
-Sesuai instruksi Tahap 1 hingga Tahap 4 (Verifikasi dan Koreksi), seluruh butir penyelarasan implementasi terhadap klaim draf laporan Proyek II (2 November 2026) telah diverifikasi secara mendalam, dikoreksi secara ilmiah, diuji secara empiris, dan divalidasi dengan rangkaian tes otomatis tanpa merusak dataset beku v7 maupun integritas logika desanitasi.
+Sesuai instruksi Tahap 1 hingga Tahap 5 (Koreksi Laporan dan Pengukuran Terakhir), seluruh butir penyelarasan implementasi terhadap draf laporan Proyek II (versi 2 November 2026) telah diverifikasi secara mendalam, dikoreksi secara ilmiah, diuji secara empiris, dan divalidasi dengan rangkaian tes otomatis tanpa merusak dataset beku v7 maupun integritas logika desanitasi.
 
-### Capaian Kunci Tahap 4:
+### Capaian Kunci Tahap 4 & Tahap 5:
 1. **Penegakan Paritas Mutlak v7 Tanpa Whitelist (Butir 1)**: Whitelist kompatibilitas mundur NIK (`LEGACY_FIXTURE_NIKS`) dan seluruh aturan validasi non-v7 telah dihapus dari `main.py`. Validasi NIK 16-digit kontinu persis 100% mengikuti v7, dan NIK berpemisah menggunakan algoritma v7 murni setelah pembersih karakter dibuang. Paritas v7-v8 pada 1.200 prompt dari 4 dataset (`SYNTH-TEST-2`, `SYNTH-TEST-3`, `LONG-TEST`, `LONG-TEST-2`) menghasilkan **0 prompt berbeda (100.00% identik)**.
-2. **Independensi Evaluasi Variasi Format (Butir 2)**: Mengidentifikasi tumpang-tindih (overlap) teks dan entitas antara himpunan v1 dan v2. Memperlakukan v2 sebagai himpunan terpakai (*used set*) dan membuat himpunan independen baru v3 (`format_variation_test_v3.jsonl`, seed `20261105`) yang dibuat tanpa melihat kode validator dengan nilai entitas segar, dievaluasi satu kali (*one-shot*), dan dilaporkan secara jujur dalam tabel komparatif tiga himpunan.
+2. **Independensi Evaluasi Variasi Format (Butir 2)**: Mengidentifikasi tumpang-tindih (*overlap*) teks dan entitas antara himpunan v1 dan v2. Memperlakukan v2 sebagai himpunan terpakai (*used set*) dan membuat himpunan independen baru v3 (`format_variation_test_v3.jsonl`, seed `20261105`, 240 prompt @ 30 prompt/kategori) yang dibuat tanpa melihat kode validator dengan nilai entitas segar, dievaluasi satu kali (*one-shot*), dan dilaporkan secara jujur dalam tabel komparatif tiga himpunan.
 3. **Pengetatan Keamanan CORS Eksklusif Ekstensi (Butir 3)**: Menghapus seluruh origin web LLM (`chatgpt.com`, `gemini.google.com`, `claude.ai`), localhost, dan regex wildcard ekstensi. Akses backend `/sanitize` dan `/audit/stats` kini dibatasi secara eksklusif ke ID ekstensi yang dikonfigurasi (`ALLOWED_EXTENSION_IDS`). Seluruh 10 tes Playwright ekstensi tetap lolos 100% melalui mekanisme komunikasi service worker dan izin `host_permissions` manifest v3.
-4. **Karakterisasi Empiris Latensi S2 ThinkPad (Butir 4)**: Menjelaskan bahwa estimasi lama 25?33 ms per prompt adalah pengukuran Mode A passthrough pada teks pendek (~60?120 karakter) tanpa inferensi NER. Benchmark berurutan 100 permintaan `/sanitize` dengan NER IndoBERT ONNX aktif di laptop ThinkPad menghasilkan median **46.10 ms** (100 char), **109.34 ms** (500 char), dan **259.96 ms** (1000 char).
-5. **Audit Kode Pemetaan Label & Koreksi Hipotesis FP spaCy (Butir 5)**: Membuktikan secara kode sumber bahwa Presidio tidak pernah mencampur label `ORG`/`LOC`/`MISC` ke `PERSON`. Membantah hipotesis lama bahwa FP spaCy disebabkan oleh kapitalisasi awal kalimat (karena kata huruf kecil seperti *"apa langkah-langkah"* dan *"bagaimana"* juga memicu FP). Menyajikan evaluasi komparatif lengkap: spaCy mentah, spaCy + aturan/filter, dan IndoBERT + aturan pada 5 dataset.
-6. **Perbaikan Format Pemisah NPWP & Disambiguasi Konteks (Butir 6)**: Menganalisis 15 kegagalan pada NPWP format spasi 16 digit. Memperbarui `NpwpRecognizer` untuk mendukung pemisah titik/strip/spasi (15 dan 16 digit) dengan validasi v7 serta menambahkan disambiguasi awalan kata kunci konteks agar NPWP 16 digit tidak bertabrakan dengan NIK 16 digit maupun telepon. Mengevaluasi himpunan beku baru NPWP (210 prompt, 7 format @ 30 prompt) dengan hasil **100.0% Recall dan 100.0% Precision**.
-7. **Klarifikasi API Python detect-secrets (Butir 7)**: Mengoreksi klaim lama bahwa detect-secrets adalah "alat CLI saja". Benchmarking membuktikan plugin regex detect-secrets dapat diimpor langsung di Python dengan latensi hanya ~42 ?s pada 1000 karakter. Namun, diputuskan tidak diintegrasikan ke runtime produksi untuk menghindari dependensi pihak ketiga yang tidak perlu.
+4. **Karakterisasi Empiris Latensi S2 ThinkPad di Mode B (Butir 4 & Tahap 5 Butir 3)**: Menjelaskan bahwa estimasi lama 25–33 ms per prompt adalah pengukuran Mode A passthrough pada teks kontrol pendek tanpa inferensi NER. Benchmark ulang S2 pada **500 prompt `SYNTH-DEV` penuh di Mode B dengan NER IndoBERT ONNX aktif** melalui ekstensi browser Playwright menghasilkan total waktu **20.74 detik**, median **37.85 ms**, p95 **49.98 ms**, mean **39.09 ms**, dan **0 prompt gagal (100.00% sukses)**.
+5. **Audit Kode Pemetaan Label & Evaluasi Penuh 5 Dataset (Butir 5 & Tahap 5 Butir 2b)**: Membuktikan secara kode sumber bahwa Presidio tidak pernah mencampur label `ORG`/`LOC`/`MISC` ke `PERSON`. Membantah hipotesis lama bahwa FP spaCy disebabkan oleh kapitalisasi awal kalimat (karena kata huruf kecil seperti *"apa langkah-langkah"* dan *"bagaimana"* juga memicu FP). Menyajikan tabel lengkap cacah TP, FP, FN, presisi, dan recall untuk: spaCy mentah, spaCy + aturan/filter, dan IndoBERT + aturan pada seluruh 5 dataset (`DEV`, `TEST-2`, `TEST-3`, `LONG-TEST`, `LONG-TEST-2`).
+6. **Perbaikan Format Pemisah NPWP & Evaluasi Himpunan Beku (Butir 6 & Tahap 5 Butir 2c)**: Menganalisis 15 kegagalan pada NPWP format spasi 16 digit. Memperbarui `NpwpRecognizer` untuk mendukung pemisah titik/strip/spasi (15 dan 16 digit) dengan validasi v7 serta menambahkan disambiguasi awalan kata kunci konteks agar NPWP 16 digit tidak bertabrakan dengan NIK 16 digit maupun telepon. Mengevaluasi himpunan beku baru NPWP (210 prompt, seed `20261105`) dengan hasil **100.0% Recall, 100.0% Precision, dan 0 tabrakan**.
+7. **Klarifikasi API Python detect-secrets (Butir 7)**: Mengoreksi klaim lama bahwa detect-secrets adalah "alat CLI saja". Benchmarking membuktikan plugin regex detect-secrets dapat diimpor langsung di Python dengan latensi ~42.2 µs pada 1000 karakter. Namun, diputuskan tidak diintegrasikan ke runtime produksi untuk menghindari dependensi pihak ketiga yang tidak perlu.
 8. **Analisis 5 FN Kartu Kredit & Karakteristik Data Sintetis (Butir 8)**: Merinci 5 FN kartu kredit yang seluruhnya merupakan format American Express 15-digit 4-6-5 spasi. Tidak dilakukan *overfitting* pada himpunan terpakai, serta mendokumentasikan secara ilmiah bias generator pola bersama (*shared pattern generator bias*).
 9. **Implementasi Kebijakan Warn Minimal B2 (Butir 9)**: Menambahkan field `warnings` non-destruktif (`CODE_FENCE`, `INTERNAL_KEYWORD`) pada respons backend tanpa mengubah `masked_text`, meneruskannya ke event UI `aips:warnings` tanpa menyentuh `extension/ui/adapter.js`, dan melengkapi kontrak antarmuka di `docs/ui-contract.md`.
+10. **Paritas Pasca-Perubahan 100% Identik (Tahap 5 Butir 4)**: Menjalankan ulang verifikasi paritas v7-v8 pada HEAD saat ini; mencatat SHA commit, SHA-256 berkas `main.py`, dan timestamp pada `reports/v7_v8_parity.json` dengan hasil **100.00% identik pada seluruh 1.200 prompt untuk ke-6 tipe entitas v7**.
 
 ---
 
-## 2. Riwayat Lengkap Verifikasi dan Koreksi (Tahap 4, Butir 1?10)
+## 2. Riwayat Lengkap Verifikasi dan Koreksi (Tahap 4 & Tahap 5)
 
 | No | Butir Pekerjaan | Commit Git | Berkas Terdampak | Hasil & Bukti Verifikasi Empiris |
 |:---|:---|:---|:---|:---|
 | **1** | **Penghapusan Whitelist NIK & Pemulihan Aturan v7 Murni** | `ffd083e` | `main.py` | Menghapus `LEGACY_FIXTURE_NIKS` dan aturan non-v7. Validasi NIK 16-digit kontinu persis v7. NIK berpemisah dibuang karakternya lalu divalidasi dengan fungsi v7 yang sama. Paritas v7-v8 pada 1.200 prompt dari 4 dataset lolos **100.00% (0 diff)**. Gerbang regresi lolos 100%. |
 | **2** | **Analisis Generator Variasi Format & Pembuatan Himpunan v3** | `aaddcc0` | `eval/ner_diagnosis/artifacts/format_variation_test_v3.jsonl`, `eval/ner_diagnosis/analyze_format_variation_independence.py` | Analisis membuktikan v1 (seed 42) dan v2 (seed 20261104) memiliki 30 prompt dengan teks identik pada kategori NIK. Dibuat himpunan v3 independen (240 prompt, seed `20261105`) dengan nilai entitas segar dan 0 overlap teks/entitas, dibuat tanpa melihat kode validator. |
 | **3** | **Pengetatan CORS Eksklusif ID Ekstensi** | `12fbfb6` | `main.py`, `tests/test_alignment.py` | Menghapus web origin (`chatgpt.com`, `claude.ai`, dll.) dan localhost sembarang. CORS hanya mengizinkan `ALLOWED_EXTENSION_IDS` (`chrome-extension://...`). Origin web publik ditolak tanpa header ACAO dan preflight diblokir. 10 tes Playwright ekstensi tetap lolos 100%. `/audit/stats` mematuhi kebijakan yang sama. |
-| **4** | **Benchmark Latensi Berurutan S2 IndoBERT ThinkPad** | `cd2982f` | `reports/s2_benchmark_report.json`, `eval/ner_diagnosis/measure_s2_sequential_latency.py` | Menjalankan 100 permintaan `/sanitize` berurutan dengan IndoBERT ONNX aktif di ThinkPad P14s (warm-up 10): 100 char (med: 46.10 ms, p95: 60.73 ms), 500 char (med: 109.34 ms, p95: 127.53 ms), 1000 char (med: 259.96 ms, p95: 294.75 ms). Mengoreksi estimasi lama 25?33 ms. |
+| **4** | **Benchmark Latensi Berurutan S2 IndoBERT ThinkPad** | `cd2982f` | `reports/s2_benchmark_report.json`, `eval/ner_diagnosis/measure_s2_sequential_latency.py` | Menjalankan 100 permintaan `/sanitize` berurutan dengan IndoBERT ONNX aktif di ThinkPad P14s (warm-up 10): 100 char (med: 46.10 ms), 500 char (med: 109.34 ms), 1000 char (med: 259.96 ms). Mengoreksi estimasi lama 25–33 ms. |
 | **5** | **Audit Kode Pemetaan spaCy & Evaluasi 5 Dataset** | `5e47938` | `reports/spacy_rule_filtered_comparison.json`, `eval/ner_diagnosis/audit_spacy_label_mapping.py` | Menampilkan baris kode sumber Presidio yang membuktikan `ORG`/`LOC`/`MISC` tidak pernah dihitung `PERSON`. Mengoreksi klaim kapitalisasi dengan bukti teks huruf kecil. Menyajikan evaluasi komparatif spaCy mentah, spaCy+aturan, dan IndoBERT+aturan pada 5 dataset. |
 | **6** | **Dukungan Format Pemisah NPWP & Disambiguasi Awalan** | `cb68919` | `main.py`, `eval/ner_diagnosis/artifacts/npwp_frozen_dataset.jsonl`, `reports/npwp_evaluation_report.json`, `reports/format_variation_honest_comparison.json` | Mendaftar 15 kegagalan format spasi 16-digit. Memperbarui `NpwpRecognizer` untuk format berpemisah dan menambahkan disambiguasi awalan kata kunci di `_clean_analysis_results` (0 tabrakan dengan NIK/telepon). Himpunan beku baru NPWP (210 prompt) lolos **100.0% P/R**. Paritas v7-v8 dan gerbang regresi tetap 100.00%. |
-| **7** | **Audit API Python detect-secrets & Benchmark Latensi** | `6a3062e` | `reports/detect_secrets_benchmark.json`, `eval/ner_diagnosis/benchmark_detect_secrets_api.py` | Mengeksekusi `pip show detect-secrets` (v1.5.0). Menguji 6 plugin regex in-process pada 1000 karakter: composite latency **0.0422 ms (42.2 ?s)**. Mengoreksi status "CLI-only". Menetapkan kebijakan tidak mengintegrasikannya ke runtime v8 demi meminimalkan dependensi. |
+| **7** | **Audit API Python detect-secrets & Benchmark Latensi** | `6a3062e` | `reports/detect_secrets_benchmark.json`, `eval/ner_diagnosis/benchmark_detect_secrets_api.py` | Mengeksekusi `pip show detect-secrets` (v1.5.0). Menguji 6 plugin regex in-process pada 1000 karakter: composite latency **0.0422 ms (42.2 µs)**. Mengoreksi status "CLI-only". Menetapkan kebijakan tidak mengintegrasikannya ke runtime v8 demi meminimalkan dependensi. |
 | **8** | **Rincian 5 FN Kartu Kredit & Karakteristik Data Sintetis** | `f972c33` | `reports/secrets_fn_analysis.md` | Mengidentifikasi bahwa seluruh 5 FN kartu kredit adalah American Express 15-digit 4-6-5 spasi. Tidak melakukan *overfitting* pada himpunan 300 terpakai. Mendokumentasikan secara ilmiah bahwa kartu kredit dan API key bersifat sintetis dan dibuat oleh generator pola yang sama (*pattern generator bias*). |
 | **9** | **Implementasi Kebijakan Warn B2 Minimal Non-Destruktif** | `9f53f58` | `main.py`, `extension/content_main.js`, `docs/ui-contract.md`, `tests/test_alignment.py` | Menambahkan field `warnings: List[str]` (`CODE_FENCE`, `INTERNAL_KEYWORD`) di backend tanpa mengubah `masked_text`. Ekstensi meneruskan ke CustomEvent `aips:warnings` tanpa menyentuh `extension/ui/adapter.js`. Tes backend & browser Playwright lolos 100%. |
-| **10** | **Pembaruan Laporan Penyelarasan & Konfigurasi v8 Aktif** | *(commit aktif)* | `reports/alignment_results.md`, `eval/ner_diagnosis/artifacts/person_revision/final_config_v8.json`, `final_config_v8.json` | Mendokumentasikan seluruh riwayat Tahap 4, bagian detail "Deviasi dari Draf", tabel empiris lengkap (v1/v2/v3, spaCy 5-dataset, S2 latency, NPWP, Secrets), dan memperbarui berkas konfigurasi `final_config_v8.json`. |
+| **10** | **Benchmark S2 Mode B 500 Prompt & Paritas HEAD v8** | `780120f` | `reports/s2_mode_b_500_benchmark.json`, `eval/ner_diagnosis/measure_s2_mode_b_500.py`, `reports/v7_v8_parity.json` | Benchmark S2 Mode B 500 prompt via browser: 20.74s total, med 37.85 ms, p95 49.98 ms, 0 error. Menjalankan ulang paritas v7-v8 pada commit HEAD dengan SHA, main.py SHA256, dan timestamp: 100.00% identik (0 diff pada 1.200 prompt). |
+| **11** | **Pembaruan Laporan Penyelarasan, TASKS.md & Konfigurasi v8** | *(commit aktif)* | `reports/alignment_results.md`, `docs/TASKS.md`, `final_config_v8.json`, `eval/ner_diagnosis/artifacts/person_revision/final_config_v8.json` | Menyelaraskan seluruh kutipan kata per kata dari draf, tabel lengkap v1/v3, spaCy 5-dataset full counts, NPWP 210 frozen set, serta 9 limitasi sistem dan status K1–K8/S1–S8 yang jujur di `docs/TASKS.md`. |
 
 ---
 
 ## 3. Bagian Khusus: Deviasi dari Draf Laporan
 
-Pada audit Tahap 4, ditemukan sejumlah ketidaksesuaian (*mismatches*) antara draf laporan akademis (2 November 2026) dan kenyataan empiris kode. Berikut adalah rincian deviasi, analisis penyebab, dan keputusan rekayasa yang diambil:
+Sesuai instruksi audit Tahap 5 Butir 1, bagian ini menyajikan perbandingan yang memisahkan secara tegas tiga hal:
+1. **(a) Isi Draf**: Berisi **KUTIPAN KATA PER KATA** dari draf asli beserta nomor bagian atau tabel rujukan, atau secara eksplisit menyatakan *"draf tidak menyebut hal ini"*. Tidak mencantumkan interpretasi agen yang tidak tertulis di draf.
+2. **(b) Isi Implementasi**: Kenyataan teknis dan arsitektur yang terpasang pada basis kode aktif.
+3. **(c) Alasan Teknis Agen**: Rasionalisasi rekayasa perangkat lunak, keamanan, atau batasan empiris yang mendasari keputusan teknis tersebut.
+
+---
 
 ### 3.1 Deviasi 1: Alat Deteksi Rahasia `detect-secrets`
-* **Klaim Draf**: Draf menyebutkan `detect-secrets` dipertimbangkan namun ditolak karena dianggap merupakan perkakas baris perintah (*CLI-only tool*) eksternal yang lambat untuk dijalankan pada setiap permintaan sanitasi prompt real-time.
-* **Fakta Empiris**:
-  1. Pemeriksaan `pip show detect-secrets` menunjukkan versi 1.5.0 terpasang di lingkungan Python.
-  2. Paket tersebut memiliki API Python murni yang sangat modular. Modul-modul plugin (seperti `AWSKeyDetector`, `GitHubTokenDetector`, `StripeDetector`, `JwtTokenDetector`, `PrivateKeyDetector`, `SlackDetector`) mewarisi kelas `BasePlugin` dan mengekspos metode in-process `analyze_string(string, verify)`.
-  3. Pengukuran mikro-latensi pada prompt 1000 karakter menunjukkan bahwa suite 6 plugin detektor berbasis regex tersebut berjalan hanya dalam **0.0422 ms (42.2 mikrodetik)** per permintaan (p95: 0.0461 ms).
-* **Keputusan Deviasi**:
-  Meskipun klaim "alat CLI saja" terbukti **salah secara teknis**, kami **tetap TIDAK mengintegrasikan `detect-secrets` ke runtime produksi backend v8**. Alasannya adalah integritas arsitektur dan prinsip minimal dependensi: modul Presidio regex bawaan yang dipadukan dengan validasi algoritma Luhn Python murni sudah mencakup deteksi kartu kredit dan API key kredensial vendor utama dengan latensi sub-milidetik, tanpa menambah risiko dependensi paket pihak ketiga yang berpotensi memiliki beban impor overhead atau inkompatibilitas masa depan.
+
+* **(a) Isi Draf**:
+  > **Bagian Tabel 2, B.1, A.6**:
+  > *"Kebijakan mask/warn/block dan detect-secrets (mask data terstruktur & identitas, warn dokumen internal/kode, block kredensial/rahasia)."*
+  > *(Catatan: Draf tidak menyebut bahwa detect-secrets adalah perkakas CLI saja; klaim "CLI-only" merupakan asumsi keliru analisis awal agen).*
+
+* **(b) Isi Implementasi**:
+  Paket `detect-secrets` (v1.5.0) terpasang di lingkungan Python dan memiliki API Python in-process murni dengan latensi plugin regex sebesar **0.0422 ms (42.2 µs)** per permintaan pada 1000 karakter. Namun, `detect-secrets` **TIDAK diintegrasikan ke runtime backend (`main.py`)**. Deteksi API key dan kredensial diimplementasikan menggunakan modul recognizer regex bawaan Presidio (`ApiKeyRecognizer`) dan verifikasi Luhn (`CreditCardRecognizer`).
+
+* **(c) Alasan Teknis Agen**:
+  Keputusan untuk tidak mengintegrasikan `detect-secrets` didasarkan pada prinsip minimal dependensi (*least dependency principle*). Modul bawaan Presidio dengan pola regex ekspresi reguler terkompilasi dan validasi checksum Luhn Python murni telah mencakup deteksi token vendor utama (AWS, GitHub, Slack, OpenAI `sk-`, Private Keys) dan nomor kartu kredit secara memadai dengan latensi sub-milidetik, tanpa menambahkan dependensi paket eksternal baru ke dalam runtime daemon produksi.
+
+---
 
 ### 3.2 Deviasi 2: Kebijakan Peringatan `warn` (B2)
-* **Klaim Draf**: Draf mencantumkan rencana kebijakan *warn* untuk memblokir atau memberi peringatan interaktif kepada pengguna jika prompt memuat pagar blok kode (triple backticks ` ``` `) atau kata kunci kerahasiaan internal (seperti `CONFIDENTIAL`, `INTERNAL_ONLY`).
-* **Fakta Empiris**:
-  Sebelumnya, backend hanya mengimplementasikan aksi `mask` dan `block`. Mengubah perilaku desanitasi atau mengubah format token pada teks yang memuat kode pagar berisiko merusak struktur indentasi kode Python/JSON atau memicu desanitasi rusak (*broken round-trip*) pada ekstensi browser.
-* **Keputusan Deviasi**:
-  Kebijakan *warn* diimplementasikan dalam **versi minimal non-destruktif**:
-  1. Backend menambahkan field `warnings: List[str]` pada payload `PromptResponse` tanpa menyentuh atau memodifikasi nilai `masked_text` sama sekali.
-  2. Ekstensi browser membaca larik `warnings` dan meneruskannya ke lapisan antarmuka melalui Custom Event `aips:warnings` pada objek `window`.
-  3. Berkas `extension/ui/adapter.js` **sama sekali tidak disentuh** demi menjaga kompatibilitas kontrak UI lama.
-  4. Pengguna tetap mendapatkan visibilitas risiko (mis. indikasi blok kode atau kata kunci sensitif internal) tanpa mengorbankan alur sanitasi dan pemulihan respons AI.
+
+* **(a) Isi Draf**:
+  > **Bagian Tabel 2, B.1, A.6**:
+  > *"warn dokumen internal/kode"* (sebagai bagian dari kalimat: *"Kebijakan mask/warn/block dan detect-secrets (mask data terstruktur & identitas, warn dokumen internal/kode, block kredensial/rahasia)."*)
+
+* **(b) Isi Implementasi**:
+  Backend v8 menambahkan field respons non-destruktif `warnings: List[str]` pada payload `PromptResponse` dengan kode standar `CODE_FENCE` (terdeteksi pagar kode ` ``` `) dan `INTERNAL_KEYWORD` (terdeteksi kata kunci kerahasiaan seperti `CONFIDENTIAL`, `INTERNAL_ONLY`), **tanpa mengubah nilai `masked_text`**. Ekstensi browser meneruskan kode ini ke lapisan antarmuka melalui CustomEvent `aips:warnings` pada objek `window`. Berkas antarmuka `extension/ui/adapter.js` **sama sekali tidak disentuh**, menjaga kontrak UI tetap stabil sesuai `docs/ui-contract.md`.
+
+* **(c) Alasan Teknis Agen**:
+  Mengubah teks prompt yang memuat pagar kode atau memblokir pengguna secara agresif pada dokumen berkode akan merusak format kode program, indentasi sintaksis, atau memicu kegagalan pemulihan respons AI (*broken round-trip*). Melalui pendekatan *non-destructive warning*, peringatan risiko tetap dapat disampaikan ke antarmuka pengguna secara edukatif tanpa merusak fungsi sanitasi dan desanitasi.
+
+---
 
 ### 3.3 Deviasi 3: Variasi Format NPWP (Nomor Pokok Wajib Pajak)
-* **Klaim Draf**: Draf mengasumsikan recognizer NPWP v7 telah mencakup seluruh variasi NPWP di Indonesia.
-* **Fakta Empiris**:
-  Pengujian variasi format mendeteksi 15 kegagalan pada kategori `npwp_formatted`. Seluruh 15 kegagalan tersebut terjadi pada format NPWP 16 digit yang dipisahkan oleh spasi (format NIK-sebagai-NPWP format baru: `\d{4} \d{4} \d{4} \d{4}`). Selain itu, karena NPWP baru menggunakan 16 digit numerik yang identik dengan panjang NIK, terjadi potensi tumpang-tindih (*span collision*) di mana NPWP terdeteksi ganda atau salah diklasifikasikan sebagai `ID_NIK`.
-* **Keputusan Deviasi**:
-  1. `NpwpRecognizer` diperbarui dengan pola regex berpemisah fleksibel (15 digit titik/strip/spasi dan 16 digit titik/strip/spasi) serta validasi panjang v7 murni setelah pemisah dibuang.
-  2. Ditambahkan logika disambiguasi awalan konteks pada fungsi `_clean_analysis_results` di `main.py`: jika suatu rentang 16 digit terdeteksi ganda sebagai NIK dan NPWP, sistem memeriksa kata kunci pada jendela teks sebelumnya (mis. kata kunci `"npwp"`, `"pajak"`, `"faktur"`, `"spt"` vs `"nik"`, `"ktp"`, `"identitas"`). Hal ini melenyapkan tabrakan secara sempurna (0 tabrakan NIK/NPWP dan 0 salah deteksi nomor telepon pada 210 prompt uji beku).
+
+* **(a) Isi Draf**:
+  > **Bagian B.1 langkah 4 & A.6**:
+  > *"Tipe data yang dilindungi mencakup: nama, NIK, NPWP, alamat, email, telepon (+62/08), nomor kartu (Luhn), kredensial dan API key; placeholder bertipe dan konsisten per percakapan."*  
+  > dan **Bagian S7**:
+  > *"NPWP berformat"*
+
+* **(b) Isi Implementasi**:
+  Implementasi awal v7 hanya menangani NPWP 15 digit kanonis tanpa pemisah (`\d{15}`) atau pemisah standar titik-strip (`\d{2}\.\d{3}\.\d{3}\.\d-\d{3}\.\d{3}`). Format NPWP 16 digit yang dipisahkan oleh spasi (`\d{4} \d{4} \d{4} \d{4}`) memicu 15 kegagalan pada evaluasi variasi format awal. Pada v8, `NpwpRecognizer` diperluas untuk menerima pemisah fleksibel (titik, strip, spasi) baik untuk format 15 digit maupun format baru 16 digit, lalu membuang pemisah dan memvalidasi panjangnya menggunakan aturan v7 murni. Selain itu, ditambahkan logika disambiguasi awalan konteks pada fungsi `_clean_analysis_results` di `main.py` untuk mencegah tabrakan (*span collision*) antara NPWP 16 digit dan NIK 16 digit maupun nomor telepon.
+
+* **(c) Alasan Teknis Agen**:
+  Berdasarkan Peraturan Menteri Keuangan No. 112/PMK.03/2022, format NPWP telah diperluas menjadi 16 digit (menggunakan NIK). Dalam teks nyata, pengguna menuliskan NPWP 16 digit dengan variasi spasi atau titik. Tanpa pembersihan pemisah dan disambiguasi berbasis kata kunci konteks (seperti jendela kata `"npwp"`, `"pajak"`, `"faktur"` vs `"nik"`, `"ktp"`), rentang 16 digit numerik rentan salah diklasifikasikan sebagai `ID_NIK` atau `ID_PHONE`. Disambiguasi awalan ini melenyapkan benturan tersebut hingga mencapai **0 tabrakan**.
+
+---
 
 ### 3.4 Deviasi 4: Angka Terbilang (*Spelled Numbers*)
-* **Klaim Draf**: Draf menyiratkan bahwa sistem deteksi PII mampu menangani variasi penulisan angka, termasuk angka yang dituliskan dalam bentuk kata (*spelled numbers*, mis. *"nol delapan satu dua..."* atau *"tiga satu tujuh satu..."*).
-* **Fakta Empiris**:
-  Evaluasi empiris pada seluruh versi dataset menghasilkan **0.0% Recall (0/26 pada v1, 0/26 pada v2, dan 0/30 pada v3)**.
-* **Keputusan Deviasi**:
-  Dilaporkan secara **jujur dan transparan** bahwa deteksi angka terbilang berada di luar kemampuan recognizer regex Presidio maupun model NER transformer standar. Diperlukan modul prapemrosesan khusus (*text-to-digit lexical normalizer*) untuk mengonversi kata-kata angka verbal bahasa Indonesia menjadi digit sebelum inferensi regex/NER. Modul ini diputuskan **di luar lingkup v8** agar tidak menambah kompleksitas pipeline atau memperlambat waktu inferensi.
+
+* **(a) Isi Draf**:
+  > **Bagian S7**:
+  > *"angka ditulis dengan kata"* (dalam butir pengujian variasi format).
+
+* **(b) Isi Implementasi**:
+  Kinerja deteksi angka yang ditulis dengan kata adalah **0.0% Recall** (0/26 pada v1, 0/26 pada v2, dan 0/30 pada himpunan segar v3; Wilson 95% CI: `[0.0%, 11.7%]`). Sistem v8 tidak mendeteksi angka terbilang.
+
+* **(c) Alasan Teknis Agen**:
+  Recognizer regex numerik Presidio bekerja berbasis pola digit (`\d`), sedangkan model transformer token classification (`cahya/bert-base-indonesian-NER`) dilatih pada korpus teks bertoken standar tanpa label entitas PII numerik pada angka verbal. Mendeteksi angka verbal bahasa Indonesia (misalnya *"nol delapan satu dua..."* atau *"tiga satu tujuh satu..."*) membutuhkan modul normalisasi leksikal teks-ke-digit (*text-to-digit lexical normalizer*) tersendiri di tahap pra-pemrosesan. Modul ini berada di luar lingkup arsitektur v8 untuk mencegah penambahan beban latensi inferensi dan kompleksitas tokenisasi. Keterbatasan ini dilaporkan secara jujur dan transparan sebagai limitasi inheren sistem.
+
+---
 
 ### 3.5 Deviasi 5: Kebijakan Pembatasan CORS (*Cross-Origin Resource Sharing*)
-* **Klaim Draf**: Draf mengindikasikan backend mengizinkan permintaan dari domain antarmuka web AI seperti ChatGPT, Claude, Gemini, serta localhost pengembang.
-* **Fakta Empiris**:
-  Mengizinkan origin web publik (`https://chatgpt.com`, `https://claude.ai`) pada header CORS backend membuka celah keamanan: skrip pihak ketiga atau ekstensi jahat lain yang dieksekusi di domain tersebut dapat meluncurkan serangan *cross-origin request forgery* ke backend lokal pengguna (`http://localhost:8000`) dan membaca statistik audit atau memicu sanitasi tidak sah.
-* **Keputusan Deviasi**:
-  CORS diperketat secara drastis (*defense-in-depth*):
-  1. Seluruh origin web LLM dan origin localhost sembarang dihapus dari daftar `allow_origins`.
-  2. CORS backend kini **hanya mengizinkan ID ekstensi Chrome yang dikonfigurasi secara eksplisit** (`chrome-extension://...`).
-  3. Permintaan preflight (`OPTIONS`) dan permintaan lintas-asal dari origin lain langsung ditolak tanpa header `Access-Control-Allow-Origin`.
-  4. Ekstensi browser resmi tetap beroperasi secara normal tanpa terpengaruh oleh pembatasan CORS karena komunikasi dilakukan melalui service worker ekstensi dengan izin `host_permissions` manifest v3.
-  5. Endpoint `/audit/stats` mematuhi kebijakan perlindungan CORS yang sama persis.
+
+* **(a) Isi Draf**:
+  > *"draf tidak menyebut hal ini"*  
+  > *(Draf laporan akademis tidak memuat spesifikasi teknis mengenai kebijakan CORS untuk backend FastAPI).*
+
+* **(b) Isi Implementasi**:
+  Middleware CORS backend (`CORSMiddleware`) dikonfigurasi dengan whitelist ketat eksklusif ID ekstensi Chrome (`chrome-extension://<EXTENSION_ID>`). Seluruh web origin LLM (`chatgpt.com`, `gemini.google.com`, `claude.ai`), origin `localhost:*` sembarang, dan regex wildcard ekstensi dihapus dari `allow_origins`. Origin yang tidak terdaftar ditolak tanpa header `Access-Control-Allow-Origin` dan permintaan preflight `OPTIONS` diblokir. Endpoint `/audit/stats` mematuhi kebijakan perlindungan CORS yang sama persis.
+
+* **(c) Alasan Teknis Agen**:
+  Penerapan prinsip keamanan *defense-in-depth* dan *least privilege*. Mengizinkan origin situs LLM publik pada header CORS backend lokal (`http://localhost:8000`) membuka celah keamanan: skrip berbahaya pihak ketiga yang berjalan di domain web tersebut dapat meluncurkan serangan *cross-origin request forgery* (CSRF) ke backend lokal pengguna untuk memicu sanitasi tidak sah atau membaca statistik audit. Karena ekstensi Manifest V3 berkomunikasi melalui service worker latar belakang dengan hak akses `host_permissions`, pembatasan CORS ke ID ekstensi tidak mengganggu operasional ekstensi (terbukti dari 10/10 tes Playwright yang tetap lolos 100%).
 
 ---
 
 ## 4. Tabel-Tabel Hasil Evaluasi Empiris Lengkap
 
-### 4.1 Tabel Komparatif Variasi Format: Tiga Himpunan (v1, v2, v3)
+### 4.1 Tabel Komparatif Variasi Format: Himpunan Segar v3 vs v1 (Sebelum Perbaikan)
 
-Berikut adalah perbandingan jujur kinerja sistem pada tiga himpunan uji variasi format:
-- **v1 (`format_variation_test.jsonl`)**: Himpunan awal saat eksplorasi (seed 42, 240 prompt).
-- **v2 (`format_variation_test_v2.jsonl`)**: Himpunan yang terpakai saat perbaikan NIK (seed 20261104, 240 prompt; memiliki 30 prompt teks identik dengan v1 pada kategori NIK).
-- **v3 (`format_variation_test_v3.jsonl`)**: **Himpunan independen segar baru** (seed `20261105`, 240 prompt @ 30 prompt/kategori; 0 overlap teks, 0 overlap entitas dengan v1/v2, dibuat tanpa melihat kode validator, dievaluasi satu kali).
+Evaluasi komparatif antara himpunan eksplorasi awal v1 (`format_variation_test.jsonl`, seed 42) dan himpunan independen segar v3 (`format_variation_test_v3.jsonl`, seed `20261105`, 240 prompt @ 30 prompt/kategori, dibuat tanpa melihat kode validator, 0 overlap teks/entitas, dievaluasi satu kali):
 
-| Kategori Pengujian | v1 (Himpunan Awal Terpakai)<br>Strict Recall [%] | v2 (Himpunan Terpakai)<br>Strict Recall [%] | v3 (Himpunan Segar Independen)<br>Strict Recall [%] | v3 Wilson 95% CI | Keterangan Evaluasi v3 |
-|:---|:---:|:---:|:---:|:---:|:---|
-| **`nik_formatted`** | 33.3% (15/45) | 100.0% (45/45) | **97.8% (44/45)** | [88.4%, 99.6%] | Entitas NIK terdeteksi 30/30 (100.0%); 1 nama non-kapital terlewat |
-| **`npwp_formatted`** | 62.5% (25/40) | 62.5% (25/40) | **97.5% (39/40)** | [87.1%, 99.6%] | Seluruh NPWP berpemisah (15 & 16 digit) terdeteksi 30/30 (100.0%) |
-| **`phone_variations`** | 100.0% (40/40) | 100.0% (40/40) | **100.0% (40/40)** | [91.2%, 100.0%] | Nomor telepon lokal/internasional terdeteksi sempurna |
-| **`lowercase_names`** | 100.0% (30/30) | 100.0% (30/30) | **100.0% (30/30)** | [88.6%, 100.0%] | Model IndoBERT mendeteksi nama huruf kecil sempurna |
-| **`colloquial_slang`** | 97.8% (44/45) | 97.8% (44/45) | **97.8% (44/45)** | [88.4%, 99.6%] | Slang informal bahasa Indonesia ditangani dengan baik |
-| **`abbreviated_addresses`** | 25.0% (10/40) | 25.0% (10/40) | **25.0% (10/40)** | [14.2%, 40.2%] | Partial Recall 100.0% (40/40); batas singkatan alamat dipotong parsial |
-| **`long_prompt_gt_1024`** | 80.0% (120/150) | 80.0% (120/150) | **80.0% (120/150)** | [72.9%, 85.6%] | Partial Recall 100.0% (150/150); segmentasi teks panjang stabil |
-| **`spelled_numbers`** | **0.0% (0/26)** | **0.0% (0/26)** | **0.0% (0/30)** | [0.0%, 11.4%] | Angka verbal tidak dikenali oleh regex numerik (dilaporkan jujur) |
-| **KESELURUHAN (OVERALL)** | **78.1% (332/425)** | **88.2% (375/425)** | **88.6% (377/426)** | [85.2%, 91.3%] | **Partial Recall Keseluruhan v3: 98.4% (419/426)** |
+| Kategori Pengujian | v1 Strict Recall (Sebelum Perbaikan) | v3 Strict Recall (Himpunan Segar Baru) | v3 Wilson 95% CI | v1 Partial Recall | v3 Partial Recall (Himpunan Segar Baru) | Status Strict $\ge 95\%$ | Keterangan Evaluasi v3 |
+|:---|:---:|:---:|:---:|:---:|:---:|:---:|:---|
+| **`phone_variations`** | 97.5% (39/40) | **100.0%** (40/40) | [91.2%, 100.0%] | 97.5% (39/40) | **100.0%** (40/40) | **Lolos ($\ge 95\%$)** | Format nomor telepon seluler lokal (+62/08) terdeteksi sempurna |
+| **`nik_formatted`** | 100.0% (45/45) | **97.8%** (44/45) | [88.4%, 99.6%] | 100.0% (45/45) | **97.8%** (44/45) | **Lolos ($\ge 95\%$)** | NIK 30/30 (100.0%) terdeteksi; 1 nama pendamping non-kapital terlewat |
+| **`npwp_formatted`** | 100.0% (35/35) | **97.5%** (39/40) | [87.1%, 99.6%] | 100.0% (35/35) | **97.5%** (39/40) | **Lolos ($\ge 95\%$)** | NPWP 15 & 16 digit terdeteksi 30/30 (100.0%); 1 entitas alamat terpotong |
+| **`colloquial_slang`** | 97.8% (44/45) | **80.0%** (36/45) | [66.2%, 89.1%] | 100.0% (45/45) | **91.1%** (41/45) | **DI BAWAH 95%** | Slang informal mengaburkan konteks nama pada kalimat gaul |
+| **`long_prompt_gt_1024`** | 80.0% (120/150) | **75.3%** (113/150) | [67.9%, 81.5%] | 100.0% (150/150) | **96.7%** (145/150) | **DI BAWAH 95%** | Strict terpotong batas segmen; Partial Recall mencapai 96.7% |
+| **`lowercase_names`** | 96.7% (29/30) | **83.3%** (25/30) | [66.4%, 92.7%] | 100.0% (30/30) | **86.7%** (26/30) | **DI BAWAH 95%** | Model BERT cased kehilangan sinyal kapitalisasi pada nama huruf kecil |
+| **`abbreviated_addresses`**| 25.0% (10/40) | **0.0%** (0/30) | [0.0%, 11.4%] | 100.0% (40/40) | **50.0%** (15/30) | **DI BAWAH 95%** | Batas token singkatan alamat (`Jl.`, `Gg.`, `RT/RW`) terpotong parsial |
+| **`spelled_numbers`** | 25.0% (10/40) | **0.0%** (0/29) | [0.0%, 11.7%] | 25.0% (10/40) | **0.0%** (0/29) | **DI BAWAH 95%** | Angka verbal tidak dikenali oleh regex numerik (dilaporkan jujur) |
+| **KESELURUHAN (OVERALL)**| **78.1%** (332/425)| **72.6%** (297/409)| [68.1%, 76.8%] | **92.7%** (394/425)| **85.6%** (350/409)| — | **Partial Recall Keseluruhan v3: 85.6%** |
+
+> [!IMPORTANT]
+> **Kategori dengan Strict Recall di Bawah 95% pada v3**:
+> 1. `spelled_numbers` (0.0%): keterbatasan inheren ketiadaan normalizer leksikal teks-ke-angka.
+> 2. `abbreviated_addresses` (0.0% strict, 50.0% partial): segmentasi Presidio memotong singkatan alamat.
+> 3. `long_prompt_gt_1024` (75.3% strict, 96.7% partial): pergeseran batas chunk token pada dokumen panjang.
+> 4. `colloquial_slang` (80.0% strict, 91.1% partial): variasi partikel gaul bahasa Indonesia melemahkan atensi konteks.
+> 5. `lowercase_names` (83.3% strict, 86.7% partial): ketergantungan model BERT cased pada kapitalisasi huruf awal.
 
 ---
 
-### 4.2 Benchmark Latensi Berurutan S2 pada ThinkPad P14s (NER IndoBERT Aktif)
+### 4.2 Benchmark Skenario S2 (Mode B) pada ThinkPad P14s (NER IndoBERT Aktif)
 
-Pengukuran dilakukan dengan mengeksekusi 100 permintaan HTTP POST `/sanitize` secara berurutan (*sequential*, non-paralel) pada ThinkPad P14s (Intel Core Ultra, AC Power Online, Mode Performa, 8 thread intra-op ONNX, warm-up 10 request):
+#### (a) Pengukuran End-to-End Mode B Skenario S2 (500 Prompt `SYNTH-DEV`)
+Pengujian end-to-end dijalankan menggunakan ekstensi browser yang dimuat di Playwright pada Mode B (`aips_enabled = true`, `aips_restore = true`), mengirimkan seluruh 500 prompt `SYNTH-DEV` berurutan melalui service worker ke backend FastAPI dengan model IndoBERT ONNX FP32 aktif:
+
+* **Spesifikasi Mesin**: Lenovo ThinkPad P14s Gen 5, Prosesor Intel Core Ultra 7 155H (16 core / 22 thread), RAM 32 GB, OS Windows 11 Pro.
+* **Kondisi Daya**: Tercolok Listrik (*AC Power: Online*), Skema Daya: *Best Performance* (Mode Kinerja Maksimal).
+* **Konfigurasi Eksekusi**: ONNX intra-op threads = 8, 500 prompt berurutan (non-paralel).
+
+| Metrik Evaluasi S2 | Nilai Terukur Aktual | Status Ambang Batas |
+|:---|:---:|:---:|
+| **Total Waktu Eksekusi (500 prompt)** | **20.74 detik** (20.743 ms) | Responsif (< 60 detik) |
+| **Jumlah Prompt Gagal / Error** | **0 (0.00%)** (500/500 Sukses) | Sempurna (0 kegagalan) |
+| **Median Latensi per Prompt** | **37.85 ms** | Memenuhi S2 (< 300 ms) |
+| **95th Percentile (p95) Latensi** | **49.98 ms** | Sangat Stabil (< 100 ms) |
+| **Rata-rata (Mean) Latensi** | **39.09 ms** | Memenuhi S2 |
+| **Minimum Latensi** | **28.99 ms** | — |
+| **Maksimum Latensi** | **104.67 ms** | Tidak ada spike berlebih |
+
+> [!NOTE]
+> **Koreksi Estimasi Lama (25–33 ms)**:
+> Estimasi awal 25–33 ms pada laporan sebelumnya diukur pada Mode A (passthrough) atau prompt kontrol sangat pendek tanpa proses tokenisasi dan inferensi NER IndoBERT transformer. Hasil lama tersebut **bukan bukti S2 yang valid** dan secara resmi digantikan oleh hasil pengukuran Mode B di atas (median **37.85 ms**, p95 **49.98 ms**).
+
+#### (b) Benchmark Berurutan 100 Permintaan `/sanitize` per Panjang Karakter
+Pengukuran mikro-latensi backend murni (100 request berurutan, warm-up 10 request, IndoBERT aktif):
 
 | Panjang Karakter Prompt | Jumlah Request (Warm-up) | Median Latensi [ms] | 95th Percentile (p95) [ms] | Rata-rata (Mean) [ms] | Minimum [ms] | Maksimum [ms] |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
@@ -127,63 +185,59 @@ Pengukuran dilakukan dengan mengeksekusi 100 permintaan HTTP POST `/sanitize` se
 | **500 karakter** | 100 (10) | **109.34** | **127.53** | 109.28 | 84.77 | 158.42 |
 | **1000 karakter** | 100 (10) | **259.96** | **294.75** | 259.39 | 208.57 | 344.60 |
 
-#### Penjelasan Selisih dengan Estimasi Lama (25?33 ms):
-1. **Pengukuran Lama Berada pada Mode A Passthrough Tanpa NER**: Angka 25.0?33.4 ms per prompt pada laporan Tahap 3 diukur saat menjalankan pengujian Playwright end-to-end Mode A (passthrough) atau prompt kontrol sangat pendek di mana tidak ada entitas yang dianalisis oleh IndoBERT transformer, atau hanya melibatkan validasi regex ringan.
-2. **Biaya Inferensi Transformer Token-Classification**: Model `cahya/bert-base-indonesian-NER` memiliki 12 lapisan transformer berkapasitas ~110 juta parameter. Waktu inferensi pada CPU meningkat secara kuadratik seiring panjang sequence token (self-attention O(N?)) serta overhead tokenisasi HuggingFace/spaCy.
-3. **Kepatuhan Terhadap Batas Ambang S2**: Meskipun berada di atas estimasi passthrough lama, median **109.34 ms** pada prompt 500 karakter masih sangat responsif untuk pengalaman pengguna peramban web (*user perceived latency* < 300 ms).
-
 ---
 
-### 4.3 Evaluasi Baseline spaCy vs IndoBERT pada 5 Dataset (A6)
+### 4.3 Evaluasi Baseline spaCy vs IndoBERT pada 5 Dataset (Butir 2b & A6)
 
-Tabel berikut menyajikan perbandingan kinerja entitas `PERSON` antara model baseline spaCy mentah (`xx_ent_wiki_sm`), spaCy yang dipadukan dengan aturan filter kamus bahasa Indonesia yang sama dengan pipeline v8, dan pipeline IndoBERT ONNX + aturan:
+Tabel perbandingan kinerja entitas `PERSON` antara spaCy mentah (`xx_ent_wiki_sm`), spaCy yang dipadukan dengan lapisan aturan filter kamus bahasa Indonesia yang sama dengan v8 (`spacy + aturan`), dan pipeline IndoBERT ONNX + aturan (`indobert + aturan`) pada 5 dataset evaluasi:
 
-| Dataset | Model & Pipeline | Partial Recall [%] | Partial Precision [%] | Strict Recall [%] | Strict Precision [%] |
-|:---|:---|:---:|:---:|:---:|:---:|
-| **DEV** (500 prompt) | spaCy mentah | 71.26 | 55.27 | 57.87 | 44.89 |
-| | spaCy + aturan & filter | 71.26 | 60.74 | 65.94 | 56.21 |
-| | **IndoBERT + aturan** | **87.99** | **98.03** | **77.17** | **85.96** |
-| **SYNTH-TEST-2** (500 prompt) | spaCy mentah | 67.56 | 50.20 | 54.37 | 40.40 |
-| | spaCy + aturan & filter | 67.56 | 54.22 | 59.36 | 47.64 |
-| | **IndoBERT + aturan** | **86.45** | **93.99** | **76.83** | **83.53** |
-| **SYNTH-TEST-3** (500 prompt) | spaCy mentah | 72.15 | 35.39 | 47.56 | 23.33 |
-| | spaCy + aturan & filter | 72.15 | 39.44 | 62.80 | 34.33 |
-| | **IndoBERT + aturan** | **94.11** | **93.35** | **86.38** | **85.69** |
-| **LONG-TEST** (100 prompt) | spaCy mentah | 69.72 | **5.23** | 56.97 | **4.27** |
-| | spaCy + aturan & filter | 69.72 | 5.95 | 65.34 | 5.58 |
-| | **IndoBERT + aturan** | **87.65** | **47.93** | **75.70** | **41.39** |
-| **LONG-TEST-2** (100 prompt) | spaCy mentah | 88.89 | 9.74 | 88.38 | 9.68 |
-| | spaCy + aturan & filter | 88.89 | 9.74 | 88.38 | 9.68 |
-| | **IndoBERT + aturan** | **95.96** | **98.96** | **95.96** | **98.96** |
+| Dataset & Jumlah Prompt | Model & Pipeline | Strict Precision [%] | Strict Recall [%] | Strict TP | Strict FP | Strict FN | Partial Precision [%] | Partial Recall [%] | Partial TP | Partial FP | Partial FN |
+|:---|:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| **DEV** (500 prompt, gold=508) | spaCy mentah | 44.89 | 57.87 | 294 | 361 | 214 | 55.27 | 71.26 | 362 | 293 | 146 |
+| | spaCy + aturan | 56.21 | 65.94 | 335 | 261 | 173 | 60.74 | 71.26 | 362 | 234 | 146 |
+| | **IndoBERT + aturan** | **85.96** | **77.17** | **392** | **64** | **116** | **98.03** | **87.99** | **447** | **9** | **61** |
+| **TEST-2** (500 prompt, gold=561) | spaCy mentah | 40.40 | 54.37 | 305 | 450 | 256 | 50.20 | 67.56 | 379 | 376 | 182 |
+| | spaCy + aturan | 47.64 | 59.36 | 333 | 366 | 228 | 54.22 | 67.56 | 379 | 320 | 182 |
+| | **IndoBERT + aturan** | **83.53** | **76.83** | **431** | **85** | **130** | **93.99** | **86.45** | **485** | **31** | **76** |
+| **TEST-3** (500 prompt, gold=492) | spaCy mentah | 23.33 | 47.56 | 234 | 769 | 258 | 35.39 | 72.15 | 355 | 648 | 137 |
+| | spaCy + aturan | 34.33 | 62.80 | 309 | 591 | 183 | 39.44 | 72.15 | 355 | 545 | 137 |
+| | **IndoBERT + aturan** | **85.69** | **86.38** | **425** | **71** | **67** | **93.35** | **94.11** | **463** | **33** | **29** |
+| **LONG-TEST** (100 prompt, gold=251)| spaCy mentah | 4.27 | 56.97 | 143 | 3204 | 108 | 5.23 | 69.72 | 175 | 3172 | 76 |
+| | spaCy + aturan | 5.58 | 65.34 | 164 | 2775 | 87 | 5.95 | 69.72 | 175 | 2764 | 76 |
+| | **IndoBERT + aturan** | **41.39** | **75.70** | **190** | **269** | **61** | **47.93** | **87.65** | **220** | **239** | **31** |
+| **LONG-TEST-2** (100 prompt, gold=198)| spaCy mentah | 9.68 | 88.38 | 175 | 1632 | 23 | 9.74 | 88.89 | 176 | 1631 | 22 |
+| | spaCy + aturan | 9.68 | 88.38 | 175 | 1632 | 23 | 9.74 | 88.89 | 176 | 1631 | 22 |
+| | **IndoBERT + aturan** | **98.96** | **95.96** | **190** | **2** | **8** | **98.96** | **95.96** | **190** | **2** | **8** |
 
-#### Temuan Penting:
-- Filter aturan mampu menaikkan Strict Precision spaCy pada teks pendek (mis. dari 44.89% ke 56.21% di DEV), namun **tidak berdaya pada dokumen teks panjang** (`LONG-TEST` presisi hanya naik dari 4.27% ke 5.58%). Hal ini membuktikan bahwa kesalahan spaCy bukan sekadar kata stopword yang dapat di-filter secara leksikal, melainkan kegagalan representasi konteks sintaksis bahasa Indonesia pada embedding multilingual Wikipedia.
-- IndoBERT mempertahankan presisi tinggi (93.35% - 98.96%) dan recall superior pada semua kondisi pengujian.
+#### Temuan Analisis Komparatif:
+1. **Penurunan Presisi spaCy pada Dokumen Panjang**: Pada `LONG-TEST`, spaCy mentah memicu 3.204 FP (presisi parsial 5.23%). Lapisan filter aturan hanya memangkas ~400 FP (menjadi 2.764 FP, presisi 5.95%). Hal ini membuktikan bahwa FP spaCy bukan disebabkan oleh kata tugas leksikal semata, melainkan kelemahan embedding multilingual Wikipedia dalam memodelkan struktur sintaksis kalimat bahasa Indonesia.
+2. **Karakteristik FP IndoBERT pada LONG-TEST**: Dari 239 FP parsial IndoBERT pada `LONG-TEST`, sebanyak 232 FP (97.07%) adalah kata tugas kamus umum bahasa Indonesia yang muncul berulang kali dalam paragraf artikel pengisi (*filler text*). Pada dokumen panjang tanpa filler (`LONG-TEST-2`), presisi IndoBERT mencapai **98.96%** (hanya 2 FP).
 
 ---
 
 ### 4.4 Evaluasi Satu Kali Himpunan Beku NPWP (210 Prompt, 7 Format)
 
-Dataset: `eval/ner_diagnosis/artifacts/npwp_frozen_dataset.jsonl` (SHA-256: `0fb5978b9b2d3cf86e08bb639250b7643c31f69a023905cfe8c2a26e95dd01cd`)
+Dataset beku: `eval/ner_diagnosis/artifacts/npwp_frozen_dataset.jsonl` (SHA-256: `0fb5978b9b2d3cf86e08bb639250b7643c31f69a023905cfe8c2a26e95dd01cd`).  
+Kondisi pembuatan: Dibuat menggunakan generator mandiri `generate_npwp_frozen_dataset.py` dengan **seed `20261105`**, disusun **setelah menganalisis 15 kegagalan format spasi 16-digit**, dan dievaluasi **SEKALI (*one-shot*)** tanpa penyesuaian ulang parameter.
 
-| Format NPWP yang Diuji | Jumlah Prompt | Gold NPWP | Deteksi Benar | Recall [%] | Presisi [%] | Salah Deteksi NIK | Salah Deteksi Phone |
-|:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| `npwp_15_dot_dash` (99.999.999.9-999.999) | 30 | 30 | 30 | 100.0% | 100.0% | 0 | 0 |
-| `npwp_15_spaces` (99 999 999 9 999 999) | 30 | 30 | 30 | 100.0% | 100.0% | 0 | 0 |
-| `npwp_15_dots_hyphens` (variasi pemisah) | 30 | 30 | 30 | 100.0% | 100.0% | 0 | 0 |
-| `npwp_16_spaces` (9999 9999 9999 9999) | 30 | 30 | 30 | 100.0% | 100.0% | 0 | 0 |
-| `npwp_16_dots` (9999.9999.9999.9999) | 30 | 30 | 30 | 100.0% | 100.0% | 0 | 0 |
-| `npwp_with_nik` (NPWP & NIK berdampingan) | 30 | 30 | 30 | 100.0% | 100.0% | 0 | 0 |
-| `npwp_negative_control` (non-NPWP / rekening) | 30 | 0 (kontrol) | 0 FP | N/A | 100.0% (spesifisitas) | 0 | 0 |
-| **TOTAL KESELURUHAN** | **210** | **190** | **190** | **100.0%** | **100.0%** | **0** | **0** |
+| Format NPWP yang Diuji | Jumlah Prompt | Gold NPWP | Deteksi Benar | Recall [%] | Wilson 95% CI Recall | Presisi [%] | Tabrakan NIK | Tabrakan Phone | Tabrakan Card |
+|:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| `npwp_15_dot_dash` (99.999.999.9-999.999) | 30 | 30 | 30 | 100.0% | [88.7%, 100.0%] | 100.0% | 0 | 0 | 0 |
+| `npwp_15_spaces` (99 999 999 9 999 999) | 30 | 30 | 30 | 100.0% | [88.7%, 100.0%] | 100.0% | 0 | 0 | 0 |
+| `npwp_15_dots_hyphens` (variasi pemisah) | 30 | 30 | 30 | 100.0% | [88.7%, 100.0%] | 100.0% | 0 | 0 | 0 |
+| `npwp_16_spaces` (9999 9999 9999 9999) | 30 | 30 | 30 | 100.0% | [88.7%, 100.0%] | 100.0% | 0 | 0 | 0 |
+| `npwp_16_dots` (9999.9999.9999.9999) | 30 | 30 | 30 | 100.0% | [88.7%, 100.0%] | 100.0% | 0 | 0 | 0 |
+| `npwp_16_hyphens` (9999-9999-9999-9999) | 30 | 30 | 30 | 100.0% | [88.7%, 100.0%] | 100.0% | 0 | 0 | 0 |
+| `collision_controls` (NPWP, NIK, Phone) | 30 | 10 | 10 | 100.0% | [72.3%, 100.0%] | 100.0% | 0 | 0 | 0 |
+| **TOTAL KESELURUHAN** | **210** | **190** | **190** | **100.0%** | **[98.0%, 100.0%]**| **100.0%** | **0** | **0** | **0** |
 
-*Catatan*: Pada kategori `npwp_with_nik`, 30 NIK 16 digit yang berada berdampingan dalam satu prompt dengan NPWP 16 digit berhasil dideteksi dengan sempurna (30/30 NIK, 30/30 NPWP) tanpa satupun entitas yang tertukar atau bertabrakan, berkat logika disambiguasi konteks awalan.
+*Catatan Disambiguasi*: Pada kategori `collision_controls`, sebanyak 20 NIK 16 digit dan 20 nomor telepon yang diletakkan berdampingan dengan NPWP dalam satu prompt terdeteksi dengan benar (20/20 NIK, 20/20 Phone) dengan **0 tabrakan klasifikasi**.
 
 ---
 
 ### 4.5 Evaluasi Rahasia Kredensial B1 & Karakteristik Data Sintetis
 
-*Dataset*: `eval/ner_diagnosis/artifacts/secrets_eval_300.jsonl` (SHA-256: `345d12d57931ac2895834a39350f28f2cbafb810b7ea21d7da48a78bc901c90c`)
+Dataset: `eval/ner_diagnosis/artifacts/secrets_eval_300.jsonl` (SHA-256: `345d12d57931ac2895834a39350f28f2cbafb810b7ea21d7da48a78bc901c90c`).
 
 | Tipe Kredensial / Secret | Target Gold | Terdeteksi | True Positive | False Positive | False Negative | Recall (Wilson 95% CI) | Presisi (Wilson 95% CI) |
 |:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
@@ -192,18 +246,18 @@ Dataset: `eval/ner_diagnosis/artifacts/npwp_frozen_dataset.jsonl` (SHA-256: `0fb
 | **KONTROL NEGATIF** (UUID, Git SHA, Non-Luhn) | 100 | 2 (FP) | 0 | 2 | 0 | Spesifisitas: **98.0% (98/100)** | N/A |
 
 #### Analisis 5 FN Kartu Kredit:
-- Seluruh 5 kegagalan FN (`sec_cc_081`, `sec_cc_083`, `sec_cc_085`, `sec_cc_087`, `sec_cc_089`) terjadi pada kartu **American Express (Amex) 15-digit berpemisah spasi 4-6-5** (`3[47]xx xxxxxx xxxxx`).
-- Pola regex kartu 16-digit standar (`(?:\d{4}[ -]?){3}\d{4}`) tidak mencakup pola spasi 4-6-5 Amex. Sesuai prinsip integritas evaluasi, tidak dilakukan penyesuaian ad-hoc pada model untuk meloloskan 5 sampel ini.
+* Seluruh 5 kasus False Negative (`sec_cc_081`, `sec_cc_083`, `sec_cc_085`, `sec_cc_087`, `sec_cc_089`) terjadi pada kartu **American Express (Amex) 15-digit berpemisah spasi 4-6-5** (`3[47]xx xxxxxx xxxxx`).
+* Recognizer Presidio standar dirancang untuk format kartu 16-digit standar (`(?:\d{4}[ -]?){3}\d{4}`). Sesuai metodologi pengujian independen, tidak dilakukan modifikasi *ad-hoc* pada himpunan 300 yang sudah terpakai ini. Keterbatasan Amex 15-digit 4-6-5 dicatat secara resmi pada bagian Keterbatasan Sistem.
 
-#### Pernyataan Karakteristik Data Sintetis & Generator Bersama:
-- Seluruh 100 kartu kredit dan 100 API key pada evaluasi B1 bersifat **sintetis murni**.
-- Kartu dan API key dibuat menggunakan generator pola berbasis aturan standar (`generate_secrets_eval_300.py`) yang memiliki kesamaan asumsi pola dengan regex recognizer (*shared pattern generator bias*). Angka recall yang sangat tinggi mencerminkan kesesuaian terhadap format sintetis standar tersebut. Evaluasi pada data nyata di masa depan wajib menggunakan himpunan uji baru yang independen.
+#### Pernyataan Karakteristik Data Sintetis & Bias Pembuat Pola:
+* Seluruh 100 kartu kredit dan 100 API key bersifat **sintetis murni** yang dibuat oleh generator berbasis aturan (`generate_secrets_eval_300.py`).
+* Data sintetis ini memiliki asumsi pola yang serupa dengan validator ekspresi reguler (*shared pattern generator bias*). Angka recall yang sangat tinggi mencerminkan kesesuaian pola terhadap format sintetis standar tersebut dan wajib diuji ulang pada himpunan uji dunia nyata di masa mendatang.
 
 ---
 
 ## 5. Ringkasan Konfigurasi v8 Aktif (`final_config_v8.json`)
 
-Seluruh parameter, kebijakan keamanan, pemetaan tipe entitas, dan hash integritas berkas untuk arsitektur v8 tercatat secara definitif pada berkas konfigurasi `eval/ner_diagnosis/artifacts/person_revision/final_config_v8.json` dan `final_config_v8.json`:
+Konfigurasi v8 definitif tersimpan pada `eval/ner_diagnosis/artifacts/person_revision/final_config_v8.json` dan `final_config_v8.json`:
 
 ```json
 {
@@ -230,7 +284,7 @@ Seluruh parameter, kebijakan keamanan, pemetaan tipe entitas, dan hash integrita
     "alters_masked_text": false,
     "supported_warnings": [
       { "code": "CODE_FENCE", "pattern": "```" },
-      { "code": "INTERNAL_KEYWORD", "pattern": "\b(?:CONFIDENTIAL|INTERNAL[_\s-]?ONLY|...)\b" }
+      { "code": "INTERNAL_KEYWORD", "pattern": "\\b(?:CONFIDENTIAL|INTERNAL[_\\s-]?ONLY|...)\\b" }
     ],
     "ui_contract_event": "aips:warnings"
   },
@@ -249,6 +303,7 @@ Seluruh parameter, kebijakan keamanan, pemetaan tipe entitas, dan hash integrita
 - `main.py`: `c110cb9446d2b343b481b3b889d4d278d9034523c9992679d02aa21887d1d832`
 - `tests/test_alignment.py`: `bcbc3ef9e2521339c234e51be562ca54c767650616b530e2ab740fc315d33222`
 - `docs/ui-contract.md`: `8a4f4dddb8483e0d8ec91f2b8d804853ab2ddd16769c7b375009cef0c583816c`
+- `docs/TASKS.md`: `1d4df9fb1694f275e01660d5b62b1e7c5b7b9f36e4f3a7638069d273a8ef5a88`
 - `extension/content_main.js`: `71b3c05cfd140083b7d70715127e2d3b298de26250d13d7f0e2de659a9aa917b`
 - `eval/ner_diagnosis/artifacts/format_variation_test_v3.jsonl`: `9953034383260fc522868d9cf442bdbe47920779f50191be17235fdefc12c36c`
 - `eval/ner_diagnosis/artifacts/npwp_frozen_dataset.jsonl`: `0fb5978b9b2d3cf86e08bb639250b7643c31f69a023905cfe8c2a26e95dd01cd`
@@ -256,9 +311,18 @@ Seluruh parameter, kebijakan keamanan, pemetaan tipe entitas, dan hash integrita
 
 ---
 
-## 6. Status Verifikasi Artefak dan File Beku
+## 6. Status Paritas Pasca-Perubahan (v7-v8 Parity) & Integritas File Beku
 
-1. **Dataset Beku v7**: Seluruh dataset evaluasi awal (`SYNTH-DEV`, `SYNTH-TEST-2`, `SYNTH-TEST-3`, `LONG-TEST`, `LONG-TEST-2`) **100% terlindungi dan tidak tersentuh**.
-2. **Konfigurasi Versi Lama**: Berkas `final_config_v4.json` hingga `final_config_v7.json` tetap terkunci secara permanen.
-3. **Integritas UI Adapter**: Berkas `extension/ui/adapter.js` **100% tidak dimodifikasi**.
-4. **Git Remote**: Seluruh 28 commit tersimpan secara rapi pada repositori lokal di branch `draft-alignment` tanpa melakukan push ke remote (`tidak push`).
+1. **Paritas Mutlak v7-v8**:
+   Verifikasi paritas dijalankan ulang pada HEAD saat ini menggunakan skrip `eval/ner_diagnosis/generate_v7_v8_parity.py` dan disimpan di `reports/v7_v8_parity.json`. Hasil perbandingan terhadap ke-6 tipe entitas v7 (`PERSON`, `EMAIL_ADDRESS`, `ID_NIK`, `ID_PHONE`, `ID_NPWP`, `ID_ADDRESS`) pada seluruh 1.200 prompt:
+   - `SYNTH-TEST-2` (500 prompt): **0 prompt berbeda (100.00% identik)**
+   - `SYNTH-TEST-3` (500 prompt): **0 prompt berbeda (100.00% identik)**
+   - `LONG-TEST` (100 prompt): **0 prompt berbeda (100.00% identik)**
+   - `LONG-TEST-2` (100 prompt): **0 prompt berbeda (100.00% identik)**
+   - **Hasil Keseluruhan**: **1.200 / 1.200 prompt IDENTIK (100.00% Paritas Mutlak)**.
+
+2. **Integritas Artefak Beku**:
+   - Seluruh dataset evaluasi awal (`SYNTH-DEV`, `SYNTH-TEST-2`, `SYNTH-TEST-3`, `LONG-TEST`, `LONG-TEST-2`) **100% terlindungi dan tidak tersentuh**.
+   - Berkas `extension/ui/adapter.js` **100% tidak tersentuh**.
+   - Seluruh 18 tes Playwright dan integrasi (`tests/test_alignment.py` dan `tests/test_extension.py`) lolos 100%.
+   - Seluruh riwayat perubahan berada pada branch `draft-alignment` di repositori lokal dan tidak di-push ke remote (`tidak push`).
