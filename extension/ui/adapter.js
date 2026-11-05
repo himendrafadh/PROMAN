@@ -89,7 +89,7 @@
      * @param {string} options.mode - Preview mode
      * @returns {Promise<'send' | 'cancel'>}
      */
-    async showPreview({ entities, mode = "standard" } = {}) {
+    async showPreview({ entities, mode = "standard", warnings = [] } = {}) {
       // 1. Sanitize & deduplicate spans before handing off to UI
       const deduped = filterOverlappingEntities(entities || []);
 
@@ -102,7 +102,11 @@
 
       const impl = this.getImplementation();
       if (impl && typeof impl.showPreview === "function") {
-        return impl.showPreview({ entities: safePreviewList, mode });
+        return impl.showPreview({
+          entities: safePreviewList,
+          mode,
+          warnings: Array.isArray(warnings) ? warnings : [],
+        });
       }
 
       // Default fallback if no UI registered: proceed with send

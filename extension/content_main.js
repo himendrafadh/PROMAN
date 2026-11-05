@@ -770,35 +770,43 @@
       }
     }
 
-    // PASS-THROUGH 4: Backend found no entities -> pass through request completely unchanged!
+    // PASS-THROUGH 4: Backend found no entities AND no warnings -> pass through request completely unchanged!
+    const hasWarnings = Array.isArray(warnings) && warnings.length > 0;
     const hasEntities =
       (Array.isArray(extracted_entities) && extracted_entities.length > 0) ||
       (mapping && Object.keys(mapping).length > 0);
 
-    if (!hasEntities) {
+    if (!hasEntities && !hasWarnings) {
       recordSent(false); // Sent without modification
       capturedPromptText = "";
       return originalFetch.apply(this, arguments);
     }
 
     // 1. Multi-turn conversation mapping & renumbering
-    const { conversationMaskedText, updatedEntities } = conversationState.applyBackendMapping(
-      mapping,
-      masked_text,
-      extracted_entities
-    );
+    let conversationMaskedText = masked_text || candidatePrompt;
+    let updatedEntities = [];
+    if (hasEntities) {
+      const convResult = conversationState.applyBackendMapping(
+        mapping,
+        masked_text,
+        extracted_entities
+      );
+      conversationMaskedText = convResult.conversationMaskedText;
+      updatedEntities = convResult.updatedEntities;
+    }
 
     // 2. Span deduplication before UI preview
     const dedupedEntities = adapter.filterOverlappingEntities(updatedEntities);
 
-    // 3. UI Preview Hook
+    // 3. UI Preview & Warn Confirmation Hook (Forces user decision if warnings or entities exist)
     const decision = await adapter.showPreview({
       entities: dedupedEntities,
       mode: "standard",
+      warnings: hasWarnings ? warnings.slice() : [],
     });
 
     if (decision === "cancel") {
-      // User cancelled -> BLOCK REQUEST WITHOUT SENDING
+      // User cancelled -> BLOCK REQUEST WITHOUT SENDING (Fail-closed)
       recordBlock("USER_CANCELLED");
       adapter.showBlockedBanner("USER_CANCELLED");
       throw new DOMException("Permintaan pengiriman dibatalkan oleh pengguna.", "AbortError");
