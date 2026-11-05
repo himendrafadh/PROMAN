@@ -1,5 +1,5 @@
 {
-  "architecture_version": "v8",
+  "architecture_version": "v8.1",
   "inference_backend": "onnx",
   "ner_engine_switch": {
     "default": "indobert",
@@ -209,8 +209,9 @@
   "file_hashes": {
     "main_py": "b7845fd33dfbefaca1e2fd6f5cf9efad034af13fdaaa14ab354c56d5a51cc86d",
     "tests_test_alignment_py": "bcbc3ef9e2521339c234e51be562ca54c767650616b530e2ab740fc315d33222",
-    "docs_ui_contract_md": "8a4f4dddb8483e0d8ec91f2b8d804853ab2ddd16769c7b375009cef0c583816c",
-    "docs_tasks_md": "a0b5d63705f8fa30e864bc9ae9dec211520e90177c9d3e5f37a324b53adac32c",
+    "docs_ui_contract_md": "c7da9c1cf44aeae8efc414af4afb55dfdc96d71293d5049a97a9a0377a86a70d",
+    "docs_tasks_md": "b92d3c40099c32d8c6135eaec5245622ef3dfe2dded657acd6f977537f237d87",
+    "docs_draft_quotes_md": "1a8b4701ca4f37d0aee749ce9987833d2127a1dfda6c0bd898753c35f3f45837",
     "extension_content_main_js": "71b3c05cfd140083b7d70715127e2d3b298de26250d13d7f0e2de659a9aa917b",
     "extension_content_isolated_js": "02e0362ab9753bf7800584ca08ebc0434b856a98af125de01b847d1dc867cc87",
     "extension_background_js": "9702218fb209580ef82bd23f1fe5fc31ebddafd15aa7d54dc6ce2c9a3c964d3e",
@@ -220,8 +221,11 @@
     "secrets_eval_300_jsonl": "345d12d57931ac2895834a39350f28f2cbafb810b7ea21d7da48a78bc901c90c",
     "fresh_secrets_frozen_dataset_jsonl": "1e2c2f14c75eb9fd424f1b4de8dc95fb5c1622aefd46b12457bfa48cceedc32f",
     "english_test_50_prompts_jsonl": "e444e27bd35ee24798d5fb7a852de35615207f5b25c95c417cc813304e32a4a6",
-    "reports_alignment_results_md": "89348f79316df008aa0051aa1222df1b7457ac9146ab1ecc98385cd3c5bb1acb",
-    "reports_v7_v8_parity_json": "1802cac3c7491e5c9beb6c793adaf857fbebc45b04de754daf71f0bdebe37332"
+    "reports_alignment_results_md": "cefd72e4a112e36a5b7abe53bef29c4c076e583548659c6f855f10259cb1918e",
+    "reports_draft_vs_implementation_md": "fa7462b95daa8d70fec2946237dbb7241e63ab99267c416fe013557675023c6c",
+    "reports_v7_v8_parity_json": "b08422addbfbad9649ebccf8e6fb8c7fa1a819ca830f7f520e4d77d382e67527",
+    "reports_entropy_keyword_fp_audit_json": "cbd86afd53e7f2177cb2589d80844fd0cd09882810125d4da9984cb80c931423",
+    "reports_secrets_side_effects_audit_json": "7c61629a02703a57c6ce5554ff9e2376445d1c0145a7294c39300d7d5b0fa698"
   },
   "regression_gates_v8_status": {
     "gate_a_v7_dataset_parity": "PASSED (1,200/1,200 prompts 100.00% identical across SYNTH-TEST-2, SYNTH-TEST-3, LONG-TEST, LONG-TEST-2; 0 diffs in reports/v7_v8_parity.json)",
@@ -229,7 +233,9 @@
     "gate_c_legacy_playwright_10_tests": "PASSED (10/10 passed)",
     "alignment_tests_18_suite": "PASSED (18/18 passed)",
     "fresh_secrets_frozen_gate": "PASSED (285 prompts: 120/120 API_KEY [100%], 60/60 CREDIT_CARD [100%], 105/105 negative controls [0 FP])",
-    "controls_100_card_apikey_fp_free": "PASSED (100 controls: 0 FP on CARD/APIKEY)"
+    "controls_100_card_apikey_fp_free": "PASSED (100 controls: 0 FP on CARD/APIKEY)",
+    "secrets_side_effects_zero_leakage": "PASSED (1,700 prompts: 0 CARD FP, 0 APIKEY FP, 1,700/1,700 masked_text identical between v7 and v8)",
+    "detect_secrets_entropy_audit": "PASSED (51.43% FP on negatives, excluded according to Q2 deviation analysis)"
   },
   "evaluation_environments": {
     "thinkpad_host": {
@@ -273,5 +279,18 @@
     "faker": "40.43.0",
     "playwright": "1.64.1",
     "detect_secrets": "1.5.0"
+  },
+  "release_tag": "v8.1-final",
+  "previous_release_tag": "v8-final",
+  "delta_v8_1_vs_v8": {
+    "summary": "Perilisan v8.1-final melengkapi v8-final dengan rekonsiliasi kutipan asli draft PDF Q1-Q4, tabel pemetaan kebijakan draf vs implementasi lengkap, audit empiris penolakan detektor entropi (51.43% false positive), verifikasi nol efek samping pada 1.700 prompt non-secret, pemisahan metrik recall NPWP entitas vs kategori, rincian granular 8 butir S7 dengan 95% Wilson CI, serta dokumen spesifikasi tambalan kontrak UI showPreview untuk keputusan pengguna atas warning tanpa memodifikasi berkas adapter yang dibekukan.",
+    "key_additions": [
+      "docs/draft_quotes.md: kutipan kata per kata Q1-Q4 dari Draft_Proyek_II_Kelompok2_4C-TNK.pdf",
+      "reports/alignment_results.md Seksi 3.6: Tabel kebijakan lengkap (mask/warn/block) per jenis entitas dibandingkan dengan draf Q1",
+      "reports/alignment_results.md Seksi 3.1 & reports/entropy_keyword_fp_audit.json: Pengukuran 51.43% FP entropi dan dokumentasi deviasi Q2",
+      "reports/alignment_results.md Seksi 4.6 & reports/secrets_side_effects_audit.json: Pembuktian 1.700 prompt memiliki 0 perbedaan masked_text antara v7 dan v8",
+      "reports/alignment_results.md Seksi 4.1.1 & docs/TASKS.md S7: Pemecahan status Sebagian S7 ke dalam 8 variasi format Q4 dengan CI Wilson 95%",
+      "docs/ui-contract.md: Spesifikasi tambalan baris 92 & 105 extension/ui/adapter.js untuk keputusan pengguna atas warning tanpa merusak pembekuan kode saat ini"
+    ]
   }
 }
