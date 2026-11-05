@@ -189,5 +189,6 @@
         }
       }
     }
-  }
+  },
+  "adversarial_dataset_note": "The 105 Fresh Secrets Negatives were intentionally constructed as an adversarial stress-test (containing commit SHAs, UUIDs, base64 data, and hex hashes). Thus, the 51.43% FP rate is an adversarial stress-test metric and not the general FP rate on natural conversational text, which is 0.0% across 1,200 consumption prompts."
 }
