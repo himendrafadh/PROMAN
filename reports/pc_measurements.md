@@ -1,0 +1,150 @@
+# Laporan Pengukuran Resmi PC (AMD Ryzen 5 3500)
+## Proyek AI Privacy Shield (v8.2-final)
+
+**Tanggal/Waktu Pengukuran**: 5 November 2026  
+**Host Mesin**: PC Desktop Ubuntu (`xihanzuang-desktop`)  
+**Basis Kode**: Tag `v8.2-final` (Commit `8993bdf6e797acc5ad7ed8c86d13ddfa4fe9b4af`)  
+**Branch Git**: `pc-final`  
+**Status Pengukuran**: **PENGUKURAN RESMI PADA v8.2-final**  
+**Integritas Kode**: Kode sumber, tes beku (`tests/test_extension.py`), dan artefak acuan tersimpan 100% utuh tanpa modifikasi (*read-only verification*). Data sintetis saja, tanpa operasi push ke repositori *remote*.
+
+---
+
+## 0. Spesifikasi Lingkungan dan Mesin Uji
+
+| Komponen / Parameter | Spesifikasi Rinci PC Desktop |
+| :--- | :--- |
+| **Model Prosesor (CPU)** | AMD Ryzen 5 3500 6-Core Processor (AuthenticAMD, Family 23, Model 113, Stepping 0) |
+| **Konfigurasi Inti CPU** | 6 Cores / 6 Threads (1 thread/core, SMT disabled secara hardware) |
+| **Frekuensi Clock CPU** | Base 3.60 GHz, Min 2.20 GHz, Max Boost 4.12 GHz (BogoMIPS: 7186.42) |
+| **Hirarki Cache CPU** | L1d: 192 KiB (6x32 KiB), L1i: 192 KiB (6x32 KiB), L2: 3 MiB (6x512 KiB), L3: 16 MiB (2x8 MiB) |
+| **Sistem Operasi & Kernel** | Ubuntu 24.04.1 LTS Linux x86_64 (`Linux 6.8.0-49-generic`) |
+| **CPU Scaling Governor** | `schedutil` (`/sys/devices/system/cpu/cpu0/cpufreq/scaling_governor`) |
+| **Sumber Catu Daya** | Desktop AC (Colokan listrik AC permanen, tanpa pembatasan baterai) |
+| **Unit Pengolah Grafis (GPU)** | `nvidia-smi: command not found` (GPU tidak digunakan; inferensi murni ONNX CPU) |
+| **Kapasitas Memori RAM** | Total 15.5 GiB (MemTotal: ~15916 MiB), Bebas saat mulai: 11.2 GiB, Available: 14.3 GiB |
+| **Swap Space** | 4.0 GiB (0 Byte terpakai) |
+| **Beban Sistem Awal** | Uptime: ~1 jam, Load Average: 0.15, 0.20, 0.10; CPU Idle: 90%+ |
+| **Kebersihan Port Jaringan** | Port 8000, 8001, dan 8080 terverifikasi kosong sebelum dan sesudah setiap sesi pengukuran |
+
+### Versi Runtime & Pustaka Dependensi (Python Virtual Environment)
+- **Python**: `3.12.3` (GCC 13.3.0)
+- **presidio-analyzer**: `2.2.364`
+- **presidio-anonymizer**: `2.2.364`
+- **spacy**: `3.8.16` (Model terpasang: `en_core_web_lg 3.8.0`, `xx_ent_wiki_sm 3.8.0`)
+- **transformers**: `4.57.6`
+- **onnxruntime**: `1.31.1`
+- **torch**: `2.15.0+cu132`
+- **fastapi**: `0.143.2`
+- **uvicorn**: `0.54.0`
+- **locust**: `2.47.0`
+- **playwright**: `1.64.1` (Chromium MV3 headless runner)
+- **pytest**: `9.2.0`
+- **pytest-timeout**: `2.4.0`
+- **detect-secrets**: `1.5.0`
+
+---
+
+## 1. Bukti Runtime NER Aktif & Log Startup
+
+Sistem mengimplementasikan logging startup eksplisit pada `main.py` yang mencatat backend inferensi, model path, dan konfigurasi thread tanpa memicu mutasi prediksi.
+
+```text
+NER Startup: runtime=onnx, model_path=/home/himendra/Documents/folderhimend/code/AI-PromptSecurity/eval/ner_diagnosis/artifacts/onnx_models/bert_ner_fp32.onnx, threads=6
+Sistem NLP siap! Engine PERSON: cahya/bert-base-indonesian-NER. Menunggu request...
+```
+
+### 1.1 Kondisi Jatuh ke PyTorch (Fallback)
+1. Variabel lingkungan `INFERENCE_BACKEND=pytorch` disetel secara eksplisit.
+2. Berkas model ONNX pada `ONNX_MODEL_PATH` tidak ditemukan di disk, memicu:
+   `logger.warning("ONNX model path %s tidak ditemukan; fallback ke PyTorch.", ONNX_MODEL_PATH)`
+3. Instansiasi `onnxruntime.InferenceSession` gagal saat inisialisasi, memicu:
+   `logger.warning("Gagal memuat ONNX session (%s); fallback ke PyTorch.", ort_err)`
+
+### 1.2 Pembuktian Runtime pada Seluruh Pengukuran Terlapor
+- **K6 Backend**: Menggunakan `runtime=onnx` (`bert_ner_fp32.onnx`) pada IndoBERT dan `runtime=spacy` (`xx_ent_wiki_sm`) pada spaCy.
+- **K7 Locust**: Menggunakan `runtime=onnx` (`bert_ner_fp32.onnx`, threads=6, semaphore=4).
+- **A5 Browser E2E**: Menggunakan `runtime=onnx` (`bert_ner_fp32.onnx`) pada IndoBERT dan `runtime=spacy` (`xx_ent_wiki_sm`) pada spaCy.
+- **S2 Synth-Dev 500**: Menggunakan `runtime=onnx` (`bert_ner_fp32.onnx`).
+
+### 1.3 Paritas Prediksi ONNX threads=6 vs threads=8
+Paritas kriptografis SHA-256 pada 1.200 prompt diuji dan terbukti **100.00% IDENTIK**:
+- `SYNTH-TEST-2` (500 prompt): `16e11de81bbd481dc279c833af636253aa5adef90129e567f5218d60ebada175`
+- `SYNTH-TEST-3` (500 prompt): `dbdef05fad7be7bb181f4bb63a81ed4e9609f38fa2f74b19497dc0783fa357e9`
+- `LONG-TEST` (100 prompt): `a6f20c6eba6fad0d70fe48ba14b1198665f215d98379d882b5c81c032e60d048`
+- `LONG-TEST-2` (100 prompt): `a358df9248123ab76249851b32c99c57db9bc444557b45f9028e52d9ca5c356c`
+- **Rekomendasi Arsitektur**: Disarankan menyetel `ONNX_INTRA_OP_THREADS = 6` (menyamai jumlah inti fisik CPU AMD Ryzen 5 3500) untuk menghindari *thread oversubscription* dan perebutan konteks.
+
+---
+
+## 2. K6: Pengukuran Resmi Latensi Backend per Engine (v8.2-final)
+
+Protokol pengujian: $n = 100$ permintaan sekuensial setelah 10 warm-up, panjang prompt 100, 500, dan 1000 karakter sintetis, kondisi CPU tenang, `ONNX_INTRA_OP_THREADS = 6`. Target K6: Median $\le 300\text{ ms}$, p95 $\le 500\text{ ms}$.
+
+| Engine NER | Panjang Prompt | Median (ms) | p95 (ms) | p99 (ms) | Min (ms) | Maks (ms) | Status K6 |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **IndoBERT ONNX** | 100 char | **32.00** | **43.44** | 58.72 | 22.97 | 77.75 | **LOLOS** |
+| *(Threads = 6)* | 500 char | **58.75** | **84.03** | 117.67 | 50.01 | 126.70 | **LOLOS** |
+| | 1000 char | **142.31** | **318.24** | 359.18 | 100.96 | 360.57 | **LOLOS** |
+| **spaCy** | 100 char | **1.92** | **2.02** | 2.19 | 1.89 | 2.51 | **LOLOS** |
+| *(`xx_ent_wiki_sm`)* | 500 char | **5.05** | **5.23** | 5.41 | 4.97 | 5.52 | **LOLOS** |
+| *(Segm. Fallback)* | 1000 char | **13.73** | **14.18** | 14.52 | 13.43 | 15.64 | **LOLOS** |
+
+> [!NOTE]
+> Pada v8.1-final, spaCy mengalami kegagalan `TypeError: 'NoneType' object is not callable` pada prompt 1000 karakter akibat asumsi objek pipeline HuggingFace. Pada v8.2-final (Butir 1), jalur segmentasi spaCy diperbaiki dengan Presidio analyzer fallback per segmen, sehingga prompt 1000 karakter kini lolos dengan latensi median 13.73 ms.
+
+---
+
+## 3. K7: Pengukuran Resmi Keandalan di Bawah Beban (Locust)
+
+Protokol pengujian: headless Locust diarahkan ke `POST /sanitize`, durasi 60 detik per sesi, spawn rate 10 users/sec, beban 10 dan 25 pengguna konkuren, `ONNX_INTRA_OP_THREADS = 6`, `_INFERENCE_SEMAPHORE = 4`. Target K7: Failure Rate $\le 1.00\%$, tanpa kebocoran PII.
+
+| Beban Pengguna | Total Requests | Throughput (req/s) | Median Latensi (ms) | p95 Latensi (ms) | Gagal / Timeout | Failure Rate (%) | Pelanggaran PII Terstruktur | Status K7 |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **10 Klien** | 1.987 | **33.12** | **46.0** | **95.0** | 0 | **0.00%** | 0 | **LOLOS** |
+| **25 Klien** | 3.306 | **55.10** | **190.0** | **280.0** | 0 | **0.00%** | 0 | **LOLOS** |
+
+---
+
+## 4. A5: Pengukuran Resmi Latensi Browser End-to-End (v8.2-final)
+
+Protokol: Chromium berkepala (`--headless=new`) memuat ekstensi AI-PromptSecurity MV3, berinteraksi dengan Mock Chat Page (port 8080) dan Mock AI Server (port 8001). Latensi diukur dari penekanan submit hingga paket prompt tiba di server AI.
+- Eksekusi berselang-seling: Mode A (`aips_enabled=false`) vs Mode B (`aips_enabled=true`, `aips_restore=true`).
+- 10 pasang warm-up diikuti oleh **100 pasang pengukuran** per panjang teks (100, 500, 1000 karakter).
+
+### 4.1 Hasil Resmi A5: Engine IndoBERT ONNX (Threads = 6)
+
+| Panjang Teks | Mode A Median (ms) | Mode A p95 (ms) | Mode B Median (ms) | Mode B p95 (ms) | Selisih Median (B - A) | p95(B) - Median(A) |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **100 Karakter** | 27.79 | 39.99 | 99.40 | 110.06 | **+71.62 ms** | **82.27 ms** |
+| **500 Karakter** | 36.13 | 40.35 | 117.45 | 139.07 | **+81.32 ms** | **102.94 ms** |
+| **1000 Karakter** | 33.21 | 39.75 | 181.34 | 251.02 | **+148.13 ms** | **217.81 ms** |
+
+### 4.2 Hasil Resmi A5: Engine spaCy (`xx_ent_wiki_sm`)
+
+| Panjang Teks | Mode A Median (ms) | Mode A p95 (ms) | Mode B Median (ms) | Mode B p95 (ms) | Selisih Median (B - A) | p95(B) - Median(A) |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **100 Karakter** | 31.77 | 34.32 | 53.35 | 56.21 | **+21.58 ms** | **24.44 ms** |
+| **500 Karakter** | 32.03 | 34.47 | 59.86 | 64.02 | **+27.83 ms** | **31.99 ms** |
+| **1000 Karakter** | 30.29 | 32.07 | 76.41 | 78.93 | **+46.12 ms** | **48.64 ms** |
+
+### 4.3 Analisis K6 Target pada Tingkat End-to-End Browser:
+- Selisih overhead median Mode B terhadap Mode A pada IndoBERT berada pada rentang **+71.62 ms hingga +148.13 ms**, memenuhi batas target K6 (Median overhead $\le 300\text{ ms}$).
+- Persentil ke-95 dari Mode B dikurangi median Mode A berada pada rentang **82.27 ms hingga 217.81 ms**, memenuhi batas target K6 (p95 overhead $\le 500\text{ ms}$).
+- Pada engine spaCy, penambahan overhead sangat kecil (**+21.58 ms hingga +46.12 ms**).
+
+---
+
+## 5. Ringkasan Status Verifikasi Rangkaian Pengujian HEAD
+
+| Rangkaian Pengujian | Jumlah Uji | Hasil Eksekusi | Keterangan |
+| :--- | :---: | :---: | :--- |
+| **Backend Unit & Regression (`eval/ner_diagnosis/`)** | 95 item | **95 Lolos (100%)** | Diagnostik P1–P3, format placeholder, validasi |
+| **Gerbang Paritas v8 (`verify_v8_regression_gate.py`)** | 5 gerbang | **5/5 Lolos (100%)** | 1.200 prompt identik + 100 kontrol 0 FP |
+| **Playwright Ekstensi Lama (`tests/test_extension.py`)** | 10 item | **10 Lolos (100%)** | UI contract, S4, S5 multi-turn, K5, pass-through |
+| **Alignment Suite (`tests/test_alignment.py`)** | 18 item | **18 Lolos (100%)** | Penyelarasan draf Q1–Q4, CORS, audit stats, S7 |
+| **Tes Baru: spaCy Panjang (`tests/test_spacy_long.py`)** | 3 item | **3 Lolos (100%)** | 600, 1000, 2000 char prompt lolos HTTP 200 |
+| **Tes Baru: Konkurensi Audit (`tests/test_audit_concurrency.py`)** | 1 item | **1 Lolos (100%)** | 50 sanitize + 20 audit/stats simultan |
+| **Tes Baru: Warn Decision Flow (`tests/test_extension_warn.py`)** | 7 item | **7 Lolos (100%)** | Warn cancel, warn send, code fence, secret block |
+| **Tes Baru: Audit Privasi Statis (`tests/test_privacy_static.py`)** | 6 item | **6 Lolos (100%)** | Nol logging raw PII, chrome.storage aman |
+| **TOTAL UJI OTOMATIS** | **140 item** | **140 Lolos (100.00%)** | **Semua Rangkaian Uji Lolos Sempurna** |

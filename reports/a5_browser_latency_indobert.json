@@ -1,0 +1,69 @@
+{
+  "status": "pengukuran resmi pada v8.2-final",
+  "engine": "indobert",
+  "threads": 6,
+  "warmup": 10,
+  "n": 100,
+  "lengths": {
+    "100": {
+      "length": 100,
+      "n_measured": 100,
+      "mode_a": {
+        "median_ms": 27.79,
+        "p95_ms": 39.99,
+        "mean_ms": 31.06,
+        "min_ms": 23.02,
+        "max_ms": 41.39
+      },
+      "mode_b": {
+        "median_ms": 99.4,
+        "p95_ms": 110.06,
+        "mean_ms": 98.68,
+        "min_ms": 79.24,
+        "max_ms": 120.56
+      },
+      "delta_median_b_minus_a_ms": 71.62,
+      "p95_b_minus_median_a_ms": 82.27
+    },
+    "500": {
+      "length": 500,
+      "n_measured": 100,
+      "mode_a": {
+        "median_ms": 36.13,
+        "p95_ms": 40.35,
+        "mean_ms": 33.76,
+        "min_ms": 22.75,
+        "max_ms": 42.44
+      },
+      "mode_b": {
+        "median_ms": 117.45,
+        "p95_ms": 139.07,
+        "mean_ms": 118.8,
+        "min_ms": 99.05,
+        "max_ms": 166.38
+      },
+      "delta_median_b_minus_a_ms": 81.32,
+      "p95_b_minus_median_a_ms": 102.94
+    },
+    "1000": {
+      "length": 1000,
+      "n_measured": 100,
+      "mode_a": {
+        "median_ms": 33.21,
+        "p95_ms": 39.75,
+        "mean_ms": 31.58,
+        "min_ms": 22.83,
+        "max_ms": 42.16
+      },
+      "mode_b": {
+        "median_ms": 181.34,
+        "p95_ms": 251.02,
+        "mean_ms": 190.58,
+        "min_ms": 153.58,
+        "max_ms": 395.22
+      },
+      "delta_median_b_minus_a_ms": 148.13,
+      "p95_b_minus_median_a_ms": 217.81
+    }
+  }
+}

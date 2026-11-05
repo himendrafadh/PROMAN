@@ -151,7 +151,7 @@ def run_a5_for_engine(engine: str, threads: int = 6, warmup: int = 10, n: int = 
 
     user_data_dir = tempfile.mkdtemp(prefix="aips_a5_")
     results = {
-        "status": "percobaan pada v8.1-final",
+        "status": "pengukuran resmi pada v8.2-final",
         "engine": engine,
         "threads": threads,
         "warmup": warmup,
@@ -311,7 +311,7 @@ def main():
         out_file = ROOT / "reports" / f"a5_browser_latency_{eng}.json"
         print(f"\n=================================================================")
         print(f"MEMULAI PENGUKURAN A5 BROWSER END-TO-END: {eng.upper()}")
-        print(f"Status: PERCOBAAN PADA v8.1-final (Pengukuran resmi diulang pada v8.2-final)")
+        print(f"Status: PENGUKURAN RESMI PADA v8.2-final (PC Host)")
         print(f"=================================================================")
         res = run_a5_for_engine(eng, threads=args.threads, warmup=args.warmup, n=args.n)
         with open(out_file, "w", encoding="utf-8") as f:
