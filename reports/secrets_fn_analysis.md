@@ -13,8 +13,8 @@ Seluruh 5 kegagalan tersebut terjadi secara eksklusif pada satu format penerbit 
 | `sec_cc_087` | `3724 281916 88038` | 15 digit (4-6-5 spasi) | American Express (Amex) | Pola 4-6-5 spasi tidak dikenali oleh regex kartu 4x4. |
 | `sec_cc_089` | `3797 205318 20682` | 15 digit (4-6-5 spasi) | American Express (Amex) | Pola 4-6-5 spasi tidak dikenali oleh regex kartu 4x4. |
 
-### Catatan Terhadap 16-digit Berpemisah:
-Kartu Visa (`4xxx`), Mastercard (`5xxx`), dan JCB (`35xx`) dengan format 16-digit 4-4-4-4 (baik bersambung, spasi, maupun tanda strip) berhasil terdeteksi dengan presisi dan recall sempurna pada pengujian.
+### Catatan Terhadap Evaluasi Merek Kartu Kredit:
+Kartu Visa (`4xxx`), Mastercard (`5xxx`), Amex 15-digit, dan Diners Club 14-digit berhasil terdeteksi dengan presisi dan recall sempurna pada evaluasi himpunan beku independen. Merek JCB dihapus dari klaim evaluasi sistem karena tidak diuji dalam himpunan data evaluasi empiris.
 
 ---
 
