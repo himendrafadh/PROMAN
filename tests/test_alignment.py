@@ -913,3 +913,76 @@ def test_b5_spacy_engine_switch_verification():
     assert "spaCy xx_ent_wiki_sm" in data["SYNTH-DEV"]["engine"]
     assert "SYNTH-TEST-2" in data
     assert "LONG-TEST" in data
+
+
+def test_b2_minimal_backend_warnings(servers):
+    """B2: Verifies backend adds warnings field without mutating masked_text."""
+    import main as api_module
+    from fastapi.testclient import TestClient
+    client = TestClient(api_module.app)
+
+    # 1. Clean prompt without warnings
+    r_clean = client.post("/sanitize", json={"text": "Halo Bapak Budi Santoso di Jakarta."})
+    assert r_clean.status_code == 200
+    data_clean = r_clean.json()
+    assert "warnings" in data_clean
+    assert data_clean["warnings"] == []
+    assert "{{PERSON_1}}" in data_clean["masked_text"]
+
+    # 2. Code fence warning
+    code_prompt = "Tolong periksa kode ini:\n```python\nprint('Halo')\n```"
+    r_code = client.post("/sanitize", json={"text": code_prompt})
+    assert r_code.status_code == 200
+    data_code = r_code.json()
+    assert "CODE_FENCE" in data_code["warnings"]
+    assert "INTERNAL_KEYWORD" not in data_code["warnings"]
+    # masked_text must not be altered
+    assert data_code["masked_text"] == code_prompt
+
+    # 3. Internal keyword warning
+    int_prompt = "Dokumen ini bersifat CONFIDENTIAL dan INTERNAL_ONLY untuk operasional."
+    r_int = client.post("/sanitize", json={"text": int_prompt})
+    assert r_int.status_code == 200
+    data_int = r_int.json()
+    assert "INTERNAL_KEYWORD" in data_int["warnings"]
+    assert "CODE_FENCE" not in data_int["warnings"]
+    assert data_int["masked_text"] == int_prompt
+
+    # 4. Both warnings with PII: masked_text replaces PII properly without altering warnings
+    combo_prompt = "Data nasabah CONFIDENTIAL:\n```\nBapak Ahmad Fauzi NIK 3171012345678901\n```"
+    r_combo = client.post("/sanitize", json={"text": combo_prompt})
+    assert r_combo.status_code == 200
+    data_combo = r_combo.json()
+    assert "CODE_FENCE" in data_combo["warnings"]
+    assert "INTERNAL_KEYWORD" in data_combo["warnings"]
+    assert "{{PERSON_1}}" in data_combo["masked_text"]
+    assert "{{NIK_1}}" in data_combo["masked_text"]
+    assert "```" in data_combo["masked_text"]
+
+
+def test_b2_minimal_extension_warnings_contract_event(browser_context):
+    """B2: Verifies extension forwards backend warnings to window aips:warnings UI contract event."""
+    page = browser_context.new_page()
+    page.goto("http://127.0.0.1:8080/")
+
+    # Setup listener for aips:warnings custom event in page context
+    page.evaluate("""() => {
+        window.__TEST_WARNINGS_RECEIVED__ = [];
+        window.addEventListener("aips:warnings", (e) => {
+            window.__TEST_WARNINGS_RECEIVED__.push(e.detail);
+        });
+    }""")
+
+    prompt_text = "Dokumen CONFIDENTIAL:\n```\nBapak Budi Santoso di Jakarta\n```"
+    page.fill("#prompt-input", prompt_text)
+    page.click("#send-btn")
+
+    # Wait for completion
+    page.wait_for_selector("#status-indicator:has-text('Selesai')", timeout=10000)
+
+    # Check received warning event
+    received = page.evaluate("() => window.__TEST_WARNINGS_RECEIVED__")
+    assert len(received) >= 1, "Expected aips:warnings event to be dispatched"
+    event_warnings = received[0]["warnings"]
+    assert "CODE_FENCE" in event_warnings
+    assert "INTERNAL_KEYWORD" in event_warnings

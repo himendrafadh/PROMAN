@@ -748,7 +748,27 @@
       masked_text,
       extracted_entities = [],
       mapping = {},
+      warnings = [],
     } = sanitizeData;
+
+    // Forward backend warnings to UI Contract event without touching adapter.js
+    if (Array.isArray(warnings) && warnings.length > 0) {
+      window.dispatchEvent(
+        new CustomEvent("aips:warnings", {
+          detail: {
+            warnings: warnings.slice(),
+            timestamp: Date.now(),
+          },
+        })
+      );
+      if (window.__AIPS_TEST__) {
+        window.__AIPS_TEST__.events.push({
+          type: "warnings",
+          warnings: warnings.slice(),
+          timestamp: Date.now(),
+        });
+      }
+    }
 
     // PASS-THROUGH 4: Backend found no entities -> pass through request completely unchanged!
     const hasEntities =

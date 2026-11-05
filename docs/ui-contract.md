@@ -139,3 +139,34 @@ Untuk mendukung sakelar kontrol pada popup ekstensi, logika ekstensi membaca dua
 ### Ketentuan Teknis & Keamanan:
 - **Sinkronisasi Dinamis**: Perubahan nilai pada `chrome.storage.local` didengar via `chrome.storage.onChanged` dan langsung berlaku pada permintaan (*fetch*) berikutnya tanpa perlu memuat ulang (*reload*) halaman.
 - **Kerahasiaan Data**: Kunci konfigurasi pada `chrome.storage.local` hanya boleh bernilai boolean murni. Dilarang keras mencatat atau menyimpan teks prompt asli, nilai entitas sensitif, atau tabel pemetaan (*mapping*) ke storage.
+---
+
+## 9. Kontrak Notifikasi Peringatan (*Warnings Contract Event*)
+
+Untuk mendeteksi kondisi prompt non-fatal yang berpotensi memiliki risiko kebocoran konteks (seperti blok kode terpagar atau kata kunci rahasia internal) tanpa mengubah alur sanitasi entitas utama:
+
+1. **Backend `/sanitize` Response**:
+   Backend menyertakan larik string `warnings` pada payload respons:
+   ```json
+   {
+     "original_text": "...",
+     "masked_text": "...",
+     "extracted_entities": [...],
+     "warnings": ["CODE_FENCE", "INTERNAL_KEYWORD"]
+   }
+   ```
+   * **`CODE_FENCE`**: Terdeteksi saat prompt memuat pagar kode tiga tanda aksen kubur (*triple backticks* ` ``` `).
+   * **`INTERNAL_KEYWORD`**: Terdeteksi saat prompt memuat kata kunci pembatasan internal (seperti `CONFIDENTIAL`, `INTERNAL_ONLY`, `RESTRICTED`, `PROPRIETARY`, `TOP_SECRET`, atau `INTERNAL_KEYWORD`).
+   * **Integritas Masking**: Kehadiran peringatan **TIDAK MENGUBAH** isi `masked_text` maupun logika masking entitas sensitif.
+
+2. **Event Kontrak UI Ekstensi (`aips:warnings`)**:
+   Logika ekstensi meneruskan daftar peringatan ke lapisan antarmuka melalui Custom Event pada objek `window` tanpa menyentuh `extension/ui/adapter.js`:
+   * **Nama Event**: `aips:warnings`
+   * **Payload Event**:
+     ```javascript
+     window.addEventListener("aips:warnings", (e) => {
+       console.log("Peringatan aktif:", e.detail.warnings); // e.g. ["CODE_FENCE"]
+       console.log("Waktu kejadian:", e.detail.timestamp);
+     });
+     ```
+   * **Pencatatan Stub Pengujian**: Pada lingkungan test headless (`ui/stub.js`), event peringatan dicatat pada `window.__AIPS_TEST__.events` dengan format `{ type: "warnings", warnings: [...], timestamp: ... }`.

@@ -511,6 +511,7 @@ class PromptResponse(BaseModel):
     placeholder_map: Dict[str, str] = {}
     mapping: Dict[str, str] = {}
     policy_actions: List[PolicyAction] = []
+    warnings: List[str] = []
     blocked: bool = False
     block_reason: Optional[str] = None
 
@@ -1105,6 +1106,13 @@ def sanitize_prompt(request: PromptRequest):
             for etype in detected_types
         ]
 
+        # B2 minimal warnings: detect code fences and internal keywords without altering masked_text
+        warnings_list: List[str] = []
+        if "```" in request.text:
+            warnings_list.append("CODE_FENCE")
+        if re.search(r"\b(?:CONFIDENTIAL|INTERNAL[_\s-]?ONLY|RESTRICTED|PROPRIETARY|TOP[_\s-]?SECRET|INTERNAL[_\s-]?KEYWORD)\b", request.text, re.IGNORECASE):
+            warnings_list.append("INTERNAL_KEYWORD")
+
         is_blocked = any(pa.action == "block" for pa in policy_actions)
         _record_audit_stats(detected_types, request.conversation_id, blocked=is_blocked)
 
@@ -1125,6 +1133,7 @@ def sanitize_prompt(request: PromptRequest):
                 placeholder_map={},
                 mapping={},
                 policy_actions=policy_actions,
+                warnings=warnings_list,
                 blocked=True,
                 block_reason="SECRET_BLOCKED",
             )
@@ -1136,6 +1145,7 @@ def sanitize_prompt(request: PromptRequest):
             placeholder_map=placeholder_map,
             mapping=placeholder_map,
             policy_actions=policy_actions,
+            warnings=warnings_list,
             blocked=False,
             block_reason=None,
         )
