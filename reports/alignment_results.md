@@ -45,8 +45,11 @@ Sesuai instruksi Tahap 1 hingga Tahap 5 (Koreksi Laporan dan Pengukuran Terakhir
 
 ## 3. Bagian Khusus: Deviasi dari Draf Laporan
 
-Sesuai instruksi audit Tahap 5 Butir 1, bagian ini menyajikan perbandingan yang memisahkan secara tegas tiga hal:
-1. **(a) Isi Draf**: Berisi **KUTIPAN KATA PER KATA** dari draf asli beserta nomor bagian atau tabel rujukan, atau secara eksplisit menyatakan *"draf tidak menyebut hal ini"*. Tidak mencantumkan interpretasi agen yang tidak tertulis di draf.
+Sesuai instruksi audit Tahap 5 & Tahap 6 Butir 4, bagian ini menyajikan perbandingan yang memisahkan secara tegas tiga hal:
+1. **(a) Isi Draf**: Berisi **KUTIPAN KATA PER KATA** dari teks draf laporan asli beserta nomor bagian atau tabel rujukan, atau secara eksplisit menyatakan *"draf tidak menyebut hal ini"*. Tidak mencantumkan interpretasi agen yang tidak tertulis di draf.
+   > [!NOTE]
+   > **Status Ketersediaan Teks Ekstraksi PDF Draf di Workspace**:
+   > Berkas PDF naskah draf laporan asli maupun berkas teks hasil ekstraksi langsung dari PDF **tidak tersedia di ruang kerja (workspace)**. Oleh karena itu, seluruh rujukan kutipan draf pada subbab ini bersumber dari catatan audit klaim naskah draf pada berkas [`reports/draft_vs_implementation.md`](file:///C:/Users/ThinkPad/Documents/folderhimend/Semester%207/Data%20&%20Network%20Security/AI%20Prompt%20Security/reports/draft_vs_implementation.md) (tanggal 4 November 2026), dan diberi penanda status **[belum diverifikasi terhadap PDF]**.
 2. **(b) Isi Implementasi**: Kenyataan teknis dan arsitektur yang terpasang pada basis kode aktif.
 3. **(c) Alasan Teknis Agen**: Rasionalisasi rekayasa perangkat lunak, keamanan, atau batasan empiris yang mendasari keputusan teknis tersebut.
 
@@ -55,7 +58,7 @@ Sesuai instruksi audit Tahap 5 Butir 1, bagian ini menyajikan perbandingan yang 
 ### 3.1 Deviasi 1: Alat Deteksi Rahasia `detect-secrets`
 
 * **(a) Isi Draf**:
-  > **Bagian Tabel 2, B.1, A.6**:
+  > **Bagian Tabel 2, B.1, A.6** *[belum diverifikasi terhadap PDF]*:
   > *"Kebijakan mask/warn/block dan detect-secrets (mask data terstruktur & identitas, warn dokumen internal/kode, block kredensial/rahasia)."*
   > *(Catatan: Draf tidak menyebut bahwa detect-secrets adalah perkakas CLI saja; klaim "CLI-only" merupakan asumsi keliru analisis awal agen).*
 
@@ -70,8 +73,8 @@ Sesuai instruksi audit Tahap 5 Butir 1, bagian ini menyajikan perbandingan yang 
 ### 3.2 Deviasi 2: Kebijakan Peringatan `warn` (B2)
 
 * **(a) Isi Draf**:
-  > **Bagian Tabel 2, B.1, A.6**:
-  > *"warn dokumen internal/kode"* (sebagai bagian dari kalimat: *"Kebijakan mask/warn/block dan detect-secrets (mask data terstruktur & identitas, warn dokumen internal/kode, block kredensial/rahasia)."*)
+  > **Bagian Tabel 2, B.1, A.6** *[belum diverifikasi terhadap PDF]*:
+  > *"warn dokumen internal/kode"* (sebagai bagian dari butir *"Kebijakan mask/warn/block dan detect-secrets (mask data terstruktur & identitas, warn dokumen internal/kode, block kredensial/rahasia)."*)
 
 * **(b) Isi Implementasi**:
   Backend v8 menambahkan field respons non-destruktif `warnings: List[str]` pada payload `PromptResponse` dengan kode standar `CODE_FENCE` (terdeteksi pagar kode ` ``` `) dan `INTERNAL_KEYWORD` (terdeteksi kata kunci kerahasiaan seperti `CONFIDENTIAL`, `INTERNAL_ONLY`), **tanpa mengubah nilai `masked_text`**. Ekstensi browser meneruskan kode ini ke lapisan antarmuka melalui CustomEvent `aips:warnings` pada objek `window`. Berkas antarmuka `extension/ui/adapter.js` **sama sekali tidak disentuh**, menjaga kontrak UI tetap stabil sesuai `docs/ui-contract.md`.
@@ -84,9 +87,9 @@ Sesuai instruksi audit Tahap 5 Butir 1, bagian ini menyajikan perbandingan yang 
 ### 3.3 Deviasi 3: Variasi Format NPWP (Nomor Pokok Wajib Pajak)
 
 * **(a) Isi Draf**:
-  > **Bagian B.1 langkah 4 & A.6**:
+  > **Bagian B.1 langkah 4 & A.6** *[belum diverifikasi terhadap PDF]*:
   > *"Tipe data yang dilindungi mencakup: nama, NIK, NPWP, alamat, email, telepon (+62/08), nomor kartu (Luhn), kredensial dan API key; placeholder bertipe dan konsisten per percakapan."*  
-  > dan **Bagian S7**:
+  > dan **Bagian S7** *[belum diverifikasi terhadap PDF]*:
   > *"NPWP berformat"*
 
 * **(b) Isi Implementasi**:
@@ -100,7 +103,7 @@ Sesuai instruksi audit Tahap 5 Butir 1, bagian ini menyajikan perbandingan yang 
 ### 3.4 Deviasi 4: Angka Terbilang (*Spelled Numbers*)
 
 * **(a) Isi Draf**:
-  > **Bagian S7**:
+  > **Bagian S7** *[belum diverifikasi terhadap PDF]*:
   > *"angka ditulis dengan kata"* (dalam butir pengujian variasi format).
 
 * **(b) Isi Implementasi**:
