@@ -22,7 +22,7 @@ _INFERENCE_SEMAPHORE = threading.Semaphore(4)
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
-from presidio_analyzer import AnalyzerEngine, Pattern, PatternRecognizer, RecognizerResult
+from presidio_analyzer import AnalyzerEngine, EntityRecognizer, Pattern, PatternRecognizer, RecognizerResult
 from presidio_analyzer.nlp_engine import NlpEngineProvider
 from presidio_anonymizer import AnonymizerEngine
 from presidio_anonymizer.entities import OperatorConfig
@@ -321,12 +321,22 @@ class IndonesianCreditCardRecognizer(PatternRecognizer):
             name=kwargs.get("name", "IndonesianCreditCardRecognizer"),
             patterns=[
                 Pattern(
-                    name="credit_card_pattern",
-                    regex=r"\b(?:4[0-9]{12}(?:[0-9]{3})?|5[1-5][0-9]{14}|3[47][0-9]{13}|3(?:0[0-5]|[68][0-9])[0-9]{11}|6(?:011|5[0-9]{2})[0-9]{12}|(?:2131|1800|35\d{3})\d{11}|(?:\d{4}[ -]?){3}\d{4})\b",
+                    name="credit_card_standard",
+                    regex=r"\b(?:4[0-9]{12}(?:[0-9]{3})?|5[1-5][0-9]{14}|6(?:011|5[0-9]{2})[0-9]{12}|(?:2131|1800|35\d{3})\d{11}|(?:\d{4}[ -]?){3}\d{4})\b",
                     score=0.85,
-                )
+                ),
+                Pattern(
+                    name="credit_card_amex",
+                    regex=r"\b3[47]\d{2}(?:[ -]?\d{6}[ -]?\d{5}|\d{11})\b",
+                    score=0.85,
+                ),
+                Pattern(
+                    name="credit_card_diners",
+                    regex=r"\b3(?:0[0-5]|[68]\d)\d(?:[ -]?\d{6}[ -]?\d{4}|\d{10})\b",
+                    score=0.85,
+                ),
             ],
-            context=["kartu", "kredit", "credit", "card", "visa", "mastercard", "cvv", "cc", "debit", "nomor kartu", "pembayaran"],
+            context=["kartu", "kredit", "credit", "card", "visa", "mastercard", "amex", "diners", "cvv", "cc", "debit", "nomor kartu", "pembayaran"],
         )
 
     def validate_result(self, pattern_text: str) -> bool:
@@ -355,6 +365,106 @@ class ApiKeyRecognizer(PatternRecognizer):
         )
 
 
+ENABLE_DETECT_SECRETS = os.getenv("ENABLE_DETECT_SECRETS", "true").lower() in ("true", "1", "yes")
+
+
+class DetectSecretsRecognizer(EntityRecognizer):
+    """Integrasi plugin regex detect-secrets v1.5.0 pada jalur rahasia (API_KEY)."""
+
+    def __init__(self):
+        super().__init__(
+            supported_entities=["API_KEY"],
+            supported_language=LANGUAGE,
+            name="DetectSecretsRecognizer",
+        )
+        self.plugins = []
+        try:
+            from detect_secrets.plugins.aws import AWSKeyDetector
+            from detect_secrets.plugins.github_token import GitHubTokenDetector
+            from detect_secrets.plugins.slack import SlackDetector
+            from detect_secrets.plugins.stripe import StripeDetector
+            from detect_secrets.plugins.jwt import JwtTokenDetector
+            from detect_secrets.plugins.private_key import PrivateKeyDetector
+            from detect_secrets.plugins.openai import OpenAIDetector
+            from detect_secrets.plugins.discord import DiscordBotTokenDetector
+            from detect_secrets.plugins.gitlab_token import GitLabTokenDetector
+            from detect_secrets.plugins.sendgrid import SendGridDetector
+            from detect_secrets.plugins.telegram_token import TelegramBotTokenDetector
+            from detect_secrets.plugins.twilio import TwilioKeyDetector
+            from detect_secrets.plugins.pypi_token import PypiTokenDetector
+            from detect_secrets.plugins.npm import NpmDetector
+            from detect_secrets.plugins.mailchimp import MailchimpDetector
+            from detect_secrets.plugins.square_oauth import SquareOAuthDetector
+            from detect_secrets.plugins.artifactory import ArtifactoryDetector
+            from detect_secrets.plugins.azure_storage_key import AzureStorageKeyDetector
+            from detect_secrets.plugins.ibm_cloud_iam import IbmCloudIamDetector
+            from detect_secrets.plugins.ibm_cos_hmac import IbmCosHmacDetector
+
+            self.plugins = [
+                AWSKeyDetector(),
+                GitHubTokenDetector(),
+                SlackDetector(),
+                StripeDetector(),
+                JwtTokenDetector(),
+                PrivateKeyDetector(),
+                OpenAIDetector(),
+                DiscordBotTokenDetector(),
+                GitLabTokenDetector(),
+                SendGridDetector(),
+                TelegramBotTokenDetector(),
+                TwilioKeyDetector(),
+                PypiTokenDetector(),
+                NpmDetector(),
+                MailchimpDetector(),
+                SquareOAuthDetector(),
+                ArtifactoryDetector(),
+                AzureStorageKeyDetector(),
+                IbmCloudIamDetector(),
+                IbmCosHmacDetector(),
+            ]
+        except Exception as e:
+            logger.warning("Gagal menginisialisasi plugin detect-secrets: %s", e)
+
+    def analyze(self, text: str, entities: List[str], nlp_artifacts=None) -> List[RecognizerResult]:
+        if not ENABLE_DETECT_SECRETS:
+            return []
+        if "API_KEY" not in entities:
+            return []
+        if not text or not self.plugins:
+            return []
+
+        results = []
+        seen_spans = set()
+
+        for plugin in self.plugins:
+            try:
+                for secret in plugin.analyze_string(text):
+                    if not secret or len(secret) < 8:
+                        continue
+                    start_search = 0
+                    while True:
+                        idx = text.find(secret, start_search)
+                        if idx == -1:
+                            break
+                        end_idx = idx + len(secret)
+                        span = (idx, end_idx)
+                        if span not in seen_spans:
+                            seen_spans.add(span)
+                            results.append(
+                                RecognizerResult(
+                                    entity_type="API_KEY",
+                                    start=idx,
+                                    end=end_idx,
+                                    score=0.95,
+                                )
+                            )
+                        start_search = end_idx
+            except Exception:
+                continue
+
+        return results
+
+
 for recognizer in (
     NikRecognizer(),
     PhoneRecognizer(),
@@ -362,6 +472,7 @@ for recognizer in (
     AddressRecognizer(),
     IndonesianCreditCardRecognizer(),
     ApiKeyRecognizer(),
+    DetectSecretsRecognizer(),
 ):
     analyzer.registry.add_recognizer(recognizer)
 
@@ -921,7 +1032,14 @@ def _clean_analysis_results(results, text):
         if not overlaps_protected:
             filtered_results.append(result)
 
-    return filtered_results
+    dedup = []
+    seen = set()
+    for r in filtered_results:
+        key = (r.entity_type, r.start, r.end)
+        if key not in seen:
+            seen.add(key)
+            dedup.append(r)
+    return dedup
 
 # =====================================================================
 # API ENDPOINT

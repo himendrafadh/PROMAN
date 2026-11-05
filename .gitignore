@@ -100,6 +100,9 @@ reports/
 !/reports/v7_v8_parity.json
 !/reports/alignment_results.md
 !/reports/secrets_fn_analysis.md
+!/reports/detect_secrets_latency_toggle.json
+!/reports/fresh_secrets_evaluation_report.json
+!/reports/spacy_rule_filtered_full_counts.json
 
 # ==========================================
 # IDEs & Editors
