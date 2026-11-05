@@ -627,7 +627,7 @@ class PromptResponse(BaseModel):
     block_reason: Optional[str] = None
 
 
-_AUDIT_LOCK = threading.Lock()
+_AUDIT_LOCK = threading.RLock()
 _AUDIT_STATS = {
     "total_requests": 0,
     "blocked_requests": 0,
@@ -1308,7 +1308,12 @@ def sanitize_prompt(request: PromptRequest):
 def get_audit_stats():
     """Returns aggregated entity counts without any prompt text, entity values, or placeholders."""
     with _AUDIT_LOCK:
-        return dict(_AUDIT_STATS)
+        return {
+            "total_requests": _AUDIT_STATS["total_requests"],
+            "blocked_requests": _AUDIT_STATS["blocked_requests"],
+            "entity_counts": dict(_AUDIT_STATS["entity_counts"]),
+            "by_conversation": {k: dict(v) for k, v in _AUDIT_STATS["by_conversation"].items()},
+        }
 
 
 @app.post("/audit/reset")
