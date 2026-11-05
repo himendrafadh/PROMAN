@@ -37,8 +37,19 @@
     "CreditCardRecognizer": {
       "name": "IndonesianCreditCardRecognizer",
       "supported_entity": "CREDIT_CARD",
-      "regex": "\\b(?=(?:\\d[ -]?){13,19}\\b)(?:4[0-9]{12}(?:[0-9]{3})?|5[1-5][0-9]{14}|3[47][0-9]{13}|35[0-9]{14}|(?:\\d{4}[ -]?){3}\\d{4})\\b",
+      "patterns": [
+        "\\b(?=(?:\\d[ -]?){13,19}\\b)(?:4[0-9]{12}(?:[0-9]{3})?|5[1-5][0-9]{14}|3[47][0-9]{13}|35[0-9]{14}|(?:\\d{4}[ -]?){3}\\d{4})\\b",
+        "\\b3[47]\\d{2}(?:[ -]?\\d{6}[ -]?\\d{5}|\\d{11})\\b",
+        "\\b3(?:0[0-5]|[68]\\d)\\d(?:[ -]?\\d{6}[ -]?\\d{4}|\\d{10})\\b"
+      ],
       "validation_algorithm": "luhn_checksum",
+      "supported_brands": [
+        "Visa",
+        "MasterCard",
+        "Amex 15-digit (4-6-5)",
+        "Diners Club 14-digit (300-305/36/38)",
+        "JCB"
+      ],
       "default_policy_action": "mask",
       "placeholder_type": "CARD"
     },
@@ -84,6 +95,42 @@
       "validation_algorithm": "is_valid_npwp (strips separators, pure v7 validation: length in (15, 16), prefix context disambiguation against NIK and PHONE)",
       "default_policy_action": "mask",
       "placeholder_type": "NPWP"
+    },
+    "DetectSecretsRecognizer": {
+      "name": "DetectSecretsRecognizer",
+      "supported_entity": "API_KEY",
+      "plugins_loaded": 20,
+      "plugin_names": [
+        "AWSKeyDetector",
+        "GitHubTokenDetector",
+        "SlackDetector",
+        "StripeDetector",
+        "JwtTokenDetector",
+        "PrivateKeyDetector",
+        "OpenAIDetector",
+        "ArtifactoryDetector",
+        "AzureStorageKeyDetector",
+        "BasicAuthDetector",
+        "CloudantDetector",
+        "DiscordBotTokenDetector",
+        "IbmCloudIamDetector",
+        "IbmCosHmacDetector",
+        "MailchimpDetector",
+        "NpmDetector",
+        "SendGridDetector",
+        "SquareOAuthDetector",
+        "TelegramBotTokenDetector",
+        "TwilioKeyDetector"
+      ],
+      "excluded_plugins": [
+        "Base64HighEntropyString",
+        "HexHighEntropyString",
+        "KeywordDetector"
+      ],
+      "configurable_via_env": "ENABLE_DETECT_SECRETS (default true)",
+      "default_policy_action": "block",
+      "block_reason": "SECRET_BLOCKED",
+      "placeholder_type": "APIKEY"
     }
   },
   "policy_actions_mapping": {
@@ -160,9 +207,10 @@
     "tau_ctx": 0.08
   },
   "file_hashes": {
-    "main_py": "c110cb9446d2b343b481b3b889d4d278d9034523c9992679d02aa21887d1d832",
+    "main_py": "b7845fd33dfbefaca1e2fd6f5cf9efad034af13fdaaa14ab354c56d5a51cc86d",
     "tests_test_alignment_py": "bcbc3ef9e2521339c234e51be562ca54c767650616b530e2ab740fc315d33222",
     "docs_ui_contract_md": "8a4f4dddb8483e0d8ec91f2b8d804853ab2ddd16769c7b375009cef0c583816c",
+    "docs_tasks_md": "a0b5d63705f8fa30e864bc9ae9dec211520e90177c9d3e5f37a324b53adac32c",
     "extension_content_main_js": "71b3c05cfd140083b7d70715127e2d3b298de26250d13d7f0e2de659a9aa917b",
     "extension_content_isolated_js": "02e0362ab9753bf7800584ca08ebc0434b856a98af125de01b847d1dc867cc87",
     "extension_background_js": "9702218fb209580ef82bd23f1fe5fc31ebddafd15aa7d54dc6ce2c9a3c964d3e",
@@ -170,13 +218,18 @@
     "format_variation_test_v3_jsonl": "9953034383260fc522868d9cf442bdbe47920779f50191be17235fdefc12c36c",
     "npwp_frozen_dataset_jsonl": "0fb5978b9b2d3cf86e08bb639250b7643c31f69a023905cfe8c2a26e95dd01cd",
     "secrets_eval_300_jsonl": "345d12d57931ac2895834a39350f28f2cbafb810b7ea21d7da48a78bc901c90c",
-    "english_test_50_prompts_jsonl": "e444e27bd35ee24798d5fb7a852de35615207f5b25c95c417cc813304e32a4a6"
+    "fresh_secrets_frozen_dataset_jsonl": "1e2c2f14c75eb9fd424f1b4de8dc95fb5c1622aefd46b12457bfa48cceedc32f",
+    "english_test_50_prompts_jsonl": "e444e27bd35ee24798d5fb7a852de35615207f5b25c95c417cc813304e32a4a6",
+    "reports_alignment_results_md": "89348f79316df008aa0051aa1222df1b7457ac9146ab1ecc98385cd3c5bb1acb",
+    "reports_v7_v8_parity_json": "1802cac3c7491e5c9beb6c793adaf857fbebc45b04de754daf71f0bdebe37332"
   },
   "regression_gates_v8_status": {
-    "gate_a_v7_dataset_parity": "PASSED (SYNTH-TEST-2 500/500 exact, SYNTH-TEST-3 500/500 exact, LONG-TEST 100/100 exact, LONG-TEST-2 100/100 exact, 0 diffs in reports/v7_v8_parity.json)",
+    "gate_a_v7_dataset_parity": "PASSED (1,200/1,200 prompts 100.00% identical across SYNTH-TEST-2, SYNTH-TEST-3, LONG-TEST, LONG-TEST-2; 0 diffs in reports/v7_v8_parity.json)",
     "gate_b_eval_ner_diagnosis_95_tests": "PASSED (95/95 passed)",
     "gate_c_legacy_playwright_10_tests": "PASSED (10/10 passed)",
-    "alignment_tests_18_suite": "PASSED (18/18 passed)"
+    "alignment_tests_18_suite": "PASSED (18/18 passed)",
+    "fresh_secrets_frozen_gate": "PASSED (285 prompts: 120/120 API_KEY [100%], 60/60 CREDIT_CARD [100%], 105/105 negative controls [0 FP])",
+    "controls_100_card_apikey_fp_free": "PASSED (100 controls: 0 FP on CARD/APIKEY)"
   },
   "evaluation_environments": {
     "thinkpad_host": {
@@ -206,5 +259,19 @@
         "PC Locust load test (pc_r5_3500_locust_results.json: 10u / 25u)"
       ]
     }
+  },
+  "package_versions": {
+    "python": "3.12.10",
+    "presidio_analyzer": "2.2.364",
+    "spacy": "3.8.16",
+    "transformers": "4.57.6",
+    "onnxruntime": "1.31.1",
+    "torch": "2.15.0",
+    "fastapi": "0.143.2",
+    "uvicorn": "0.54.0",
+    "locust": "2.47.0",
+    "faker": "40.43.0",
+    "playwright": "1.64.1",
+    "detect_secrets": "1.5.0"
   }
 }

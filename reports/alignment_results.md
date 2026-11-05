@@ -364,15 +364,34 @@ Konfigurasi v8 definitif tersimpan pada `eval/ner_diagnosis/artifacts/person_rev
 }
 ```
 
-### Hash Integritas SHA-256 Berkas v8:
-- `main.py`: `c110cb9446d2b343b481b3b889d4d278d9034523c9992679d02aa21887d1d832`
+### 5.1 Batasan Sistem (*System Limitations*)
+
+Berdasarkan evaluasi empiris independen dan pengujian ketahanan pada seluruh variasi format, batasan teknis AI Prompt Security v8-final dirangkum secara transparan sebagai berikut:
+
+1. **Shadow DOM Mode Open**: Seluruh antarmuka visual ekstensi (preview modal, blocked banner, status pill) dibungkus menggunakan `attachShadow({ mode: 'open' })`. Meskipun berhasil mencegah benturan CSS dari halaman host, mode *open* secara teknis memungkinkan akses skrip JavaScript halaman via `.shadowRoot` dan framework pengujian Playwright tanpa isolasi kriptografis.
+2. **Ekor Terpotong (*Truncated Tail*)**: Pada prompt teks panjang yang mendekati batas kapasitas pemrosesan tanpa penutup tanda henti (titik/baris baru), token di batas potongan sliding window berisiko mengalami pemotongan atensi (*attention boundary truncation*).
+3. **Placeholder Diperlakukan sebagai Template oleh LLM**: LLM target (ChatGPT/Gemini) terkadang menginterpretasikan token placeholder numerik bertipe `{{TYPE_INDEX}}` sebagai variabel template (seperti sintaks Jinja/Mustache) dan mengubah formatnya (menjadikannya huruf kecil, menambah spasi `{{ person_1 }}`, atau memecahnya pada respons streaming token).
+4. **Gelembung Pesan Pengguna Menampilkan Teks Tersamar di Situs Nyata**: Pada UI web chat LLM produksi, karena permintaan jaringan dikirim dalam bentuk `masked_text`, gelembung masukan pengguna pada layar web menampilkan placeholder tersamar (`{{PERSON_1}}`), sedangkan desanitasi balik hanya diterapkan pada respon balasan asisten AI.
+5. **Kategori Variasi Format v3 di Bawah Ambang 95%**: Pengujian independen v3 (`format_variation_test_v3.jsonl`, seed `20261105`) mencatat 5 kategori di bawah target 95%:
+   - **Alamat Singkatan (`abbreviated_addresses`)**: Evaluasi ketat 0/30 (0.00% [Wilson 95% CI: 0.00%, 11.35%]); evaluasi parsial 15/30 (50.00% [Wilson 95% CI: 33.15%, 66.85%]). Singkatan umum seperti *"Jl."*, *"RT/RW"*, *"Kec./Kel."* tidak tercover penuh oleh kamus leksikal alamat Presidio.
+   - **Teks Kolokial / Bahasa Gaul (`colloquial_slang`)**: Evaluasi ketat 36/45 (80.00% [Wilson 95% CI: 66.24%, 89.09%]); evaluasi parsial 41/45 (91.11% [Wilson 95% CI: 79.28%, 96.49%]). Partikel percakapan santai (*"nih"*, *"dong"*, *"dongg"*) mengaburkan batas token nama pada transformer.
+   - **Nama Huruf Kecil Semua (`lowercase_names`)**: Evaluasi ketat 25/30 (83.33% [Wilson 95% CI: 66.44%, 92.66%]); evaluasi parsial 26/30 (86.67% [Wilson 95% CI: 70.32%, 94.69%]). Model BERT pre-trained sangat bergantung pada fitur kapitalisasi (*title-cased*).
+   - **Prompt Panjang >1.024 Karakter (`long_prompt_gt_1024`)**: Evaluasi ketat 113/150 (75.33% [Wilson 95% CI: 67.89%, 81.54%]); evaluasi parsial 145/150 (96.67% [Wilson 95% CI: 92.36%, 98.60%]). Keretakan batas chunk antarkalimat dapat memotong nama multi-kata.
+   - **Angka Terbilang (`spelled_numbers`)**: Evaluasi ketat dan parsial 0/29 (0.00% [Wilson 95% CI: 0.00%, 11.71%]). Recognizer regex dan NER bertumpu pada token digit angka dan tidak memiliki modul normalisasi leksikal teks-ke-angka bahasa Indonesia ("nol delapan satu dua...").
+6. **NPWP / NIK Format Non-Standar**: Format NIK di luar 16 digit terstandardisasi atau NPWP di luar format 15 digit kanonis (`99.999.999.9-999.999`), 16 digit, dan variasinya (spasi/titik/strip) tidak dapat dideteksi atau divalidasi oleh validator regex.
+7. **Kartu Kredit Format Non-Luhn**: `CreditCardRecognizer` pada v8-final telah diperluas ke kartu Amex 15 digit (pola 4-6-5 spasi/strip/kontinu dengan awalan 34/37) dan Diners Club 14 digit dengan validasi Luhn yang sama (100% recall pada `fresh_secrets_frozen_dataset.jsonl`). Namun, kartu kredit/debit ritel non-standar yang tidak menerapkan algoritma Luhn standar tetap berada di luar cakupan deteksi.
+8. **Peta Bersifat Volatil (*Volatile Memory Mapping*)**: Kamus pemetaan placeholder disimpan secara volatil di memori tab browser per sesi obrolan (*in-memory*) dan tidak pernah disimpan ke persistent storage demi keamanan; pemetaan hilang jika halaman di-refresh (F5) atau dibuka kembali dari riwayat percakapan.
+9. **JS Halaman Melihat Tipe Asli (*Page Script Sees Raw Input*)**: Skrip pihak ketiga yang dieksekusi di konteks halaman sebelum content script ekstensi selesai diinjeksi atau melalui API internal browser yang tidak terintersepsi dapat mengakses masukan teks mentah sebelum proses sanitasi berlangsung.
+
+### 5.2 Hash Integritas SHA-256 Berkas v8:
+- `main.py`: `b7845fd33dfbefaca1e2fd6f5cf9efad034af13fdaaa14ab354c56d5a51cc86d`
 - `tests/test_alignment.py`: `bcbc3ef9e2521339c234e51be562ca54c767650616b530e2ab740fc315d33222`
 - `docs/ui-contract.md`: `8a4f4dddb8483e0d8ec91f2b8d804853ab2ddd16769c7b375009cef0c583816c`
-- `docs/TASKS.md`: `1d4df9fb1694f275e01660d5b62b1e7c5b7b9f36e4f3a7638069d273a8ef5a88`
+- `docs/TASKS.md`: `a0b5d63705f8fa30e864bc9ae9dec211520e90177c9d3e5f37a324b53adac32c`
 - `extension/content_main.js`: `71b3c05cfd140083b7d70715127e2d3b298de26250d13d7f0e2de659a9aa917b`
 - `eval/ner_diagnosis/artifacts/format_variation_test_v3.jsonl`: `9953034383260fc522868d9cf442bdbe47920779f50191be17235fdefc12c36c`
 - `eval/ner_diagnosis/artifacts/npwp_frozen_dataset.jsonl`: `0fb5978b9b2d3cf86e08bb639250b7643c31f69a023905cfe8c2a26e95dd01cd`
-- `eval/ner_diagnosis/artifacts/secrets_eval_300.jsonl`: `345d12d57931ac2895834a39350f28f2cbafb810b7ea21d7da48a78bc901c90c`
+- `eval/ner_diagnosis/artifacts/fresh_secrets_frozen_dataset.jsonl`: `1e2c2f14c75eb9fd424f1b4de8dc95fb5c1622aefd46b12457bfa48cceedc32f`
 
 ---
 
