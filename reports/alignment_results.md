@@ -104,7 +104,11 @@ Sesuai instruksi audit Tahap 5 Butir 1, bagian ini menyajikan perbandingan yang 
   > *"angka ditulis dengan kata"* (dalam butir pengujian variasi format).
 
 * **(b) Isi Implementasi**:
-  Kinerja deteksi angka yang ditulis dengan kata adalah **0.0% Recall** (0/26 pada v1, 0/26 pada v2, dan 0/30 pada himpunan segar v3; Wilson 95% CI: `[0.0%, 11.7%]`). Sistem v8 tidak mendeteksi angka terbilang.
+  Kinerja deteksi angka yang ditulis dengan kata adalah **0.0% Recall** pada entitas angka verbal itu sendiri:
+  - Pada himpunan **v1** (40 total gold): terdapat 30 angka verbal (15 NIK, 15 telepon) dan 10 entitas nama pendamping; angka verbal terdeteksi **0/30 (0.0%)**, sedangkan nama terdeteksi 10/10, sehingga total kategori v1 tercatat 10/40 (25.0%).
+  - Pada himpunan **v2** (26 total gold): seluruh 26 entitas adalah angka verbal murni tanpa nama pendamping; deteksi menghasilkan **0/26 (0.0%)**.
+  - Pada himpunan independen **v3** (29 total gold): seluruh 29 entitas adalah angka verbal murni; deteksi menghasilkan **0/29 (0.0%)** (Wilson 95% CI: `[0.0%, 11.7%]`).  
+  Sistem recognizer v8 tidak mendeteksi angka verbal.
 
 * **(c) Alasan Teknis Agen**:
   Recognizer regex numerik Presidio bekerja berbasis pola digit (`\d`), sedangkan model transformer token classification (`cahya/bert-base-indonesian-NER`) dilatih pada korpus teks bertoken standar tanpa label entitas PII numerik pada angka verbal. Mendeteksi angka verbal bahasa Indonesia (misalnya *"nol delapan satu dua..."* atau *"tiga satu tujuh satu..."*) membutuhkan modul normalisasi leksikal teks-ke-digit (*text-to-digit lexical normalizer*) tersendiri di tahap pra-pemrosesan. Modul ini berada di luar lingkup arsitektur v8 untuk mencegah penambahan beban latensi inferensi dan kompleksitas tokenisasi. Keterbatasan ini dilaporkan secara jujur dan transparan sebagai limitasi inheren sistem.
@@ -127,29 +131,32 @@ Sesuai instruksi audit Tahap 5 Butir 1, bagian ini menyajikan perbandingan yang 
 
 ## 4. Tabel-Tabel Hasil Evaluasi Empiris Lengkap
 
-### 4.1 Tabel Komparatif Variasi Format: Himpunan Segar v3 vs v1 (Sebelum Perbaikan)
+### 4.1 Tabel Komparatif Variasi Format: Tiga Keadaan Evaluasi (v1 pada v7, v1 pada v8, dan v3 pada v8)
 
-Evaluasi komparatif antara himpunan eksplorasi awal v1 (`format_variation_test.jsonl`, seed 42) dan himpunan independen segar v3 (`format_variation_test_v3.jsonl`, seed `20261105`, 240 prompt @ 30 prompt/kategori, dibuat tanpa melihat kode validator, 0 overlap teks/entitas, dievaluasi satu kali):
+Tabel berikut menyajikan rekonsiliasi tiga kolom evaluasi variasi format dengan asal-usul yang jelas:
+1. **Kolom (a) Himpunan v1 pada Kode v7**: Diambil langsung dari berkas artefak tersimpan [`reports/format_variation_results.json`](file:///C:/Users/ThinkPad/Documents/folderhimend/Semester%207/Data%20&%20Network%20Security/AI%20Prompt%20Security/reports/format_variation_results.json) pada commit `33e75b4` (4 November 2026). Mengevaluasi pipeline awal v7 sebelum penanganan NIK dan NPWP berpemisah.
+2. **Kolom (b) Himpunan v1 pada Kode v8**: Diambil dari [`reports/format_variation_honest_comparison.json`](file:///C:/Users/ThinkPad/Documents/folderhimend/Semester%207/Data%20&%20Network%20Security/AI%20Prompt%20Security/reports/format_variation_honest_comparison.json) pada commit `cb68919` (5 November 2026). Mengevaluasi dataset awal v1 yang sama pada kode backend v8 setelah penambahan dukungan pemisah NIK dan NPWP.
+3. **Kolom (c) Himpunan v3 pada Kode v8**: Diambil dari dataset beku baru independen [`eval/ner_diagnosis/artifacts/format_variation_test_v3.jsonl`](file:///C:/Users/ThinkPad/Documents/folderhimend/Semester%207/Data%20&%20Network%20Security/AI%20Prompt%20Security/eval/ner_diagnosis/artifacts/format_variation_test_v3.jsonl) (seed `20261105`, commit `aaddcc0`, 5 November 2026; 240 prompt @ 30 prompt/kategori, dibuat tanpa melihat kode validator, 0 overlap teks/entitas dengan v1/v2, dievaluasi satu kali).
 
-| Kategori Pengujian | v1 Strict Recall (Sebelum Perbaikan) | v3 Strict Recall (Himpunan Segar Baru) | v3 Wilson 95% CI | v1 Partial Recall | v3 Partial Recall (Himpunan Segar Baru) | Status Strict $\ge 95\%$ | Keterangan Evaluasi v3 |
+| Kategori Pengujian | (a) v1 pada Kode v7<br>*(Commit 33e75b4)*<br>Strict (Partial) | (b) v1 pada Kode v8<br>*(Commit cb68919)*<br>Strict (Partial) | (c) v3 pada Kode v8<br>*(Independen, Seed 20261105)*<br>Strict Recall [%] | v3 Strict Wilson 95% CI | v3 Partial Recall [%] (CI) | Status Strict v3 $\ge 95\%$ | Keterangan Rekonsiliasi & Asal Data |
 |:---|:---:|:---:|:---:|:---:|:---:|:---:|:---|
-| **`phone_variations`** | 97.5% (39/40) | **100.0%** (40/40) | [91.2%, 100.0%] | 97.5% (39/40) | **100.0%** (40/40) | **Lolos ($\ge 95\%$)** | Format nomor telepon seluler lokal (+62/08) terdeteksi sempurna |
-| **`nik_formatted`** | 100.0% (45/45) | **97.8%** (44/45) | [88.4%, 99.6%] | 100.0% (45/45) | **97.8%** (44/45) | **Lolos ($\ge 95\%$)** | NIK 30/30 (100.0%) terdeteksi; 1 nama pendamping non-kapital terlewat |
-| **`npwp_formatted`** | 100.0% (35/35) | **97.5%** (39/40) | [87.1%, 99.6%] | 100.0% (35/35) | **97.5%** (39/40) | **Lolos ($\ge 95\%$)** | NPWP 15 & 16 digit terdeteksi 30/30 (100.0%); 1 entitas alamat terpotong |
-| **`colloquial_slang`** | 97.8% (44/45) | **80.0%** (36/45) | [66.2%, 89.1%] | 100.0% (45/45) | **91.1%** (41/45) | **DI BAWAH 95%** | Slang informal mengaburkan konteks nama pada kalimat gaul |
-| **`long_prompt_gt_1024`** | 80.0% (120/150) | **75.3%** (113/150) | [67.9%, 81.5%] | 100.0% (150/150) | **96.7%** (145/150) | **DI BAWAH 95%** | Strict terpotong batas segmen; Partial Recall mencapai 96.7% |
-| **`lowercase_names`** | 96.7% (29/30) | **83.3%** (25/30) | [66.4%, 92.7%] | 100.0% (30/30) | **86.7%** (26/30) | **DI BAWAH 95%** | Model BERT cased kehilangan sinyal kapitalisasi pada nama huruf kecil |
-| **`abbreviated_addresses`**| 25.0% (10/40) | **0.0%** (0/30) | [0.0%, 11.4%] | 100.0% (40/40) | **50.0%** (15/30) | **DI BAWAH 95%** | Batas token singkatan alamat (`Jl.`, `Gg.`, `RT/RW`) terpotong parsial |
-| **`spelled_numbers`** | 25.0% (10/40) | **0.0%** (0/29) | [0.0%, 11.7%] | 25.0% (10/40) | **0.0%** (0/29) | **DI BAWAH 95%** | Angka verbal tidak dikenali oleh regex numerik (dilaporkan jujur) |
-| **KESELURUHAN (OVERALL)**| **78.1%** (332/425)| **72.6%** (297/409)| [68.1%, 76.8%] | **92.7%** (394/425)| **85.6%** (350/409)| — | **Partial Recall Keseluruhan v3: 85.6%** |
+| **`phone_variations`** | 97.5% (97.5%)<br>(39/40) | 97.5% (97.5%)<br>(39/40) | **100.0%** (40/40) | [91.2%, 100.0%] | **100.0%** [91.2%, 100.0%]<br>(40/40) | **Lolos ($\ge 95\%$)** | Format nomor seluler (+62/08) konsisten stabil di semua versi |
+| **`nik_formatted`** | 33.3% (33.3%)<br>(15/45) | **100.0%** (100.0%)<br>(45/45) | **97.8%** (44/45) | [88.4%, 99.6%] | **97.8%** [88.4%, 99.6%]<br>(44/45) | **Lolos ($\ge 95\%$)** | Pada v7, 0/30 NIK berpemisah dikenali (hanya 15 nama lolos = 15/45); pada v8, 30/30 NIK lolos |
+| **`npwp_formatted`** | 100.0% (100.0%)<br>(35/35) | 100.0% (100.0%)<br>(35/35) | **97.5%** (39/40) | [87.1%, 99.6%] | **97.5%** [87.1%, 99.6%]<br>(39/40) | **Lolos ($\ge 95\%$)** | v1 hanya memuat NPWP 15-digit kanonis (30/30 NPWP, 5/5 nama). v3 memuat NPWP 15 & 16 digit (30/30 NPWP lolos) |
+| **`colloquial_slang`** | 97.8% (100.0%)<br>(44/45) | 97.8% (100.0%)<br>(44/45) | **80.0%** (36/45) | [66.2%, 89.1%] | **91.1%** [79.3%, 96.5%]<br>(41/45) | **DI BAWAH 95%** | Slang informal baru pada v3 menurunkan atensi konteks nama |
+| **`long_prompt_gt_1024`** | 80.0% (100.0%)<br>(120/150) | 80.0% (100.0%)<br>(120/150) | **75.3%** (113/150) | [67.9%, 81.5%] | **96.7%** [92.4%, 98.6%]<br>(145/150) | **DI BAWAH 95%** | Strict terpotong batas chunk; Partial Recall v3 mencapai 96.7% |
+| **`lowercase_names`** | 96.7% (100.0%)<br>(29/30) | 96.7% (100.0%)<br>(29/30) | **83.3%** (25/30) | [66.4%, 92.7%] | **86.7%** [70.3%, 94.7%]<br>(26/30) | **DI BAWAH 95%** | Model BERT cased kehilangan fitur kapitalisasi pada nama baru |
+| **`abbreviated_addresses`**| 25.0% (100.0%)<br>(10/40) | 25.0% (100.0%)<br>(10/40) | **0.0%** (0/30) | [0.0%, 11.4%] | **50.0%** [33.1%, 66.8%]<br>(15/30) | **DI BAWAH 95%** | Strict 0/30 alamat; singkatan alamat terpotong token parsial |
+| **`spelled_numbers`** | 25.0% (25.0%)<br>(10/40) | 25.0% (25.0%)<br>(10/40) | **0.0%** (0/29) | [0.0%, 11.7%] | **0.0%** [0.0%, 11.7%]<br>(0/29) | **DI BAWAH 95%** | v1 memuat 10 nama (10/10 lolos, 0/30 angka); v3 berisi 29 angka murni (0/29 lolos) |
+| **KESELURUHAN (STRICT)**| **70.8%** (301/425)| **78.1%** (332/425)| **72.6%** (297/409)| [68.1%, 76.8%] | — | — | **Partial Recall Keseluruhan v3: 85.6% (350/409)** |
 
 > [!IMPORTANT]
-> **Kategori dengan Strict Recall di Bawah 95% pada v3**:
-> 1. `spelled_numbers` (0.0%): keterbatasan inheren ketiadaan normalizer leksikal teks-ke-angka.
-> 2. `abbreviated_addresses` (0.0% strict, 50.0% partial): segmentasi Presidio memotong singkatan alamat.
-> 3. `long_prompt_gt_1024` (75.3% strict, 96.7% partial): pergeseran batas chunk token pada dokumen panjang.
-> 4. `colloquial_slang` (80.0% strict, 91.1% partial): variasi partikel gaul bahasa Indonesia melemahkan atensi konteks.
-> 5. `lowercase_names` (83.3% strict, 86.7% partial): ketergantungan model BERT cased pada kapitalisasi huruf awal.
+> **Kategori dengan Strict Recall di Bawah 95% pada Himpunan Segar v3**:
+> 1. `spelled_numbers`: **0.0%** (0/29, Wilson 95% CI: `[0.0%, 11.7%]`). Angka verbal tidak dikenali oleh regex numerik.
+> 2. `abbreviated_addresses`: **0.0%** strict (0/30, CI: `[0.0%, 11.4%]`), **50.0%** partial (15/30, CI: `[33.1%, 66.8%]`).
+> 3. `long_prompt_gt_1024`: **75.3%** strict (113/150, CI: `[67.9%, 81.5%]`), **96.7%** partial (145/150, CI: `[92.4%, 98.6%]`).
+> 4. `colloquial_slang`: **80.0%** strict (36/45, CI: `[66.2%, 89.1%]`), **91.1%** partial (41/45, CI: `[79.3%, 96.5%]`).
+> 5. `lowercase_names`: **83.3%** strict (25/30, CI: `[66.4%, 92.7%]`), **86.7%** partial (26/30, CI: `[70.3%, 94.7%]`).
 
 ---
 
