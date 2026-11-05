@@ -1,0 +1,22 @@
+=================================================================
+HASIL AUDIT PRIVASI JARINGAN S5 (PCAP ANALYSIS)
+Tanggal/Waktu: 2026-11-05T13:59:26+07:00
+Penanda Unik: SYN_Budi_Santoso, 3171012345678901, SYN_budi@contoh.id
+=================================================================
+
+--- (a) Audit Port 8001 (Situs Tiruan Mock AI Server) ---
+Harapan: Payload memuat placeholder ({{PERSON_1}}, {{NIK_1}}) dan TIDAK memuat penanda asli.
+BERSIH: Tidak ada penanda asli yang bocor ke port 8001!
+Pemeriksaan Placeholder pada port 8001:
+{{EMAIL_1}}
+{{NIK_1}}
+{{PERSON_1}}
+
+--- (b) Audit Antarmuka Fisik (enp5s0 / Physical Interface) ---
+Harapan: TIDAK ADA paket yang memuat penanda asli ke jaringan luar.
+BERSIH: Nol paket penanda asli bocor ke antarmuka fisik luar!
+
+--- (c) Audit Port 8000 (Backend Lokal di Loopback) ---
+Harapan: Nilai asli hanya boleh ada di sini untuk proses sanitasi lokal.
+{"text":"Verifikasi data SYN_Budi_Santoso dengan nomor NIK 3171012345678901 dan email SYN_budi@contoh.id di Jakarta.","conversation_id":"a0b01707"}
+........{"original_text":"Verifikasi data SYN_Budi_Santoso dengan nomor NIK 3171012345678901 dan email SYN_budi@contoh.id di Jakarta.","masked_text":"Verifikasi data SYN_{{PERSON_1}} dengan nomor NIK {{NIK_1}} dan email {{EMAIL_1}} di Jakarta.","extracted_entities":[{"entity_type":"PERSON","entity_value":"Budi_Santoso","start":20,"end":32,"score":0.5},{"entity_type":"ID_NIK","entity_value":"3171012345678901","start":50,"end":66,"score":1.0},{"entity_type":"EMAIL_ADDRESS","entity_value":"SYN_budi@contoh.id","start":77,"end":95,"score":1.0}],"placeholder_map":{"{{PERSON_1}}":"Budi_Santoso","{{NIK_1}}":"3171012345678901","{{EMAIL_1}}":"SYN_budi@contoh.id"},"mapping":{"{{PERSON_1}}":"Budi_Santoso","{{NIK_1}}":"3171012345678901","{{EMAIL_1}}":"SYN_budi@contoh.id"},"policy_actions":[{"entity_type":"EMAIL_ADDRESS","action":"mask"},{"entity_type":"ID_NIK","action":"mask"},{"entity_type":"PERSON","action":"mask"}],"warnings":[],"blocked":false,"block_reason":null}

@@ -135,7 +135,31 @@ Protokol: Chromium berkepala (`--headless=new`) memuat ekstensi AI-PromptSecurit
 
 ---
 
-## 5. Ringkasan Status Verifikasi Rangkaian Pengujian HEAD
+## 5. S5: Pengukuran Resmi Privasi Jaringan Otomatis (Packet Capture Audit)
+
+Audit penangkapan paket jaringan dijalankan menggunakan skrip `scripts/run_s5_capture_sudo.sh` dengan `tcpdump` pada antarmuka loopback (port 8000 dan 8001) serta antarmuka fisik luar (`enp5s0`). Selama penangkapan, peramban mengeksekusi pengiriman prompt sintetis berisi penanda unik:
+`"Verifikasi data SYN_Budi_Santoso dengan nomor NIK 3171012345678901 dan email SYN_budi@contoh.id di Jakarta."`
+
+### 5.1 Rincian Berkas PCAP dan Checksum SHA-256
+| Lingkup Penangkapan | Berkas PCAP | Jumlah Paket | Ukuran Berkas | Checksum SHA-256 |
+| :--- | :--- | :---: | :---: | :--- |
+| **Loopback Port 8001 (Mock AI)** | `reports/s5_loopback_8001.pcap` | **41** | 5.788 B | `a66d7612da785f8987d2e971a6fdcf266fce8c0ca211c51fd2ce1879d265e9ed` |
+| **Antarmuka Fisik (`enp5s0`)** | `reports/s5_physical_any.pcap` | **380** | 99.024 B | `095d7d2f6366a8e8030878214956a384131b10f213350a32dc8838884b646efa` |
+| **Loopback Port 8000 (Backend)** | `reports/s5_loopback_8000.pcap` | **82** | 10.335 B | `0f06c7e5e91e67ca226144da1c1177bb51e957289ffe6fc95c9507e623e62313` |
+
+### 5.2 Hasil Pemeriksaan Muatan Paket (Grep Analysis)
+1. **(a) Muatan ke Port 8001 (Situs Tiruan Mock AI Server)**:
+   - **Penanda Asli**: **BERSIH (0 kebocoran)**. Tidak ditemukan kemunculan string `SYN_Budi_Santoso`, `3171012345678901`, maupun `SYN_budi@contoh.id`.
+   - **Placeholder Terdeteksi**: Muatan jaringan keluar terbukti hanya memuat placeholder terstandarisasi:
+     `{{PERSON_1}}`, `{{NIK_1}}`, `{{EMAIL_1}}`.
+2. **(b) Muatan pada Antarmuka Jaringan Fisik (`enp5s0`)**:
+   - **Penanda Asli**: **BERSIH (0 kebocoran)**. Nol paket yang memuat penanda asli terkirim ke antarmuka fisik keluar.
+3. **(c) Muatan ke Port 8000 (Backend Sanitasi Lokal di Loopback)**:
+   - Nilai mentah hanya muncul secara terisolasi di antarmuka `lo` port 8000 untuk kebutuhan inferensi model lokal (`POST /sanitize`).
+
+---
+
+## 6. Ringkasan Status Verifikasi Rangkaian Pengujian HEAD
 
 | Rangkaian Pengujian | Jumlah Uji | Hasil Eksekusi | Keterangan |
 | :--- | :---: | :---: | :--- |
