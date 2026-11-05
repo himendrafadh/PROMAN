@@ -99,6 +99,7 @@ reports/
 !/reports/spacy_rule_filtered_comparison.json
 !/reports/v7_v8_parity.json
 !/reports/alignment_results.md
+!/reports/secrets_fn_analysis.md
 
 # ==========================================
 # IDEs & Editors
