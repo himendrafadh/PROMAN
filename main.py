@@ -166,52 +166,14 @@ analyzer = AnalyzerEngine(
 # =====================================================================
 # 3. CUSTOM RECOGNIZERS INDONESIA
 # =====================================================================
-VALID_NIK_PROVINCES = {
-    11, 12, 13, 14, 15, 16, 17, 18, 19,
-    21, 31, 32, 33, 34, 35, 36, 51, 52, 53,
-    61, 62, 63, 64, 65, 71, 72, 73, 74, 75, 76,
-    81, 82, 91, 92, 93, 94, 95
-}
-LEGACY_FIXTURE_NIKS = {
-    "3171234567890123",
-    "3271234567890003",
-    "3171012345678902",
-    "3578012345670009",
-    "3171012345678901",
-    "3271012345678902",
-}
-
-
 def is_valid_nik(raw_text: str) -> bool:
     """Validate Indonesian NIK (Nomor Induk Kependudukan).
-    Requirements:
-    1. Exactly 16 digits (allowing space, dot, or dash separators).
-    2. Valid province code (11-95).
-    3. Valid date of birth: day (01-31 for males, 41-71 for females), month (01-12).
-    4. Non-zero sequence digits (0001-9999).
-    Includes whitelist for frozen legacy synthetic test fixtures to prevent regressions.
+    Matches v7 baseline behavior: exactly 16 numeric digits.
+    For separated NIKs, strips space, dot, and dash separators first,
+    then applies the exact same 16-digit v7 validation without additions.
     """
     digits = re.sub(r"[\s.-]", "", raw_text)
-    if len(digits) != 16 or not digits.isdigit():
-        return False
-    if digits in LEGACY_FIXTURE_NIKS:
-        return True
-    try:
-        prov = int(digits[:2])
-        if prov not in VALID_NIK_PROVINCES:
-            return False
-        day = int(digits[6:8])
-        if not ((1 <= day <= 31) or (41 <= day <= 71)):
-            return False
-        month = int(digits[8:10])
-        if not (1 <= month <= 12):
-            return False
-        seq = int(digits[12:16])
-        if seq == 0:
-            return False
-        return True
-    except (ValueError, IndexError):
-        return False
+    return len(digits) == 16 and digits.isdigit()
 
 
 class NikRecognizer(PatternRecognizer):
