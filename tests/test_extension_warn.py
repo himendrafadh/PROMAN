@@ -243,3 +243,74 @@ def test_backward_compatibility_with_legacy_dummy_ui(browser_context):
 
     reqs = get_recorded_requests()
     assert len(reqs) == 1, "Request should be transmitted successfully via legacy UI"
+
+
+def test_interactive_warn_without_hook_click_send_transmits_masked_text(browser_context):
+    """When warnings is non-empty and no hook is configured, UI defaults to interactive:
+    clicking 'Kirim' sends masked_text to AI mock server.
+    """
+    page = browser_context.new_page()
+    page.goto("http://127.0.0.1:8080/")
+    reset_recorded_requests()
+    set_mock_mode("reflect")
+
+    # Reset test state completely without setting window.__aipsStubDecision or window.__AIPS_TEST__.decision
+    page.evaluate("() => { window.__AIPS_TEST__.reset(); }")
+
+    editor = page.locator("#prompt-input")
+    editor.fill("Verifikasi fungsi oleh Bambang Widyanto:\n```python\ndef test(): pass\n```")
+    page.locator("#send-btn").click()
+
+    # Warning dialog appears interactively
+    dialog = page.locator("#aips-stub-warning-banner")
+    dialog.wait_for(state="visible", timeout=5000)
+
+    # Click interactive Kirim button
+    confirm_btn = page.locator("#aips-stub-btn-send")
+    confirm_btn.click()
+
+    # Transmission proceeds
+    page.wait_for_selector("#status-indicator:has-text('Selesai')", timeout=5000)
+
+    reqs = get_recorded_requests()
+    assert len(reqs) == 1, "Expected 1 transmitted request on interactive send"
+    body = reqs[0]["body"]
+    assert "Bambang Widyanto" not in body, "Raw entity must not be sent to AI server"
+    assert "{{PERSON_1}}" in body, "Masked placeholder must be present"
+
+
+def test_interactive_warn_without_hook_click_cancel_aborts_with_user_cancelled(browser_context):
+    """When warnings is non-empty and no hook is configured, UI defaults to interactive:
+    clicking 'Batal' aborts submission with USER_CANCELLED and 0 outgoing requests.
+    """
+    page = browser_context.new_page()
+    page.goto("http://127.0.0.1:8080/")
+    reset_recorded_requests()
+    set_mock_mode("reflect")
+
+    # Reset test state completely without setting window.__aipsStubDecision or window.__AIPS_TEST__.decision
+    page.evaluate("() => { window.__AIPS_TEST__.reset(); }")
+
+    editor = page.locator("#prompt-input")
+    editor.fill("Skrip internal rahasia:\n```bash\necho confidential\n```")
+    page.locator("#send-btn").click()
+
+    # Warning dialog appears interactively
+    dialog = page.locator("#aips-stub-warning-banner")
+    dialog.wait_for(state="visible", timeout=5000)
+
+    # Click interactive Batal button
+    cancel_btn = page.locator("#aips-stub-btn-cancel")
+    cancel_btn.click()
+
+    # Status indicator should show blocked / cancelled
+    page.wait_for_selector("#status-indicator:has-text('Terblokir')", timeout=5000)
+
+    reqs = get_recorded_requests()
+    assert len(reqs) == 0, "No request must be sent to AI server on interactive cancel"
+
+    # Verify USER_CANCELLED blocked banner was recorded in test events
+    events = page.evaluate("() => window.__AIPS_TEST__.events")
+    cancelled = [e for e in events if e.get("type") == "showBlockedBanner" and e.get("reason") == "USER_CANCELLED"]
+    assert len(cancelled) >= 1, "Expected showBlockedBanner('USER_CANCELLED')"
+

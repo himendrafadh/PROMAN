@@ -9,11 +9,11 @@
 
   // Global test state container
   window.__AIPS_TEST__ = window.__AIPS_TEST__ || {
-    decision: "send",
+    decision: undefined,
     events: [],
     reset() {
       this.events = [];
-      this.decision = "send";
+      this.decision = undefined;
       window.__aipsStubDecision = undefined;
       const el = document.getElementById("aips-stub-warning-banner");
       if (el) el.remove();
@@ -120,10 +120,11 @@
 
   const stubImplementation = {
     /**
-     * Resolves to the test-configured decision ('send' or 'cancel').
-     * Hook: window.__aipsStubDecision or window.__AIPS_TEST__.decision.
-     * If 'interactive', waits for Kirim or Batal button click.
-     * Otherwise, immediately resolves to configured decision while still rendering the banner for DOM assertions.
+     * Resolves to the user's decision ('send' or 'cancel').
+     * If warnings is non-empty and no explicit hook is set (window.__aipsStubDecision and
+     * window.__AIPS_TEST__.decision are undefined), defaults to interactive mode (real button click).
+     * If explicit hook is set ('send', 'cancel', or 'interactive'), hook is respected.
+     * If warnings is empty and no hook is set, defaults immediately to 'send'.
      */
     async showPreview({ entities, mode, warnings = [] } = {}) {
       const safeWarnings = Array.isArray(warnings) ? warnings.slice() : [];
@@ -134,11 +135,36 @@
       };
       window.__AIPS_TEST__.events.push(eventRecord);
 
-      const hookDecision = (typeof window.__aipsStubDecision !== "undefined")
-        ? window.__aipsStubDecision
-        : window.__AIPS_TEST__.decision;
+      // Check for explicit test hooks
+      const hasStubHook = typeof window.__aipsStubDecision !== "undefined" && window.__aipsStubDecision !== null;
+      const hasTestDecisionHook = window.__AIPS_TEST__ && typeof window.__AIPS_TEST__.decision !== "undefined" && window.__AIPS_TEST__.decision !== null;
 
-      if (hookDecision === "interactive") {
+      let explicitHook = undefined;
+      if (hasStubHook) {
+        explicitHook = window.__aipsStubDecision;
+      } else if (hasTestDecisionHook) {
+        explicitHook = window.__AIPS_TEST__.decision;
+      }
+
+      // 1. If explicit hook is configured
+      if (typeof explicitHook !== "undefined") {
+        if (explicitHook === "interactive") {
+          return new Promise((resolve) => {
+            renderStubBanner(safeWarnings, entities, (choice) => {
+              resolve(choice);
+            });
+          });
+        }
+        const finalDecision = (explicitHook === "cancel" || explicitHook === "send")
+          ? explicitHook
+          : "send";
+        renderStubBanner(safeWarnings, entities, () => {});
+        return finalDecision;
+      }
+
+      // 2. No explicit hook configured:
+      // If warnings exist, default to interactive mode (real Kirim/Batal buttons clicked by user)
+      if (safeWarnings.length > 0) {
         return new Promise((resolve) => {
           renderStubBanner(safeWarnings, entities, (choice) => {
             resolve(choice);
@@ -146,13 +172,9 @@
         });
       }
 
-      // Synchronous/configured mode: render banner and resolve configured decision
-      const finalDecision = (hookDecision === "cancel" || hookDecision === "send")
-        ? hookDecision
-        : "send";
-
+      // 3. Warnings empty and no hook configured: default immediately to 'send'
       renderStubBanner(safeWarnings, entities, () => {});
-      return finalDecision;
+      return "send";
     },
 
     /**

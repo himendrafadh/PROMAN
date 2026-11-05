@@ -180,3 +180,23 @@ chrome.storage.local.set({ aips_debug: false }, () => {
 2. **Batasan Model Ancaman (*Threat Model Boundary*)**:
    - Intersepsi `window.fetch` berjalan di world `MAIN` pada `document_start` untuk mengamankan komunikasi jaringan sebelum aplikasi web AI mengirimkan data.
    - Model ancaman ekstensi ini **tidak mencakup serangan skrip halaman web jahat (*malicious in-page scripts* atau XSS)** yang sengaja dirancang untuk membaca memori JavaScript world MAIN atau mengeksfiltrasi isi DOM sebelum ekstensi dieksekusi.
+
+---
+
+## 8. Verifikasi Kebijakan Peringatan Interaktif (*Interactive Warn Decision Flow*)
+
+Sesuai draf kebijakan keamanan, prompt yang memuat dokumen internal atau blok kode pemrograman (`CODE_FENCE`) memicu dialog peringatan kuning interaktif sebelum prompt dikirim:
+
+1. **Munculnya Dialog Peringatan (*Warning Banner*)**:
+   - Saat pengguna mengirim prompt berisi blok kode (misalnya ` ```python ... ``` `), backend mengembalikan peringatan pada field `warnings`.
+   - Antarmuka ekstensi memunculkan panel peringatan kuning dengan penanda visual:  
+     `⚠️ Peringatan AI-PromptSecurity: Dokumen internal atau kode terdeteksi!`
+   - Menampilkan dua tombol keputusan pengguna: **Kirim** (*Send*) dan **Batal** (*Cancel*).
+
+2. **Perilaku Tombol Keputusan Pengguna**:
+   - **Klik "Kirim"**: Pengguna menyetujui pengiriman. Ekstensi meneruskan `masked_text` (entitas sensitif disamarkan placeholder) ke server LLM eksternal.
+   - **Klik "Batal"**: Pengguna membatalkan pengiriman. Ekstensi langsung menghentikan transmisi secara *fail-closed*, mencatat alasan blokir `USER_CANCELLED`, dan **0 byte / nol request** dikirim ke server AI.
+
+3. **Prevalensi API Key (`SECRET_BLOCKED`)**:
+   - Jika prompt memuat API key / kredensial rahasia bernilai tinggi (misalnya `sk-...` atau token JWT), backend mengembalikan aksi blokir (`action: "block"`, `block_reason: "SECRET_BLOCKED"`).
+   - Ekstensi langsung menampilkan banner merah `SECRET_BLOCKED` dan menggagalkan transmisi **tanpa menampilkan dialog pilihan pengguna** demi keamanan *fail-closed*.

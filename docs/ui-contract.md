@@ -60,8 +60,10 @@ Sesuai otorisasi perubahan aditif minimum pada Tahap 8 Butir 1, dukungan penerus
    * **Kompatibilitas Mundur**: Implementasi UI lama atau tiruan (*dummy*) yang hanya menerima `{ entities, mode }` tetap berfungsi normal tanpa error karena JavaScript mengabaikan properti objek tambahan.
 
 2. **Dukungan Pengujian pada `extension/ui/stub.js` (Sudah Diterapkan)**:
-   * Menampilkan dialog/banner peringatan kuning dengan penanda visual `⚠️ Peringatan AI-PromptSecurity`, daftar kode peringatan, tombol **Kirim** (`preview-send`), dan tombol **Batal** (`preview-cancel`).
-   * Menyediakan hook uji `window.__aipsStubDecision` dan `window.__AIPS_TEST__.decision` (nilai: `'send'`, `'cancel'`, atau `'interactive'` untuk menunggu interaksi klik).
+   * Menampilkan dialog/banner peringatan kuning dengan penanda visual `⚠️ Peringatan AI-PromptSecurity`, daftar kode peringatan, tombol **Kirim** (`#aips-stub-btn-send` / `data-testid="preview-send"`), dan tombol **Batal** (`#aips-stub-btn-cancel` / `data-testid="preview-cancel"`).
+   * **Mode Interaktif Bawaan (*Default Interactive Decision*)**: Jika `warnings` tidak kosong dan tidak ada hook uji eksplisit (`window.__aipsStubDecision` dan `window.__AIPS_TEST__.decision` bernilai `undefined`), stub secara otomatis mengaktifkan mode interaktif yang menunggu keputusan sungguhan dari klik tombol pengguna (**Kirim** -> `'send'`, **Batal** -> `'cancel'`).
+   * **Hook Pengujian Otomatis**: Menyediakan hook eksplisit `window.__aipsStubDecision` dan `window.__AIPS_TEST__.decision` (nilai: `'send'`, `'cancel'`, atau `'interactive'`). Bila hook eksplisit ini disetel, stub segera mengeksekusi aksi yang dikonfigurasi tanpa menunggu interaksi manual.
+   * **Prompt Tanpa Warnings**: Jika `warnings` kosong dan tidak ada hook disetel, stub segera melanjutkan pengiriman (`'send'`) secara non-blocking (*pass-through*).
 
 3. **Kewajiban Implementasi UI Baru (Raihan)**:
    * **WAJIB Menampilkan Warnings**: Komponen modal baru yang dibuat Raihan **wajib** memeriksa array `warnings`. Jika `warnings.length > 0`, UI wajib menampilkan tanda/kartu peringatan kuning bahwa dokumen internal atau kode terdeteksi.
@@ -142,8 +144,10 @@ Untuk memastikan pengujian otomatis Playwright dapat memvalidasi komponen UI yan
 
 Untuk keperluan pengujian otomatis fungsional (headless tanpa ketergantungan render visual), disediakan implementasi stub di `extension/ui/stub.js`:
 * Menyimpan semua panggilan ke array `window.__AIPS_TEST__.events`.
-* Mengambil keputusan preview dari hook uji `window.__AIPS_TEST__.decision` (default `'send'`, dapat disetel `'cancel'`).
-* Tanpa elemen markup DOM dan tanpa CSS styling.
+* Mengambil keputusan preview dari hook uji `window.__aipsStubDecision` atau `window.__AIPS_TEST__.decision` (nilai: `'send'`, `'cancel'`, `'interactive'`).
+* **Keputusan Interaktif**: Bila `warnings` tidak kosong dan tidak ada hook uji yang disetel, stub menampilkan banner peringatan `#aips-stub-warning-banner` dan menunggu klik pada tombol **Kirim** (`#aips-stub-btn-send`) atau **Batal** (`#aips-stub-btn-cancel`).
+* Bila `warnings` kosong dan tidak ada hook disetel, stub segera mengembalikan `'send'` untuk alur pass-through.
+* Mendukung rendering DOM banner stub untuk assertion Playwright (`#aips-stub-warning-banner`, `#aips-stub-dialog-title`, `#aips-stub-warning-list`).
 
 
 
