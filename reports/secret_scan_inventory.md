@@ -1,12 +1,50 @@
 # Laporan Inventaris Pemindaian Rahasia (Secret Scan Inventory)
 
-Laporan ini mendokumentasikan hasil audit pemindaian kredensial dan rahasia sensitif pada seluruh berkas terlacak repositori (`git ls-files`) menggunakan alat deteksi statis terstandarisasi **`detect-secrets` v1.5.0**.
+Laporan ini mendokumentasikan hasil audit pemindaian kredensial dan rahasia sensitif pada seluruh berkas terlacak repositori (`git ls-files`) menggunakan alat deteksi statis terstandarisasi **`detect-secrets` v1.5.0**, serta audit forensik mendalam terhadap seluruh riwayat commit Git (`git log -p`).
 
 ## 1. Ringkasan Eksekutif
 - **Total Berkas Terlacak Git**: 433 berkas
-- **Total Temuan String Sensitif**: 1515 temuan (tersebar di 59 berkas)
+- **Total Temuan String Sensitif (Working Tree)**: 1515 temuan (tersebar di 59 berkas)
 - **Kredensial Nyata / Layanan Luar**: **0 (NOL)** — Terverifikasi 100% aman
 - **Kategori Asal Temuan**: Seluruh temuan berasal dari pola generator sintetis, fixture pengujian otomatis, kamus regex kebijakan keamanan, dan contoh dokumentasi.
+
+## 1.1 Ringkasan Temuan Berformat Vendor (*Vendor-Formatted Credentials*) & Pemetaan Riwayat Git
+
+Berdasarkan pemindaian otomatis forensik terhadap seluruh 110 commit pada riwayat repositori (`scripts/scan_git_history_secrets.py`), ditemukan **206 nilai unik kredensial berformat vendor**. Seluruh temuan telah diverifikasi secara mendalam dan dipetakan asal-usulnya:
+
+### (a) Ringkasan Kategori Kredensial Berformat Vendor di Riwayat Git
+| Tipe Kredensial Vendor | Jumlah Nilai Unik | Contoh Format Pola | Asal Usul Utama | Status Kredensial |
+| :--- | :---: | :---: | :--- | :---: |
+| **Stripe Secret / Restricted Key** | **22 nilai** | `sk_live_...`, `rk_live_...` | Generator `generate_fresh_secrets_frozen_dataset.py` (seed 202611059) & fixture `benchmark_detect_secrets.py` | **100% Sintetis** (Aman) |
+| **Slack API Token** | **35 nilai** | `xoxb-...`, `xoxp-...` | Generator `fresh_secrets`, `secrets_eval_300`, `secrets_test_prompts` | **100% Sintetis** (Aman) |
+| **AWS Access Key ID** | **41 nilai** | `AKIA...` (16 karakter) | Generator `fresh_secrets`, `secrets_eval_300`, fixture AWS resmi `AKIAIOSFODNN7EXAMPLE` | **100% Sintetis** (Aman) |
+| **GitHub Personal Token** | **47 nilai** | `ghp_...`, `gho_...`, `ghu_...` | Generator `fresh_secrets`, `secrets_eval_300`, fixture dummy `benchmark_detect_secrets.py` | **100% Sintetis** (Aman) |
+| **Google Cloud API Key** | **14 nilai** | `AIza...` (35 karakter) | Generator `secrets_test_prompts.jsonl`, fixture dummy `s5_expanded_cases.json` | **100% Sintetis** (Aman) |
+| **JSON Web Token (JWT)** | **22 nilai** | `eyJ...eyJ...` | Generator `fresh_secrets`, `secrets_eval_300` (header/payload base64 sintetis) | **100% Sintetis** (Aman) |
+| **Bearer Token Sintetis** | **20 nilai** | `Bearer ...` | Generator `secrets_eval_300`, `fresh_secrets` | **100% Sintetis** (Aman) |
+| **Private Key Header** | **5 nilai** | `-----BEGIN RSA...` | Generator `fresh_secrets_frozen_dataset.jsonl` (header dummy pengujian parser) | **100% Sintetis** (Aman) |
+| **TOTAL TEMUAN VENDOR** | **206 nilai unik** | - | **0 temuan dari kredensial asli; 100% berasal dari pengujian terarah** | **100% Aman** |
+
+### (b) Pemetaan ~40 Temuan yang Diblokir GitHub Secret Scanning (*Push Protection*)
+GitHub push protection secara otomatis memblokir commit yang memuat string menyerupai pola aktif Stripe dan Slack. Seluruh temuan yang memicu push protection ini dipetakan secara eksak sebagai berikut:
+1. **22 Token Stripe (`sk_live_` dan `rk_live_`)**:
+   - 20 token pada `eval/ner_diagnosis/artifacts/fresh_secrets_frozen_dataset.jsonl` (baris 61–80): dibuat oleh generator `generate_fresh_secrets_frozen_dataset.py` (seed 202611059) pada commit `44775dd` untuk menguji recognizer regex API key.
+   - 1 token pada `eval/ner_diagnosis/benchmark_detect_secrets.py` (baris 33): fixture uji `sk_live_51A2B3C4D5E6F7G8H9I0J1K2L3M4N5O6P` pada commit `6a3062e`.
+   - 1 token pada `reports/detect_secrets_benchmark.json` (baris 30): output benchmark dari fixture di atas pada commit `6a3062e`.
+2. **35 Token Slack (`xoxb-`, `xoxp-`, `xoxa-`, `xoxr-`)**:
+   - 20 token pada `fresh_secrets_frozen_dataset.jsonl` (baris 41–60): dibuat oleh generator `generate_fresh_secrets_frozen_dataset.py` pada commit `44775dd`.
+   - 10 token pada `eval/ner_diagnosis/artifacts/secrets_eval_300.jsonl`: dibuat oleh generator `generate_secrets_eval_300.py` pada commit `f7053c4`.
+   - 4 token pada `eval/ner_diagnosis/artifacts/secrets_test_prompts.jsonl`: dibuat oleh generator `generate_secrets_prompts.py` pada commit `0d26159`.
+   - 1 token pada `eval/ner_diagnosis/benchmark_detect_secrets.py` (baris 34): fixture uji `xoxb-123456789012-3456789012345-abcdefghijklmnopqrstuvwx` pada commit `6a3062e`.
+
+### (c) Audit Berkas yang Pernah Dihapus dari Riwayat Git (`git log --diff-filter=D`)
+Pemeriksaan riwayat commit membuktikan bahwa **TIDAK PERNAH ADA berkas kredensial sensitif** (`.env`, berkas kunci `.pem`, token auth, kredensial produksi) yang pernah dikomit lalu dihapus. Seluruh 4 berkas yang pernah dihapus dalam sejarah repositori adalah berkas non-kredensial:
+1. `eval/ner_diagnosis/scratch/sweep_a_low.py` (skrip uji sementara tuning ambang batas, dihapus pada commit `145f711`).
+2. `hasil_eval/indonlu_latensi.png` (grafik plot visualisasi latensi, dihapus pada commit `1229bbc`).
+3. `hasil_eval/indonlu_metrik.png` (grafik plot visualisasi metrik F1, dihapus pada commit `1229bbc`).
+4. `hasil_eval/indonlu_tp_fp_fn.png` (grafik plot visualisasi cacah TP/FP/FN, dihapus pada commit `1229bbc`).
+
+*Laporan mentah audit forensik riwayat tersimpan di: `reports/git_history_secrets_audit.json`.*
 
 ## 2. Tabel Inventaris Temuan Lengkap
 
