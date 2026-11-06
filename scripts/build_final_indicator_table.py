@@ -288,16 +288,30 @@ def build_table():
     # -------------------------------------------------------------
     rows.append({
         "id": "K4",
-        "name": "False Positive Kontrol (Total 100 Prompt)",
-        "measured": f"12.00% (12/100 FP) [Test-3] / 15.00% (15/100 FP) [Test-2]",
-        "dataset": "SYNTH-TEST-3 (100 kontrol) & SYNTH-TEST-2 (100 kontrol)",
+        "name": "False Positive Kontrol (SYNTH-TEST-3)",
+        "measured": "12.00% (12/100 FP)",
+        "dataset": "SYNTH-TEST-3 (100 kontrol, seed 2027)",
         "n": "N=100 prompt kontrol",
-        "ci": "[7.02%, 19.83%] (Test-3) / [9.31%, 23.28%] (Test-2)",
+        "ci": "[7.02%, 19.83%]",
         "threshold": "Maksimal 5% (<= 5 prompt), dilaporkan dengan CI 95%",
-        "status": "Sebagian (Total 100 belum tercapai; 80 kontrol non-ambigu mencapai 0-1 FP <=2)",
+        "status": "Sebagian (Total 100 belum tercapai; 80 kontrol non-ambigu mencapai 0 FP)",
         "machine": "ThinkPad / PC Paritas 100%",
         "source": "eval/ner_diagnosis/artifacts/person_revision/v7_test3_and_longtest2_results.json",
         "commit": get_git_commit(ROOT / "eval/ner_diagnosis/artifacts/person_revision/v7_test3_and_longtest2_results.json"),
+    })
+
+    rows.append({
+        "id": "K4",
+        "name": "False Positive Kontrol (SYNTH-TEST-2)",
+        "measured": "15.00% (15/100 FP)",
+        "dataset": "SYNTH-TEST-2 (100 kontrol, seed 2026)",
+        "n": "N=100 prompt kontrol",
+        "ci": "[9.31%, 23.28%]",
+        "threshold": "Maksimal 5% (<= 5 prompt), dilaporkan dengan CI 95%",
+        "status": "Sebagian (Total 100 belum tercapai; 80 kontrol non-ambigu mencapai 1 FP)",
+        "machine": "ThinkPad / PC Paritas 100%",
+        "source": "eval/ner_diagnosis/artifacts/person_revision/v7_posthoc_test2_longtest_results.json",
+        "commit": get_git_commit(ROOT / "eval/ner_diagnosis/artifacts/person_revision/v7_posthoc_test2_longtest_results.json"),
     })
 
     # -------------------------------------------------------------
@@ -343,10 +357,24 @@ def build_table():
 
     rows.append({
         "id": "K6",
-        "name": "Latensi Backend IndoBERT (1000 Karakter)",
+        "name": "Latensi Backend IndoBERT (1000 Karakter - Sekuensial n=100)",
+        "measured": "Median 100.01 ms, p95 130.98 ms",
+        "dataset": "Teks Sintetis 1.000 karakter (n=100 sekuensial, warm-up 10)",
+        "n": "N=100 permintaan",
+        "ci": "[98.36, 191.81] ms (min-max)",
+        "threshold": "Median maksimal 300 ms; persentil ke-95 maksimal 500 ms",
+        "status": "Tercapai",
+        "machine": "PC AMD Ryzen 5 3500 6C/6T, threads=6, AC",
+        "source": "pc_r5_3500_v7_latency.json",
+        "commit": get_git_commit(ROOT / "pc_r5_3500_v7_latency.json"),
+    })
+
+    rows.append({
+        "id": "K6",
+        "name": "Latensi Backend IndoBERT (1000 Karakter - Variasi 3-Run)",
         "measured": f"Median {k6_med_1000:.2f} ms, p95 {k6_p95_1000:.2f} ms (Resmi 3-Run)",
-        "dataset": "Teks Sintetis 1.000 karakter (n=100, warm-up 10)",
-        "n": "100 permintaan x 3 run = 300 permintaan",
+        "dataset": "Teks Sintetis 1.000 karakter (15 req/run x 3 run)",
+        "n": "45 permintaan (15 req/run x 3 run)",
         "ci": f"Rentang median: [{k6_3runs['k6_variations']['indobert']['1000']['metrics']['median_ms']['min']}, {k6_3runs['k6_variations']['indobert']['1000']['metrics']['median_ms']['max']}] ms",
         "threshold": "Median maksimal 300 ms; persentil ke-95 maksimal 500 ms",
         "status": "Tercapai",
@@ -359,8 +387,8 @@ def build_table():
         "id": "K6",
         "name": "Latensi E2E Browser A5 (IndoBERT 1000 Karakter)",
         "measured": f"Delta B-A: +{a5_delta_1000:.2f} ms, p95 Mode B: {a5_p95_1000:.2f} ms",
-        "dataset": "Browser Chromium Playwright (n=100 pasang A/B)",
-        "n": "100 pasang x 3 run = 300 pasang",
+        "dataset": "Browser Chromium Playwright (15 pasang/run x 3 run)",
+        "n": "45 pasang (15 pasang x 3 run)",
         "ci": f"Rentang Delta: [{k6_3runs['a5_variations']['indobert']['1000']['delta_median_ms']['min']}, {k6_3runs['a5_variations']['indobert']['1000']['delta_median_ms']['max']}] ms",
         "threshold": "Median maksimal 300 ms; persentil ke-95 maksimal 500 ms",
         "status": "Tercapai",
@@ -373,8 +401,8 @@ def build_table():
         "id": "K6",
         "name": "Latensi Backend spaCy (1000 Karakter)",
         "measured": f"Median {k6_3runs['k6_variations']['spacy']['1000']['metrics']['median_ms']['median']:.2f} ms, p95 {k6_3runs['k6_variations']['spacy']['1000']['metrics']['p95_ms']['median']:.2f} ms",
-        "dataset": "Teks Sintetis 1.000 karakter (n=100, warm-up 10)",
-        "n": "300 permintaan",
+        "dataset": "Teks Sintetis 1.000 karakter (15 req/run x 3 run)",
+        "n": "45 permintaan (15 req x 3 run)",
         "ci": f"Rentang median: [{k6_3runs['k6_variations']['spacy']['1000']['metrics']['median_ms']['min']}, {k6_3runs['k6_variations']['spacy']['1000']['metrics']['median_ms']['max']}] ms",
         "threshold": "Median maksimal 300 ms; persentil ke-95 maksimal 500 ms",
         "status": "Tercapai",
@@ -514,11 +542,11 @@ def build_table():
 
     rows.append({
         "id": "S3",
-        "name": "Prompt Kontrol Tanpa Data Sensitif",
-        "measured": "12/100 FP (TEST-3) / 15/100 FP (TEST-2); 0/80 FP kontrol non-ambigu",
-        "dataset": "100 prompt kontrol (SYNTH-TEST-3 & SYNTH-TEST-2)",
+        "name": "Prompt Kontrol Tanpa Data Sensitif (SYNTH-TEST-3)",
+        "measured": "12/100 FP (12.00%) total kontrol; 0 FP pada 80 kontrol non-ambigu",
+        "dataset": "100 prompt kontrol (SYNTH-TEST-3, seed 2027)",
         "n": "100 prompt",
-        "ci": "[7.02%, 19.83%] (Test-3)",
+        "ci": "[7.02%, 19.83%]",
         "threshold": "Periksa apakah ada teks yang berubah (Tabel 3 Draf, selaras K4 <= 5%)",
         "status": "Sebagian (Total 100 belum tercapai; kontrol non-ambigu 80 prompt tercapai 0 FP)",
         "machine": "ThinkPad / PC Paritas 100%",
@@ -527,11 +555,25 @@ def build_table():
     })
 
     rows.append({
+        "id": "S3",
+        "name": "Prompt Kontrol Tanpa Data Sensitif (SYNTH-TEST-2)",
+        "measured": "15/100 FP (15.00%) total kontrol; 1 FP pada 80 kontrol non-ambigu",
+        "dataset": "100 prompt kontrol (SYNTH-TEST-2, seed 2026)",
+        "n": "100 prompt",
+        "ci": "[9.31%, 23.28%]",
+        "threshold": "Periksa apakah ada teks yang berubah (Tabel 3 Draf, selaras K4 <= 5%)",
+        "status": "Sebagian (Total 100 belum tercapai; kontrol non-ambigu 80 prompt tercapai 1 FP)",
+        "machine": "ThinkPad / PC Paritas 100%",
+        "source": "eval/ner_diagnosis/artifacts/person_revision/v7_posthoc_test2_longtest_results.json",
+        "commit": get_git_commit(ROOT / "eval/ner_diagnosis/artifacts/person_revision/v7_posthoc_test2_longtest_results.json"),
+    })
+
+    rows.append({
         "id": "S4",
         "name": "Pemulihan Respons (Mode Pantulan & Nakal)",
         "measured": "100.00% pantulan (738/738), 100.00% nakal (648/648)",
         "dataset": "Mock AI Server streaming SSE (tests/test_extension.py)",
-        "n": "1.386 placeholder",
+        "n": "738 pantulan + 648 nakal (total 1.386 placeholder)",
         "ci": "[99.48%, 100.00%] (pantulan) / [99.41%, 100.00%] (nakal)",
         "threshold": "Ukur pemulihan pada tampilan Client-PC untuk kedua mode (Tabel 3 Draf, selaras K5)",
         "status": "Tercapai",
@@ -572,15 +614,15 @@ def build_table():
     rows.append({
         "id": "S6",
         "name": "Kinerja dan Beban",
-        "measured": f"Backend 1000 char: Med {k6_med_1000:.2f} ms; Beban 25u: Throughput {loc25['requests_per_second']:.2f} req/s, 0% gagal",
-        "dataset": "K6 sekuensial (n=100) & K7 Locust 60 detik",
-        "n": "300 K6 req + 3431 K7 req",
+        "measured": f"Backend 1000 char: Med 100.01 ms (n=100); Beban 25u: Throughput {loc25['requests_per_second']:.2f} req/s, 0% gagal",
+        "dataset": "K6 sekuensial (n=100) & K7 Locust 60 detik (n=3431)",
+        "n": "100 req K6 + 3431 req K7",
         "ci": "N/A",
         "threshold": "Ukur latensi E2E Mode A dan B 100 req setelah warm-up 10; uji beban Locust 10 dan 25 klien (Tabel 3 Draf)",
         "status": "Tercapai (Backend & Beban lolos; selisih browser A5 terukur di PC)",
         "machine": "PC AMD Ryzen 5 3500 6C/6T, threads=6, AC",
-        "source": "reports/measurement_variations_3runs.json",
-        "commit": get_git_commit(ROOT / "reports/measurement_variations_3runs.json"),
+        "source": "pc_r5_3500_locust_results.json",
+        "commit": get_git_commit(ROOT / "pc_r5_3500_locust_results.json"),
     })
 
     rows.append({
