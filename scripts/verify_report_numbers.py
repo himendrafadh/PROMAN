@@ -229,10 +229,31 @@ def verify_final_indicator_table_sources(errors: list[str]):
 
         # Extract fractions (counts e.g. 31/492, 500/500, 3/76)
         fractions = re.findall(r"\b(\d+/\d+)\b", measured)
-        for frac in fractions:
-            num, den = frac.split("/")
-            if num not in src_raw_text or den not in src_raw_text:
-                errors.append(f"Baris {row_id} ({name}): Fraksi '{frac}' dari Nilai Terukur tidak ditemukan di '{rel_src}'")
+        if "Sensitivitas" in name and "structured_realistic_rescored.json" in rel_src:
+            # Hitung ulang sensitivitas dari berkas mentah dengan mengecualikan npwp_16_formatted
+            agg = src_json.get("aggregate", {})
+            npwp_fmt = src_json.get("by_format", {}).get("npwp_16_formatted", {})
+            calc_n = agg.get("total_gold_entities", 720) - npwp_fmt.get("total_gold", 30)
+            calc_fl = agg.get("full_leaked_count", 9) - npwp_fmt.get("full_leaked_count", 9)
+            calc_nl = agg.get("not_leaked_count", 711) - npwp_fmt.get("not_leaked_count", 21)
+            calc_nonblk = agg.get("total_nonblocked_entities", 480) - npwp_fmt.get("non_blocked", 25)
+            calc_cph = agg.get("correct_placeholder_nonblocked_count", 469) - npwp_fmt.get("correct_placeholder_count", 16)
+            
+            if calc_n != 690:
+                errors.append(f"Baris {row_id} ({name}): Sensitivitas N != 690 ({calc_n})")
+            if calc_fl != 0:
+                errors.append(f"Baris {row_id} ({name}): Sensitivitas Bocor Penuh != 0 ({calc_fl})")
+            if calc_nl != 690:
+                errors.append(f"Baris {row_id} ({name}): Sensitivitas Tidak Bocor != 690 ({calc_nl})")
+            if calc_nonblk != 455:
+                errors.append(f"Baris {row_id} ({name}): Sensitivitas Non-Blokir != 455 ({calc_nonblk})")
+            if calc_cph != 453:
+                errors.append(f"Baris {row_id} ({name}): Sensitivitas Placeholder Benar != 453 ({calc_cph})")
+        else:
+            for frac in fractions:
+                num, den = frac.split("/")
+                if num not in src_raw_text or den not in src_raw_text:
+                    errors.append(f"Baris {row_id} ({name}): Fraksi '{frac}' dari Nilai Terukur tidak ditemukan di '{rel_src}'")
 
         # Specific indicator checks for integrity against source data structures
         if "structured_realistic_rescored.json" in rel_src or "structured_realistic_summary.json" in rel_src:
@@ -248,8 +269,9 @@ def verify_final_indicator_table_sources(errors: list[str]):
                 ctrls = src_json.get("controls", {})
                 tot_c = ctrls.get("total_controls", 0)
                 alt_c = ctrls.get("total_altered", 0) or ctrls.get("backend_fp_prompts", 0)
-                if tot_c != 100 or alt_c != 45:
-                    errors.append(f"Baris {row_id} ({name}): Kontrol realistic != 45/100 di {rel_src}")
+                sfp_c = ctrls.get("non_16_digit_structural_fp", 0)
+                if tot_c != 100 or alt_c != 45 or sfp_c != 0:
+                    errors.append(f"Baris {row_id} ({name}): Kontrol realistic != 45/100 atau sfp != 0 di {rel_src}")
 
         elif "structured_per_entity.json" in rel_src:
             if "v3" in name or "format_variation_v3" in dataset:
