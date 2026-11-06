@@ -339,6 +339,12 @@
         "code_diff_vs_v8_2_1_final": "none (0 differences across main.py, extension/, and tests/)",
         "regression_gate": "PASSED (142/142 tests passing, 100% parity across 1,200 prompts, 0 FP on control)",
         "scope": "Tahap 10 perbaikan dokumentasi, skrip verifikasi hipotesis K6, definisi presisi S2, perluasan skrip S5 50-kasus, audit riwayat rahasia git 110 commit, dan tabel tunggal indikator final. Kode inti dibekukan pada v8.2.1-final tanpa modifikasi."
+      },
+      "tahap11_verification": {
+        "verified_head_base_sha": "26bc6ad9bb64e3fd50ec247ca7bcc9fb9626db68",
+        "code_diff_vs_v8_2_1_final": "none (0 differences across main.py, extension/, and tests/)",
+        "regression_gate": "PASSED (142/142 tests passing, 100% parity across 1,200 prompts, 0 FP on control)",
+        "scope": "Tahap 11 sumber angka benar K1/K2 terstruktur dari label emas per himpunan, S1 mode A passthrough 500 prompt (100% identik, 0 backend calls), S2 end-to-end 1.000 prompt DEV/TEST-3 + 100 kontrol, inventarisasi asal 206 rahasia vendor (rekonsiliasi 57 GitHub-blocked findings), pengujian privasi jaringan S5 50 prompt capture loopback/fisik pcap & Wilson CI, skrip verifikasi angka laporan terverifikasi 100% dari berkas sumber asli, dan penuntasan gerbang regresi penuh 142/142 tes."
       }
     }
   }
