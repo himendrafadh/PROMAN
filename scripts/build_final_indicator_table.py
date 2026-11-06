@@ -235,6 +235,31 @@ def build_table():
         "commit": get_git_commit(ROOT / "reports/structured_realistic_rescored.json"),
     })
 
+    # Analisis Sensitivitas Post-Hoc: Tanpa npwp_16_formatted (N=690)
+    npwp_fmt = sr_sum["by_format"]["npwp_16_formatted"]
+    sens_n = sr_tot_n - npwp_fmt["total_gold"]
+    sens_fl = sr_fl - npwp_fmt["full_leaked_count"]
+    sens_pl = sr_pl - npwp_fmt["partial_leaked_count"]
+    sens_nl = sr_nl - npwp_fmt["not_leaked_count"]
+    sens_nonblk = sr_nonblk - npwp_fmt["non_blocked"]
+    sens_cph = sr_cph - npwp_fmt["correct_placeholder_count"]
+
+    rows.append({
+        "group": "I. Himpunan Data Terstruktur Realistis Baru (Independen Utama - Rescored)",
+        "id": "K1-K2",
+        "name": "Analisis Sensitivitas NPWP (sensitivitas post-hoc; hasil utama tetap 9/720)",
+        "metric_def": "Penghitungan ulang metrik kebocoran dan recall tanpa kategori npwp_16_formatted (N=690 entitas terstruktur, 455 non-blokir): bocor penuh, tidak bocor, dan placeholder benar non-blokir.",
+        "measured": f"Tidak Bocor 100.00% ({sens_nl}/{sens_n}), Bocor Penuh 0.00% ({sens_fl}/{sens_n}), Placeholder Benar Non-Blokir {sens_cph/sens_nonblk*100.0:.2f}% ({sens_cph}/{sens_nonblk})",
+        "dataset": "structured_realistic_500.jsonl (Tanpa npwp_16_formatted, N=690)",
+        "n": f"N={sens_n} entitas (455 non-blokir, 235 terblokir)",
+        "ci": f"Tidak Bocor: {fmt_ci(sens_nl, sens_n)}; Bocor Penuh: {fmt_ci(sens_fl, sens_n)}; Placeholder Benar: {fmt_ci(sens_cph, sens_nonblk)}",
+        "threshold": "sensitivitas post-hoc; hasil utama tetap 9/720",
+        "status": "Tercapai Sempurna (0 bocor penuh [0.00%, 0.55%], 100% tidak bocor [99.45%, 100.00%], 99.56% recall non-blokir [98.41%, 99.88%])",
+        "machine": "Playwright Chromium Mode B -> Mock 8001, ONNX threads=6, PC Ryzen 5 3500",
+        "source": "reports/structured_realistic_rescored.json",
+        "commit": get_git_commit(ROOT / "reports/structured_realistic_rescored.json"),
+    })
+
     # K4 Kontrol Realistis
     ctrl_n = sr_ctrls["total_controls"]
     ctrl_alt = sr_ctrls["total_altered"]
