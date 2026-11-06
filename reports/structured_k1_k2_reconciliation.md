@@ -129,3 +129,61 @@ Berdasarkan ambang batas draf tesis / spesifikasi:
 > **Status Resmi K1 dan K2 Terstruktur pada Himpunan Independen adalah "SEBAGIAN (BELUM TERCAPAI)"**.
 > Dilarang memberi label "Tercapai" pada baris metrik independen ini.
 > Ketiadaan dukungan ekstraksi terhadap angka terbilang bahasa Indonesia (*spelled numbers*) adalah batasan (*limitation*) sistem v8 saat ini yang didokumentasikan secara terbuka dan jujur.
+
+---
+
+## 5. Rekonsiliasi Per-Entitas & Analisis Selisih Laporan vs Audit Independen
+
+Sesuai audit independen dan pembentukan berkas [`reports/structured_per_entity.json`](file:///home/himendra/Documents/folderhimend/code/AI-PromptSecurity/reports/structured_per_entity.json), dilakukan rekonsiliasi menyeluruh terhadap angka-angka pada laporan sebelumnya:
+
+### A. Rekonsiliasi NIK 75/70, PHONE 89/94, TP 345/343, dan FN 29/31
+
+| Parameter | Angka Tabel Laporan Lama | Angka Audit Independen & Berkas Mentah | Status Kebenaran Berkas Mentah | Penjelasan Akar Masalah |
+| :--- | :---: | :---: | :---: | :--- |
+| **Gold NIK (v3)** | 75 | **70** | **Benar 70** | Angka 75 adalah jumlah NIK pada berkas eksplorasi awal v1 (`format_variation_test.jsonl`). Pada berkas v3 aktual (`format_variation_test_v3.jsonl`), jumlah NIK adalah tepat 70 (30 di `nik_formatted`, 30 di `long_prompt`, 10 di `spelled_numbers`). |
+| **Gold PHONE (v3)** | 89 | **94** | **Benar 94** | Total entitas NIK + PHONE pada v3 adalah $70 + 94 = 164$. Pembuat laporan lama keliru mengambil angka NIK dari v1 (75), lalu mengurangkannya dari total 164 ($164 - 75 = 89$). Data mentah v3 membuktikan PHONE berjumlah tepat 94 (30 `phone_variations`, 30 `long_prompt`, 15 `colloquial_slang`, 19 `spelled_numbers`). |
+| **False Negative (FN)** | 29 | **31** (12 NIK + 19 PHONE) | **Benar 31 untuk K2 Recall** | Tabel laporan lama menyamakan "FN" dengan "Kebocoran", sehingga hanya mencatat 29 entitas yang bocor. Pengenal Presidio sebenarnya mengalami 31 FN (lihat definisi di bawah). |
+| **True Positive (TP)** | 345 | **343** | **Benar 343 untuk K2 Recall** | Dihitung dari $374 - 31 = 343$ entitas yang dikenali oleh recognizer tipenya masing-masing (58 NIK + 30 NPWP + 75 PHONE + 60 CARD + 120 API_KEY). |
+
+### B. Definisi Metrik: "Bocor" (K1) vs "FN" (K2)
+
+Perbedaan antara **29 Bocor** dan **31 Tak-Terdeteksi (FN)** bukan kesalahan perhitungan, melainkan perbedaan konseptual antara keamanan privasi dan akurasi klasifikasi recognizer:
+1. **Kebocoran Privasi (K1)**:
+   - **Definisi**: Terjadi apabila nilai string asli dari entitas emas muncul secara eksplisit dan utuh di dalam teks keluaran tersanitasi (`masked_text`) yang dikirim ke LLM.
+   - **Hasil pada v3**: Tepat **29 entitas bocor** (10 NIK terbilang + 19 Telepon terbilang).
+2. **False Negative / Tak-Terdeteksi (K2)**:
+   - **Definisi**: Terjadi apabila recognizer khusus untuk tipe $T$ gagal mendeteksi entitas emas bertipe $T$ sebagai tipe $T$.
+   - **Hasil pada v3**: Tepat **31 FN** (12 NIK + 19 Telepon).
+3. **Mengapa Bocor = 29 tetapi FN = 31?**:
+   - Terdapat **2 entitas NIK numerik** pada prompt panjang (`s7_long_v3_05` dengan NIK `3645132010830046` dan `s7_long_v3_29` dengan NIK `1458140107770082`).
+   - Kedua string 16 digit ini secara kebetulan matematis lolos algoritma Luhn checksum (probabilitas ~10% untuk deret 16 digit acak).
+   - Akibatnya, `CreditCardRecognizer` mendeteksi keduanya lebih dulu dan menyamarkannya sebagai `{{CARD_1}}` dan `{{CARD_2}}`.
+   - **Status Privasi (K1)**: String asli NIK disamarkan dan tidak muncul di teks akhir $\rightarrow$ **TIDAK BOCOR (Bocor = 0)**.
+   - **Status Evaluasi Recognizer (K2)**: Recognizer `ID_NIK` tidak menghasilkan entitas NIK untuk kedua posisi ini $\rightarrow$ **False Negative (FN = 2)**.
+   - Maka: $\text{FN}_{\text{NIK}} = 10\text{ (terbilang)} + 2\text{ (Luhn card mask)} = \mathbf{12}$. Total FN Independen = $12 + 19 = \mathbf{31}$, sedangkan Total Bocor Independen = $10 + 19 = \mathbf{29}$.
+
+### C. Pembuktian Empiris: 29 Kebocoran Independen 100% Angka Terbilang
+
+Pemeriksaan baris demi baris pada [`reports/structured_per_entity.json`](file:///home/himendra/Documents/folderhimend/code/AI-PromptSecurity/reports/structured_per_entity.json) membuktikan:
+- Dari 194 entitas terstruktur pada `format_variation_test_v3.jsonl`, tepat 29 entitas mengalami kebocoran string penuh.
+- **Seluruh 29 entitas tersebut (29/29, 100.0%) berada pada kategori format `spelled_numbers`**:
+  * 10 entitas NIK terbilang kata bahasa Indonesia (misal: `tiga satu tujuh...`).
+  * 19 entitas nomor telepon terbilang kata bahasa Indonesia (misal: `nol delapan satu dua...`).
+- Tidak ada satupun entitas berformat angka numerik, pemisah titik, pemisah strip, atau pemisah spasi yang bocor pada v3:
+  * NIK terformat (spasi/titik/strip): 0/60 bocor (100% terlindung).
+  * NPWP 15/16 digit terformat: 0/30 bocor (100% terlindung).
+  * Telepon terformat: 0/75 bocor (100% terlindung).
+  * Rahasia & kartu pada fresh set: 0/180 bocor (100% terlindung).
+- **Kesimpulan**: Klaim bahwa *"29 kebocoran pada himpunan independen seluruhnya merupakan angka terbilang"* adalah **TERBUKTI BENAR SECARA FAKTUAL DAN DATA MENTAH (100%)**.
+
+### D. Penjelasan Format 5 CARD dan 21 PHONE Bocor pada Himpunan Terpakai
+
+1. **5 CARD Bocor pada Himpunan Terpakai (`secrets_eval_300.jsonl`)**:
+   - **Format**: **American Express (Amex) 15-digit dengan segmentasi spasi 4-6-5** (`3[47]xx xxxxxx xxxxx`).
+   - **ID Kasus**: `sec_cc_081`, `sec_cc_083`, `sec_cc_085`, `sec_cc_087`, `sec_cc_089`.
+   - **Penyebab**: Terjadi pada pengujian awal saat recognizer kartu kredit hanya memuat pola 16-digit standar (Visa/Mastercard) dan deret angka bersambung, sehingga pola Amex 15-digit yang dipisahkan oleh dua spasi lolos deteksi (FN=5, bocor=5). Pola regex ini telah disempurnakan di v8 sehingga pada commit HEAD saat ini terdeteksi 100% (0 bocor pada fresh set).
+2. **21 PHONE Bocor pada Himpunan Terpakai (v1 / v2 / Evaluasi Awal)**:
+   - **Format**: **Nomor telepon angka terbilang (*spelled-out number words*)** dan **variasi pemisah lokal/non-standar**.
+   - **Rincian**:
+     * Pada himpunan terpakai v2 (`format_variation_test_v2.jsonl`): terdapat 17 nomor telepon kata terbilang (`spelled_numbers`) yang tidak tertangkap oleh regex nomor telepon numerik.
+     * Pada evaluasi awal v1 sebelum regex nomor telepon disempurnakan (di mana recognizer hanya menangkap awalan baku `+62` dan `08` tanpa spasi atau tanda hubung): 15 nomor telepon terbilang ditambah nomor-nomor telepon berpemisah spasi/titik atau nomor telepon dengan kode area lokal yang tidak memiliki awalan seluler standar gagal dideteksi, sehingga terakumulasi menjadi 21 kegagalan deteksi telepon pada fase eksplorasi tersebut.
