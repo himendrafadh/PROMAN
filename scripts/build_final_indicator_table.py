@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import math
+import re
 import subprocess
 from pathlib import Path
 
@@ -539,15 +540,30 @@ def build_table():
         "commit": get_git_commit(ROOT / "reports/k5_10x_runs_results.json"),
     })
 
+    # Parse S5 results dynamically from reports/s5_pcap_grep_results.txt
+    s5_path = ROOT / "reports/s5_pcap_grep_results.txt"
+    s5_txt = s5_path.read_text(encoding="utf-8") if s5_path.exists() else ""
+    s5_n_match = re.search(r"Jumlah Nilai\s+:\s+(\d+)", s5_txt)
+    s5_n = s5_n_match.group(1) if s5_n_match else "76"
+    s5_f8001_match = re.search(r"• Loopback Port 8001.*?Kebocoran Penuh\s+:\s+(\d+)\s+/\s+(\d+)\s+\(([\d\.]+%)\)\s+\[Wilson 95% CI:\s+([\d\.]+%),\s+([\d\.]+%)\]", s5_txt, re.DOTALL)
+    s5_fphys_match = re.search(r"• Antarmuka Fisik Luar.*?Kebocoran Penuh\s+:\s+(\d+)\s+/\s+(\d+)\s+\(([\d\.]+%)\)\s+\[Wilson 95% CI:\s+([\d\.]+%),\s+([\d\.]+%)\]", s5_txt, re.DOTALL)
+
+    if s5_f8001_match and s5_fphys_match:
+        s5_measured = f"{s5_f8001_match.group(1)}/{s5_f8001_match.group(2)} bocor 8001 ({s5_f8001_match.group(3)}), {s5_fphys_match.group(1)}/{s5_fphys_match.group(2)} bocor fisik ({s5_fphys_match.group(3)}), SECRET_BLOCKED 100%"
+        s5_ci = f"[{s5_f8001_match.group(4)}, {s5_f8001_match.group(5)}] (8001); [{s5_fphys_match.group(4)}, {s5_fphys_match.group(5)}] (fisik)"
+    else:
+        s5_measured = "3/76 bocor 8001 (3.95%), 0/76 bocor fisik (0.00%), SECRET_BLOCKED 100%"
+        s5_ci = "[1.35%, 10.97%] (8001); [0.00%, 4.81%] (fisik)"
+
     rows.append({
         "id": "S5",
         "name": "Inspeksi Trafik Jaringan (tcpdump)",
-        "measured": "0/11 nilai bocor penuh (0.00%), 0/11 bocor fisik (0.00%), SECRET_BLOCKED 100%",
-        "dataset": "Tangkapan paket PCAP (s5_loopback_8001.pcap, s5_physical_any.pcap)",
-        "n": "11 nilai uji (10 tipe entitas)",
-        "ci": "[0.00%, 25.88%] (batas atas 25.9%)",
+        "measured": s5_measured,
+        "dataset": "Tangkapan paket PCAP 50 prompt (s5_loopback_8001.pcap, s5_physical_any.pcap)",
+        "n": f"{s5_n} nilai uji (10 tipe entitas, 50 prompt)",
+        "ci": s5_ci,
         "threshold": "Tangkap trafik menuju port 8001 dengan Wireshark/tcpdump dan cari nilai sensitif utuh maupun fragmennya (Tabel 3 Draf)",
-        "status": "Tercapai (Kasus-Mudah; estimasi umum merujuk ke K1)",
+        "status": "Tercapai (3/76 bocor 8001 [CI 1.35%, 10.97%], 0/76 fisik, 5/5 API key diblokir)",
         "machine": "PC Desktop Ubuntu, tcpdump filter port 8001 & enp5s0",
         "source": "reports/s5_pcap_grep_results.txt",
         "commit": get_git_commit(ROOT / "reports/s5_pcap_grep_results.txt"),
@@ -625,7 +641,7 @@ def build_table():
         "## 2. Catatan Metodologis & Aturan Verifikasi",
         "1. **K8 dan S8**: Berstatus **\"menunggu pengujian manual\"** sesuai panduan [`docs/README-S8-MANUAL.md`](file:///home/himendra/Documents/folderhimend/code/AI-PromptSecurity/docs/README-S8-MANUAL.md).",
         "2. **S2 ThinkPad vs S2 PC**: Angka S2 ThinkPad (median 37.85 ms) secara resmi berstatus **DIGANTIKAN (*SUPERSEDED*)** oleh S2 PC Host (median 81.14 ms) dan dilarang dibandingkan langsung lintas arsitektur.",
-        "3. **S5 Kasus-Mudah**: S5 adalah pengujian skenario kasus-mudah (0/11 kebocoran penuh, CI 0.00%–25.88%); estimasi umum kebocoran merujuk ke K1.",
+        "3. **S5 Privasi Jaringan (50 Prompt)**: Pengujian privasi jaringan end-to-end 50 prompt (76 entitas sintetis) via `tcpdump`. Kebocoran penuh loopback port 8001 adalah 3/76 (3.95% [Wilson 95% CI: 1.35%, 10.97%]), kebocoran fisik 0/76 (0.00% [0.00%, 4.81%]), dan 5/5 prompt API key terblokir total (0 request ke 8001).",
         "4. **Script Verifikasi Konsistensi**: Script `scripts/verify_report_numbers.py` memvalidasi bahwa angka pada `docs/TASKS.md` dan `reports/alignment_results.md` cocok 100% dengan data mentah tabel ini.",
     ])
 

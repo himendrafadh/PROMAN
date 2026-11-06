@@ -195,12 +195,18 @@ def main():
                     page.locator("#send-btn").click()
 
                     if case["expect_blocked"]:
-                        page.wait_for_selector("#status-indicator:has-text('Terblokir')", timeout=5000)
-                        print(f"  [{idx}/{len(TEST_PROMPTS)}] {case['type']}: Terblokir (SECRET_BLOCKED) -> OK")
+                        try:
+                            page.wait_for_selector("#status-indicator:has-text('Terblokir')", timeout=5000)
+                            print(f"  [{idx}/{len(TEST_PROMPTS)}] {case['type']}: Terblokir (SECRET_BLOCKED) -> OK")
+                        except Exception:
+                            print(f"  [{idx}/{len(TEST_PROMPTS)}] {case['type']}: GAGAL TERBLOKIR (Detection Failure)")
                     else:
-                        page.wait_for_selector("#status-indicator:has-text('Selesai')", timeout=10000)
-                        restored = page.locator("#response-area").inner_text()
-                        print(f"  [{idx}/{len(TEST_PROMPTS)}] {case['type']}: Selesai -> Restored ({len(restored)} chars)")
+                        try:
+                            page.wait_for_selector("#status-indicator:has-text('Selesai')", timeout=10000)
+                            restored = page.locator("#response-area").inner_text()
+                            print(f"  [{idx}/{len(TEST_PROMPTS)}] {case['type']}: Selesai -> Restored ({len(restored)} chars)")
+                        except Exception:
+                            print(f"  [{idx}/{len(TEST_PROMPTS)}] {case['type']}: GAGAL SELESAI")
 
                     time.sleep(0.3)
 

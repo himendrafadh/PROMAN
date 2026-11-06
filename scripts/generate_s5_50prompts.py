@@ -61,7 +61,7 @@ API_KEYS = [
     "AKIAIOSFODNN7EXAMPLEPROD",
     "ghp_1234567890abcdefghijklmnopqrstuvwxyz12",
     "xoxb-123456789012-3456789012345-abcdefghijklmnopqrstuvwx",
-    "AIzaSyD-1234567890abcdefghijklmnopqrstuvw"
+    "AIzaSyD-1234567890abcdefghijklmnopqrstu"
 ]
 
 

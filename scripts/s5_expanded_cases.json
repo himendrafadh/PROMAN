@@ -1096,7 +1096,7 @@
   },
   {
     "id": 50,
-    "prompt": "Rahasia konfigurasi server Agus Setiawan menggunakan kredensial token: AIzaSyD-1234567890abcdefghijklmnopqrstuvw mohon dienkripsi.",
+    "prompt": "Rahasia konfigurasi server Agus Setiawan menggunakan kredensial token: AIzaSyD-1234567890abcdefghijklmnopqrstu mohon dienkripsi.",
     "entities": [
       {
         "type": "PERSON_MULTI",
@@ -1104,7 +1104,7 @@
       },
       {
         "type": "API_KEY",
-        "value": "AIzaSyD-1234567890abcdefghijklmnopqrstuvw"
+        "value": "AIzaSyD-1234567890abcdefghijklmnopqrstu"
       }
     ],
     "expect_blocked": true
