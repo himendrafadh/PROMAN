@@ -369,6 +369,18 @@
           "v8-final": "ee3e373"
         },
         "scope": "Tahap 14 Penutupan: Verifikasi konsistensi riwayat git reflog dan pelaporan koreksi commit, penilaian ulang (rescore) himpunan realistis dengan definisi resmi (a)-(f) selaras Auditor Independen H (711/720 tidak bocor, 9 NPWP bocor format 2-3-3-1-3-4 non-DJP, 0 parsial eksklusif, 2 salah-tipe), analisis 7 kegagalan fetch browser E2E (fail-closed, cold start 5/7 pada 18 prompt awal, tanpa dampak pada klaim K7), analisis kontrol 15 decoy 16-digit non-NIK secara struktural dan pemisahan FP struktural 0.00% vs FP PERSON 35.29%, pengujian read-only regex NPWP dan pembuktian empiris 4 variasi sintetis, pembaruan s5_raw_hits_v2.json dengan penjelasan indeterminasi API key, pembuatan tag anotasi v7-frozen dan v8-final, pembaruan tabel indikator final otomatis, serta kelulusan gerbang 142 tes."
+      },
+      "tahap15_closure": {
+        "verified_head_base_sha": "4eb1d098a9cb7d53370c8e67851fc917d7c8ff49",
+        "code_diff_vs_v8_2_1_final": "none (0 differences across main.py, extension/, and tests/)",
+        "regression_gate": "PASSED (142/142 tests passing in 288.97s, 100% parity across 1,200 prompts, 0 diff vs v8.2.1-final)",
+        "parity_1200_prompts": "PASSED (100.00% parity across SYNTH-TEST-2, SYNTH-TEST-3, LONG-TEST, LONG-TEST-2, 0 diffs in reports/v7_v8_parity.json)",
+        "verification_script_status": "PASSED (python3 scripts/verify_report_numbers.py passes all 35 indicator rows)",
+        "independent_audit_reconciliation": "PASSED (python3 /tmp/audit_independen/audit_all.py reconciles 100% with final_indicator_table.md)",
+        "e2e_fetch_failure_diagnosis": "AIPS_FAIL_CLOSED: RESIDUE_AFTER_REWRITE (bijeksi 7/7 kasus pada slot 1 mod 4 akibat Presidio FP 'PERSON: NIK' bertabrakan dengan tag placeholder '{{NIK_1}}' di content_main.js:836-857; 100% fail-closed, 0 byte bocor, tingkat keberhasilan E2E 393/400 [98.25%])",
+        "npwp_official_citation": "Updated to https://pajak.go.id/en/node/111205 without unverified PMK/PER citations",
+        "npwp_sensitivity_posthoc": "N=690, 0 bocor penuh [0.00%, 0.55%], 100% tidak bocor [99.45%, 100.00%], 99.56% placeholder benar non-blokir [98.41%, 99.88%]",
+        "scope": "Tahap 15 Diagnosis Kegagalan Browser dan Pembersihan Klaim: Investigasi tuntas 7 kegagalan fetch E2E (bukan cold start atau harness glitch, melainkan interaksi fail-closed RESIDUE_AFTER_REWRITE pada entitas FP 'NIK' dan placeholder {{NIK_1}}), koreksi regulasi NPWP ke tautan resmi pajak.go.id node 111205, analisis sensitivitas post-hoc NPWP (N=690, 0% bocor penuh, 100% tidak bocor), perluasan cakupan skrip verifikasi 35 baris, dan penegasan status 142 tes lolos."
       }
     }
   }
