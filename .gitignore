@@ -111,6 +111,7 @@ reports/
 !/reports/s2_end_to_end_gold_benchmark.json
 !/reports/s5_raw_hits.json
 !/reports/s2_e2e_per_entity.json
+!/reports/structured_k1_k2_reconciliation.md
 
 # ==========================================
 # IDEs & Editors
