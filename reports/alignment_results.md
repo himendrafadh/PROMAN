@@ -243,37 +243,51 @@ Status pencapaian S7 pada basis kode aktif adalah **SEBAGIAN**, dengan rincian p
 
 ---
 
-### 4.2 Benchmark Skenario S2 (Mode B) pada ThinkPad P14s (NER IndoBERT Aktif)
+### 4.2 Benchmark Skenario S2 (Mode B): Pengukuran Resmi PC Host & Penandaan Penggantian ThinkPad
 
 #### (a) Pengukuran End-to-End Mode B Skenario S2 (500 Prompt `SYNTH-DEV`)
-Pengujian end-to-end dijalankan menggunakan ekstensi browser yang dimuat di Playwright pada Mode B (`aips_enabled = true`, `aips_restore = true`), mengirimkan seluruh 500 prompt `SYNTH-DEV` berurutan melalui service worker ke backend FastAPI dengan model IndoBERT ONNX FP32 aktif:
+Pengujian end-to-end S2 dijalankan menggunakan ekstensi browser AI Privacy Shield yang dimuat di peramban Chromium via Playwright pada Mode B (`aips_enabled = true`, `aips_restore = true`), mengirimkan seluruh 500 prompt `SYNTH-DEV` (`eval/ner_diagnosis/artifacts/synthetic_person_prompts.jsonl`) secara berurutan melalui service worker ke backend FastAPI dengan model IndoBERT ONNX FP32 aktif.
 
-* **Spesifikasi Mesin**: LENOVO ThinkPad (21J3A000CD), Prosesor AMD Ryzen 7 PRO 7840U w/ Radeon 780M Graphics (8 Core fisik, 16 Thread logika, Max Clock 3301 MHz), RAM 16 GB LPDDR5x Hynix 6400 MT/s (14.661.345.280 byte terpasang, ~13.65 GB usable), OS Microsoft Windows 11 Home 64-bit (Build 26200).
-* **Kondisi Daya**: Tercolok Listrik (*AC Power: Online*, `PowerOnline: True`, `Charging: True`), Skema Daya: *Balanced* (Power Scheme GUID: `381b4222-f694-41f0-9685-ff5bb260df2e`).
-* **Konfigurasi Eksekusi**: ONNX Runtime FP32 CPUExecutionProvider, `ONNX_INTRA_OP_THREADS = 8`, 500 prompt berurutan (non-paralel).
-* **Distribusi Panjang Prompt SYNTH-DEV (500 prompt)**:
-  - Minimum: **28 karakter**
-  - Median: **67.0 karakter** (Kuartil 1: 54 char, Kuartil 3: 82 char)
-  - Maksimum: **128 karakter**
-  - Rerata (Mean): **69.45 karakter**
-* **Definisi Pengukuran Latensi per Prompt S2**:
-  Mengukur **siklus penuh end-to-end peramban web**, dimulai dari pengisian teks ke editor DOM (`#prompt-input`), intersepsi `fetch` di MAIN world, pengiriman pesan service worker ke endpoint `/sanitize` (inferensi IndoBERT ONNX FP32), penggantian body dengan `masked_text`, pengiriman ke Mock AI Server (`http://127.0.0.1:8001/api/chat`), intersepsi pemulihan streaming SSE balasan, hingga resolusi teks akhir peramban (`r.text()`).
-* **Penjelasan Selisih Median S2 (37.85 ms) vs Benchmark Backend 100 Karakter (46.10 ms)**:
-  Kedua pengukuran dijalankan pada **mesin ThinkPad AMD Ryzen 7 PRO 7840U yang sama**. Median latensi S2 lebih rendah (37.85 ms) dibandingkan benchmark backend murni pada teks 100 karakter (46.10 ms) karena prompt pada `SYNTH-DEV` memiliki median panjang hanya **67 karakter** (~14–16 token, dengan 75% prompt $\le 82$ karakter), sedangkan benchmark backend menggunakan teks tetap sepanjang **100 karakter** (~20–25 token). Kompleksitas forward-pass *self-attention* transformer bertambah seiring jumlah token, sehingga inferensi prompt 67 karakter pada ONNX FP32 CPU berjalan lebih cepat dibandingkan prompt 100 karakter. **Catatan Metodologis**: Median panjang prompt S2 sebesar 67 karakter ini **tidak sebanding secara langsung (*not directly comparable*)** dengan panjang tetap evaluasi K6 (100, 500, dan 1.000 karakter).
+* **Definisi Presisi "Latensi per Prompt" S2 (Siklus Penuh Ekstensi)**:
+  - **Titik Mulai Pengukuran**: `t0 = time.time()` pada runner Playwright Python tepat sebelum pemanggilan `page.evaluate(...)`.
+  - **Apakah Lewat Ekstensi? YA, MUTLAK LEWAT EKSTENSI BROWSER**:
+    1. Teks prompt disuntikkan ke elemen DOM `#prompt-input`.
+    2. Konteks halaman memanggil `fetch("http://127.0.0.1:8001/api/chat")`.
+    3. Interceptor ekstensi di MAIN world (`content_main.js`) mencegat panggilan `fetch`.
+    4. Interceptor meneruskan pesan via service worker ke backend `http://127.0.0.1:8000/sanitize`.
+    5. Backend FastAPI menjalankan Presidio + inferensi IndoBERT ONNX FP32.
+    6. Backend mengembalikan `masked_text` dengan placeholder `{{TYPE_INDEX}}`.
+    7. Interceptor menulis ulang body `fetch` dengan `masked_text`.
+    8. Request tersanitasi diteruskan ke Mock AI Server (`http://127.0.0.1:8001/api/chat`).
+    9. Mock AI Server memproses dan mengembalikan respons streaming Server-Sent Events (SSE).
+    10. Interceptor menangkap stream respons dan mendesanitasi (*restore*) placeholder ke nilai asli secara real-time.
+    11. `await r.text()` pada `page.evaluate()` selesai membaca seluruh isi respons yang telah dipulihkan.
+  - **Titik Akhir Pengukuran**: `dt_ms = (time.time() - t0) * 1000.0` pada runner Playwright segera setelah `page.evaluate(...)` selesai mengembalikan objek `{ status, body }`.
 
-| Metrik Evaluasi S2 | Nilai Terukur Aktual | Status Ambang Batas |
-|:---|:---:|:---:|
-| **Total Waktu Eksekusi (500 prompt)** | **20.74 detik** (20.743 ms) | Responsif (< 60 detik) |
-| **Jumlah Prompt Gagal / Error** | **0 (0.00%)** (500/500 Sukses) | Sempurna (0 kegagalan) |
-| **Median Latensi per Prompt** | **37.85 ms** | Memenuhi S2 (< 300 ms) |
-| **95th Percentile (p95) Latensi** | **49.98 ms** | Sangat Stabil (< 100 ms) |
-| **Rata-rata (Mean) Latensi** | **39.09 ms** | Memenuhi S2 |
-| **Minimum Latensi** | **28.99 ms** | — |
-| **Maksimum Latensi** | **104.67 ms** | Tidak ada spike berlebih |
+#### (b) Hasil Pengukuran Resmi PC Host (`reports/s2_mode_b_500_pc.json`)
+* **Spesifikasi Mesin PC Host**: AMD Ryzen 5 3500 (6 Core, 6 Thread fisik, arsitektur Zen 2, base 3.6 GHz / boost 4.1 GHz, cache L3 16 MB, RAM 16 GB DDR4), OS Ubuntu 24.04 LTS (Kernel 6.8.0-49-generic), Catu Daya Listrik Desktop AC Online.
+* **Konfigurasi Eksekusi**: ONNX Runtime FP32 CPUExecutionProvider, `ONNX_INTRA_OP_THREADS = 6` (selaras 6 core fisik PC), skrip `scripts/measure_s2_official_pc.py`.
+* **Hasil Terukur Resmi PC Host**:
+  - **Total Waktu Eksekusi (500 prompt)**: **41.75 detik** (~12.0 req/s)
+  - **Jumlah Prompt Gagal / Error**: **0 (0.00%)** (500/500 Sukses Penuh)
+  - **Median Latensi per Prompt**: **81.14 ms** (Target $\le 300$ ms: **Lolos Sangat Cepat**)
+  - **95th Percentile (p95) Latensi**: **97.27 ms** (Target $\le 500$ ms: **Lolos Sangat Cepat**)
+  - **99th Percentile (p99) Latensi**: **120.33 ms**
+  - **Rata-rata (Mean) Latensi**: **81.74 ms**
+  - **Rentang [Min – Max]**: **[64.23 – 157.14] ms**
 
-> [!NOTE]
-> **Koreksi Estimasi Lama (25–33 ms)**:
-> Estimasi awal 25–33 ms pada laporan sebelumnya diukur pada Mode A (passthrough) atau prompt kontrol sangat pendek tanpa proses tokenisasi dan inferensi NER IndoBERT transformer. Hasil lama tersebut **bukan bukti S2 yang valid** dan secara resmi digantikan oleh hasil pengukuran Mode B di atas (median **37.85 ms**, p95 **49.98 ms**).
+#### (c) Data Historis ThinkPad & Penandaan Penggantian (*Superseded Status*)
+Pada tahap pengembangan awal, pengujian pernah dijalankan pada laptop LENOVO ThinkPad (AMD Ryzen 7 PRO 7840U, 8C/16T, Zen 4, RAM LPDDR5x 6400 MT/s, Windows 11 Home, `threads = 8`) dengan hasil: Median **37.85 ms**, p95 **49.98 ms**, total durasi 20.74 detik (`reports/s2_mode_b_500_benchmark.json`).
+
+> [!IMPORTANT]
+> **Status S2 ThinkPad**: Hasil pengukuran S2 ThinkPad (37.85 ms) secara resmi **DITANDAI SEBAGAI DIGANTIKAN (*SUPERSEDED*)** oleh hasil pengukuran **S2 PC Host (81.14 ms)**.
+
+**Larangan Perbandingan Lintas Definisi / Lingkungan & Konsekuensinya**:
+Meskipun kedua skrip pengujian menggunakan alur fungsional yang sama (lewat ekstensi Playwright), angka latensi ThinkPad (37.85 ms) dan PC Host (81.14 ms) **tidak boleh dibandingkan secara langsung**:
+1. *Disparitas Generasi CPU*: Ryzen 7 PRO 7840U menggunakan arsitektur Zen 4 (4nm) dengan IPC jauh lebih tinggi dibanding Ryzen 5 3500 (Zen 2, 7nm).
+2. *Bandwidth Memori*: RAM LPDDR5x pada ThinkPad (~102.4 GB/s) mentransfer tensor transformer secara jauh lebih cepat dibanding RAM DDR4 PC desktop (~25–30 GB/s).
+3. *Konfigurasi Thread*: ThinkPad memanfaatkan 8 thread ONNX pada 16 core logika, sedangkan PC menggunakan 6 thread pada 6 core fisik.
+4. *Konsekuensi Metodologis*: Mengutip angka ThinkPad 37.85 ms untuk menyimpulkan performa PC adalah klaim optimasi semu (*false optimization*). Hasil resmi yang berlaku bagi sistem PC adalah **Median 81.14 ms** dan **p95 97.27 ms**, yang tetap membuktikan efisiensi tinggi di bawah ambang batas draf ($\le 300$ ms).
 
 #### (b) Benchmark Berurutan 100 Permintaan `/sanitize` per Panjang Karakter
 Pengukuran mikro-latensi backend murni (100 request berurutan, warm-up 10 request, IndoBERT aktif):

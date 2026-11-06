@@ -291,6 +291,49 @@ Pengukuran S2 resmi pada PC host dijalankan menggunakan skrip `scripts/measure_s
 
 *Laporan mentah tersimpan di: `reports/s2_mode_b_500_pc.json`.*
 
+### 7.4 Definisi Presisi "Latensi per Prompt", Penandaan Penggantian ThinkPad, dan Konsekuensi Metodologis
+
+#### (a) Definisi Tepat "Latensi per Prompt" S2 PC Host (`scripts/measure_s2_official_pc.py`)
+- **Titik Mulai Pengukuran**: `t0 = time.time()` pada runner Playwright Python tepat sebelum pemanggilan `page.evaluate(...)` di peramban Chromium.
+- **Apakah Lewat Ekstensi? YA, MUTLAK LEWAT EKSTENSI BROWSER**:
+  1. Teks prompt disuntikkan ke elemen DOM `#prompt-input`.
+  2. Fungsi `fetch("http://127.0.0.1:8001/api/chat")` dipanggil di dalam konteks halaman.
+  3. Interceptor ekstensi di MAIN world (`content_main.js`) mencegat panggilan `fetch`.
+  4. Interceptor mengirim pesan via bridge service worker ke backend FastAPI `http://127.0.0.1:8000/sanitize`.
+  5. Backend menjalankan Presidio Analyzer + inferensi transformer IndoBERT ONNX FP32 (`ONNX_INTRA_OP_THREADS = 6`).
+  6. Backend mengembalikan `masked_text` dengan placeholder `{{TYPE_INDEX}}`.
+  7. Interceptor menulis ulang body `fetch` asli dengan `masked_text`.
+  8. Request tersanitasi dikirimkan ke Mock AI Server (`http://127.0.0.1:8001/api/chat`).
+  9. Mock AI Server memproses dan mengembalikan respons streaming Server-Sent Events (SSE).
+  10. Interceptor menangkap stream respons dan mendesanitasi (*restore*) placeholder ke nilai asli secara real-time.
+  11. `await r.text()` pada `page.evaluate()` selesai membaca seluruh isi respons yang telah dipulihkan.
+- **Titik Akhir Pengukuran**: `dt_ms = (time.time() - t0) * 1000.0` pada runner Playwright segera setelah `page.evaluate(...)` selesai mengembalikan objek `{ status, body }`.
+- **Lingkungan Uji**: AMD Ryzen 5 3500 (6 Core, 6 Thread fisik, Zen 2, 3.6–4.1 GHz, RAM DDR4), Ubuntu 24.04 LTS, AC Power, ONNX threads = 6.
+
+#### (b) Definisi Tepat "Latensi per Prompt" S2 ThinkPad (`eval/ner_diagnosis/measure_s2_mode_b_500.py`)
+- **Titik Mulai Pengukuran**: `t0 = time.time()` sebelum `page.evaluate(...)` pada Playwright.
+- **Apakah Lewat Ekstensi? YA, LEWAT EKSTENSI**: Alur fungsional sama persis (DOM write $\rightarrow$ intercept fetch $\rightarrow$ service worker $\rightarrow$ `/sanitize` ONNX $\rightarrow$ Mock AI 8001 $\rightarrow$ desanitasi streaming SSE $\rightarrow$ `r.text()`).
+- **Titik Akhir Pengukuran**: `dt_ms = (time.time() - t0) * 1000.0` setelah `page.evaluate(...)` mengembalikan respons.
+- **Lingkungan Uji**: LENOVO ThinkPad (AMD Ryzen 7 PRO 7840U, 8 Core, 16 Thread logika, Zen 4, 3.3–5.1 GHz, RAM LPDDR5x 6400 MT/s), Windows 11 Home, Balanced, AC Power, ONNX threads = 8.
+- **Hasil Terukur Lama**: Median **37.85 ms**, p95 **49.98 ms**, Total durasi 20.74 detik (`reports/s2_mode_b_500_benchmark.json`).
+
+#### (c) Penandaan Penggantian (Superseded Status) & Larangan Perbandingan Lintas Definisi/Lingkungan
+> [!IMPORTANT]
+> **Status S2 ThinkPad**: Seluruh angka pengukuran S2 ThinkPad (median 37.85 ms, p95 49.98 ms) secara resmi **DITANDAI SEBAGAI DIGANTIKAN (*SUPERSEDED*)** oleh hasil **S2 PC Host (median 81.14 ms, p95 97.27 ms)**.
+
+**Larangan Perbandingan Lintas Lingkungan**:
+Angka latensi ThinkPad (37.85 ms) dan PC Host (81.14 ms) **tidak boleh dibandingkan atau digabungkan secara langsung (*not directly comparable*)** karena perbedaan fundamental pada spesifikasi perangkat keras dan konfigurasi runtime:
+1. **Generasi & Efisiensi Arsitektur Mikroprosesor**:
+   - ThinkPad ditenagai AMD Zen 4 (Ryzen 7 PRO 7840U, fabrikasi 4nm, boost clock 5.1 GHz) dengan instruksi per siklus (IPC) jauh lebih superior dibanding PC Host yang ditenagai AMD Zen 2 (Ryzen 5 3500, fabrikasi 7nm, boost clock 4.1 GHz).
+2. **Bandwidth Memori (*Memory Subsystem*)**:
+   - ThinkPad menggunakan RAM LPDDR5x berkecepatan 6400 MT/s (bandwidth teoritis ~102.4 GB/s), yang mempercepat transfer bobot model transformer ONNX secara masif dibandingkan memori DDR4 desktop pada PC Host (bandwidth ~25–30 GB/s).
+3. **Alokasi Thread Komputasi**:
+   - ThinkPad mengeksekusi ONNX dengan `threads = 8` (pada 16 core logika), sedangkan PC Host mengeksekusi dengan `threads = 6` (pada 6 core fisik murni).
+
+**Konsekuensi Metodologis**:
+- Mengklaim latensi S2 proyek sebesar 37.85 ms untuk representasi deployment PC desktop adalah bias optimistik yang tidak valid secara ilmiah.
+- Hasil resmi yang mencerminkan kapabilitas sistem PC adalah **Median 81.14 ms** dan **p95 97.27 ms**. Angka ini membuktikan bahwa bahkan pada CPU desktop generasi terdahulu (Zen 2) dengan 6 thread, sistem AI Privacy Shield tetap beroperasi sangat responsif dan memenuhi batas kenyamanan interaktif pengguna (jauh di bawah batas target draf $\le 300$ ms).
+
 ---
 
 ## 8. Ringkasan Status Verifikasi Rangkaian Pengujian HEAD
