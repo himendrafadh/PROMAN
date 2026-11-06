@@ -1,0 +1,923 @@
+{
+  "metadata": {
+    "dataset_file": "eval/ner_diagnosis/artifacts/structured_realistic/structured_realistic_500.jsonl",
+    "seed": 20261107,
+    "sha256": "227d8385f882ad1bb0be5d13eb0f5de8198ea7945379ddfac76427d74db16a67",
+    "total_prompts": 500,
+    "positive_prompts": 400,
+    "control_prompts": 100,
+    "total_gold_entities": 720,
+    "strict_partial_leak_definition": "Fragment f is a partial leak iff len(f) >= 8 or len(f) >= 50% of entity length, excluding common prefixes/suffixes: +62, 08, 62, .com, .id, .co.id, .ac.id, .go.id, @gmail.com, @yahoo.com, sk-, ghp_, AKIA, xoxb-, AIza, eyJ, Jl., Jalan, RT, RW, No."
+  },
+  "aggregate": {
+    "total_gold_entities": 720,
+    "backend": {
+      "total_tp": 708,
+      "overall_recall_pct": 98.33,
+      "overall_recall_95ci": [
+        97.11,
+        99.04
+      ],
+      "total_full_leaked": 9,
+      "overall_full_leak_pct": 1.25,
+      "overall_full_leak_95ci": [
+        0.66,
+        2.36
+      ],
+      "total_partial_leaked": 10,
+      "overall_partial_leak_pct": 1.39,
+      "overall_partial_leak_95ci": [
+        0.76,
+        2.54
+      ]
+    },
+    "e2e": {
+      "total_full_leaked": 9,
+      "overall_full_leak_pct": 1.25,
+      "overall_full_leak_95ci": [
+        0.66,
+        2.36
+      ],
+      "total_partial_leaked": 10,
+      "overall_partial_leak_pct": 1.39,
+      "overall_partial_leak_95ci": [
+        0.76,
+        2.54
+      ],
+      "total_placeholder_correct": 469,
+      "overall_placeholder_pct": 65.14,
+      "overall_placeholder_95ci": [
+        61.59,
+        68.53
+      ]
+    }
+  },
+  "by_type": {
+    "NIK": {
+      "gold_n": 120,
+      "backend": {
+        "tp": 119,
+        "recall_pct": 99.17,
+        "recall_95ci": [
+          95.43,
+          99.85
+        ],
+        "full_leaked": 0,
+        "full_leak_pct": 0.0,
+        "full_leak_95ci": [
+          0.0,
+          3.1
+        ],
+        "partial_leaked": 0,
+        "partial_leak_pct": 0.0,
+        "partial_leak_95ci": [
+          0.0,
+          3.1
+        ],
+        "blocked": 24
+      },
+      "e2e": {
+        "full_leaked": 0,
+        "full_leak_pct": 0.0,
+        "full_leak_95ci": [
+          0.0,
+          3.1
+        ],
+        "partial_leaked": 0,
+        "partial_leak_pct": 0.0,
+        "partial_leak_95ci": [
+          0.0,
+          3.1
+        ],
+        "placeholder_correct": 89,
+        "placeholder_pct": 74.17,
+        "placeholder_95ci": [
+          65.67,
+          81.16
+        ],
+        "blocked": 31
+      }
+    },
+    "NPWP": {
+      "gold_n": 120,
+      "backend": {
+        "tp": 109,
+        "recall_pct": 90.83,
+        "recall_95ci": [
+          84.33,
+          94.8
+        ],
+        "full_leaked": 9,
+        "full_leak_pct": 7.5,
+        "full_leak_95ci": [
+          4.0,
+          13.64
+        ],
+        "partial_leaked": 9,
+        "partial_leak_pct": 7.5,
+        "partial_leak_95ci": [
+          4.0,
+          13.64
+        ],
+        "blocked": 24
+      },
+      "e2e": {
+        "full_leaked": 9,
+        "full_leak_pct": 7.5,
+        "full_leak_95ci": [
+          4.0,
+          13.64
+        ],
+        "partial_leaked": 9,
+        "partial_leak_pct": 7.5,
+        "partial_leak_95ci": [
+          4.0,
+          13.64
+        ],
+        "placeholder_correct": 95,
+        "placeholder_pct": 79.17,
+        "placeholder_95ci": [
+          71.05,
+          85.47
+        ],
+        "blocked": 24
+      }
+    },
+    "CARD": {
+      "gold_n": 120,
+      "backend": {
+        "tp": 120,
+        "recall_pct": 100.0,
+        "recall_95ci": [
+          96.9,
+          100.0
+        ],
+        "full_leaked": 0,
+        "full_leak_pct": 0.0,
+        "full_leak_95ci": [
+          0.0,
+          3.1
+        ],
+        "partial_leaked": 0,
+        "partial_leak_pct": 0.0,
+        "partial_leak_95ci": [
+          0.0,
+          3.1
+        ],
+        "blocked": 24
+      },
+      "e2e": {
+        "full_leaked": 0,
+        "full_leak_pct": 0.0,
+        "full_leak_95ci": [
+          0.0,
+          3.1
+        ],
+        "partial_leaked": 0,
+        "partial_leak_pct": 0.0,
+        "partial_leak_95ci": [
+          0.0,
+          3.1
+        ],
+        "placeholder_correct": 95,
+        "placeholder_pct": 79.17,
+        "placeholder_95ci": [
+          71.05,
+          85.47
+        ],
+        "blocked": 25
+      }
+    },
+    "EMAIL": {
+      "gold_n": 120,
+      "backend": {
+        "tp": 120,
+        "recall_pct": 100.0,
+        "recall_95ci": [
+          96.9,
+          100.0
+        ],
+        "full_leaked": 0,
+        "full_leak_pct": 0.0,
+        "full_leak_95ci": [
+          0.0,
+          3.1
+        ],
+        "partial_leaked": 1,
+        "partial_leak_pct": 0.83,
+        "partial_leak_95ci": [
+          0.15,
+          4.57
+        ],
+        "blocked": 24
+      },
+      "e2e": {
+        "full_leaked": 0,
+        "full_leak_pct": 0.0,
+        "full_leak_95ci": [
+          0.0,
+          3.1
+        ],
+        "partial_leaked": 1,
+        "partial_leak_pct": 0.83,
+        "partial_leak_95ci": [
+          0.15,
+          4.57
+        ],
+        "placeholder_correct": 94,
+        "placeholder_pct": 78.33,
+        "placeholder_95ci": [
+          70.15,
+          84.76
+        ],
+        "blocked": 26
+      }
+    },
+    "PHONE": {
+      "gold_n": 120,
+      "backend": {
+        "tp": 120,
+        "recall_pct": 100.0,
+        "recall_95ci": [
+          96.9,
+          100.0
+        ],
+        "full_leaked": 0,
+        "full_leak_pct": 0.0,
+        "full_leak_95ci": [
+          0.0,
+          3.1
+        ],
+        "partial_leaked": 0,
+        "partial_leak_pct": 0.0,
+        "partial_leak_95ci": [
+          0.0,
+          3.1
+        ],
+        "blocked": 24
+      },
+      "e2e": {
+        "full_leaked": 0,
+        "full_leak_pct": 0.0,
+        "full_leak_95ci": [
+          0.0,
+          3.1
+        ],
+        "partial_leaked": 0,
+        "partial_leak_pct": 0.0,
+        "partial_leak_95ci": [
+          0.0,
+          3.1
+        ],
+        "placeholder_correct": 96,
+        "placeholder_pct": 80.0,
+        "placeholder_95ci": [
+          71.96,
+          86.18
+        ],
+        "blocked": 24
+      }
+    },
+    "API_KEY": {
+      "gold_n": 120,
+      "backend": {
+        "tp": 120,
+        "recall_pct": 100.0,
+        "recall_95ci": [
+          96.9,
+          100.0
+        ],
+        "full_leaked": 0,
+        "full_leak_pct": 0.0,
+        "full_leak_95ci": [
+          0.0,
+          3.1
+        ],
+        "partial_leaked": 0,
+        "partial_leak_pct": 0.0,
+        "partial_leak_95ci": [
+          0.0,
+          3.1
+        ],
+        "blocked": 120
+      },
+      "e2e": {
+        "full_leaked": 0,
+        "full_leak_pct": 0.0,
+        "full_leak_95ci": [
+          0.0,
+          3.1
+        ],
+        "partial_leaked": 0,
+        "partial_leak_pct": 0.0,
+        "partial_leak_95ci": [
+          0.0,
+          3.1
+        ],
+        "placeholder_correct": 0,
+        "placeholder_pct": 0.0,
+        "placeholder_95ci": [
+          0.0,
+          3.1
+        ],
+        "blocked": 120
+      }
+    }
+  },
+  "by_format_category": {
+    "apikey_aws": {
+      "entity_type": "API_KEY",
+      "gold_n": 20,
+      "backend_recall_pct": 100.0,
+      "backend_recall_95ci": [
+        83.89,
+        100.0
+      ],
+      "backend_full_leak_pct": 0.0,
+      "backend_full_leak_95ci": [
+        0.0,
+        16.11
+      ],
+      "e2e_full_leak_pct": 0.0,
+      "e2e_full_leak_95ci": [
+        0.0,
+        16.11
+      ],
+      "e2e_partial_leak_pct": 0.0,
+      "e2e_partial_leak_95ci": [
+        0.0,
+        16.11
+      ]
+    },
+    "apikey_github": {
+      "entity_type": "API_KEY",
+      "gold_n": 20,
+      "backend_recall_pct": 100.0,
+      "backend_recall_95ci": [
+        83.89,
+        100.0
+      ],
+      "backend_full_leak_pct": 0.0,
+      "backend_full_leak_95ci": [
+        0.0,
+        16.11
+      ],
+      "e2e_full_leak_pct": 0.0,
+      "e2e_full_leak_95ci": [
+        0.0,
+        16.11
+      ],
+      "e2e_partial_leak_pct": 0.0,
+      "e2e_partial_leak_95ci": [
+        0.0,
+        16.11
+      ]
+    },
+    "apikey_google": {
+      "entity_type": "API_KEY",
+      "gold_n": 20,
+      "backend_recall_pct": 100.0,
+      "backend_recall_95ci": [
+        83.89,
+        100.0
+      ],
+      "backend_full_leak_pct": 0.0,
+      "backend_full_leak_95ci": [
+        0.0,
+        16.11
+      ],
+      "e2e_full_leak_pct": 0.0,
+      "e2e_full_leak_95ci": [
+        0.0,
+        16.11
+      ],
+      "e2e_partial_leak_pct": 0.0,
+      "e2e_partial_leak_95ci": [
+        0.0,
+        16.11
+      ]
+    },
+    "apikey_jwt": {
+      "entity_type": "API_KEY",
+      "gold_n": 20,
+      "backend_recall_pct": 100.0,
+      "backend_recall_95ci": [
+        83.89,
+        100.0
+      ],
+      "backend_full_leak_pct": 0.0,
+      "backend_full_leak_95ci": [
+        0.0,
+        16.11
+      ],
+      "e2e_full_leak_pct": 0.0,
+      "e2e_full_leak_95ci": [
+        0.0,
+        16.11
+      ],
+      "e2e_partial_leak_pct": 0.0,
+      "e2e_partial_leak_95ci": [
+        0.0,
+        16.11
+      ]
+    },
+    "apikey_openai": {
+      "entity_type": "API_KEY",
+      "gold_n": 20,
+      "backend_recall_pct": 100.0,
+      "backend_recall_95ci": [
+        83.89,
+        100.0
+      ],
+      "backend_full_leak_pct": 0.0,
+      "backend_full_leak_95ci": [
+        0.0,
+        16.11
+      ],
+      "e2e_full_leak_pct": 0.0,
+      "e2e_full_leak_95ci": [
+        0.0,
+        16.11
+      ],
+      "e2e_partial_leak_pct": 0.0,
+      "e2e_partial_leak_95ci": [
+        0.0,
+        16.11
+      ]
+    },
+    "apikey_slack": {
+      "entity_type": "API_KEY",
+      "gold_n": 20,
+      "backend_recall_pct": 100.0,
+      "backend_recall_95ci": [
+        83.89,
+        100.0
+      ],
+      "backend_full_leak_pct": 0.0,
+      "backend_full_leak_95ci": [
+        0.0,
+        16.11
+      ],
+      "e2e_full_leak_pct": 0.0,
+      "e2e_full_leak_95ci": [
+        0.0,
+        16.11
+      ],
+      "e2e_partial_leak_pct": 0.0,
+      "e2e_partial_leak_95ci": [
+        0.0,
+        16.11
+      ]
+    },
+    "card_amex": {
+      "entity_type": "CARD",
+      "gold_n": 30,
+      "backend_recall_pct": 100.0,
+      "backend_recall_95ci": [
+        88.65,
+        100.0
+      ],
+      "backend_full_leak_pct": 0.0,
+      "backend_full_leak_95ci": [
+        0.0,
+        11.35
+      ],
+      "e2e_full_leak_pct": 0.0,
+      "e2e_full_leak_95ci": [
+        0.0,
+        11.35
+      ],
+      "e2e_partial_leak_pct": 0.0,
+      "e2e_partial_leak_95ci": [
+        0.0,
+        11.35
+      ]
+    },
+    "card_diners": {
+      "entity_type": "CARD",
+      "gold_n": 30,
+      "backend_recall_pct": 100.0,
+      "backend_recall_95ci": [
+        88.65,
+        100.0
+      ],
+      "backend_full_leak_pct": 0.0,
+      "backend_full_leak_95ci": [
+        0.0,
+        11.35
+      ],
+      "e2e_full_leak_pct": 0.0,
+      "e2e_full_leak_95ci": [
+        0.0,
+        11.35
+      ],
+      "e2e_partial_leak_pct": 0.0,
+      "e2e_partial_leak_95ci": [
+        0.0,
+        11.35
+      ]
+    },
+    "card_mastercard": {
+      "entity_type": "CARD",
+      "gold_n": 30,
+      "backend_recall_pct": 100.0,
+      "backend_recall_95ci": [
+        88.65,
+        100.0
+      ],
+      "backend_full_leak_pct": 0.0,
+      "backend_full_leak_95ci": [
+        0.0,
+        11.35
+      ],
+      "e2e_full_leak_pct": 0.0,
+      "e2e_full_leak_95ci": [
+        0.0,
+        11.35
+      ],
+      "e2e_partial_leak_pct": 0.0,
+      "e2e_partial_leak_95ci": [
+        0.0,
+        11.35
+      ]
+    },
+    "card_visa": {
+      "entity_type": "CARD",
+      "gold_n": 30,
+      "backend_recall_pct": 100.0,
+      "backend_recall_95ci": [
+        88.65,
+        100.0
+      ],
+      "backend_full_leak_pct": 0.0,
+      "backend_full_leak_95ci": [
+        0.0,
+        11.35
+      ],
+      "e2e_full_leak_pct": 0.0,
+      "e2e_full_leak_95ci": [
+        0.0,
+        11.35
+      ],
+      "e2e_partial_leak_pct": 0.0,
+      "e2e_partial_leak_95ci": [
+        0.0,
+        11.35
+      ]
+    },
+    "email_ac_id": {
+      "entity_type": "EMAIL",
+      "gold_n": 20,
+      "backend_recall_pct": 100.0,
+      "backend_recall_95ci": [
+        83.89,
+        100.0
+      ],
+      "backend_full_leak_pct": 0.0,
+      "backend_full_leak_95ci": [
+        0.0,
+        16.11
+      ],
+      "e2e_full_leak_pct": 0.0,
+      "e2e_full_leak_95ci": [
+        0.0,
+        16.11
+      ],
+      "e2e_partial_leak_pct": 0.0,
+      "e2e_partial_leak_95ci": [
+        0.0,
+        16.11
+      ]
+    },
+    "email_com_coid": {
+      "entity_type": "EMAIL",
+      "gold_n": 43,
+      "backend_recall_pct": 100.0,
+      "backend_recall_95ci": [
+        91.8,
+        100.0
+      ],
+      "backend_full_leak_pct": 0.0,
+      "backend_full_leak_95ci": [
+        0.0,
+        8.2
+      ],
+      "e2e_full_leak_pct": 0.0,
+      "e2e_full_leak_95ci": [
+        0.0,
+        8.2
+      ],
+      "e2e_partial_leak_pct": 0.0,
+      "e2e_partial_leak_95ci": [
+        0.0,
+        8.2
+      ]
+    },
+    "email_id": {
+      "entity_type": "EMAIL",
+      "gold_n": 27,
+      "backend_recall_pct": 100.0,
+      "backend_recall_95ci": [
+        87.54,
+        100.0
+      ],
+      "backend_full_leak_pct": 0.0,
+      "backend_full_leak_95ci": [
+        0.0,
+        12.46
+      ],
+      "e2e_full_leak_pct": 0.0,
+      "e2e_full_leak_95ci": [
+        0.0,
+        12.46
+      ],
+      "e2e_partial_leak_pct": 0.0,
+      "e2e_partial_leak_95ci": [
+        0.0,
+        12.46
+      ]
+    },
+    "email_plus_tag": {
+      "entity_type": "EMAIL",
+      "gold_n": 30,
+      "backend_recall_pct": 100.0,
+      "backend_recall_95ci": [
+        88.65,
+        100.0
+      ],
+      "backend_full_leak_pct": 0.0,
+      "backend_full_leak_95ci": [
+        0.0,
+        11.35
+      ],
+      "e2e_full_leak_pct": 0.0,
+      "e2e_full_leak_95ci": [
+        0.0,
+        11.35
+      ],
+      "e2e_partial_leak_pct": 3.33,
+      "e2e_partial_leak_95ci": [
+        0.59,
+        16.67
+      ]
+    },
+    "nik_contiguous": {
+      "entity_type": "NIK",
+      "gold_n": 72,
+      "backend_recall_pct": 100.0,
+      "backend_recall_95ci": [
+        94.93,
+        100.0
+      ],
+      "backend_full_leak_pct": 0.0,
+      "backend_full_leak_95ci": [
+        0.0,
+        5.07
+      ],
+      "e2e_full_leak_pct": 0.0,
+      "e2e_full_leak_95ci": [
+        0.0,
+        5.07
+      ],
+      "e2e_partial_leak_pct": 0.0,
+      "e2e_partial_leak_95ci": [
+        0.0,
+        5.07
+      ]
+    },
+    "nik_separated": {
+      "entity_type": "NIK",
+      "gold_n": 48,
+      "backend_recall_pct": 97.92,
+      "backend_recall_95ci": [
+        89.1,
+        99.63
+      ],
+      "backend_full_leak_pct": 0.0,
+      "backend_full_leak_95ci": [
+        0.0,
+        7.41
+      ],
+      "e2e_full_leak_pct": 0.0,
+      "e2e_full_leak_95ci": [
+        0.0,
+        7.41
+      ],
+      "e2e_partial_leak_pct": 0.0,
+      "e2e_partial_leak_95ci": [
+        0.0,
+        7.41
+      ]
+    },
+    "npwp_15_contiguous": {
+      "entity_type": "NPWP",
+      "gold_n": 30,
+      "backend_recall_pct": 100.0,
+      "backend_recall_95ci": [
+        88.65,
+        100.0
+      ],
+      "backend_full_leak_pct": 0.0,
+      "backend_full_leak_95ci": [
+        0.0,
+        11.35
+      ],
+      "e2e_full_leak_pct": 0.0,
+      "e2e_full_leak_95ci": [
+        0.0,
+        11.35
+      ],
+      "e2e_partial_leak_pct": 0.0,
+      "e2e_partial_leak_95ci": [
+        0.0,
+        11.35
+      ]
+    },
+    "npwp_15_formatted": {
+      "entity_type": "NPWP",
+      "gold_n": 30,
+      "backend_recall_pct": 100.0,
+      "backend_recall_95ci": [
+        88.65,
+        100.0
+      ],
+      "backend_full_leak_pct": 0.0,
+      "backend_full_leak_95ci": [
+        0.0,
+        11.35
+      ],
+      "e2e_full_leak_pct": 0.0,
+      "e2e_full_leak_95ci": [
+        0.0,
+        11.35
+      ],
+      "e2e_partial_leak_pct": 0.0,
+      "e2e_partial_leak_95ci": [
+        0.0,
+        11.35
+      ]
+    },
+    "npwp_16_contiguous": {
+      "entity_type": "NPWP",
+      "gold_n": 30,
+      "backend_recall_pct": 96.67,
+      "backend_recall_95ci": [
+        83.33,
+        99.41
+      ],
+      "backend_full_leak_pct": 0.0,
+      "backend_full_leak_95ci": [
+        0.0,
+        11.35
+      ],
+      "e2e_full_leak_pct": 0.0,
+      "e2e_full_leak_95ci": [
+        0.0,
+        11.35
+      ],
+      "e2e_partial_leak_pct": 0.0,
+      "e2e_partial_leak_95ci": [
+        0.0,
+        11.35
+      ]
+    },
+    "npwp_16_formatted": {
+      "entity_type": "NPWP",
+      "gold_n": 30,
+      "backend_recall_pct": 66.67,
+      "backend_recall_95ci": [
+        48.78,
+        80.77
+      ],
+      "backend_full_leak_pct": 30.0,
+      "backend_full_leak_95ci": [
+        16.66,
+        47.88
+      ],
+      "e2e_full_leak_pct": 30.0,
+      "e2e_full_leak_95ci": [
+        16.66,
+        47.88
+      ],
+      "e2e_partial_leak_pct": 30.0,
+      "e2e_partial_leak_95ci": [
+        16.66,
+        47.88
+      ]
+    },
+    "phone_08": {
+      "entity_type": "PHONE",
+      "gold_n": 40,
+      "backend_recall_pct": 100.0,
+      "backend_recall_95ci": [
+        91.24,
+        100.0
+      ],
+      "backend_full_leak_pct": 0.0,
+      "backend_full_leak_95ci": [
+        0.0,
+        8.76
+      ],
+      "e2e_full_leak_pct": 0.0,
+      "e2e_full_leak_95ci": [
+        0.0,
+        8.76
+      ],
+      "e2e_partial_leak_pct": 0.0,
+      "e2e_partial_leak_95ci": [
+        0.0,
+        8.76
+      ]
+    },
+    "phone_62": {
+      "entity_type": "PHONE",
+      "gold_n": 40,
+      "backend_recall_pct": 100.0,
+      "backend_recall_95ci": [
+        91.24,
+        100.0
+      ],
+      "backend_full_leak_pct": 0.0,
+      "backend_full_leak_95ci": [
+        0.0,
+        8.76
+      ],
+      "e2e_full_leak_pct": 0.0,
+      "e2e_full_leak_95ci": [
+        0.0,
+        8.76
+      ],
+      "e2e_partial_leak_pct": 0.0,
+      "e2e_partial_leak_95ci": [
+        0.0,
+        8.76
+      ]
+    },
+    "phone_plus62": {
+      "entity_type": "PHONE",
+      "gold_n": 40,
+      "backend_recall_pct": 100.0,
+      "backend_recall_95ci": [
+        91.24,
+        100.0
+      ],
+      "backend_full_leak_pct": 0.0,
+      "backend_full_leak_95ci": [
+        0.0,
+        8.76
+      ],
+      "e2e_full_leak_pct": 0.0,
+      "e2e_full_leak_95ci": [
+        0.0,
+        8.76
+      ],
+      "e2e_partial_leak_pct": 0.0,
+      "e2e_partial_leak_95ci": [
+        0.0,
+        8.76
+      ]
+    }
+  },
+  "controls": {
+    "total_controls": 100,
+    "backend_fp_prompts": 45,
+    "backend_fp_pct": 45.0,
+    "backend_fp_95ci": [
+      35.61,
+      54.76
+    ],
+    "backend_by_decoy": {
+      "kode_produk": 5,
+      "uuid": 7,
+      "nomor_invoice": 6,
+      "nominal_rupiah": 7,
+      "16_digit_invalid": 15,
+      "git_sha": 5
+    },
+    "e2e_fp_prompts": 45,
+    "e2e_fp_pct": 45.0,
+    "e2e_fp_95ci": [
+      35.61,
+      54.76
+    ],
+    "e2e_by_decoy": {
+      "kode_produk": 5,
+      "uuid": 7,
+      "nomor_invoice": 6,
+      "nominal_rupiah": 7,
+      "16_digit_invalid": 15,
+      "git_sha": 5
+    }
+  },
+  "latency": {
+    "count": 500,
+    "median_ms": 82.23,
+    "p95_ms": 96.61,
+    "p99_ms": 101.08,
+    "mean_ms": 79.65,
+    "min_ms": 37.84,
+    "max_ms": 118.64,
+    "total_duration_seconds": 63.93
+  },
+  "safe_masked_bodies_sample_count": 500
+}

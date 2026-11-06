@@ -113,6 +113,9 @@ reports/
 !/reports/s2_e2e_per_entity.json
 !/reports/structured_k1_k2_reconciliation.md
 !/reports/secret_origins_reconciliation.md
+!/reports/structured_realistic_summary.json
+!/reports/structured_realistic_per_entity.json
+!/reports/structured_per_entity.json
 
 # ==========================================
 # IDEs & Editors
