@@ -345,6 +345,19 @@
         "code_diff_vs_v8_2_1_final": "none (0 differences across main.py, extension/, and tests/)",
         "regression_gate": "PASSED (142/142 tests passing, 100% parity across 1,200 prompts, 0 FP on control)",
         "scope": "Tahap 11 sumber angka benar K1/K2 terstruktur dari label emas per himpunan, S1 mode A passthrough 500 prompt (100% identik, 0 backend calls), S2 end-to-end 1.000 prompt DEV/TEST-3 + 100 kontrol, inventarisasi asal 206 rahasia vendor (rekonsiliasi 57 GitHub-blocked findings), pengujian privasi jaringan S5 50 prompt capture loopback/fisik pcap & Wilson CI, skrip verifikasi angka laporan terverifikasi 100% dari berkas sumber asli, dan penuntasan gerbang regresi penuh 142/142 tes."
+      },
+      "tahap12_verification": {
+        "verified_head_base_sha": "f330eb01e0d37e40b3ff1c834a36f4553b5fa991",
+        "code_diff_vs_v8_2_1_final": "none (0 differences across main.py, extension/, and tests/)",
+        "regression_gate": "PASSED (142/142 tests passing, 100% parity across 1,200 prompts, 0 FP on control)",
+        "scope": "Tahap 12 rekonsiliasi angka data mentah: s5_raw_hits.json definisi ganda (>=4 char vs ketat >=8 char / >=50%), rekonsiliasi S2 e2e dua pengukuran (DEV 508 vs 1109, TEST-3 492 vs 808), pembuktian asal angka K1/K2 terstruktur dan rahasia, audit pcap fisik vs loopback 8001, serta pelaporan cacat data uji kartu Diners Club 14-digit non-Luhn."
+      },
+      "tahap13_verification": {
+        "verified_head_base_sha": "b41637f3dfd92c9eb6e414f9693ec413fd7d6265",
+        "code_diff_vs_v8_2_1_final": "none (0 differences across main.py, extension/, and tests/)",
+        "regression_gate": "PASSED (142/142 tests passing, 100% parity across 1,200 prompts, 0 FP on control)",
+        "independent_audit_reconciliation": "PASSED (python3 /tmp/audit_independen/audit_all.py reconciles 100% with final_indicator_table.md)",
+        "scope": "Tahap 13 evaluasi satu kali himpunan baru structured_realistic_500.jsonl (720 entitas emas + 100 kontrol), rekonsiliasi K1/K2 per entitas v3 dan rahasia lama, tabel indikator final otomatis 4-kelompok dengan Wilson CI dinamis, pembaruan laporan S5 dengan 15 fragmen terpendek dan definisi ketat auditor, rekonsiliasi 57 rahasia unik dengan reproduksi seed dan lokasi literal git grep, dokumentasi isolasi monkeypatch RecognizerListLoader di eval_changes_justification.md, serta penyelesaian audit independen ulang dan verifikasi gerbang regresi 142 tes."
       }
     }
   }
