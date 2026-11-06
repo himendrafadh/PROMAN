@@ -18,10 +18,20 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT)]
 
+import json
 import scripts.build_test_manifest as builder
 
-# 11 synthetic test cases covering all required entity types
-TEST_PROMPTS = [
+EXPANDED_JSON = ROOT / "scripts/s5_expanded_cases.json"
+if EXPANDED_JSON.exists():
+    with open(EXPANDED_JSON, "r", encoding="utf-8") as f:
+        TEST_PROMPTS = json.load(f)
+        for c in TEST_PROMPTS:
+            if "type" not in c:
+                types = [e["type"] for e in c.get("entities", [])]
+                c["type"] = "+".join(types) if types else "EXPANDED"
+else:
+    # Fallback to 11 synthetic test cases covering all required entity types
+    TEST_PROMPTS = [
     {
         "type": "PERSON",
         "value": "Bambang Widyanto",

@@ -1,0 +1,1112 @@
+[
+  {
+    "id": 1,
+    "prompt": "Harap catat identitas Joko dengan NIK 3171-0128-0485-0002, nomor telepon 085712345678, dan email widyanto.pratama@perusahaanindo.co.id untuk registrasi.",
+    "entities": [
+      {
+        "type": "PERSON_SINGLE",
+        "value": "Joko"
+      },
+      {
+        "type": "NIK_SEP",
+        "value": "3171-0128-0485-0002"
+      },
+      {
+        "type": "PHONE_08",
+        "value": "085712345678"
+      },
+      {
+        "type": "EMAIL",
+        "value": "widyanto.pratama@perusahaanindo.co.id"
+      }
+    ],
+    "expect_blocked": false
+  },
+  {
+    "id": 2,
+    "prompt": "Formulir verifikasi Siti Rahmawati dengan NIK 3273010590000001, telepon +6281312345678, bertempat tinggal di Jl. Sudirman No. 45 telah diterima.",
+    "entities": [
+      {
+        "type": "PERSON_MULTI",
+        "value": "Siti Rahmawati"
+      },
+      {
+        "type": "NIK_PLAIN",
+        "value": "3273010590000001"
+      },
+      {
+        "type": "PHONE_62",
+        "value": "+6281312345678"
+      },
+      {
+        "type": "ADDRESS_ABBR",
+        "value": "Jl. Sudirman No. 45"
+      }
+    ],
+    "expect_blocked": false
+  },
+  {
+    "id": 3,
+    "prompt": "Data perpajakan atas nama Prabowo memiliki NIK 3578.0210.8800.0004, kontak 081398765432, dan NPWP 03.456.789.0-234.000 untuk laporan tahunan.",
+    "entities": [
+      {
+        "type": "PERSON_SINGLE",
+        "value": "Prabowo"
+      },
+      {
+        "type": "NIK_SEP",
+        "value": "3578.0210.8800.0004"
+      },
+      {
+        "type": "PHONE_08",
+        "value": "081398765432"
+      },
+      {
+        "type": "NPWP_15",
+        "value": "03.456.789.0-234.000"
+      }
+    ],
+    "expect_blocked": false
+  },
+  {
+    "id": 4,
+    "prompt": "Pembayaran tagihan Dewi Sartika dengan identitas NIK 3374150895000004, ponsel +6285212345678, menggunakan kartu 3000 123456 7890 telah diproses.",
+    "entities": [
+      {
+        "type": "PERSON_MULTI",
+        "value": "Dewi Sartika"
+      },
+      {
+        "type": "NIK_PLAIN",
+        "value": "3374150895000004"
+      },
+      {
+        "type": "PHONE_62",
+        "value": "+6285212345678"
+      },
+      {
+        "type": "CREDIT_CARD",
+        "value": "3000 123456 7890"
+      }
+    ],
+    "expect_blocked": false
+  },
+  {
+    "id": 5,
+    "prompt": "Harap catat identitas Habibie dengan NIK 5171 0115 1292 0006, nomor telepon 085698765432, dan email dewi.sartika@startup.id untuk registrasi.",
+    "entities": [
+      {
+        "type": "PERSON_SINGLE",
+        "value": "Habibie"
+      },
+      {
+        "type": "NIK_SEP",
+        "value": "5171 0115 1292 0006"
+      },
+      {
+        "type": "PHONE_08",
+        "value": "085698765432"
+      },
+      {
+        "type": "EMAIL",
+        "value": "dewi.sartika@startup.id"
+      }
+    ],
+    "expect_blocked": false
+  },
+  {
+    "id": 6,
+    "prompt": "Formulir verifikasi Rina Indrawati dengan NIK 3171012804850011, telepon +6281987654321, bertempat tinggal di Jl. Diponegoro No. 15 telah diterima.",
+    "entities": [
+      {
+        "type": "PERSON_MULTI",
+        "value": "Rina Indrawati"
+      },
+      {
+        "type": "NIK_PLAIN",
+        "value": "3171012804850011"
+      },
+      {
+        "type": "PHONE_62",
+        "value": "+6281987654321"
+      },
+      {
+        "type": "ADDRESS_ABBR",
+        "value": "Jl. Diponegoro No. 15"
+      }
+    ],
+    "expect_blocked": false
+  },
+  {
+    "id": 7,
+    "prompt": "Data perpajakan atas nama Sukarno memiliki NIK 3273-0105-9000-0008, kontak 081234567891, dan NPWP 7890-1234-5678-9012 untuk laporan tahunan.",
+    "entities": [
+      {
+        "type": "PERSON_SINGLE",
+        "value": "Sukarno"
+      },
+      {
+        "type": "NIK_SEP",
+        "value": "3273-0105-9000-0008"
+      },
+      {
+        "type": "PHONE_08",
+        "value": "081234567891"
+      },
+      {
+        "type": "NPWP_16",
+        "value": "7890-1234-5678-9012"
+      }
+    ],
+    "expect_blocked": false
+  },
+  {
+    "id": 8,
+    "prompt": "Pembayaran tagihan Sri Mulyani dengan identitas NIK 3578021088000013, ponsel +6281234567890, menggunakan kartu 5425 2334 4556 6778 telah diproses.",
+    "entities": [
+      {
+        "type": "PERSON_MULTI",
+        "value": "Sri Mulyani"
+      },
+      {
+        "type": "NIK_PLAIN",
+        "value": "3578021088000013"
+      },
+      {
+        "type": "PHONE_62",
+        "value": "+6281234567890"
+      },
+      {
+        "type": "CREDIT_CARD",
+        "value": "5425 2334 4556 6778"
+      }
+    ],
+    "expect_blocked": false
+  },
+  {
+    "id": 9,
+    "prompt": "Harap catat identitas Syahrir dengan NIK 3374.1508.9500.0010, nomor telepon 081299998888, dan email anies.baswedan@domain.id untuk registrasi.",
+    "entities": [
+      {
+        "type": "PERSON_SINGLE",
+        "value": "Syahrir"
+      },
+      {
+        "type": "NIK_SEP",
+        "value": "3374.1508.9500.0010"
+      },
+      {
+        "type": "PHONE_08",
+        "value": "081299998888"
+      },
+      {
+        "type": "EMAIL",
+        "value": "anies.baswedan@domain.id"
+      }
+    ],
+    "expect_blocked": false
+  },
+  {
+    "id": 10,
+    "prompt": "Formulir verifikasi Anies Baswedan dengan NIK 5171011512920015, telepon +6282112345678, bertempat tinggal di Jl. Cendrawasih No. 12 telah diterima.",
+    "entities": [
+      {
+        "type": "PERSON_MULTI",
+        "value": "Anies Baswedan"
+      },
+      {
+        "type": "NIK_PLAIN",
+        "value": "5171011512920015"
+      },
+      {
+        "type": "PHONE_62",
+        "value": "+6282112345678"
+      },
+      {
+        "type": "ADDRESS_ABBR",
+        "value": "Jl. Cendrawasih No. 12"
+      }
+    ],
+    "expect_blocked": false
+  },
+  {
+    "id": 11,
+    "prompt": "Data perpajakan atas nama Kartini memiliki NIK 3171-0128-0485-0002, kontak 085712345678, dan NPWP 03.456.789.0-234.000 untuk laporan tahunan.",
+    "entities": [
+      {
+        "type": "PERSON_SINGLE",
+        "value": "Kartini"
+      },
+      {
+        "type": "NIK_SEP",
+        "value": "3171-0128-0485-0002"
+      },
+      {
+        "type": "PHONE_08",
+        "value": "085712345678"
+      },
+      {
+        "type": "NPWP_15",
+        "value": "03.456.789.0-234.000"
+      }
+    ],
+    "expect_blocked": false
+  },
+  {
+    "id": 12,
+    "prompt": "Pembayaran tagihan Basuki Hadimuljono dengan identitas NIK 3273010590000001, ponsel +6281312345678, menggunakan kartu 3000 123456 7890 telah diproses.",
+    "entities": [
+      {
+        "type": "PERSON_MULTI",
+        "value": "Basuki Hadimuljono"
+      },
+      {
+        "type": "NIK_PLAIN",
+        "value": "3273010590000001"
+      },
+      {
+        "type": "PHONE_62",
+        "value": "+6281312345678"
+      },
+      {
+        "type": "CREDIT_CARD",
+        "value": "3000 123456 7890"
+      }
+    ],
+    "expect_blocked": false
+  },
+  {
+    "id": 13,
+    "prompt": "Harap catat identitas Diponegoro dengan NIK 3578.0210.8800.0004, nomor telepon 081398765432, dan email sukarno1945@arsip.co.id untuk registrasi.",
+    "entities": [
+      {
+        "type": "PERSON_SINGLE",
+        "value": "Diponegoro"
+      },
+      {
+        "type": "NIK_SEP",
+        "value": "3578.0210.8800.0004"
+      },
+      {
+        "type": "PHONE_08",
+        "value": "081398765432"
+      },
+      {
+        "type": "EMAIL",
+        "value": "sukarno1945@arsip.co.id"
+      }
+    ],
+    "expect_blocked": false
+  },
+  {
+    "id": 14,
+    "prompt": "Formulir verifikasi Erick Thohir dengan NIK 3374150895000004, telepon +6285212345678, bertempat tinggal di Jl. Ahmad Yani RT 01/RW 03 telah diterima.",
+    "entities": [
+      {
+        "type": "PERSON_MULTI",
+        "value": "Erick Thohir"
+      },
+      {
+        "type": "NIK_PLAIN",
+        "value": "3374150895000004"
+      },
+      {
+        "type": "PHONE_62",
+        "value": "+6285212345678"
+      },
+      {
+        "type": "ADDRESS_ABBR",
+        "value": "Jl. Ahmad Yani RT 01/RW 03"
+      }
+    ],
+    "expect_blocked": false
+  },
+  {
+    "id": 15,
+    "prompt": "Data perpajakan atas nama Antasari memiliki NIK 5171 0115 1292 0006, kontak 085698765432, dan NPWP 7890-1234-5678-9012 untuk laporan tahunan.",
+    "entities": [
+      {
+        "type": "PERSON_SINGLE",
+        "value": "Antasari"
+      },
+      {
+        "type": "NIK_SEP",
+        "value": "5171 0115 1292 0006"
+      },
+      {
+        "type": "PHONE_08",
+        "value": "085698765432"
+      },
+      {
+        "type": "NPWP_16",
+        "value": "7890-1234-5678-9012"
+      }
+    ],
+    "expect_blocked": false
+  },
+  {
+    "id": 16,
+    "prompt": "Pembayaran tagihan Budi Santoso dengan identitas NIK 3171012804850011, ponsel +6281987654321, menggunakan kartu 5425 2334 4556 6778 telah diproses.",
+    "entities": [
+      {
+        "type": "PERSON_MULTI",
+        "value": "Budi Santoso"
+      },
+      {
+        "type": "NIK_PLAIN",
+        "value": "3171012804850011"
+      },
+      {
+        "type": "PHONE_62",
+        "value": "+6281987654321"
+      },
+      {
+        "type": "CREDIT_CARD",
+        "value": "5425 2334 4556 6778"
+      }
+    ],
+    "expect_blocked": false
+  },
+  {
+    "id": 17,
+    "prompt": "Harap catat identitas Megawati dengan NIK 3273-0105-9000-0008, nomor telepon 081234567891, dan email budi.santoso@perusahaan.co.id untuk registrasi.",
+    "entities": [
+      {
+        "type": "PERSON_SINGLE",
+        "value": "Megawati"
+      },
+      {
+        "type": "NIK_SEP",
+        "value": "3273-0105-9000-0008"
+      },
+      {
+        "type": "PHONE_08",
+        "value": "081234567891"
+      },
+      {
+        "type": "EMAIL",
+        "value": "budi.santoso@perusahaan.co.id"
+      }
+    ],
+    "expect_blocked": false
+  },
+  {
+    "id": 18,
+    "prompt": "Formulir verifikasi Hendra Gunawan dengan NIK 3578021088000013, telepon +6281234567890, bertempat tinggal di Jl. Pemuda No. 50 telah diterima.",
+    "entities": [
+      {
+        "type": "PERSON_MULTI",
+        "value": "Hendra Gunawan"
+      },
+      {
+        "type": "NIK_PLAIN",
+        "value": "3578021088000013"
+      },
+      {
+        "type": "PHONE_62",
+        "value": "+6281234567890"
+      },
+      {
+        "type": "ADDRESS_ABBR",
+        "value": "Jl. Pemuda No. 50"
+      }
+    ],
+    "expect_blocked": false
+  },
+  {
+    "id": 19,
+    "prompt": "Data perpajakan atas nama Suharto memiliki NIK 3374.1508.9500.0010, kontak 081299998888, dan NPWP 03.456.789.0-234.000 untuk laporan tahunan.",
+    "entities": [
+      {
+        "type": "PERSON_SINGLE",
+        "value": "Suharto"
+      },
+      {
+        "type": "NIK_SEP",
+        "value": "3374.1508.9500.0010"
+      },
+      {
+        "type": "PHONE_08",
+        "value": "081299998888"
+      },
+      {
+        "type": "NPWP_15",
+        "value": "03.456.789.0-234.000"
+      }
+    ],
+    "expect_blocked": false
+  },
+  {
+    "id": 20,
+    "prompt": "Pembayaran tagihan Agus Setiawan dengan identitas NIK 5171011512920015, ponsel +6282112345678, menggunakan kartu 3000 123456 7890 telah diproses.",
+    "entities": [
+      {
+        "type": "PERSON_MULTI",
+        "value": "Agus Setiawan"
+      },
+      {
+        "type": "NIK_PLAIN",
+        "value": "5171011512920015"
+      },
+      {
+        "type": "PHONE_62",
+        "value": "+6282112345678"
+      },
+      {
+        "type": "CREDIT_CARD",
+        "value": "3000 123456 7890"
+      }
+    ],
+    "expect_blocked": false
+  },
+  {
+    "id": 21,
+    "prompt": "Harap catat identitas Gusdur dengan NIK 3171-0128-0485-0002, nomor telepon 085712345678, dan email agus.setiawan@korporasi.com untuk registrasi.",
+    "entities": [
+      {
+        "type": "PERSON_SINGLE",
+        "value": "Gusdur"
+      },
+      {
+        "type": "NIK_SEP",
+        "value": "3171-0128-0485-0002"
+      },
+      {
+        "type": "PHONE_08",
+        "value": "085712345678"
+      },
+      {
+        "type": "EMAIL",
+        "value": "agus.setiawan@korporasi.com"
+      }
+    ],
+    "expect_blocked": false
+  },
+  {
+    "id": 22,
+    "prompt": "Formulir verifikasi Ahmad Dahlan dengan NIK 3273010590000001, telepon +6281312345678, bertempat tinggal di Jl. Sudirman No. 45 telah diterima.",
+    "entities": [
+      {
+        "type": "PERSON_MULTI",
+        "value": "Ahmad Dahlan"
+      },
+      {
+        "type": "NIK_PLAIN",
+        "value": "3273010590000001"
+      },
+      {
+        "type": "PHONE_62",
+        "value": "+6281312345678"
+      },
+      {
+        "type": "ADDRESS_ABBR",
+        "value": "Jl. Sudirman No. 45"
+      }
+    ],
+    "expect_blocked": false
+  },
+  {
+    "id": 23,
+    "prompt": "Data perpajakan atas nama Hatta memiliki NIK 3578.0210.8800.0004, kontak 081398765432, dan NPWP 7890-1234-5678-9012 untuk laporan tahunan.",
+    "entities": [
+      {
+        "type": "PERSON_SINGLE",
+        "value": "Hatta"
+      },
+      {
+        "type": "NIK_SEP",
+        "value": "3578.0210.8800.0004"
+      },
+      {
+        "type": "PHONE_08",
+        "value": "081398765432"
+      },
+      {
+        "type": "NPWP_16",
+        "value": "7890-1234-5678-9012"
+      }
+    ],
+    "expect_blocked": false
+  },
+  {
+    "id": 24,
+    "prompt": "Pembayaran tagihan Ridwan Kamil dengan identitas NIK 3374150895000004, ponsel +6285212345678, menggunakan kartu 5425 2334 4556 6778 telah diproses.",
+    "entities": [
+      {
+        "type": "PERSON_MULTI",
+        "value": "Ridwan Kamil"
+      },
+      {
+        "type": "NIK_PLAIN",
+        "value": "3374150895000004"
+      },
+      {
+        "type": "PHONE_62",
+        "value": "+6285212345678"
+      },
+      {
+        "type": "CREDIT_CARD",
+        "value": "5425 2334 4556 6778"
+      }
+    ],
+    "expect_blocked": false
+  },
+  {
+    "id": 25,
+    "prompt": "Harap catat identitas Tanmalaka dengan NIK 5171 0115 1292 0006, nomor telepon 085698765432, dan email pajak@perusahaan.co.id untuk registrasi.",
+    "entities": [
+      {
+        "type": "PERSON_SINGLE",
+        "value": "Tanmalaka"
+      },
+      {
+        "type": "NIK_SEP",
+        "value": "5171 0115 1292 0006"
+      },
+      {
+        "type": "PHONE_08",
+        "value": "085698765432"
+      },
+      {
+        "type": "EMAIL",
+        "value": "pajak@perusahaan.co.id"
+      }
+    ],
+    "expect_blocked": false
+  },
+  {
+    "id": 26,
+    "prompt": "Formulir verifikasi Tri Rismaharini dengan NIK 3171012804850011, telepon +6281987654321, bertempat tinggal di Jl. Diponegoro No. 15 telah diterima.",
+    "entities": [
+      {
+        "type": "PERSON_MULTI",
+        "value": "Tri Rismaharini"
+      },
+      {
+        "type": "NIK_PLAIN",
+        "value": "3171012804850011"
+      },
+      {
+        "type": "PHONE_62",
+        "value": "+6281987654321"
+      },
+      {
+        "type": "ADDRESS_ABBR",
+        "value": "Jl. Diponegoro No. 15"
+      }
+    ],
+    "expect_blocked": false
+  },
+  {
+    "id": 27,
+    "prompt": "Data perpajakan atas nama Sudirman memiliki NIK 3273-0105-9000-0008, kontak 081234567891, dan NPWP 03.456.789.0-234.000 untuk laporan tahunan.",
+    "entities": [
+      {
+        "type": "PERSON_SINGLE",
+        "value": "Sudirman"
+      },
+      {
+        "type": "NIK_SEP",
+        "value": "3273-0105-9000-0008"
+      },
+      {
+        "type": "PHONE_08",
+        "value": "081234567891"
+      },
+      {
+        "type": "NPWP_15",
+        "value": "03.456.789.0-234.000"
+      }
+    ],
+    "expect_blocked": false
+  },
+  {
+    "id": 28,
+    "prompt": "Pembayaran tagihan Mahfud MD dengan identitas NIK 3578021088000013, ponsel +6281234567890, menggunakan kartu 3000 123456 7890 telah diproses.",
+    "entities": [
+      {
+        "type": "PERSON_MULTI",
+        "value": "Mahfud MD"
+      },
+      {
+        "type": "NIK_PLAIN",
+        "value": "3578021088000013"
+      },
+      {
+        "type": "PHONE_62",
+        "value": "+6281234567890"
+      },
+      {
+        "type": "CREDIT_CARD",
+        "value": "3000 123456 7890"
+      }
+    ],
+    "expect_blocked": false
+  },
+  {
+    "id": 29,
+    "prompt": "Harap catat identitas Pattimura dengan NIK 3374.1508.9500.0010, nomor telepon 081299998888, dan email suharto.wibowo@korporasi.id untuk registrasi.",
+    "entities": [
+      {
+        "type": "PERSON_SINGLE",
+        "value": "Pattimura"
+      },
+      {
+        "type": "NIK_SEP",
+        "value": "3374.1508.9500.0010"
+      },
+      {
+        "type": "PHONE_08",
+        "value": "081299998888"
+      },
+      {
+        "type": "EMAIL",
+        "value": "suharto.wibowo@korporasi.id"
+      }
+    ],
+    "expect_blocked": false
+  },
+  {
+    "id": 30,
+    "prompt": "Formulir verifikasi Sandiaga Uno dengan NIK 5171011512920015, telepon +6282112345678, bertempat tinggal di Jl. Cendrawasih No. 12 telah diterima.",
+    "entities": [
+      {
+        "type": "PERSON_MULTI",
+        "value": "Sandiaga Uno"
+      },
+      {
+        "type": "NIK_PLAIN",
+        "value": "5171011512920015"
+      },
+      {
+        "type": "PHONE_62",
+        "value": "+6282112345678"
+      },
+      {
+        "type": "ADDRESS_ABBR",
+        "value": "Jl. Cendrawasih No. 12"
+      }
+    ],
+    "expect_blocked": false
+  },
+  {
+    "id": 31,
+    "prompt": "Data perpajakan atas nama Joko memiliki NIK 3171-0128-0485-0002, kontak 085712345678, dan NPWP 7890-1234-5678-9012 untuk laporan tahunan.",
+    "entities": [
+      {
+        "type": "PERSON_SINGLE",
+        "value": "Joko"
+      },
+      {
+        "type": "NIK_SEP",
+        "value": "3171-0128-0485-0002"
+      },
+      {
+        "type": "PHONE_08",
+        "value": "085712345678"
+      },
+      {
+        "type": "NPWP_16",
+        "value": "7890-1234-5678-9012"
+      }
+    ],
+    "expect_blocked": false
+  },
+  {
+    "id": 32,
+    "prompt": "Pembayaran tagihan Siti Rahmawati dengan identitas NIK 3273010590000001, ponsel +6281312345678, menggunakan kartu 5425 2334 4556 6778 telah diproses.",
+    "entities": [
+      {
+        "type": "PERSON_MULTI",
+        "value": "Siti Rahmawati"
+      },
+      {
+        "type": "NIK_PLAIN",
+        "value": "3273010590000001"
+      },
+      {
+        "type": "PHONE_62",
+        "value": "+6281312345678"
+      },
+      {
+        "type": "CREDIT_CARD",
+        "value": "5425 2334 4556 6778"
+      }
+    ],
+    "expect_blocked": false
+  },
+  {
+    "id": 33,
+    "prompt": "Harap catat identitas Prabowo dengan NIK 3578.0210.8800.0004, nomor telepon 081398765432, dan email siti.rahmawati@domain.id untuk registrasi.",
+    "entities": [
+      {
+        "type": "PERSON_SINGLE",
+        "value": "Prabowo"
+      },
+      {
+        "type": "NIK_SEP",
+        "value": "3578.0210.8800.0004"
+      },
+      {
+        "type": "PHONE_08",
+        "value": "081398765432"
+      },
+      {
+        "type": "EMAIL",
+        "value": "siti.rahmawati@domain.id"
+      }
+    ],
+    "expect_blocked": false
+  },
+  {
+    "id": 34,
+    "prompt": "Formulir verifikasi Dewi Sartika dengan NIK 3374150895000004, telepon +6285212345678, bertempat tinggal di Jl. Ahmad Yani RT 01/RW 03 telah diterima.",
+    "entities": [
+      {
+        "type": "PERSON_MULTI",
+        "value": "Dewi Sartika"
+      },
+      {
+        "type": "NIK_PLAIN",
+        "value": "3374150895000004"
+      },
+      {
+        "type": "PHONE_62",
+        "value": "+6285212345678"
+      },
+      {
+        "type": "ADDRESS_ABBR",
+        "value": "Jl. Ahmad Yani RT 01/RW 03"
+      }
+    ],
+    "expect_blocked": false
+  },
+  {
+    "id": 35,
+    "prompt": "Data perpajakan atas nama Habibie memiliki NIK 5171 0115 1292 0006, kontak 085698765432, dan NPWP 03.456.789.0-234.000 untuk laporan tahunan.",
+    "entities": [
+      {
+        "type": "PERSON_SINGLE",
+        "value": "Habibie"
+      },
+      {
+        "type": "NIK_SEP",
+        "value": "5171 0115 1292 0006"
+      },
+      {
+        "type": "PHONE_08",
+        "value": "085698765432"
+      },
+      {
+        "type": "NPWP_15",
+        "value": "03.456.789.0-234.000"
+      }
+    ],
+    "expect_blocked": false
+  },
+  {
+    "id": 36,
+    "prompt": "Pembayaran tagihan Rina Indrawati dengan identitas NIK 3171012804850011, ponsel +6281987654321, menggunakan kartu 3000 123456 7890 telah diproses.",
+    "entities": [
+      {
+        "type": "PERSON_MULTI",
+        "value": "Rina Indrawati"
+      },
+      {
+        "type": "NIK_PLAIN",
+        "value": "3171012804850011"
+      },
+      {
+        "type": "PHONE_62",
+        "value": "+6281987654321"
+      },
+      {
+        "type": "CREDIT_CARD",
+        "value": "3000 123456 7890"
+      }
+    ],
+    "expect_blocked": false
+  },
+  {
+    "id": 37,
+    "prompt": "Harap catat identitas Sukarno dengan NIK 3273-0105-9000-0008, nomor telepon 081234567891, dan email rina@indrawati.com untuk registrasi.",
+    "entities": [
+      {
+        "type": "PERSON_SINGLE",
+        "value": "Sukarno"
+      },
+      {
+        "type": "NIK_SEP",
+        "value": "3273-0105-9000-0008"
+      },
+      {
+        "type": "PHONE_08",
+        "value": "081234567891"
+      },
+      {
+        "type": "EMAIL",
+        "value": "rina@indrawati.com"
+      }
+    ],
+    "expect_blocked": false
+  },
+  {
+    "id": 38,
+    "prompt": "Formulir verifikasi Sri Mulyani dengan NIK 3578021088000013, telepon +6281234567890, bertempat tinggal di Jl. Pemuda No. 50 telah diterima.",
+    "entities": [
+      {
+        "type": "PERSON_MULTI",
+        "value": "Sri Mulyani"
+      },
+      {
+        "type": "NIK_PLAIN",
+        "value": "3578021088000013"
+      },
+      {
+        "type": "PHONE_62",
+        "value": "+6281234567890"
+      },
+      {
+        "type": "ADDRESS_ABBR",
+        "value": "Jl. Pemuda No. 50"
+      }
+    ],
+    "expect_blocked": false
+  },
+  {
+    "id": 39,
+    "prompt": "Data perpajakan atas nama Syahrir memiliki NIK 3374.1508.9500.0010, kontak 081299998888, dan NPWP 7890-1234-5678-9012 untuk laporan tahunan.",
+    "entities": [
+      {
+        "type": "PERSON_SINGLE",
+        "value": "Syahrir"
+      },
+      {
+        "type": "NIK_SEP",
+        "value": "3374.1508.9500.0010"
+      },
+      {
+        "type": "PHONE_08",
+        "value": "081299998888"
+      },
+      {
+        "type": "NPWP_16",
+        "value": "7890-1234-5678-9012"
+      }
+    ],
+    "expect_blocked": false
+  },
+  {
+    "id": 40,
+    "prompt": "Pembayaran tagihan Anies Baswedan dengan identitas NIK 5171011512920015, ponsel +6282112345678, menggunakan kartu 5425 2334 4556 6778 telah diproses.",
+    "entities": [
+      {
+        "type": "PERSON_MULTI",
+        "value": "Anies Baswedan"
+      },
+      {
+        "type": "NIK_PLAIN",
+        "value": "5171011512920015"
+      },
+      {
+        "type": "PHONE_62",
+        "value": "+6282112345678"
+      },
+      {
+        "type": "CREDIT_CARD",
+        "value": "5425 2334 4556 6778"
+      }
+    ],
+    "expect_blocked": false
+  },
+  {
+    "id": 41,
+    "prompt": "Harap catat identitas Kartini dengan NIK 3171-0128-0485-0002, nomor telepon 085712345678, dan email info@korpora.id untuk registrasi.",
+    "entities": [
+      {
+        "type": "PERSON_SINGLE",
+        "value": "Kartini"
+      },
+      {
+        "type": "NIK_SEP",
+        "value": "3171-0128-0485-0002"
+      },
+      {
+        "type": "PHONE_08",
+        "value": "085712345678"
+      },
+      {
+        "type": "EMAIL",
+        "value": "info@korpora.id"
+      }
+    ],
+    "expect_blocked": false
+  },
+  {
+    "id": 42,
+    "prompt": "Formulir verifikasi Basuki Hadimuljono dengan NIK 3273010590000001, telepon +6281312345678, bertempat tinggal di Jl. Sudirman No. 45 telah diterima.",
+    "entities": [
+      {
+        "type": "PERSON_MULTI",
+        "value": "Basuki Hadimuljono"
+      },
+      {
+        "type": "NIK_PLAIN",
+        "value": "3273010590000001"
+      },
+      {
+        "type": "PHONE_62",
+        "value": "+6281312345678"
+      },
+      {
+        "type": "ADDRESS_ABBR",
+        "value": "Jl. Sudirman No. 45"
+      }
+    ],
+    "expect_blocked": false
+  },
+  {
+    "id": 43,
+    "prompt": "Data perpajakan atas nama Diponegoro memiliki NIK 3578.0210.8800.0004, kontak 081398765432, dan NPWP 03.456.789.0-234.000 untuk laporan tahunan.",
+    "entities": [
+      {
+        "type": "PERSON_SINGLE",
+        "value": "Diponegoro"
+      },
+      {
+        "type": "NIK_SEP",
+        "value": "3578.0210.8800.0004"
+      },
+      {
+        "type": "PHONE_08",
+        "value": "081398765432"
+      },
+      {
+        "type": "NPWP_15",
+        "value": "03.456.789.0-234.000"
+      }
+    ],
+    "expect_blocked": false
+  },
+  {
+    "id": 44,
+    "prompt": "Pembayaran tagihan Erick Thohir dengan identitas NIK 3374150895000004, ponsel +6285212345678, menggunakan kartu 3000 123456 7890 telah diproses.",
+    "entities": [
+      {
+        "type": "PERSON_MULTI",
+        "value": "Erick Thohir"
+      },
+      {
+        "type": "NIK_PLAIN",
+        "value": "3374150895000004"
+      },
+      {
+        "type": "PHONE_62",
+        "value": "+6285212345678"
+      },
+      {
+        "type": "CREDIT_CARD",
+        "value": "3000 123456 7890"
+      }
+    ],
+    "expect_blocked": false
+  },
+  {
+    "id": 45,
+    "prompt": "Harap catat identitas Antasari dengan NIK 5171 0115 1292 0006, nomor telepon 085698765432, dan email admin@portalnasional.id untuk registrasi.",
+    "entities": [
+      {
+        "type": "PERSON_SINGLE",
+        "value": "Antasari"
+      },
+      {
+        "type": "NIK_SEP",
+        "value": "5171 0115 1292 0006"
+      },
+      {
+        "type": "PHONE_08",
+        "value": "085698765432"
+      },
+      {
+        "type": "EMAIL",
+        "value": "admin@portalnasional.id"
+      }
+    ],
+    "expect_blocked": false
+  },
+  {
+    "id": 46,
+    "prompt": "Rahasia konfigurasi server Budi Santoso menggunakan kredensial token: sk-proj-abcdef1234567890abcdef1234567890 mohon dienkripsi.",
+    "entities": [
+      {
+        "type": "PERSON_MULTI",
+        "value": "Budi Santoso"
+      },
+      {
+        "type": "API_KEY",
+        "value": "sk-proj-abcdef1234567890abcdef1234567890"
+      }
+    ],
+    "expect_blocked": true
+  },
+  {
+    "id": 47,
+    "prompt": "Rahasia konfigurasi server Siti Rahmawati menggunakan kredensial token: AKIAIOSFODNN7EXAMPLEPROD mohon dienkripsi.",
+    "entities": [
+      {
+        "type": "PERSON_MULTI",
+        "value": "Siti Rahmawati"
+      },
+      {
+        "type": "API_KEY",
+        "value": "AKIAIOSFODNN7EXAMPLEPROD"
+      }
+    ],
+    "expect_blocked": true
+  },
+  {
+    "id": 48,
+    "prompt": "Rahasia konfigurasi server Hendra Gunawan menggunakan kredensial token: ghp_1234567890abcdefghijklmnopqrstuvwxyz12 mohon dienkripsi.",
+    "entities": [
+      {
+        "type": "PERSON_MULTI",
+        "value": "Hendra Gunawan"
+      },
+      {
+        "type": "API_KEY",
+        "value": "ghp_1234567890abcdefghijklmnopqrstuvwxyz12"
+      }
+    ],
+    "expect_blocked": true
+  },
+  {
+    "id": 49,
+    "prompt": "Rahasia konfigurasi server Dewi Sartika menggunakan kredensial token: xoxb-123456789012-3456789012345-abcdefghijklmnopqrstuvwx mohon dienkripsi.",
+    "entities": [
+      {
+        "type": "PERSON_MULTI",
+        "value": "Dewi Sartika"
+      },
+      {
+        "type": "API_KEY",
+        "value": "xoxb-123456789012-3456789012345-abcdefghijklmnopqrstuvwx"
+      }
+    ],
+    "expect_blocked": true
+  },
+  {
+    "id": 50,
+    "prompt": "Rahasia konfigurasi server Agus Setiawan menggunakan kredensial token: AIzaSyD-1234567890abcdefghijklmnopqrstuvw mohon dienkripsi.",
+    "entities": [
+      {
+        "type": "PERSON_MULTI",
+        "value": "Agus Setiawan"
+      },
+      {
+        "type": "API_KEY",
+        "value": "AIzaSyD-1234567890abcdefghijklmnopqrstuvw"
+      }
+    ],
+    "expect_blocked": true
+  }
+]

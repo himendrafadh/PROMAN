@@ -180,13 +180,13 @@ Pemeriksaan dilakukan secara otomatis lewat `scripts/analyze_s5_pcap.py` terhada
 - `'perusahaan'` (pada `EMAIL`): Cocok dengan kata `'perusahaan'` pada prompt faktur pajak NPWP (`"Faktur pajak perusahaan memakai NPWP..."`).
 - `'erpa'` (pada `ADDRESS`): Cocok dengan sub-string `'perpajakan'` pada prompt NPWP (`"Validasi berkas perpajakan NPWP..."`).
 
-### 5.3 Metrik Agregat & Wilson 95% Confidence Interval
+### 5.3 Metrik Agregat, Wilson 95% Confidence Interval, dan Sifat Uji S5
 1. **Loopback Port 8001 (Mock AI Server)**:
-   - **Kebocoran Penuh**: **0 / 11 (0.00%)** [Wilson 95% CI: `[0.00%, 25.88%]`]
+   - **Kebocoran Penuh**: **0 / 11 (0.00%)** [Wilson 95% CI: `[0.00%, 25.88%]`, batas atas **25.9%**]
    - **Kebocoran Parsial**: **3 / 11 (27.27%)** [Wilson 95% CI: `[9.75%, 56.56%]`] *(100% false positive irisan kamus kata non-sensitif)*
 2. **Antarmuka Fisik Luar (`enp5s0`)**:
-   - **Kebocoran Penuh**: **0 / 11 (0.00%)** [Wilson 95% CI: `[0.00%, 25.88%]`]
-   - **Kebocoran Parsial**: **0 / 11 (0.00%)** [Wilson 95% CI: `[0.00%, 25.88%]`]
+   - **Kebocoran Penuh**: **0 / 11 (0.00%)** [Wilson 95% CI: `[0.00%, 25.88%]`, batas atas **25.9%**]
+   - **Kebocoran Parsial**: **0 / 11 (0.00%)** [Wilson 95% CI: `[0.00%, 25.88%]`, batas atas **25.9%**]
 3. **Placeholder Port 8001**:
    - Seluruh placeholder terdeteksi lengkap: `{{ADDRESS_1}}`, `{{CARD_1}}`, `{{EMAIL_1}}`, `{{NIK_1}}`, `{{NPWP_1}}`, `{{PERSON_1}}`, `{{PHONE_1}}`.
 4. **Perilaku API Key (`SECRET_BLOCKED`)**:
@@ -194,7 +194,12 @@ Pemeriksaan dilakukan secara otomatis lewat `scripts/analyze_s5_pcap.py` terhada
 5. **Positif Kontrol Port 8000 (Backend Loopback)**:
    - Seluruh nilai uji (11/11, 100%) tertangkap di port 8000 loopback lokal, membuktikan bahwa pelacak jaringan bekerja dengan presisi.
 
-**Kesimpulan S5**: Perlindungan privasi jaringan terbukti fail-closed dan aman dari kebocoran data mentah ke jaringan luar maupun ke endpoint AI pihak ketiga.
+> [!NOTE]
+> **Sifat Pengujian Skenario S5 vs Estimasi Kebocoran K1**:
+> Pengujian S5 ini merupakan **uji skenario kasus-mudah (*easy-case scenario verification*)** yang dirancang untuk membuktikan mekanisme teknis pencegatan jaringan browser dan pencegahan kebocoran fisik pada format kanonis (sampel 11 nilai, batas atas Wilson 95% CI: 25.9%).
+> Untuk **estimasi kebocoran umum (*general leakage rate*)** pada spektrum variasi teks yang luas (nama 1 token, nama tanpa gelar, teks panjang, dan variasi format tak baku), rujukan resmi yang representatif adalah **indikator K1** (kebocoran end-to-end terukur pada 1.700+ prompt: 0.00% pada data terstruktur kanonis, 4.04% pada LONG-TEST-2, 6.30% pada SYNTH-TEST-3, dan 16.73%–18.36% pada DEV/TEST-2 akibat false negative detektor nama).
+
+**Kesimpulan S5**: Perlindungan privasi jaringan terbukti fail-closed dan aman dari kebocoran data mentah ke jaringan luar maupun ke endpoint AI pihak ketiga pada skenario uji yang dievaluasi.
 
 ---
 

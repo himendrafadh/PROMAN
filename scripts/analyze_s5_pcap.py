@@ -28,8 +28,28 @@ PCAP_PHYSICAL = REPORTS / "s5_physical_any.pcap"
 PCAP_LO_8000 = REPORTS / "s5_loopback_8000.pcap"
 OUTPUT_REPORT = REPORTS / "s5_pcap_grep_results.txt"
 
-# 11 synthetic values tested
-TEST_VALUES = [
+import json
+
+EXPANDED_JSON = ROOT / "scripts/s5_expanded_cases.json"
+if EXPANDED_JSON.exists():
+    with open(EXPANDED_JSON, "r", encoding="utf-8") as f:
+        cases = json.load(f)
+    TEST_VALUES = []
+    seen = set()
+    for c in cases:
+        for ent in c.get("entities", []):
+            pair = (ent["type"], ent["value"])
+            if pair not in seen:
+                seen.add(pair)
+                cat = ent["type"].split("_")[0]
+                TEST_VALUES.append({
+                    "type": ent["type"],
+                    "value": ent["value"],
+                    "category": cat,
+                })
+else:
+    # 11 synthetic values tested
+    TEST_VALUES = [
     {
         "type": "PERSON",
         "value": "Bambang Widyanto",
