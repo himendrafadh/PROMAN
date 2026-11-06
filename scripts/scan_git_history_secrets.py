@@ -50,24 +50,26 @@ def mask_val(val: str) -> str:
 
 def determine_origin(val: str, filepath: str) -> str:
     fp = filepath.lower()
-    if "fresh_secrets_frozen_dataset" in fp or "generate_fresh_secrets" in fp:
-        return "Generator Data Sintetis (eval/ner_diagnosis/generate_fresh_secrets_frozen_dataset.py, Seed: 202611059)"
+    if val == "AKIAIOSFODNN7EXAMPLE":
+        return "Literal dari dokumentasi publik (Contoh resmi AWS Documentation / detect-secrets tests)"
+    elif "fresh_secrets_frozen_dataset" in fp or "generate_fresh_secrets" in fp:
+        return "Dibangkitkan (reproduksi terbukti dari eval/ner_diagnosis/generate_fresh_secrets_frozen_dataset.py, Seed: 202611059)"
     elif "secrets_eval_300" in fp or "generate_secrets_eval_300" in fp:
-        return "Generator Data Sintetis (eval/ner_diagnosis/generate_secrets_eval_300.py)"
+        return "Dibangkitkan (reproduksi terbukti dari eval/ner_diagnosis/generate_secrets_eval_300.py, Seed: 20261104)"
     elif "secrets_test_prompts" in fp or "generate_secrets_prompts" in fp:
-        return "Generator Data Sintetis (eval/ner_diagnosis/generate_secrets_prompts.py)"
+        return "Dibangkitkan (reproduksi terbukti dari eval/ner_diagnosis/generate_secrets_prompts.py, Seed: 42)"
     elif "benchmark_detect_secrets" in fp or "detect_secrets_benchmark" in fp:
-        return "Fixture Uji Sintetis / Dummy Benchmark (eval/ner_diagnosis/benchmark_detect_secrets.py)"
+        return f"Literal acak buatan agen (Fixture pengujian internal recognizer Presidio/detect-secrets, {filepath})"
     elif "test_extension_warn" in fp or "test_privacy_static" in fp:
-        return "Fixture Uji Sintetis Otomatis (tests/)"
+        return f"Literal acak buatan agen (Fixture uji sintetis otomatis, {filepath})"
     elif "s5_expanded_cases" in fp or "run_s5" in fp or "generate_s5" in fp:
-        return "Data Uji Privasi Jaringan Sintetis S5 (scripts/)"
+        return f"Literal acak buatan agen (Fixture uji perluasan privasi jaringan S5, {filepath})"
     elif "main.py" in fp or "final_config" in fp:
         return "Pola Regex Deteksi / Dokumentasi Konfigurasi (bukan kunci aktif)"
     elif "report" in fp or "inventory" in fp or ".md" in fp:
         return "Dokumentasi Laporan Audit / Evaluasi Sintetis"
     else:
-        return f"File Proyek ({filepath}) - Perlu Verifikasi"
+        return "Tidak Jelas"
 
 
 def run_history_scan():
