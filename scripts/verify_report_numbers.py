@@ -168,10 +168,23 @@ def verify_final_indicator_table_sources(errors: list[str]):
         if len(parts) < 12:
             continue
         row_count += 1
-        row_id = parts[1].replace("*", "")
-        name = parts[2]
-        if len(parts) >= 13:
+        
+        if len(parts) >= 14:
+            # Table with "Kelompok Evaluasi" column
+            group_col = parts[1].replace("*", "")
+            row_id = parts[2].replace("*", "")
+            name = parts[3]
+            metric_def = parts[4]
+            measured = parts[5].replace("*", "")
+            dataset = parts[6]
+            n_str = parts[7]
+            ci_str = parts[8].replace("`", "")
+            status = parts[10].replace("*", "")
+            source_cell = parts[12]
+        elif len(parts) >= 13:
             # Table with "Definisi Metrik" column
+            row_id = parts[1].replace("*", "")
+            name = parts[2]
             metric_def = parts[3]
             measured = parts[4].replace("*", "")
             dataset = parts[5]
@@ -180,6 +193,8 @@ def verify_final_indicator_table_sources(errors: list[str]):
             status = parts[9].replace("*", "")
             source_cell = parts[11]
         else:
+            row_id = parts[1].replace("*", "")
+            name = parts[2]
             measured = parts[3].replace("*", "")
             dataset = parts[4]
             n_str = parts[5]
@@ -218,6 +233,42 @@ def verify_final_indicator_table_sources(errors: list[str]):
             num, den = frac.split("/")
             if num not in src_raw_text or den not in src_raw_text:
                 errors.append(f"Baris {row_id} ({name}): Fraksi '{frac}' dari Nilai Terukur tidak ditemukan di '{rel_src}'")
+
+        # Specific indicator checks for integrity against source data structures
+        if "structured_realistic_summary.json" in rel_src:
+            sr_agg = src_json.get("aggregate", {})
+            if sr_agg.get("total_gold_entities") != 720:
+                errors.append(f"Baris {row_id} ({name}): total_gold_entities != 720 di {rel_src}")
+            if "EMAIL" in name:
+                em = src_json.get("by_type", {}).get("EMAIL", {})
+                if em.get("gold_n") != 120 or em.get("backend", {}).get("tp") != 120:
+                    errors.append(f"Baris {row_id} ({name}): EMAIL gold_n != 120 or tp != 120 di {rel_src}")
+            elif "Kontrol" in name:
+                ctrls = src_json.get("controls", {})
+                if ctrls.get("total_controls") != 100 or ctrls.get("backend_fp_prompts") != 45:
+                    errors.append(f"Baris {row_id} ({name}): Kontrol realistic != 45/100 di {rel_src}")
+
+        elif "structured_per_entity.json" in rel_src:
+            if "v3" in name or "format_variation_v3" in dataset:
+                v3_items = [e for e in src_json if e.get("set") == "format_variation_v3"]
+                if len(v3_items) != 194:
+                    errors.append(f"Baris {row_id} ({name}): format_variation_v3 count != 194 di {rel_src}")
+            elif "Fresh Secrets" in name or "fresh_secrets" in dataset:
+                fs_items = [e for e in src_json if e.get("set") == "fresh_secrets"]
+                if len(fs_items) != 180:
+                    errors.append(f"Baris {row_id} ({name}): fresh_secrets count != 180 di {rel_src}")
+
+        elif "s5_raw_hits.json" in rel_src:
+            comp = src_json.get("comparative_summary", {})
+            loop = comp.get("loopback_8001_mock_ai", {}).get("full_leaks", {})
+            if loop.get("total") != 76 or loop.get("count") != 3:
+                errors.append(f"Baris {row_id} ({name}): s5 loopback leaks != 3/76 di {rel_src}")
+
+        elif "s2_e2e_per_entity.json" in rel_src:
+            if "Kanonis" in name:
+                meta_note = src_json.get("reconciliation_analysis", {}).get("gold_entity_criteria", "")
+                if "N=0" not in meta_note:
+                    errors.append(f"Baris {row_id} ({name}): kriteria N=0 tidak terkonfirmasi di {rel_src}")
 
         # Specific indicator checks for integrity against source data structures
         if "structured_gold_evaluation.json" in rel_src:
