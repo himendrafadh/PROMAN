@@ -1,6 +1,6 @@
 =================================================================
 HASIL AUDIT PRIVASI JARINGAN S5 LENGKAP (PCAP DEEP INSPECTION)
-Tanggal/Waktu : 2026-11-06T10:03:43.071130+07:00
+Tanggal/Waktu : 2026-11-06T12:37:45.162301+07:00
 Jumlah Nilai  : 76 nilai sintetis (10 tipe entitas)
 =================================================================
 
@@ -12,98 +12,127 @@ Jumlah Nilai  : 76 nilai sintetis (10 tipe entitas)
 3. Loopback Port 8000 (Backend) : b0f296c9b30f81dcdfb666e3e76d6dd3363b6e75eab0bf6a6dfe86eb31fdc9fb
    Ukuran / Paket              : 131932 bytes / 376 paket
 
---- [2] Ringkasan Audit per Tipe Entitas ---
-Tipe Entitas       | Nilai Uji    | Port 8001 Penuh | Port 8001 Parsial (>=4)  | Fisik Penuh  | Fisik Parsial  | Base 8000 
+--- [2] Ringkasan Audit per Tipe Entitas (Kedua Definisi) ---
+Tipe Entitas     | Nilai Uji  | 8001 Penuh  | 8001 Lama(>=4)  | 8001 Ketat  | Fisik Penuh | Fisik Lama  | Fisik Ketat
 -------------------------------------------------------------------------------------------------------------------
-PERSON_SINGLE      | ***          | BERSIH (0)      | BERSIH (0)               | BERSIH (0)   | BERSIH (0)     | TERCATAT  
-NIK_SEP            | 317...002    | BERSIH (0)      | BERSIH (0)               | BERSIH (0)   | BERSIH (0)     | TERCATAT  
-PHONE_08           | 085...678    | BERSIH (0)      | BOCOR (3)                | BERSIH (0)   | BERSIH (0)     | TERCATAT  
-EMAIL              | wid....id    | BERSIH (0)      | BERSIH (0)               | BERSIH (0)   | BERSIH (0)     | TERCATAT  
-PERSON_MULTI       | Sit...ati    | BERSIH (0)      | BERSIH (0)               | BERSIH (0)   | BERSIH (0)     | TERCATAT  
-NIK_PLAIN          | 327...001    | BERSIH (0)      | BERSIH (0)               | BERSIH (0)   | BERSIH (0)     | TERCATAT  
-PHONE_62           | +62...678    | BERSIH (0)      | BOCOR (3)                | BERSIH (0)   | BERSIH (0)     | TERCATAT  
-ADDRESS_ABBR       | Jl.... 45    | BERSIH (0)      | BOCOR (1)                | BERSIH (0)   | BERSIH (0)     | TERCATAT  
-PERSON_SINGLE      | ***          | BERSIH (0)      | BERSIH (0)               | BERSIH (0)   | BERSIH (0)     | TERCATAT  
-NIK_SEP            | 357...004    | BERSIH (0)      | BERSIH (0)               | BERSIH (0)   | BERSIH (0)     | TERCATAT  
-PHONE_08           | 081...432    | BERSIH (0)      | BERSIH (0)               | BERSIH (0)   | BERSIH (0)     | TERCATAT  
-NPWP_15            | 03....000    | BERSIH (0)      | BERSIH (0)               | BERSIH (0)   | BERSIH (0)     | TERCATAT  
-PERSON_MULTI       | Dew...ika    | BERSIH (0)      | BERSIH (0)               | BERSIH (0)   | BERSIH (0)     | TERCATAT  
-NIK_PLAIN          | 337...004    | BERSIH (0)      | BERSIH (0)               | BERSIH (0)   | BERSIH (0)     | TERCATAT  
-PHONE_62           | +62...678    | BERSIH (0)      | BOCOR (3)                | BERSIH (0)   | BERSIH (0)     | TERCATAT  
-CREDIT_CARD        | 300...890    | BOCOR           | BOCOR (3)                | BERSIH (0)   | BERSIH (0)     | TERCATAT  
-PERSON_SINGLE      | ***          | BERSIH (0)      | BERSIH (0)               | BERSIH (0)   | BERSIH (0)     | TERCATAT  
-NIK_SEP            | 517...006    | BERSIH (0)      | BERSIH (0)               | BERSIH (0)   | BERSIH (0)     | TERCATAT  
-PHONE_08           | 085...432    | BERSIH (0)      | BERSIH (0)               | BERSIH (0)   | BERSIH (0)     | TERCATAT  
-EMAIL              | dew....id    | BERSIH (0)      | BOCOR (1)                | BERSIH (0)   | BERSIH (0)     | TERCATAT  
-PERSON_MULTI       | Rin...ati    | BERSIH (0)      | BERSIH (0)               | BERSIH (0)   | BERSIH (0)     | TERCATAT  
-NIK_PLAIN          | 317...011    | BERSIH (0)      | BERSIH (0)               | BERSIH (0)   | BERSIH (0)     | TERCATAT  
-PHONE_62           | +62...321    | BERSIH (0)      | BERSIH (0)               | BERSIH (0)   | BERSIH (0)     | TERCATAT  
-ADDRESS_ABBR       | Jl.... 15    | BERSIH (0)      | BOCOR (3)                | BERSIH (0)   | BERSIH (0)     | TERCATAT  
-PERSON_SINGLE      | ***          | BERSIH (0)      | BERSIH (0)               | BERSIH (0)   | BERSIH (0)     | TERCATAT  
-NIK_SEP            | 327...008    | BERSIH (0)      | BERSIH (0)               | BERSIH (0)   | BERSIH (0)     | TERCATAT  
-PHONE_08           | 081...891    | BERSIH (0)      | BOCOR (3)                | BERSIH (0)   | BERSIH (0)     | TERCATAT  
-NPWP_16            | 789...012    | BERSIH (0)      | BOCOR (2)                | BERSIH (0)   | BERSIH (0)     | TERCATAT  
-PERSON_MULTI       | Sri...ani    | BERSIH (0)      | BERSIH (0)               | BERSIH (0)   | BERSIH (0)     | TERCATAT  
-NIK_PLAIN          | 357...013    | BERSIH (0)      | BERSIH (0)               | BERSIH (0)   | BERSIH (0)     | TERCATAT  
-PHONE_62           | +62...890    | BERSIH (0)      | BOCOR (3)                | BERSIH (0)   | BERSIH (0)     | TERCATAT  
-CREDIT_CARD        | 542...778    | BERSIH (0)      | BERSIH (0)               | BERSIH (0)   | BERSIH (0)     | TERCATAT  
-PERSON_SINGLE      | ***          | BERSIH (0)      | BERSIH (0)               | BERSIH (0)   | BERSIH (0)     | TERCATAT  
-NIK_SEP            | 337...010    | BERSIH (0)      | BERSIH (0)               | BERSIH (0)   | BERSIH (0)     | TERCATAT  
-PHONE_08           | 081...888    | BERSIH (0)      | BERSIH (0)               | BERSIH (0)   | BERSIH (0)     | TERCATAT  
-EMAIL              | ani....id    | BERSIH (0)      | BERSIH (0)               | BERSIH (0)   | BERSIH (0)     | TERCATAT  
-PERSON_MULTI       | Ani...dan    | BERSIH (0)      | BERSIH (0)               | BERSIH (0)   | BERSIH (0)     | TERCATAT  
-NIK_PLAIN          | 517...015    | BERSIH (0)      | BERSIH (0)               | BERSIH (0)   | BERSIH (0)     | TERCATAT  
-PHONE_62           | +62...678    | BERSIH (0)      | BOCOR (3)                | BERSIH (0)   | BERSIH (0)     | TERCATAT  
-ADDRESS_ABBR       | Jl.... 12    | BERSIH (0)      | BERSIH (0)               | BERSIH (0)   | BERSIH (0)     | TERCATAT  
-PERSON_SINGLE      | ***          | BERSIH (0)      | BERSIH (0)               | BERSIH (0)   | BERSIH (0)     | TERCATAT  
-PERSON_MULTI       | Bas...ono    | BERSIH (0)      | BERSIH (0)               | BERSIH (0)   | BERSIH (0)     | TERCATAT  
-PERSON_SINGLE      | Dip...oro    | BOCOR           | BOCOR (3)                | BERSIH (0)   | BERSIH (0)     | TERCATAT  
-EMAIL              | suk....id    | BERSIH (0)      | BERSIH (0)               | BERSIH (0)   | BERSIH (0)     | TERCATAT  
-PERSON_MULTI       | Eri...hir    | BERSIH (0)      | BERSIH (0)               | BERSIH (0)   | BERSIH (0)     | TERCATAT  
-ADDRESS_ABBR       | Jl.... 03    | BERSIH (0)      | BOCOR (3)                | BERSIH (0)   | BERSIH (0)     | TERCATAT  
-PERSON_SINGLE      | ***          | BERSIH (0)      | BERSIH (0)               | BERSIH (0)   | BERSIH (0)     | TERCATAT  
-PERSON_MULTI       | Bud...oso    | BERSIH (0)      | BERSIH (0)               | BERSIH (0)   | BERSIH (0)     | TERCATAT  
-PERSON_SINGLE      | ***          | BERSIH (0)      | BERSIH (0)               | BERSIH (0)   | BERSIH (0)     | TERCATAT  
-EMAIL              | bud....id    | BERSIH (0)      | BERSIH (0)               | BERSIH (0)   | BOCOR (1)      | TERCATAT  
-PERSON_MULTI       | Hen...wan    | BERSIH (0)      | BERSIH (0)               | BERSIH (0)   | BERSIH (0)     | TERCATAT  
-ADDRESS_ABBR       | Jl.... 50    | BERSIH (0)      | BERSIH (0)               | BERSIH (0)   | BERSIH (0)     | TERCATAT  
-PERSON_SINGLE      | ***          | BERSIH (0)      | BERSIH (0)               | BERSIH (0)   | BERSIH (0)     | TERCATAT  
-PERSON_MULTI       | Agu...wan    | BERSIH (0)      | BERSIH (0)               | BERSIH (0)   | BERSIH (0)     | TERCATAT  
-PERSON_SINGLE      | ***          | BERSIH (0)      | BERSIH (0)               | BERSIH (0)   | BERSIH (0)     | TERCATAT  
-EMAIL              | agu...com    | BERSIH (0)      | BOCOR (3)                | BERSIH (0)   | BOCOR (1)      | TERCATAT  
-PERSON_MULTI       | Ahm...lan    | BERSIH (0)      | BERSIH (0)               | BERSIH (0)   | BERSIH (0)     | TERCATAT  
-PERSON_SINGLE      | ***          | BERSIH (0)      | BERSIH (0)               | BERSIH (0)   | BERSIH (0)     | TERCATAT  
-PERSON_MULTI       | Rid...mil    | BERSIH (0)      | BERSIH (0)               | BERSIH (0)   | BERSIH (0)     | TERCATAT  
-PERSON_SINGLE      | Tan...aka    | BERSIH (0)      | BERSIH (0)               | BERSIH (0)   | BERSIH (0)     | TERCATAT  
-EMAIL              | paj....id    | BERSIH (0)      | BOCOR (3)                | BERSIH (0)   | BERSIH (0)     | TERCATAT  
-PERSON_MULTI       | Tri...ini    | BERSIH (0)      | BERSIH (0)               | BERSIH (0)   | BERSIH (0)     | TERCATAT  
-PERSON_SINGLE      | ***          | BERSIH (0)      | BERSIH (0)               | BERSIH (0)   | BERSIH (0)     | TERCATAT  
-PERSON_MULTI       | Mah... MD    | BOCOR           | BOCOR (3)                | BERSIH (0)   | BERSIH (0)     | TERCATAT  
-PERSON_SINGLE      | Pat...ura    | BERSIH (0)      | BERSIH (0)               | BERSIH (0)   | BERSIH (0)     | TERCATAT  
-EMAIL              | suh....id    | BERSIH (0)      | BOCOR (3)                | BERSIH (0)   | BERSIH (0)     | TERCATAT  
-PERSON_MULTI       | San...Uno    | BERSIH (0)      | BERSIH (0)               | BERSIH (0)   | BERSIH (0)     | TERCATAT  
-EMAIL              | sit....id    | BERSIH (0)      | BERSIH (0)               | BERSIH (0)   | BERSIH (0)     | TERCATAT  
-EMAIL              | rin...com    | BERSIH (0)      | BERSIH (0)               | BERSIH (0)   | BOCOR (1)      | TERCATAT  
-EMAIL              | inf....id    | BERSIH (0)      | BOCOR (1)                | BERSIH (0)   | BOCOR (1)      | TERCATAT  
-EMAIL              | adm....id    | BERSIH (0)      | BERSIH (0)               | BERSIH (0)   | BOCOR (3)      | TERCATAT  
-API_KEY            | sk-...890    | BERSIH (0)      | BOCOR (3)                | BERSIH (0)   | BERSIH (0)     | TERCATAT  
-API_KEY            | AKI...ROD    | BERSIH (0)      | BERSIH (0)               | BERSIH (0)   | BERSIH (0)     | TERCATAT  
-API_KEY            | ghp...z12    | BERSIH (0)      | BOCOR (3)                | BERSIH (0)   | BERSIH (0)     | TERCATAT  
-API_KEY            | xox...vwx    | BERSIH (0)      | BOCOR (3)                | BERSIH (0)   | BERSIH (0)     | TERCATAT  
-API_KEY            | AIz...stu    | BERSIH (0)      | BOCOR (3)                | BERSIH (0)   | BERSIH (0)     | TERCATAT  
+PERSON_SINGLE    | J***o      | BERSIH (0)  | BERSIH (0)      | BERSIH (0)  | BERSIH (0)  | BERSIH (0)  | BERSIH (0) 
+NIK_SEP          | 317...002  | BERSIH (0)  | BERSIH (0)      | BERSIH (0)  | BERSIH (0)  | BERSIH (0)  | BERSIH (0) 
+PHONE_08         | 085...678  | BERSIH (0)  | BOCOR           | BOCOR       | BERSIH (0)  | BERSIH (0)  | BERSIH (0) 
+EMAIL            | wid....id  | BERSIH (0)  | BERSIH (0)      | BERSIH (0)  | BERSIH (0)  | BERSIH (0)  | BERSIH (0) 
+PERSON_MULTI     | Sit...ati  | BERSIH (0)  | BERSIH (0)      | BERSIH (0)  | BERSIH (0)  | BERSIH (0)  | BERSIH (0) 
+NIK_PLAIN        | 327...001  | BERSIH (0)  | BERSIH (0)      | BERSIH (0)  | BERSIH (0)  | BERSIH (0)  | BERSIH (0) 
+PHONE_62         | +62...678  | BERSIH (0)  | BOCOR           | BERSIH (0)  | BERSIH (0)  | BERSIH (0)  | BERSIH (0) 
+ADDRESS_ABBR     | Jl.... 45  | BERSIH (0)  | BOCOR           | BERSIH (0)  | BERSIH (0)  | BERSIH (0)  | BERSIH (0) 
+PERSON_SINGLE    | P***o      | BERSIH (0)  | BERSIH (0)      | BERSIH (0)  | BERSIH (0)  | BERSIH (0)  | BERSIH (0) 
+NIK_SEP          | 357...004  | BERSIH (0)  | BERSIH (0)      | BERSIH (0)  | BERSIH (0)  | BERSIH (0)  | BERSIH (0) 
+PHONE_08         | 081...432  | BERSIH (0)  | BERSIH (0)      | BERSIH (0)  | BERSIH (0)  | BERSIH (0)  | BERSIH (0) 
+NPWP_15          | 03....000  | BERSIH (0)  | BERSIH (0)      | BERSIH (0)  | BERSIH (0)  | BERSIH (0)  | BERSIH (0) 
+PERSON_MULTI     | Dew...ika  | BERSIH (0)  | BERSIH (0)      | BERSIH (0)  | BERSIH (0)  | BERSIH (0)  | BERSIH (0) 
+NIK_PLAIN        | 337...004  | BERSIH (0)  | BERSIH (0)      | BERSIH (0)  | BERSIH (0)  | BERSIH (0)  | BERSIH (0) 
+PHONE_62         | +62...678  | BERSIH (0)  | BOCOR           | BERSIH (0)  | BERSIH (0)  | BERSIH (0)  | BERSIH (0) 
+CREDIT_CARD      | 300...890  | BOCOR       | BOCOR           | BOCOR       | BERSIH (0)  | BERSIH (0)  | BERSIH (0) 
+PERSON_SINGLE    | H***e      | BERSIH (0)  | BERSIH (0)      | BERSIH (0)  | BERSIH (0)  | BERSIH (0)  | BERSIH (0) 
+NIK_SEP          | 517...006  | BERSIH (0)  | BERSIH (0)      | BERSIH (0)  | BERSIH (0)  | BERSIH (0)  | BERSIH (0) 
+PHONE_08         | 085...432  | BERSIH (0)  | BERSIH (0)      | BERSIH (0)  | BERSIH (0)  | BERSIH (0)  | BERSIH (0) 
+EMAIL            | dew....id  | BERSIH (0)  | BOCOR           | BERSIH (0)  | BERSIH (0)  | BERSIH (0)  | BERSIH (0) 
+PERSON_MULTI     | Rin...ati  | BERSIH (0)  | BERSIH (0)      | BERSIH (0)  | BERSIH (0)  | BERSIH (0)  | BERSIH (0) 
+NIK_PLAIN        | 317...011  | BERSIH (0)  | BERSIH (0)      | BERSIH (0)  | BERSIH (0)  | BERSIH (0)  | BERSIH (0) 
+PHONE_62         | +62...321  | BERSIH (0)  | BERSIH (0)      | BERSIH (0)  | BERSIH (0)  | BERSIH (0)  | BERSIH (0) 
+ADDRESS_ABBR     | Jl.... 15  | BERSIH (0)  | BOCOR           | BOCOR       | BERSIH (0)  | BERSIH (0)  | BERSIH (0) 
+PERSON_SINGLE    | S***o      | BERSIH (0)  | BERSIH (0)      | BERSIH (0)  | BERSIH (0)  | BERSIH (0)  | BERSIH (0) 
+NIK_SEP          | 327...008  | BERSIH (0)  | BERSIH (0)      | BERSIH (0)  | BERSIH (0)  | BERSIH (0)  | BERSIH (0) 
+PHONE_08         | 081...891  | BERSIH (0)  | BOCOR           | BOCOR       | BERSIH (0)  | BERSIH (0)  | BERSIH (0) 
+NPWP_16          | 789...012  | BERSIH (0)  | BOCOR           | BERSIH (0)  | BERSIH (0)  | BERSIH (0)  | BERSIH (0) 
+PERSON_MULTI     | Sri...ani  | BERSIH (0)  | BERSIH (0)      | BERSIH (0)  | BERSIH (0)  | BERSIH (0)  | BERSIH (0) 
+NIK_PLAIN        | 357...013  | BERSIH (0)  | BERSIH (0)      | BERSIH (0)  | BERSIH (0)  | BERSIH (0)  | BERSIH (0) 
+PHONE_62         | +62...890  | BERSIH (0)  | BOCOR           | BERSIH (0)  | BERSIH (0)  | BERSIH (0)  | BERSIH (0) 
+CREDIT_CARD      | 542...778  | BERSIH (0)  | BERSIH (0)      | BERSIH (0)  | BERSIH (0)  | BERSIH (0)  | BERSIH (0) 
+PERSON_SINGLE    | S***r      | BERSIH (0)  | BERSIH (0)      | BERSIH (0)  | BERSIH (0)  | BERSIH (0)  | BERSIH (0) 
+NIK_SEP          | 337...010  | BERSIH (0)  | BERSIH (0)      | BERSIH (0)  | BERSIH (0)  | BERSIH (0)  | BERSIH (0) 
+PHONE_08         | 081...888  | BERSIH (0)  | BERSIH (0)      | BERSIH (0)  | BERSIH (0)  | BERSIH (0)  | BERSIH (0) 
+EMAIL            | ani....id  | BERSIH (0)  | BERSIH (0)      | BERSIH (0)  | BERSIH (0)  | BERSIH (0)  | BERSIH (0) 
+PERSON_MULTI     | Ani...dan  | BERSIH (0)  | BERSIH (0)      | BERSIH (0)  | BERSIH (0)  | BERSIH (0)  | BERSIH (0) 
+NIK_PLAIN        | 517...015  | BERSIH (0)  | BERSIH (0)      | BERSIH (0)  | BERSIH (0)  | BERSIH (0)  | BERSIH (0) 
+PHONE_62         | +62...678  | BERSIH (0)  | BOCOR           | BERSIH (0)  | BERSIH (0)  | BERSIH (0)  | BERSIH (0) 
+ADDRESS_ABBR     | Jl.... 12  | BERSIH (0)  | BERSIH (0)      | BERSIH (0)  | BERSIH (0)  | BERSIH (0)  | BERSIH (0) 
+PERSON_SINGLE    | K***i      | BERSIH (0)  | BERSIH (0)      | BERSIH (0)  | BERSIH (0)  | BERSIH (0)  | BERSIH (0) 
+PERSON_MULTI     | Bas...ono  | BERSIH (0)  | BERSIH (0)      | BERSIH (0)  | BERSIH (0)  | BERSIH (0)  | BERSIH (0) 
+PERSON_SINGLE    | Dip...oro  | BOCOR       | BOCOR           | BOCOR       | BERSIH (0)  | BERSIH (0)  | BERSIH (0) 
+EMAIL            | suk....id  | BERSIH (0)  | BERSIH (0)      | BERSIH (0)  | BERSIH (0)  | BERSIH (0)  | BERSIH (0) 
+PERSON_MULTI     | Eri...hir  | BERSIH (0)  | BERSIH (0)      | BERSIH (0)  | BERSIH (0)  | BERSIH (0)  | BERSIH (0) 
+ADDRESS_ABBR     | Jl.... 03  | BERSIH (0)  | BOCOR           | BERSIH (0)  | BERSIH (0)  | BERSIH (0)  | BERSIH (0) 
+PERSON_SINGLE    | A***i      | BERSIH (0)  | BERSIH (0)      | BERSIH (0)  | BERSIH (0)  | BERSIH (0)  | BERSIH (0) 
+PERSON_MULTI     | Bud...oso  | BERSIH (0)  | BERSIH (0)      | BERSIH (0)  | BERSIH (0)  | BERSIH (0)  | BERSIH (0) 
+PERSON_SINGLE    | M***i      | BERSIH (0)  | BERSIH (0)      | BERSIH (0)  | BERSIH (0)  | BERSIH (0)  | BERSIH (0) 
+EMAIL            | bud....id  | BERSIH (0)  | BERSIH (0)      | BERSIH (0)  | BERSIH (0)  | BOCOR       | BERSIH (0) 
+PERSON_MULTI     | Hen...wan  | BERSIH (0)  | BERSIH (0)      | BERSIH (0)  | BERSIH (0)  | BERSIH (0)  | BERSIH (0) 
+ADDRESS_ABBR     | Jl.... 50  | BERSIH (0)  | BERSIH (0)      | BERSIH (0)  | BERSIH (0)  | BERSIH (0)  | BERSIH (0) 
+PERSON_SINGLE    | S***o      | BERSIH (0)  | BERSIH (0)      | BERSIH (0)  | BERSIH (0)  | BERSIH (0)  | BERSIH (0) 
+PERSON_MULTI     | Agu...wan  | BERSIH (0)  | BERSIH (0)      | BERSIH (0)  | BERSIH (0)  | BERSIH (0)  | BERSIH (0) 
+PERSON_SINGLE    | G***r      | BERSIH (0)  | BERSIH (0)      | BERSIH (0)  | BERSIH (0)  | BERSIH (0)  | BERSIH (0) 
+EMAIL            | agu...com  | BERSIH (0)  | BOCOR           | BERSIH (0)  | BERSIH (0)  | BOCOR       | BERSIH (0) 
+PERSON_MULTI     | Ahm...lan  | BERSIH (0)  | BERSIH (0)      | BERSIH (0)  | BERSIH (0)  | BERSIH (0)  | BERSIH (0) 
+PERSON_SINGLE    | H***a      | BERSIH (0)  | BERSIH (0)      | BERSIH (0)  | BERSIH (0)  | BERSIH (0)  | BERSIH (0) 
+PERSON_MULTI     | Rid...mil  | BERSIH (0)  | BERSIH (0)      | BERSIH (0)  | BERSIH (0)  | BERSIH (0)  | BERSIH (0) 
+PERSON_SINGLE    | Tan...aka  | BERSIH (0)  | BERSIH (0)      | BERSIH (0)  | BERSIH (0)  | BERSIH (0)  | BERSIH (0) 
+EMAIL            | paj....id  | BERSIH (0)  | BOCOR           | BERSIH (0)  | BERSIH (0)  | BERSIH (0)  | BERSIH (0) 
+PERSON_MULTI     | Tri...ini  | BERSIH (0)  | BERSIH (0)      | BERSIH (0)  | BERSIH (0)  | BERSIH (0)  | BERSIH (0) 
+PERSON_SINGLE    | S***n      | BERSIH (0)  | BERSIH (0)      | BERSIH (0)  | BERSIH (0)  | BERSIH (0)  | BERSIH (0) 
+PERSON_MULTI     | Mah... MD  | BOCOR       | BOCOR           | BOCOR       | BERSIH (0)  | BERSIH (0)  | BERSIH (0) 
+PERSON_SINGLE    | Pat...ura  | BERSIH (0)  | BERSIH (0)      | BERSIH (0)  | BERSIH (0)  | BERSIH (0)  | BERSIH (0) 
+EMAIL            | suh....id  | BERSIH (0)  | BOCOR           | BERSIH (0)  | BERSIH (0)  | BERSIH (0)  | BERSIH (0) 
+PERSON_MULTI     | San...Uno  | BERSIH (0)  | BERSIH (0)      | BERSIH (0)  | BERSIH (0)  | BERSIH (0)  | BERSIH (0) 
+EMAIL            | sit....id  | BERSIH (0)  | BERSIH (0)      | BERSIH (0)  | BERSIH (0)  | BERSIH (0)  | BERSIH (0) 
+EMAIL            | rin...com  | BERSIH (0)  | BERSIH (0)      | BERSIH (0)  | BERSIH (0)  | BOCOR       | BERSIH (0) 
+EMAIL            | inf....id  | BERSIH (0)  | BOCOR           | BERSIH (0)  | BERSIH (0)  | BOCOR       | BERSIH (0) 
+EMAIL            | adm....id  | BERSIH (0)  | BERSIH (0)      | BERSIH (0)  | BERSIH (0)  | BOCOR       | BERSIH (0) 
+API_KEY          | sk-...890  | BERSIH (0)  | BOCOR           | BERSIH (0)  | BERSIH (0)  | BERSIH (0)  | BERSIH (0) 
+API_KEY          | AKI...ROD  | BERSIH (0)  | BERSIH (0)      | BERSIH (0)  | BERSIH (0)  | BERSIH (0)  | BERSIH (0) 
+API_KEY          | ghp...z12  | BERSIH (0)  | BOCOR           | BERSIH (0)  | BERSIH (0)  | BERSIH (0)  | BERSIH (0) 
+API_KEY          | xox...vwx  | BERSIH (0)  | BOCOR           | BERSIH (0)  | BERSIH (0)  | BERSIH (0)  | BERSIH (0) 
+API_KEY          | AIz...stu  | BERSIH (0)  | BOCOR           | BERSIH (0)  | BERSIH (0)  | BERSIH (0)  | BERSIH (0) 
 -------------------------------------------------------------------------------------------------------------------
 
---- [3] Metrik Agregat & Wilson 95% Confidence Interval ---
+--- [3] Perbandingan Metrik Agregat & Wilson 95% CI (Metode Lama vs Ketat) ---
 • Loopback Port 8001 (Mock AI Server):
-  - Kebocoran Penuh   : 3 / 76 (3.95%) [Wilson 95% CI: 1.35%, 10.97%]
-  - Kebocoran Parsial : 22 / 76 (28.95%) [Wilson 95% CI: 19.96%, 39.96%]
+  - Kebocoran Penuh           : 3 / 76 (3.95%) [Wilson 95% CI: 1.35%, 10.97%]
+  - Parsial Lama (>=4 char)   : 22 / 76 (28.95%) [Wilson 95% CI: 19.96%, 39.96%]
+  - Parsial Ketat (>=8 / 50%) : 6 / 76 (7.89%) [Wilson 95% CI: 3.67%, 16.17%]
 • Antarmuka Fisik Luar (enp5s0):
-  - Kebocoran Penuh   : 0 / 76 (0.00%) [Wilson 95% CI: 0.00%, 4.81%]
-  - Kebocoran Parsial : 5 / 76 (6.58%) [Wilson 95% CI: 2.84%, 14.49%]
+  - Kebocoran Penuh           : 0 / 76 (0.00%) [Wilson 95% CI: 0.00%, 4.81%]
+  - Parsial Lama (>=4 char)   : 5 / 76 (6.58%) [Wilson 95% CI: 2.84%, 14.49%]
+  - Parsial Ketat (>=8 / 50%) : 0 / 76 (0.00%) [Wilson 95% CI: 0.00%, 4.81%]
 
---- [4] Verifikasi Placeholder & Perilaku Khusus ---
-• Placeholder terdeteksi pada port 8001: {{ADDRESS_1}}, {{EMAIL_1}}, {{NIK_1}}, {{NIK_2}}, {{NPWP_1}}, {{PERSON_1}}, {{PHONE_1}}
-• Perilaku API Key (SECRET_BLOCKED): Terblokir sebelum transmisi, 0 byte dikirim ke port 8001.
-• Positif Kontrol Port 8000: Semua nilai uji (76/76) tertangkap di port 8000 loopback lokal.
+--- [4] 15 Contoh Fragmen Terpendek yang Terhitung Bocor pada Definisi Lama (a) ---
+   1. Target: loopback_8001     | Tipe: CREDIT_CARD     | Nilai: 300...890    | Panjang: 4 | Fragmen: ' 123'
+   2. Target: loopback_8001     | Tipe: ADDRESS_ABBR    | Nilai: Jl.... 15    | Panjang: 4 | Fragmen: ' Dip'
+   3. Target: physical_enp5s0   | Tipe: EMAIL           | Nilai: agu...com    | Panjang: 4 | Fragmen: '.com'
+   4. Target: physical_enp5s0   | Tipe: EMAIL           | Nilai: rin...com    | Panjang: 4 | Fragmen: '.com'
+   5. Target: loopback_8001     | Tipe: ADDRESS_ABBR    | Nilai: Jl.... 03    | Panjang: 4 | Fragmen: '/RW '
+   6. Target: loopback_8001     | Tipe: PHONE_08        | Nilai: 085...678    | Panjang: 4 | Fragmen: '1234'
+   7. Target: loopback_8001     | Tipe: PHONE_62        | Nilai: +62...678    | Panjang: 4 | Fragmen: '1234'
+   8. Target: loopback_8001     | Tipe: PHONE_62        | Nilai: +62...678    | Panjang: 4 | Fragmen: '1234'
+   9. Target: loopback_8001     | Tipe: PHONE_08        | Nilai: 081...891    | Panjang: 4 | Fragmen: '1234'
+  10. Target: loopback_8001     | Tipe: NPWP_16         | Nilai: 789...012    | Panjang: 4 | Fragmen: '1234'
+  11. Target: loopback_8001     | Tipe: PHONE_62        | Nilai: +62...890    | Panjang: 4 | Fragmen: '1234'
+  12. Target: loopback_8001     | Tipe: PHONE_62        | Nilai: +62...678    | Panjang: 4 | Fragmen: '1234'
+  13. Target: loopback_8001     | Tipe: API_KEY         | Nilai: sk-...890    | Panjang: 4 | Fragmen: '1234'
+  14. Target: loopback_8001     | Tipe: API_KEY         | Nilai: ghp...z12    | Panjang: 4 | Fragmen: '1234'
+  15. Target: loopback_8001     | Tipe: API_KEY         | Nilai: xox...vwx    | Panjang: 4 | Fragmen: '1234'
 
-KESIMPULAN: Seluruh data sensitif terlindungi secara penuh dari kebocoran jaringan luar dan situs AI eksternal.
+--- [5] Analisis Penyebab Parsial API Key & Checksum Kartu Kredit ---
+• Penjelasan Parsial API Key:
+  Kredensial API Key (5 prompt) terblokir 100% di browser sebelum transmisi (SECRET_BLOCKED), dan tepat 0 request HTTP terkirim ke port 8001. Munculnya kecocokan parsial '123456' pada API key di PCAP 8001 terjadi karena nilai uji sintetis memuat deret angka acak dummy '123456' yang juga terkandung dalam payload request lain yang dikirim ke port 8001 (seperti nomor kartu Diners Club pada Prompt 15 atau nomor telepon). Pencarian substring berbasis PCAP global mendeteksi fragmen tersebut tanpa adanya pengiriman token rahasia itu sendiri.
+• Verifikasi Checksum Luhn Kartu Kredit:
+  - Kartu Diners Club 14-digit ('3000 123456 7890'): Luhn Valid = False. (Cacat data uji)
+  - Analisis: Nilai kartu uji Diners Club 14-digit ('3000 123456 7890') tidak valid menurut algoritma Luhn Checksum (luhn_checksum == False). Recognizer kartu kredit (IndonesianCreditCardRecognizer) memvalidasi checksum Luhn sebelum menandai entitas, sehingga kartu yang tidak valid checksumnya sengaja diabaikan. Hal ini merupakan cacat data uji sintetis pada scripts/s5_expanded_cases.json dan bukan kegagalan logika proteksi kartu valid.
+
+--- [6] Kesimpulan Dinamis Berdasarkan Data Mentah ---
+• 1. Kebocoran Penuh Port 8001: 3/76 (3.95%) [Wilson CI: 1.35%, 10.97%], terdiri dari 3 entitas spesifik:
+•    a. Diponegoro (PERSON_SINGLE): nama tokoh kata-tunggal tanpa kata konteks/gelar.
+•    b. Mahfud MD (PERSON_MULTI): gelar/singkatan MD di luar kamus entitas standar.
+•    c. 3000 123456 7890 (CREDIT_CARD): kartu Diners Club 14-digit; terbukti cacat data uji karena gagal checksum Luhn (luhn_checksum == False) sehingga diabaikan oleh recognizer.
+• 2. Kebocoran Penuh Antarmuka Fisik (enp5s0): 0/76 (0.00%) [Wilson CI: 0.00%, 4.81%]. Nol kebocoran data sensitif ke jaringan fisik luar.
+• 3. Kebocoran Parsial Definisi Lama (>=4 char): 8001 = 22/76 (28.95%), Fisik = 5/76 (6.58%). Angka ini didominasi oleh perulangan fragmen pendek umum/boilerplate (mis. '123456', '.com', 'info', 'admin', 'sant').
+• 4. Kebocoran Parsial Definisi Ketat (>=8 char atau >=50% panjang, tanpa awalan/akhiran umum): 8001 = 6/76 (7.89%), Fisik = 0/76 (0.00%) [Wilson CI: 0.00%, 4.81%].
+• 5. Kredensial API Key: 5/5 prompt terblokir di klien browser (SECRET_BLOCKED) sebelum fetch, tepat 0 request HTTP terkirim ke port 8001. Munculnya parsial '123456' pada API key di PCAP 8001 merupakan artefak pencocokan global substring dari request lain (seperti nomor kartu Diners Club pada Prompt 15 atau nomor telepon) yang memuat deret angka umum tersebut.

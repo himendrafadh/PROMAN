@@ -109,6 +109,7 @@ reports/
 !/reports/final_indicator_table.md
 !/reports/s1_mode_a_500_benchmark.json
 !/reports/s2_end_to_end_gold_benchmark.json
+!/reports/s5_raw_hits.json
 
 # ==========================================
 # IDEs & Editors
