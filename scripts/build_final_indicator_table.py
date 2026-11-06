@@ -63,6 +63,7 @@ def build_table():
     # 5. S2 PC and ThinkPad
     s2_pc = load_json("reports/s2_mode_b_500_pc.json")
     s2_tp = load_json("reports/s2_mode_b_500_benchmark.json")
+    s2_e2e = load_json("reports/s2_end_to_end_gold_benchmark.json")
 
     # 6. S7 format variation
     s7_format = load_json("reports/format_variation_honest_comparison.json")
@@ -447,6 +448,39 @@ def build_table():
         "machine": "Playwright Chromium (PC AMD Ryzen 5 3500)",
         "source": "reports/s1_mode_a_500_benchmark.json",
         "commit": get_git_commit(ROOT / "reports/s1_mode_a_500_benchmark.json"),
+    })
+
+    e2e_t3 = s2_e2e["datasets"]["SYNTH-TEST-3"]
+    e2e_dev = s2_e2e["datasets"]["SYNTH-DEV"]
+    t3_p = e2e_t3["type_metrics"]["PERSON"]
+    dev_p = e2e_dev["type_metrics"]["PERSON"]
+
+    rows.append({
+        "id": "S2",
+        "name": "Proteksi AI-PromptSecurity E2E vs Emas (Mode B - TEST-3 Independen)",
+        "measured": f"Bocor penuh {t3_p['full_leak_pct']:.2f}% ({t3_p['full_visible_count']}/{t3_p['gold_total']}), parsial {t3_p['partial_leak_pct']:.2f}% ({t3_p['partial_visible_count']}/{t3_p['gold_total']}), placeholder {t3_p['placeholder_pct']:.2f}%; Med {e2e_t3['latency_stats']['median_ms']} ms; Kontrol {e2e_t3['control_metrics']['altered_fp_count']}/100 FP ({e2e_t3['control_metrics']['fp_pct']}%)",
+        "dataset": "SYNTH-TEST-3 (Independen, 500 prompt)",
+        "n": f"N={t3_p['gold_total']} entitas emas, 100 kontrol, 500 prompt",
+        "ci": f"Parsial [{t3_p['partial_leak_95ci'][0]}%, {t3_p['partial_leak_95ci'][1]}%], Kontrol [{e2e_t3['control_metrics']['fp_95ci'][0]}%, {e2e_t3['control_metrics']['fp_95ci'][1]}%]",
+        "threshold": "Kirim dataset 500 prompt yang sama, lalu cocokkan log Mock AI Server dengan ground truth (Tabel 3 Draf)",
+        "status": "Tercapai (K1 E2E <= 15% [6.30%])",
+        "machine": "PC AMD Ryzen 5 3500 6C/6T, threads=6, AC",
+        "source": "reports/s2_end_to_end_gold_benchmark.json",
+        "commit": get_git_commit(ROOT / "reports/s2_end_to_end_gold_benchmark.json"),
+    })
+
+    rows.append({
+        "id": "S2",
+        "name": "Proteksi AI-PromptSecurity E2E vs Emas (Mode B - DEV Tuning)",
+        "measured": f"Bocor penuh {dev_p['full_leak_pct']:.2f}% ({dev_p['full_visible_count']}/{dev_p['gold_total']}), parsial {dev_p['partial_leak_pct']:.2f}% ({dev_p['partial_visible_count']}/{dev_p['gold_total']}), placeholder {dev_p['placeholder_pct']:.2f}%; Med {e2e_dev['latency_stats']['median_ms']} ms; Kontrol {e2e_dev['control_metrics']['altered_fp_count']}/100 FP ({e2e_dev['control_metrics']['fp_pct']}%)",
+        "dataset": "SYNTH-DEV (Tuning, 500 prompt)",
+        "n": f"N={dev_p['gold_total']} entitas emas, 100 kontrol, 500 prompt",
+        "ci": f"Parsial [{dev_p['partial_leak_95ci'][0]}%, {dev_p['partial_leak_95ci'][1]}%], Kontrol [{e2e_dev['control_metrics']['fp_95ci'][0]}%, {e2e_dev['control_metrics']['fp_95ci'][1]}%]",
+        "threshold": "Kirim dataset 500 prompt yang sama, lalu cocokkan log Mock AI Server dengan ground truth (Tabel 3 Draf)",
+        "status": "Sebagian (Tuning v7 baseline)",
+        "machine": "PC AMD Ryzen 5 3500 6C/6T, threads=6, AC",
+        "source": "reports/s2_end_to_end_gold_benchmark.json",
+        "commit": get_git_commit(ROOT / "reports/s2_end_to_end_gold_benchmark.json"),
     })
 
     rows.append({
