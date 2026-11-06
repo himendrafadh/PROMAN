@@ -1,0 +1,241 @@
+{
+  "experiment_title": "Uji Hipotesis Variasi Latensi K6 (Beban CPU)",
+  "machine": "AMD Ryzen 5 3500 (6 Core, 6 Thread)",
+  "engine": "indobert",
+  "threads": 6,
+  "target_chars": 1000,
+  "telemetry_start": {
+    "cpu_governor": "schedutil",
+    "load_avg": [
+      0.1513671875,
+      0.15673828125,
+      0.125
+    ],
+    "temperature": "CPUTIN:                 +33.5\u00b0C  (high = +80.0\u00b0C, hyst = +75.0\u00b0C)  sensor = thermistor",
+    "timestamp": 1793926530.076728
+  },
+  "telemetry_end": {
+    "cpu_governor": "schedutil",
+    "load_avg": [
+      6.736328125,
+      2.87060546875,
+      1.1572265625
+    ],
+    "temperature": "CPUTIN:                 +44.5\u00b0C  (high = +80.0\u00b0C, hyst = +75.0\u00b0C)  sensor = thermistor",
+    "timestamp": 1793926707.7790027
+  },
+  "quiet_condition": {
+    "description": "Kondisi Tenang (tanpa proses beban CPU tambahan)",
+    "runs": [
+      {
+        "engine": "indobert",
+        "threads": 6,
+        "target_chars": 1000,
+        "warmup": 10,
+        "n": 100,
+        "median_ms": 99.04,
+        "p95_ms": 134.21,
+        "p99_ms": 151.12,
+        "mean_ms": 106.41,
+        "std_ms": 15.07,
+        "min_ms": 95.87,
+        "max_ms": 188.82,
+        "k6_median_pass": true,
+        "k6_p95_pass": true,
+        "k6_all_pass": true,
+        "run_index": 1,
+        "load_avg_before": [
+          0.1513671875,
+          0.15673828125,
+          0.125
+        ],
+        "load_avg_after": [
+          1.162109375,
+          0.39013671875,
+          0.203125
+        ],
+        "wall_clock_seconds": 20.11
+      },
+      {
+        "engine": "indobert",
+        "threads": 6,
+        "target_chars": 1000,
+        "warmup": 10,
+        "n": 100,
+        "median_ms": 99.02,
+        "p95_ms": 132.21,
+        "p99_ms": 151.85,
+        "mean_ms": 104.45,
+        "std_ms": 12.32,
+        "min_ms": 97.0,
+        "max_ms": 157.69,
+        "k6_median_pass": true,
+        "k6_p95_pass": true,
+        "k6_all_pass": true,
+        "run_index": 2,
+        "load_avg_before": [
+          1.162109375,
+          0.39013671875,
+          0.203125
+        ],
+        "load_avg_after": [
+          1.89501953125,
+          0.58544921875,
+          0.27001953125
+        ],
+        "wall_clock_seconds": 19.32
+      },
+      {
+        "engine": "indobert",
+        "threads": 6,
+        "target_chars": 1000,
+        "warmup": 10,
+        "n": 100,
+        "median_ms": 96.99,
+        "p95_ms": 125.15,
+        "p99_ms": 131.29,
+        "mean_ms": 101.54,
+        "std_ms": 11.04,
+        "min_ms": 94.99,
+        "max_ms": 157.02,
+        "k6_median_pass": true,
+        "k6_p95_pass": true,
+        "k6_all_pass": true,
+        "run_index": 3,
+        "load_avg_before": [
+          1.89501953125,
+          0.58544921875,
+          0.27001953125
+        ],
+        "load_avg_after": [
+          2.48974609375,
+          0.79443359375,
+          0.34521484375
+        ],
+        "wall_clock_seconds": 18.82
+      }
+    ],
+    "median_of_medians_ms": 99.02,
+    "median_range_ms": [
+      96.99,
+      99.04
+    ],
+    "median_of_p95s_ms": 132.21,
+    "p95_range_ms": [
+      125.15,
+      134.21
+    ]
+  },
+  "contention_condition": {
+    "description": "Kondisi Beban Tambahan (2 Python busy-loop workers memperebutkan 2 dari 6 core CPU)",
+    "runs": [
+      {
+        "engine": "indobert",
+        "threads": 6,
+        "target_chars": 1000,
+        "warmup": 10,
+        "n": 100,
+        "median_ms": 278.56,
+        "p95_ms": 346.4,
+        "p99_ms": 385.15,
+        "mean_ms": 283.3,
+        "std_ms": 36.85,
+        "min_ms": 210.16,
+        "max_ms": 416.13,
+        "k6_median_pass": true,
+        "k6_p95_pass": true,
+        "k6_all_pass": true,
+        "run_index": 1,
+        "load_avg_before": [
+          2.4501953125,
+          0.814453125,
+          0.3544921875
+        ],
+        "load_avg_after": [
+          4.53125,
+          1.56103515625,
+          0.62646484375
+        ],
+        "wall_clock_seconds": 39.01
+      },
+      {
+        "engine": "indobert",
+        "threads": 6,
+        "target_chars": 1000,
+        "warmup": 10,
+        "n": 100,
+        "median_ms": 285.83,
+        "p95_ms": 335.33,
+        "p99_ms": 353.31,
+        "mean_ms": 284.84,
+        "std_ms": 32.6,
+        "min_ms": 207.89,
+        "max_ms": 399.53,
+        "k6_median_pass": true,
+        "k6_p95_pass": true,
+        "k6_all_pass": true,
+        "run_index": 2,
+        "load_avg_before": [
+          4.53125,
+          1.56103515625,
+          0.62646484375
+        ],
+        "load_avg_after": [
+          5.89208984375,
+          2.21533203125,
+          0.88037109375
+        ],
+        "wall_clock_seconds": 38.94
+      },
+      {
+        "engine": "indobert",
+        "threads": 6,
+        "target_chars": 1000,
+        "warmup": 10,
+        "n": 100,
+        "median_ms": 279.59,
+        "p95_ms": 339.04,
+        "p99_ms": 406.92,
+        "mean_ms": 278.95,
+        "std_ms": 35.89,
+        "min_ms": 180.99,
+        "max_ms": 421.87,
+        "k6_median_pass": true,
+        "k6_p95_pass": true,
+        "k6_all_pass": true,
+        "run_index": 3,
+        "load_avg_before": [
+          5.89208984375,
+          2.21533203125,
+          0.88037109375
+        ],
+        "load_avg_after": [
+          6.736328125,
+          2.87060546875,
+          1.1572265625
+        ],
+        "wall_clock_seconds": 38.5
+      }
+    ],
+    "median_of_medians_ms": 279.59,
+    "median_range_ms": [
+      278.56,
+      285.83
+    ],
+    "median_of_p95s_ms": 339.04,
+    "p95_range_ms": [
+      335.33,
+      346.4
+    ]
+  },
+  "historical_outlier": {
+    "source": "reports/k6_indobert_threads6.json (chars_1000)",
+    "median_ms": 142.31,
+    "p95_ms": 318.24,
+    "p99_ms": 359.18,
+    "mean_ms": 174.17,
+    "min_ms": 100.96,
+    "max_ms": 360.57,
+    "note": "Historical single-run measurement with high tail latency (outlier maintained)"
+  }
+}

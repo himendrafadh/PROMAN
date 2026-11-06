@@ -229,19 +229,33 @@ Untuk mengukur kestabilan performa dan variasi lintas-run, dilakukan pengujian *
 | **spaCy v3.8.4** | 500 kar | 60.02 / 62.53 ms | 59.47 / 61.22 ms | 59.62 / 61.97 ms | [59.47 – 60.02] ms | **59.62 ms** | **+27.27 ms** | **61.97 ms** |
 | **spaCy v3.8.4** | 1000 kar | 75.56 / 78.42 ms | 75.98 / 79.36 ms | 75.51 / 78.45 ms | [75.51 – 75.98] ms | **75.56 ms** | **+44.82 ms** | **78.45 ms** |
 
-### 6.3 Analisis & Penjelasan Penyebab Variasi Latensi (100 ms vs 142 ms)
-Variasi angka pada pengujian run tunggal sebelumnya (misalnya antara ~100 ms hingga ~142 ms pada prompt 1.000 karakter) dapat dijelaskan secara ilmiah oleh faktor-faktor berikut:
-1. **Beban Kompetitif Host & Penjadwalan CPU (*CPU Contention & Task Scheduling*)**:
-   - AMD Ryzen 5 3500 memiliki 6 core fisik tanpa SMT (*Single-Threaded*).
-   - Ketika proses intensif lain berjalan bersamaan (seperti pemindaian rahasia atau render Chromium multi-proses), thread komputasi ONNX Runtime berebut siklus CPU, mendorong latensi naik secara signifikan (teramati melonjak hingga >300 ms saat load host >4).
-   - Saat diuji pada kondisi tenang tanpa beban lain, variasi latensi sangat rendah dengan rentang sempit (**106.68 – 108.96 ms** untuk K6 1.000 kar IndoBERT; variasi <2.2 ms!).
-2. **Governor CPU `schedutil` & Manajemen Frekuensi Dinamis**:
-   - Kernel Linux menaikkan clock core dari frekuensi hemat daya (idle ~2.2 GHz) menuju boost clock (hingga 4.1 GHz) berdasarkan rata-rata beban (*P-states*).
-   - Permintaan batch awal pada proses baru mengalami latensi sedikit lebih tinggi sebelum frekuensi CPU terkunci pada frekuensi kerja maksimum.
-3. **Pemanasan Sesi Inferensi (*Warm-up & Session Caching*)**:
-   - 10 permintaan pemanasan (*warmup*) diperlukan untuk mengompilasi alokasi memori ONNX Runtime dan struktur tensor Presidio ke dalam cache L3 (16 MB) Ryzen.
-4. **Jitter Antarmuka Browser & Garbage Collection V8**:
-   - Pada pengujian A5 di browser, siklus Garbage Collection (GC) mesin V8 Chromium dan jeda IPC antar-proses (Browser UI, Extension background worker, Web Page) sesekali menambah latensi ekor (*tail latency*), yang tercermin pada kenaikan p95 tanpa menggeser median secara signifikan.
+### 6.3 Uji Hipotesis & Analisis Penyebab Variasi Latensi K6 (100 ms vs 142 ms)
+
+Terdapat variasi angka pada pengujian run tunggal awal (misalnya median 142.31 ms, p95 318.24 ms pada `reports/k6_indobert_threads6.json`) dibanding pengukuran 3-run dalam kondisi tenang (median ~99–106 ms, p95 ~132–174 ms). Variasi ini diajukan sebagai **hipotesis perebutan sumber daya CPU (*CPU Contention Hypothesis*)**:
+
+> **Hipotesis**: Pada CPU 6-core fisik (AMD Ryzen 5 3500) tanpa SMT, ketika beban komputasi latar belakang berjalan bersamaan, thread inferensi ONNX Runtime (`threads=6`) mengalami penjadwalan terinterupsi (*context switching & core contention*), sehingga meningkatkan latensi median dan memperpanjang ekor latensi (p95).
+
+#### Pengujian Empiris Hipotesis (K6 IndoBERT 1000 Karakter, 6 Thread)
+Untuk menguji hipotesis ini secara ilmiah, dijalankan eksperimen terkontrol melalui `scripts/test_k6_contention_hypothesis.py`:
+1. **Kondisi Tenang (Quiet)**: 3 run berurutan (100 permintaan, 10 warmup) tanpa beban CPU eksternal.
+2. **Kondisi Beban Tambahan (Contention)**: 3 run berurutan dengan 2 proses Python *busy-loop* yang memperebutkan 2 core CPU secara penuh.
+3. **Pencilan Historis Awal**: Hasil run tunggal awal dari `reports/k6_indobert_threads6.json` dipertahankan sebagai data pencilan (*outlier*) tanpa dihapus.
+
+| Kondisi Pengujian | Run 1 (Med / p95) | Run 2 (Med / p95) | Run 3 (Med / p95) | **Median Representatif** | **p95 Representatif** | Beban Sistem (Load Avg) & Catatan |
+| :--- | :---: | :---: | :---: | :---: | :---: | :--- |
+| **Kondisi Tenang (Quiet)** | 99.04 / 134.21 ms | 99.02 / 132.21 ms | 96.99 / 125.15 ms | **99.02 ms** | **132.21 ms** | Load: 1.16 $\rightarrow$ 2.49 (Stabil, variasi <2.1 ms) |
+| **Beban 2 CPU Worker** | 278.56 / 346.40 ms | 285.83 / 335.33 ms | 279.59 / 339.04 ms | **279.59 ms** | **339.04 ms** | Load: 4.53 $\rightarrow$ 6.74 (Tinggi, perebutan core aktif) |
+| **Pencilan Historis (Lama)** | - | - | - | **142.31 ms** | **318.24 ms** | Run tunggal awal `reports/k6_indobert_threads6.json` (Min 100.96 ms, Max 360.57 ms, Std 73.59 ms) |
+
+*Data mentah eksperimen tersimpan lengkap di: `reports/k6_contention_experiment.json`.*
+
+#### Kesimpulan yang Didukung Data:
+1. **Dukungan Kuat terhadap Hipotesis**: Beban CPU tambahan pada 2 core terbukti meningkatkan median latensi inferensi secara signifikan dari **99.02 ms** menjadi **279.59 ms** (+180.57 ms atau +182%), dan menaikkan p95 dari **132.21 ms** menjadi **339.04 ms** (+206.83 ms atau +156%).
+2. **Karakteristik Pencilan Historis**: Run tunggal awal (median 142.31 ms, p95 318.24 ms) memiliki rentang nilai sangat lebar ([Min 100.96 ms – Max 360.57 ms]). Nilai minimumnya (~100 ms) identik dengan kondisi tenang, sedangkan nilai p95 dan maksimumnya (>318 ms) mendekati kondisi beban CPU tinggi. Hal ini konsisten dengan adanya perebutan CPU intermiten saat pengukuran lama berlangsung.
+3. **Faktor Pendukung Lain**:
+   - **Governor CPU `schedutil`**: Penyesuaian P-states frekuensi CPU dinamis (2.2 GHz idle ke 4.1 GHz boost) pada awal batch baru.
+   - **Pemanasan Sesi Inferensi**: 10 request warmup diperlukan untuk alokasi memori ONNX Runtime dan struktur tensor Presidio ke cache L3 (16 MB).
+   - **Jitter Antarmuka Browser V8**: Pada pengujian A5 di browser, siklus GC V8 Chromium dan jeda IPC sesekali menambah tail latency p95 tanpa menggeser median secara drastis.
 
 ---
 
