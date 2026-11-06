@@ -50,9 +50,6 @@ Pengujian dijalankan langsung menggunakan mesin `analyzer` Presidio dari `main.p
 
 ## 3. Catatan Regulasi Resmi DJP (pajak.go.id)
 
-Sesuai dengan regulasi resmi Direktorat Jenderal Pajak (DJP) Kementerian Keuangan Republik Indonesia (PMK No. 112/PMK.03/2022 jo. PER-06/PJ/2024 yang berlaku penuh per 1 Juli 2024):
-1. **Wajib Pajak Orang Pribadi**: Menggunakan NIK 16 digit.
-2. **Wajib Pajak Badan, Instansi Pemerintah, dan Bukan Penduduk**: Menggunakan NPWP 16 digit yang dibentuk dengan menambahkan digit angka `"0"` di depan 15 digit NPWP lama (menjadi deretan 16 digit angka).
-3. **Ketiadaan Format Pemisah Resmi 2-3-3-1-3-4**: DJP / portal resmi pajak.go.id **TIDAK PERNAH menerbitkan atau menetapkan format bertanda pemisah standar `2-3-3-1-3-4` (`99.999.999.9-999.9999`)**. Format tersebut merupakan konstruksi fiktif buatan penyusun dataset uji yang tidak mencerminkan format dokumen pajak resmi Indonesia.
+Pada https://pajak.go.id/en/node/111205 NPWP 16 digit untuk non-individu dinyatakan sebagai angka 0 ditambah 15 digit NPWP lama, dan untuk individu sebagai NIK; halaman itu tidak menetapkan format berpemisah. Format 2-3-3-1-3-4 pada himpunan realistis tidak terverifikasi resmi.
 
 Sesuai instruksi aturan penutupan, sistem dibiarkan apa adanya (**read-only, tidak ada perubahan kode**).
