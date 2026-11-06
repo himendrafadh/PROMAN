@@ -537,3 +537,38 @@ Berdasarkan evaluasi empiris independen dan pengujian ketahanan pada seluruh var
    - Berkas `extension/ui/adapter.js` **100% tidak tersentuh**.
    - Seluruh 18 tes Playwright dan integrasi (`tests/test_alignment.py` dan `tests/test_extension.py`) lolos 100%.
    - Seluruh riwayat perubahan berada pada branch `draft-alignment` di repositori lokal dan tidak di-push ke remote (`tidak push`).
+
+---
+
+## 7. Rekonsiliasi Angka Empiris dari Data Mentah (Tahap 11 & Tahap 12)
+
+Sesuai instruksi audit Tahap 11 dan 12, seluruh indikator empiris K1, K2, S1, S2, dan S5 telah direkonsiliasi langsung dari berkas data mentah tersimpan tanpa mengandalkan ringkasan sekunder atau estimasi ingatan.
+
+### 7.1 Status S2 (End-to-End Mode B terhadap Label Emas)
+- **Status Akhir**: **Tercapai Secara Operasional / Sebagian pada Integritas PII Komprehensif**
+- **Data Mentah**: [`reports/s2_end_to_end_gold_benchmark.json`](file:///home/himendra/Documents/folderhimend/code/AI-PromptSecurity/reports/s2_end_to_end_gold_benchmark.json) dan catatan per entitas [`reports/s2_e2e_per_entity.json`](file:///home/himendra/Documents/folderhimend/code/AI-PromptSecurity/reports/s2_e2e_per_entity.json).
+- **Hasil Terukur DEV (508 entitas PERSON)**: Bocor penuh 61 (12.01%) [Wilson 95% CI: 9.46%, 15.12%], bocor parsial 85 (16.73%) [13.74%, 20.23%], placeholder benar 470 (92.52%), FP kontrol 6/100 (6.00%), median latensi 80.16 ms, p95 90.83 ms.
+- **Hasil Terukur TEST-3 (492 entitas PERSON)**: Bocor penuh 29 (5.89%) [Wilson 95% CI: 4.14%, 8.34%], bocor parsial 31 (6.30%) [4.47%, 8.80%], placeholder benar 465 (94.51%), FP kontrol 11/100 (11.00%), median latensi 82.15 ms, p95 92.06 ms.
+- **Relasi Cek**: Total kebocoran semua tipe $\ge$ kebocoran PERSON terpenuhi secara matematis (DEV: $61 \ge 61$, TEST-3: $29 \ge 29$; tipe terstruktur N=0 pada dataset kanonis ini). Angka lama (42 dan 54) yang muncul di respons asisten sebelumnya terbukti sebagai kesalahan narasi tanpa berkas mentah.
+
+### 7.2 Status S5 (Inspeksi Trafik Jaringan via tcpdump)
+- **Status Akhir**: **Tercapai** (dengan transparansi catatan pcap)
+- **Data Mentah**: [`reports/s5_raw_hits.json`](file:///home/himendra/Documents/folderhimend/code/AI-PromptSecurity/reports/s5_raw_hits.json) dan [`reports/s5_pcap_grep_results.txt`](file:///home/himendra/Documents/folderhimend/code/AI-PromptSecurity/reports/s5_pcap_grep_results.txt).
+- **Kebocoran Penuh**:
+  - Mock AI (port 8001): **3 / 76 (3.95%)** (entitas PERSON *"Diponegoro"* dan *"Mahfud MD"* yang lolos NER, serta kartu kredit Diners Club 14-digit `300...` yang gagal Luhn sehingga diidentifikasi sebagai cacat data uji).
+  - Antarmuka Fisik (`enp5s0`): **0 / 76 (0.00%)** (sama sekali tidak ada kebocoran keluar ke jaringan fisik).
+- **Kebocoran Parsial**:
+  - Definisi Lama ($\ge 4$ char): 22/76 (28.95%) di 8001, 5/76 (6.58%) di fisik (akibat false match substring umum pendek seperti `08`, `+62`, `.com`).
+  - Definisi Ketat ($\ge 8$ char / $\ge 50\%$, tanpa token umum): 6/76 (7.89%) di 8001, 0/76 (0.00%) di antarmuka fisik.
+- **Kredensial Vendor**: Seluruh 5 prompt API key terblokir (`SECRET_BLOCKED`), menghasilkan tepat **0 request** ke port 8001 (total 45 request POST /api/chat tercatat).
+
+### 7.3 Status K1 & K2 Struktural (Label Emas Terstruktur)
+- **Status Akhir**: **Sebagian (BELUM TERCAPAI)**
+- **Data Mentah**: [`reports/structured_gold_evaluation.json`](file:///home/himendra/Documents/folderhimend/code/AI-PromptSecurity/reports/structured_gold_evaluation.json) dan analisis [`reports/structured_k1_k2_reconciliation.md`](file:///home/himendra/Documents/folderhimend/code/AI-PromptSecurity/reports/structured_k1_k2_reconciliation.md).
+- **Himpunan Independen Terstruktur (N=374 entitas)**:
+  - Kebocoran K1: **7.75% (29 / 374)** [Wilson 95% CI: 5.45%, 10.91%] — Target draf (0%) **TIDAK TERPENUHI**.
+  - Recall K2: **91.71% (343 / 374)** [Wilson 95% CI: 88.47%, 94.10%] — Target draf ($\ge 95\%$) **TIDAK TERPENUHI**.
+- **Himpunan Terpakai Terstruktur (N=636 entitas)**:
+  - Kebocoran K1: **4.09% (26 / 636)** [Wilson 95% CI: 2.81%, 5.91%].
+  - Recall K2: **95.60% (608 / 636)** [Wilson 95% CI: 93.73%, 96.93%].
+- **Akar Masalah**: Seluruh 29 kebocoran pada himpunan independen berasal dari variasi angka terbilang (*spelled numbers*) pada NIK (15 FN) dan Telepon (14 FN) yang tidak tertangkap oleh recognizer berbasis regex digit.

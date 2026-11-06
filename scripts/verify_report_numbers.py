@@ -170,12 +170,22 @@ def verify_final_indicator_table_sources(errors: list[str]):
         row_count += 1
         row_id = parts[1].replace("*", "")
         name = parts[2]
-        measured = parts[3].replace("*", "")
-        dataset = parts[4]
-        n_str = parts[5]
-        ci_str = parts[6].replace("`", "")
-        status = parts[8].replace("*", "")
-        source_cell = parts[10]
+        if len(parts) >= 13:
+            # Table with "Definisi Metrik" column
+            metric_def = parts[3]
+            measured = parts[4].replace("*", "")
+            dataset = parts[5]
+            n_str = parts[6]
+            ci_str = parts[7].replace("`", "")
+            status = parts[9].replace("*", "")
+            source_cell = parts[11]
+        else:
+            measured = parts[3].replace("*", "")
+            dataset = parts[4]
+            n_str = parts[5]
+            ci_str = parts[6].replace("`", "")
+            status = parts[8].replace("*", "")
+            source_cell = parts[10]
 
         # Extract file path from markdown link [`path`](file://...path)
         m = re.search(r"\[`([^`]+)`\]", source_cell)
