@@ -105,6 +105,8 @@ reports/
 !/reports/entropy_keyword_fp_audit.json
 !/reports/secrets_side_effects_audit.json
 !/reports/spacy_rule_filtered_full_counts.json
+!/reports/structured_gold_evaluation.json
+!/reports/final_indicator_table.md
 
 # ==========================================
 # IDEs & Editors

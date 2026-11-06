@@ -1,0 +1,1620 @@
+{
+  "commit_sha": "bcdf222292d0f3e001f439cb9eaf3375a7f908d7",
+  "methodology": "Evaluasi K1 (kebocoran) dan K2 (recall) dari label emas data terstruktur (NIK, NPWP, email, telepon, kartu, API key). Memisahkan secara tegas himpunan independen, terpakai, dan 5 himpunan kanonis.",
+  "canonical_datasets": {
+    "SYNTH-DEV": {
+      "dataset_name": "SYNTH-DEV",
+      "status_label": "tuning (tandai: 0 label emas terstruktur)",
+      "file": "eval/ner_diagnosis/artifacts/synthetic_person_prompts.jsonl",
+      "prompt_count": 500,
+      "total_gold_structured_entities": 0,
+      "total_recalled": 0,
+      "total_fn": 0,
+      "overall_recall_pct": 100.0,
+      "overall_recall_95ci": [
+        0.0,
+        0.0
+      ],
+      "total_leaked": 0,
+      "overall_leakage_pct": 0.0,
+      "overall_leakage_95ci": [
+        0.0,
+        0.0
+      ],
+      "per_type": {
+        "ID_NIK": {
+          "type_name": "NIK",
+          "gold_entities": 0,
+          "recalled_entities": 0,
+          "fn_entities": 0,
+          "recall_pct": 100.0,
+          "recall_95ci": [
+            0.0,
+            0.0
+          ],
+          "leaked_entities": 0,
+          "leakage_pct": 0.0,
+          "leakage_95ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "ID_NPWP": {
+          "type_name": "NPWP",
+          "gold_entities": 0,
+          "recalled_entities": 0,
+          "fn_entities": 0,
+          "recall_pct": 100.0,
+          "recall_95ci": [
+            0.0,
+            0.0
+          ],
+          "leaked_entities": 0,
+          "leakage_pct": 0.0,
+          "leakage_95ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "EMAIL_ADDRESS": {
+          "type_name": "email",
+          "gold_entities": 0,
+          "recalled_entities": 0,
+          "fn_entities": 0,
+          "recall_pct": 100.0,
+          "recall_95ci": [
+            0.0,
+            0.0
+          ],
+          "leaked_entities": 0,
+          "leakage_pct": 0.0,
+          "leakage_95ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "ID_PHONE": {
+          "type_name": "telepon",
+          "gold_entities": 0,
+          "recalled_entities": 0,
+          "fn_entities": 0,
+          "recall_pct": 100.0,
+          "recall_95ci": [
+            0.0,
+            0.0
+          ],
+          "leaked_entities": 0,
+          "leakage_pct": 0.0,
+          "leakage_95ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "CREDIT_CARD": {
+          "type_name": "kartu",
+          "gold_entities": 0,
+          "recalled_entities": 0,
+          "fn_entities": 0,
+          "recall_pct": 100.0,
+          "recall_95ci": [
+            0.0,
+            0.0
+          ],
+          "leaked_entities": 0,
+          "leakage_pct": 0.0,
+          "leakage_95ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "API_KEY": {
+          "type_name": "API key",
+          "gold_entities": 0,
+          "recalled_entities": 0,
+          "fn_entities": 0,
+          "recall_pct": 100.0,
+          "recall_95ci": [
+            0.0,
+            0.0
+          ],
+          "leaked_entities": 0,
+          "leakage_pct": 0.0,
+          "leakage_95ci": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "SYNTH-TEST-2": {
+      "dataset_name": "SYNTH-TEST-2",
+      "status_label": "terpakai (0 label emas terstruktur)",
+      "file": "eval/ner_diagnosis/artifacts/synth_test2_frozen.jsonl",
+      "prompt_count": 500,
+      "total_gold_structured_entities": 0,
+      "total_recalled": 0,
+      "total_fn": 0,
+      "overall_recall_pct": 100.0,
+      "overall_recall_95ci": [
+        0.0,
+        0.0
+      ],
+      "total_leaked": 0,
+      "overall_leakage_pct": 0.0,
+      "overall_leakage_95ci": [
+        0.0,
+        0.0
+      ],
+      "per_type": {
+        "ID_NIK": {
+          "type_name": "NIK",
+          "gold_entities": 0,
+          "recalled_entities": 0,
+          "fn_entities": 0,
+          "recall_pct": 100.0,
+          "recall_95ci": [
+            0.0,
+            0.0
+          ],
+          "leaked_entities": 0,
+          "leakage_pct": 0.0,
+          "leakage_95ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "ID_NPWP": {
+          "type_name": "NPWP",
+          "gold_entities": 0,
+          "recalled_entities": 0,
+          "fn_entities": 0,
+          "recall_pct": 100.0,
+          "recall_95ci": [
+            0.0,
+            0.0
+          ],
+          "leaked_entities": 0,
+          "leakage_pct": 0.0,
+          "leakage_95ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "EMAIL_ADDRESS": {
+          "type_name": "email",
+          "gold_entities": 0,
+          "recalled_entities": 0,
+          "fn_entities": 0,
+          "recall_pct": 100.0,
+          "recall_95ci": [
+            0.0,
+            0.0
+          ],
+          "leaked_entities": 0,
+          "leakage_pct": 0.0,
+          "leakage_95ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "ID_PHONE": {
+          "type_name": "telepon",
+          "gold_entities": 0,
+          "recalled_entities": 0,
+          "fn_entities": 0,
+          "recall_pct": 100.0,
+          "recall_95ci": [
+            0.0,
+            0.0
+          ],
+          "leaked_entities": 0,
+          "leakage_pct": 0.0,
+          "leakage_95ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "CREDIT_CARD": {
+          "type_name": "kartu",
+          "gold_entities": 0,
+          "recalled_entities": 0,
+          "fn_entities": 0,
+          "recall_pct": 100.0,
+          "recall_95ci": [
+            0.0,
+            0.0
+          ],
+          "leaked_entities": 0,
+          "leakage_pct": 0.0,
+          "leakage_95ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "API_KEY": {
+          "type_name": "API key",
+          "gold_entities": 0,
+          "recalled_entities": 0,
+          "fn_entities": 0,
+          "recall_pct": 100.0,
+          "recall_95ci": [
+            0.0,
+            0.0
+          ],
+          "leaked_entities": 0,
+          "leakage_pct": 0.0,
+          "leakage_95ci": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "SYNTH-TEST-3": {
+      "dataset_name": "SYNTH-TEST-3",
+      "status_label": "independen (0 label emas terstruktur)",
+      "file": "eval/ner_diagnosis/artifacts/synth_test3_500_prompts.jsonl",
+      "prompt_count": 500,
+      "total_gold_structured_entities": 0,
+      "total_recalled": 0,
+      "total_fn": 0,
+      "overall_recall_pct": 100.0,
+      "overall_recall_95ci": [
+        0.0,
+        0.0
+      ],
+      "total_leaked": 0,
+      "overall_leakage_pct": 0.0,
+      "overall_leakage_95ci": [
+        0.0,
+        0.0
+      ],
+      "per_type": {
+        "ID_NIK": {
+          "type_name": "NIK",
+          "gold_entities": 0,
+          "recalled_entities": 0,
+          "fn_entities": 0,
+          "recall_pct": 100.0,
+          "recall_95ci": [
+            0.0,
+            0.0
+          ],
+          "leaked_entities": 0,
+          "leakage_pct": 0.0,
+          "leakage_95ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "ID_NPWP": {
+          "type_name": "NPWP",
+          "gold_entities": 0,
+          "recalled_entities": 0,
+          "fn_entities": 0,
+          "recall_pct": 100.0,
+          "recall_95ci": [
+            0.0,
+            0.0
+          ],
+          "leaked_entities": 0,
+          "leakage_pct": 0.0,
+          "leakage_95ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "EMAIL_ADDRESS": {
+          "type_name": "email",
+          "gold_entities": 0,
+          "recalled_entities": 0,
+          "fn_entities": 0,
+          "recall_pct": 100.0,
+          "recall_95ci": [
+            0.0,
+            0.0
+          ],
+          "leaked_entities": 0,
+          "leakage_pct": 0.0,
+          "leakage_95ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "ID_PHONE": {
+          "type_name": "telepon",
+          "gold_entities": 0,
+          "recalled_entities": 0,
+          "fn_entities": 0,
+          "recall_pct": 100.0,
+          "recall_95ci": [
+            0.0,
+            0.0
+          ],
+          "leaked_entities": 0,
+          "leakage_pct": 0.0,
+          "leakage_95ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "CREDIT_CARD": {
+          "type_name": "kartu",
+          "gold_entities": 0,
+          "recalled_entities": 0,
+          "fn_entities": 0,
+          "recall_pct": 100.0,
+          "recall_95ci": [
+            0.0,
+            0.0
+          ],
+          "leaked_entities": 0,
+          "leakage_pct": 0.0,
+          "leakage_95ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "API_KEY": {
+          "type_name": "API key",
+          "gold_entities": 0,
+          "recalled_entities": 0,
+          "fn_entities": 0,
+          "recall_pct": 100.0,
+          "recall_95ci": [
+            0.0,
+            0.0
+          ],
+          "leaked_entities": 0,
+          "leakage_pct": 0.0,
+          "leakage_95ci": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "LONG-TEST": {
+      "dataset_name": "LONG-TEST",
+      "status_label": "terpakai (0 label emas terstruktur)",
+      "file": "eval/ner_diagnosis/artifacts/long_test_100_prompts.jsonl",
+      "prompt_count": 100,
+      "total_gold_structured_entities": 0,
+      "total_recalled": 0,
+      "total_fn": 0,
+      "overall_recall_pct": 100.0,
+      "overall_recall_95ci": [
+        0.0,
+        0.0
+      ],
+      "total_leaked": 0,
+      "overall_leakage_pct": 0.0,
+      "overall_leakage_95ci": [
+        0.0,
+        0.0
+      ],
+      "per_type": {
+        "ID_NIK": {
+          "type_name": "NIK",
+          "gold_entities": 0,
+          "recalled_entities": 0,
+          "fn_entities": 0,
+          "recall_pct": 100.0,
+          "recall_95ci": [
+            0.0,
+            0.0
+          ],
+          "leaked_entities": 0,
+          "leakage_pct": 0.0,
+          "leakage_95ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "ID_NPWP": {
+          "type_name": "NPWP",
+          "gold_entities": 0,
+          "recalled_entities": 0,
+          "fn_entities": 0,
+          "recall_pct": 100.0,
+          "recall_95ci": [
+            0.0,
+            0.0
+          ],
+          "leaked_entities": 0,
+          "leakage_pct": 0.0,
+          "leakage_95ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "EMAIL_ADDRESS": {
+          "type_name": "email",
+          "gold_entities": 0,
+          "recalled_entities": 0,
+          "fn_entities": 0,
+          "recall_pct": 100.0,
+          "recall_95ci": [
+            0.0,
+            0.0
+          ],
+          "leaked_entities": 0,
+          "leakage_pct": 0.0,
+          "leakage_95ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "ID_PHONE": {
+          "type_name": "telepon",
+          "gold_entities": 0,
+          "recalled_entities": 0,
+          "fn_entities": 0,
+          "recall_pct": 100.0,
+          "recall_95ci": [
+            0.0,
+            0.0
+          ],
+          "leaked_entities": 0,
+          "leakage_pct": 0.0,
+          "leakage_95ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "CREDIT_CARD": {
+          "type_name": "kartu",
+          "gold_entities": 0,
+          "recalled_entities": 0,
+          "fn_entities": 0,
+          "recall_pct": 100.0,
+          "recall_95ci": [
+            0.0,
+            0.0
+          ],
+          "leaked_entities": 0,
+          "leakage_pct": 0.0,
+          "leakage_95ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "API_KEY": {
+          "type_name": "API key",
+          "gold_entities": 0,
+          "recalled_entities": 0,
+          "fn_entities": 0,
+          "recall_pct": 100.0,
+          "recall_95ci": [
+            0.0,
+            0.0
+          ],
+          "leaked_entities": 0,
+          "leakage_pct": 0.0,
+          "leakage_95ci": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "LONG-TEST-2": {
+      "dataset_name": "LONG-TEST-2",
+      "status_label": "independen (0 label emas terstruktur)",
+      "file": "eval/ner_diagnosis/artifacts/long_test2_100_prompts.jsonl",
+      "prompt_count": 100,
+      "total_gold_structured_entities": 0,
+      "total_recalled": 0,
+      "total_fn": 0,
+      "overall_recall_pct": 100.0,
+      "overall_recall_95ci": [
+        0.0,
+        0.0
+      ],
+      "total_leaked": 0,
+      "overall_leakage_pct": 0.0,
+      "overall_leakage_95ci": [
+        0.0,
+        0.0
+      ],
+      "per_type": {
+        "ID_NIK": {
+          "type_name": "NIK",
+          "gold_entities": 0,
+          "recalled_entities": 0,
+          "fn_entities": 0,
+          "recall_pct": 100.0,
+          "recall_95ci": [
+            0.0,
+            0.0
+          ],
+          "leaked_entities": 0,
+          "leakage_pct": 0.0,
+          "leakage_95ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "ID_NPWP": {
+          "type_name": "NPWP",
+          "gold_entities": 0,
+          "recalled_entities": 0,
+          "fn_entities": 0,
+          "recall_pct": 100.0,
+          "recall_95ci": [
+            0.0,
+            0.0
+          ],
+          "leaked_entities": 0,
+          "leakage_pct": 0.0,
+          "leakage_95ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "EMAIL_ADDRESS": {
+          "type_name": "email",
+          "gold_entities": 0,
+          "recalled_entities": 0,
+          "fn_entities": 0,
+          "recall_pct": 100.0,
+          "recall_95ci": [
+            0.0,
+            0.0
+          ],
+          "leaked_entities": 0,
+          "leakage_pct": 0.0,
+          "leakage_95ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "ID_PHONE": {
+          "type_name": "telepon",
+          "gold_entities": 0,
+          "recalled_entities": 0,
+          "fn_entities": 0,
+          "recall_pct": 100.0,
+          "recall_95ci": [
+            0.0,
+            0.0
+          ],
+          "leaked_entities": 0,
+          "leakage_pct": 0.0,
+          "leakage_95ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "CREDIT_CARD": {
+          "type_name": "kartu",
+          "gold_entities": 0,
+          "recalled_entities": 0,
+          "fn_entities": 0,
+          "recall_pct": 100.0,
+          "recall_95ci": [
+            0.0,
+            0.0
+          ],
+          "leaked_entities": 0,
+          "leakage_pct": 0.0,
+          "leakage_95ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "API_KEY": {
+          "type_name": "API key",
+          "gold_entities": 0,
+          "recalled_entities": 0,
+          "fn_entities": 0,
+          "recall_pct": 100.0,
+          "recall_95ci": [
+            0.0,
+            0.0
+          ],
+          "leaked_entities": 0,
+          "leakage_pct": 0.0,
+          "leakage_95ci": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    }
+  },
+  "structured_independent_datasets": {
+    "Format Variation v3": {
+      "dataset_name": "Format Variation v3",
+      "status_label": "independen (seed 20261105, 0 overlap)",
+      "file": "eval/ner_diagnosis/artifacts/format_variation_test_v3.jsonl",
+      "prompt_count": 240,
+      "total_gold_structured_entities": 194,
+      "total_recalled": 163,
+      "total_fn": 31,
+      "overall_recall_pct": 84.02,
+      "overall_recall_95ci": [
+        78.21,
+        88.51
+      ],
+      "total_leaked": 29,
+      "overall_leakage_pct": 14.95,
+      "overall_leakage_95ci": [
+        10.61,
+        20.64
+      ],
+      "per_type": {
+        "ID_NIK": {
+          "type_name": "NIK",
+          "gold_entities": 70,
+          "recalled_entities": 58,
+          "fn_entities": 12,
+          "recall_pct": 82.86,
+          "recall_95ci": [
+            72.38,
+            89.91
+          ],
+          "leaked_entities": 10,
+          "leakage_pct": 14.29,
+          "leakage_95ci": [
+            7.95,
+            24.34
+          ]
+        },
+        "ID_NPWP": {
+          "type_name": "NPWP",
+          "gold_entities": 30,
+          "recalled_entities": 30,
+          "fn_entities": 0,
+          "recall_pct": 100.0,
+          "recall_95ci": [
+            88.65,
+            100.0
+          ],
+          "leaked_entities": 0,
+          "leakage_pct": 0.0,
+          "leakage_95ci": [
+            0.0,
+            11.35
+          ]
+        },
+        "EMAIL_ADDRESS": {
+          "type_name": "email",
+          "gold_entities": 0,
+          "recalled_entities": 0,
+          "fn_entities": 0,
+          "recall_pct": 100.0,
+          "recall_95ci": [
+            0.0,
+            0.0
+          ],
+          "leaked_entities": 0,
+          "leakage_pct": 0.0,
+          "leakage_95ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "ID_PHONE": {
+          "type_name": "telepon",
+          "gold_entities": 94,
+          "recalled_entities": 75,
+          "fn_entities": 19,
+          "recall_pct": 79.79,
+          "recall_95ci": [
+            70.57,
+            86.66
+          ],
+          "leaked_entities": 19,
+          "leakage_pct": 20.21,
+          "leakage_95ci": [
+            13.34,
+            29.43
+          ]
+        },
+        "CREDIT_CARD": {
+          "type_name": "kartu",
+          "gold_entities": 0,
+          "recalled_entities": 0,
+          "fn_entities": 0,
+          "recall_pct": 100.0,
+          "recall_95ci": [
+            0.0,
+            0.0
+          ],
+          "leaked_entities": 0,
+          "leakage_pct": 0.0,
+          "leakage_95ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "API_KEY": {
+          "type_name": "API key",
+          "gold_entities": 0,
+          "recalled_entities": 0,
+          "fn_entities": 0,
+          "recall_pct": 100.0,
+          "recall_95ci": [
+            0.0,
+            0.0
+          ],
+          "leaked_entities": 0,
+          "leakage_pct": 0.0,
+          "leakage_95ci": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "Fresh Secrets": {
+      "dataset_name": "Fresh Secrets",
+      "status_label": "independen (seed 202611059, 0 overlap)",
+      "file": "eval/ner_diagnosis/artifacts/fresh_secrets_frozen_dataset.jsonl",
+      "prompt_count": 180,
+      "total_gold_structured_entities": 180,
+      "total_recalled": 180,
+      "total_fn": 0,
+      "overall_recall_pct": 100.0,
+      "overall_recall_95ci": [
+        97.91,
+        100.0
+      ],
+      "total_leaked": 0,
+      "overall_leakage_pct": 0.0,
+      "overall_leakage_95ci": [
+        0.0,
+        2.09
+      ],
+      "per_type": {
+        "ID_NIK": {
+          "type_name": "NIK",
+          "gold_entities": 0,
+          "recalled_entities": 0,
+          "fn_entities": 0,
+          "recall_pct": 100.0,
+          "recall_95ci": [
+            0.0,
+            0.0
+          ],
+          "leaked_entities": 0,
+          "leakage_pct": 0.0,
+          "leakage_95ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "ID_NPWP": {
+          "type_name": "NPWP",
+          "gold_entities": 0,
+          "recalled_entities": 0,
+          "fn_entities": 0,
+          "recall_pct": 100.0,
+          "recall_95ci": [
+            0.0,
+            0.0
+          ],
+          "leaked_entities": 0,
+          "leakage_pct": 0.0,
+          "leakage_95ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "EMAIL_ADDRESS": {
+          "type_name": "email",
+          "gold_entities": 0,
+          "recalled_entities": 0,
+          "fn_entities": 0,
+          "recall_pct": 100.0,
+          "recall_95ci": [
+            0.0,
+            0.0
+          ],
+          "leaked_entities": 0,
+          "leakage_pct": 0.0,
+          "leakage_95ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "ID_PHONE": {
+          "type_name": "telepon",
+          "gold_entities": 0,
+          "recalled_entities": 0,
+          "fn_entities": 0,
+          "recall_pct": 100.0,
+          "recall_95ci": [
+            0.0,
+            0.0
+          ],
+          "leaked_entities": 0,
+          "leakage_pct": 0.0,
+          "leakage_95ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "CREDIT_CARD": {
+          "type_name": "kartu",
+          "gold_entities": 60,
+          "recalled_entities": 60,
+          "fn_entities": 0,
+          "recall_pct": 100.0,
+          "recall_95ci": [
+            93.98,
+            100.0
+          ],
+          "leaked_entities": 0,
+          "leakage_pct": 0.0,
+          "leakage_95ci": [
+            0.0,
+            6.02
+          ]
+        },
+        "API_KEY": {
+          "type_name": "API key",
+          "gold_entities": 120,
+          "recalled_entities": 120,
+          "fn_entities": 0,
+          "recall_pct": 100.0,
+          "recall_95ci": [
+            96.9,
+            100.0
+          ],
+          "leaked_entities": 0,
+          "leakage_pct": 0.0,
+          "leakage_95ci": [
+            0.0,
+            3.1
+          ]
+        }
+      }
+    }
+  },
+  "structured_independent_aggregate": {
+    "group_name": "Total Independen Terstruktur",
+    "status_label": "independen",
+    "total_prompts": 420,
+    "total_gold_structured_entities": 374,
+    "total_recalled": 343,
+    "total_fn": 31,
+    "overall_recall_pct": 91.71,
+    "overall_recall_95ci": [
+      88.47,
+      94.1
+    ],
+    "total_leaked": 29,
+    "overall_leakage_pct": 7.75,
+    "overall_leakage_95ci": [
+      5.45,
+      10.91
+    ],
+    "per_type": {
+      "ID_NIK": {
+        "type_name": "NIK",
+        "gold_entities": 70,
+        "recalled_entities": 58,
+        "fn_entities": 12,
+        "recall_pct": 82.86,
+        "recall_95ci": [
+          72.38,
+          89.91
+        ],
+        "leaked_entities": 10,
+        "leakage_pct": 14.29,
+        "leakage_95ci": [
+          7.95,
+          24.34
+        ]
+      },
+      "ID_NPWP": {
+        "type_name": "NPWP",
+        "gold_entities": 30,
+        "recalled_entities": 30,
+        "fn_entities": 0,
+        "recall_pct": 100.0,
+        "recall_95ci": [
+          88.65,
+          100.0
+        ],
+        "leaked_entities": 0,
+        "leakage_pct": 0.0,
+        "leakage_95ci": [
+          0.0,
+          11.35
+        ]
+      },
+      "EMAIL_ADDRESS": {
+        "type_name": "email",
+        "gold_entities": 0,
+        "recalled_entities": 0,
+        "fn_entities": 0,
+        "recall_pct": 100.0,
+        "recall_95ci": [
+          0.0,
+          0.0
+        ],
+        "leaked_entities": 0,
+        "leakage_pct": 0.0,
+        "leakage_95ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "ID_PHONE": {
+        "type_name": "telepon",
+        "gold_entities": 94,
+        "recalled_entities": 75,
+        "fn_entities": 19,
+        "recall_pct": 79.79,
+        "recall_95ci": [
+          70.57,
+          86.66
+        ],
+        "leaked_entities": 19,
+        "leakage_pct": 20.21,
+        "leakage_95ci": [
+          13.34,
+          29.43
+        ]
+      },
+      "CREDIT_CARD": {
+        "type_name": "kartu",
+        "gold_entities": 60,
+        "recalled_entities": 60,
+        "fn_entities": 0,
+        "recall_pct": 100.0,
+        "recall_95ci": [
+          93.98,
+          100.0
+        ],
+        "leaked_entities": 0,
+        "leakage_pct": 0.0,
+        "leakage_95ci": [
+          0.0,
+          6.02
+        ]
+      },
+      "API_KEY": {
+        "type_name": "API key",
+        "gold_entities": 120,
+        "recalled_entities": 120,
+        "fn_entities": 0,
+        "recall_pct": 100.0,
+        "recall_95ci": [
+          96.9,
+          100.0
+        ],
+        "leaked_entities": 0,
+        "leakage_pct": 0.0,
+        "leakage_95ci": [
+          0.0,
+          3.1
+        ]
+      }
+    }
+  },
+  "structured_used_datasets": {
+    "Format Variation v2": {
+      "dataset_name": "Format Variation v2",
+      "status_label": "terpakai (berbagi seed dengan v1)",
+      "file": "eval/ner_diagnosis/artifacts/format_variation_test_v2.jsonl",
+      "prompt_count": 240,
+      "total_gold_structured_entities": 191,
+      "total_recalled": 163,
+      "total_fn": 28,
+      "overall_recall_pct": 85.34,
+      "overall_recall_95ci": [
+        79.63,
+        89.66
+      ],
+      "total_leaked": 26,
+      "overall_leakage_pct": 13.61,
+      "overall_leakage_95ci": [
+        9.46,
+        19.2
+      ],
+      "per_type": {
+        "ID_NIK": {
+          "type_name": "NIK",
+          "gold_entities": 69,
+          "recalled_entities": 58,
+          "fn_entities": 11,
+          "recall_pct": 84.06,
+          "recall_95ci": [
+            73.67,
+            90.86
+          ],
+          "leaked_entities": 9,
+          "leakage_pct": 13.04,
+          "leakage_95ci": [
+            7.02,
+            22.97
+          ]
+        },
+        "ID_NPWP": {
+          "type_name": "NPWP",
+          "gold_entities": 30,
+          "recalled_entities": 30,
+          "fn_entities": 0,
+          "recall_pct": 100.0,
+          "recall_95ci": [
+            88.65,
+            100.0
+          ],
+          "leaked_entities": 0,
+          "leakage_pct": 0.0,
+          "leakage_95ci": [
+            0.0,
+            11.35
+          ]
+        },
+        "EMAIL_ADDRESS": {
+          "type_name": "email",
+          "gold_entities": 0,
+          "recalled_entities": 0,
+          "fn_entities": 0,
+          "recall_pct": 100.0,
+          "recall_95ci": [
+            0.0,
+            0.0
+          ],
+          "leaked_entities": 0,
+          "leakage_pct": 0.0,
+          "leakage_95ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "ID_PHONE": {
+          "type_name": "telepon",
+          "gold_entities": 92,
+          "recalled_entities": 75,
+          "fn_entities": 17,
+          "recall_pct": 81.52,
+          "recall_95ci": [
+            72.39,
+            88.13
+          ],
+          "leaked_entities": 17,
+          "leakage_pct": 18.48,
+          "leakage_95ci": [
+            11.87,
+            27.61
+          ]
+        },
+        "CREDIT_CARD": {
+          "type_name": "kartu",
+          "gold_entities": 0,
+          "recalled_entities": 0,
+          "fn_entities": 0,
+          "recall_pct": 100.0,
+          "recall_95ci": [
+            0.0,
+            0.0
+          ],
+          "leaked_entities": 0,
+          "leakage_pct": 0.0,
+          "leakage_95ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "API_KEY": {
+          "type_name": "API key",
+          "gold_entities": 0,
+          "recalled_entities": 0,
+          "fn_entities": 0,
+          "recall_pct": 100.0,
+          "recall_95ci": [
+            0.0,
+            0.0
+          ],
+          "leaked_entities": 0,
+          "leakage_pct": 0.0,
+          "leakage_95ci": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "Secrets 300": {
+      "dataset_name": "Secrets 300",
+      "status_label": "terpakai (eksplorasi)",
+      "file": "eval/ner_diagnosis/artifacts/secrets_eval_300.jsonl",
+      "prompt_count": 300,
+      "total_gold_structured_entities": 200,
+      "total_recalled": 200,
+      "total_fn": 0,
+      "overall_recall_pct": 100.0,
+      "overall_recall_95ci": [
+        98.12,
+        100.0
+      ],
+      "total_leaked": 0,
+      "overall_leakage_pct": 0.0,
+      "overall_leakage_95ci": [
+        0.0,
+        1.88
+      ],
+      "per_type": {
+        "ID_NIK": {
+          "type_name": "NIK",
+          "gold_entities": 0,
+          "recalled_entities": 0,
+          "fn_entities": 0,
+          "recall_pct": 100.0,
+          "recall_95ci": [
+            0.0,
+            0.0
+          ],
+          "leaked_entities": 0,
+          "leakage_pct": 0.0,
+          "leakage_95ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "ID_NPWP": {
+          "type_name": "NPWP",
+          "gold_entities": 0,
+          "recalled_entities": 0,
+          "fn_entities": 0,
+          "recall_pct": 100.0,
+          "recall_95ci": [
+            0.0,
+            0.0
+          ],
+          "leaked_entities": 0,
+          "leakage_pct": 0.0,
+          "leakage_95ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "EMAIL_ADDRESS": {
+          "type_name": "email",
+          "gold_entities": 0,
+          "recalled_entities": 0,
+          "fn_entities": 0,
+          "recall_pct": 100.0,
+          "recall_95ci": [
+            0.0,
+            0.0
+          ],
+          "leaked_entities": 0,
+          "leakage_pct": 0.0,
+          "leakage_95ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "ID_PHONE": {
+          "type_name": "telepon",
+          "gold_entities": 0,
+          "recalled_entities": 0,
+          "fn_entities": 0,
+          "recall_pct": 100.0,
+          "recall_95ci": [
+            0.0,
+            0.0
+          ],
+          "leaked_entities": 0,
+          "leakage_pct": 0.0,
+          "leakage_95ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "CREDIT_CARD": {
+          "type_name": "kartu",
+          "gold_entities": 100,
+          "recalled_entities": 100,
+          "fn_entities": 0,
+          "recall_pct": 100.0,
+          "recall_95ci": [
+            96.3,
+            100.0
+          ],
+          "leaked_entities": 0,
+          "leakage_pct": 0.0,
+          "leakage_95ci": [
+            0.0,
+            3.7
+          ]
+        },
+        "API_KEY": {
+          "type_name": "API key",
+          "gold_entities": 100,
+          "recalled_entities": 100,
+          "fn_entities": 0,
+          "recall_pct": 100.0,
+          "recall_95ci": [
+            96.3,
+            100.0
+          ],
+          "leaked_entities": 0,
+          "leakage_pct": 0.0,
+          "leakage_95ci": [
+            0.0,
+            3.7
+          ]
+        }
+      }
+    },
+    "NPWP Frozen": {
+      "dataset_name": "NPWP Frozen",
+      "status_label": "terpakai (analisis NPWP)",
+      "file": "eval/ner_diagnosis/artifacts/npwp_frozen_dataset.jsonl",
+      "prompt_count": 210,
+      "total_gold_structured_entities": 230,
+      "total_recalled": 230,
+      "total_fn": 0,
+      "overall_recall_pct": 100.0,
+      "overall_recall_95ci": [
+        98.36,
+        100.0
+      ],
+      "total_leaked": 0,
+      "overall_leakage_pct": 0.0,
+      "overall_leakage_95ci": [
+        0.0,
+        1.64
+      ],
+      "per_type": {
+        "ID_NIK": {
+          "type_name": "NIK",
+          "gold_entities": 20,
+          "recalled_entities": 20,
+          "fn_entities": 0,
+          "recall_pct": 100.0,
+          "recall_95ci": [
+            83.89,
+            100.0
+          ],
+          "leaked_entities": 0,
+          "leakage_pct": 0.0,
+          "leakage_95ci": [
+            0.0,
+            16.11
+          ]
+        },
+        "ID_NPWP": {
+          "type_name": "NPWP",
+          "gold_entities": 190,
+          "recalled_entities": 190,
+          "fn_entities": 0,
+          "recall_pct": 100.0,
+          "recall_95ci": [
+            98.02,
+            100.0
+          ],
+          "leaked_entities": 0,
+          "leakage_pct": 0.0,
+          "leakage_95ci": [
+            0.0,
+            1.98
+          ]
+        },
+        "EMAIL_ADDRESS": {
+          "type_name": "email",
+          "gold_entities": 0,
+          "recalled_entities": 0,
+          "fn_entities": 0,
+          "recall_pct": 100.0,
+          "recall_95ci": [
+            0.0,
+            0.0
+          ],
+          "leaked_entities": 0,
+          "leakage_pct": 0.0,
+          "leakage_95ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "ID_PHONE": {
+          "type_name": "telepon",
+          "gold_entities": 20,
+          "recalled_entities": 20,
+          "fn_entities": 0,
+          "recall_pct": 100.0,
+          "recall_95ci": [
+            83.89,
+            100.0
+          ],
+          "leaked_entities": 0,
+          "leakage_pct": 0.0,
+          "leakage_95ci": [
+            0.0,
+            16.11
+          ]
+        },
+        "CREDIT_CARD": {
+          "type_name": "kartu",
+          "gold_entities": 0,
+          "recalled_entities": 0,
+          "fn_entities": 0,
+          "recall_pct": 100.0,
+          "recall_95ci": [
+            0.0,
+            0.0
+          ],
+          "leaked_entities": 0,
+          "leakage_pct": 0.0,
+          "leakage_95ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "API_KEY": {
+          "type_name": "API key",
+          "gold_entities": 0,
+          "recalled_entities": 0,
+          "fn_entities": 0,
+          "recall_pct": 100.0,
+          "recall_95ci": [
+            0.0,
+            0.0
+          ],
+          "leaked_entities": 0,
+          "leakage_pct": 0.0,
+          "leakage_95ci": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "English Prompts": {
+      "dataset_name": "English Prompts",
+      "status_label": "terpakai (email & person)",
+      "file": "eval/ner_diagnosis/artifacts/english_test_50_prompts.jsonl",
+      "prompt_count": 50,
+      "total_gold_structured_entities": 15,
+      "total_recalled": 15,
+      "total_fn": 0,
+      "overall_recall_pct": 100.0,
+      "overall_recall_95ci": [
+        79.61,
+        100.0
+      ],
+      "total_leaked": 0,
+      "overall_leakage_pct": 0.0,
+      "overall_leakage_95ci": [
+        0.0,
+        20.39
+      ],
+      "per_type": {
+        "ID_NIK": {
+          "type_name": "NIK",
+          "gold_entities": 0,
+          "recalled_entities": 0,
+          "fn_entities": 0,
+          "recall_pct": 100.0,
+          "recall_95ci": [
+            0.0,
+            0.0
+          ],
+          "leaked_entities": 0,
+          "leakage_pct": 0.0,
+          "leakage_95ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "ID_NPWP": {
+          "type_name": "NPWP",
+          "gold_entities": 0,
+          "recalled_entities": 0,
+          "fn_entities": 0,
+          "recall_pct": 100.0,
+          "recall_95ci": [
+            0.0,
+            0.0
+          ],
+          "leaked_entities": 0,
+          "leakage_pct": 0.0,
+          "leakage_95ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "EMAIL_ADDRESS": {
+          "type_name": "email",
+          "gold_entities": 15,
+          "recalled_entities": 15,
+          "fn_entities": 0,
+          "recall_pct": 100.0,
+          "recall_95ci": [
+            79.61,
+            100.0
+          ],
+          "leaked_entities": 0,
+          "leakage_pct": 0.0,
+          "leakage_95ci": [
+            0.0,
+            20.39
+          ]
+        },
+        "ID_PHONE": {
+          "type_name": "telepon",
+          "gold_entities": 0,
+          "recalled_entities": 0,
+          "fn_entities": 0,
+          "recall_pct": 100.0,
+          "recall_95ci": [
+            0.0,
+            0.0
+          ],
+          "leaked_entities": 0,
+          "leakage_pct": 0.0,
+          "leakage_95ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "CREDIT_CARD": {
+          "type_name": "kartu",
+          "gold_entities": 0,
+          "recalled_entities": 0,
+          "fn_entities": 0,
+          "recall_pct": 100.0,
+          "recall_95ci": [
+            0.0,
+            0.0
+          ],
+          "leaked_entities": 0,
+          "leakage_pct": 0.0,
+          "leakage_95ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "API_KEY": {
+          "type_name": "API key",
+          "gold_entities": 0,
+          "recalled_entities": 0,
+          "fn_entities": 0,
+          "recall_pct": 100.0,
+          "recall_95ci": [
+            0.0,
+            0.0
+          ],
+          "leaked_entities": 0,
+          "leakage_pct": 0.0,
+          "leakage_95ci": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    }
+  },
+  "structured_used_aggregate": {
+    "group_name": "Total Terpakai / Tuning Terstruktur",
+    "status_label": "terpakai",
+    "total_prompts": 800,
+    "total_gold_structured_entities": 636,
+    "total_recalled": 608,
+    "total_fn": 28,
+    "overall_recall_pct": 95.6,
+    "overall_recall_95ci": [
+      93.71,
+      96.94
+    ],
+    "total_leaked": 26,
+    "overall_leakage_pct": 4.09,
+    "overall_leakage_95ci": [
+      2.8,
+      5.92
+    ],
+    "per_type": {
+      "ID_NIK": {
+        "type_name": "NIK",
+        "gold_entities": 89,
+        "recalled_entities": 78,
+        "fn_entities": 11,
+        "recall_pct": 87.64,
+        "recall_95ci": [
+          79.21,
+          92.96
+        ],
+        "leaked_entities": 9,
+        "leakage_pct": 10.11,
+        "leakage_95ci": [
+          5.41,
+          18.11
+        ]
+      },
+      "ID_NPWP": {
+        "type_name": "NPWP",
+        "gold_entities": 220,
+        "recalled_entities": 220,
+        "fn_entities": 0,
+        "recall_pct": 100.0,
+        "recall_95ci": [
+          98.28,
+          100.0
+        ],
+        "leaked_entities": 0,
+        "leakage_pct": 0.0,
+        "leakage_95ci": [
+          0.0,
+          1.72
+        ]
+      },
+      "EMAIL_ADDRESS": {
+        "type_name": "email",
+        "gold_entities": 15,
+        "recalled_entities": 15,
+        "fn_entities": 0,
+        "recall_pct": 100.0,
+        "recall_95ci": [
+          79.61,
+          100.0
+        ],
+        "leaked_entities": 0,
+        "leakage_pct": 0.0,
+        "leakage_95ci": [
+          0.0,
+          20.39
+        ]
+      },
+      "ID_PHONE": {
+        "type_name": "telepon",
+        "gold_entities": 112,
+        "recalled_entities": 95,
+        "fn_entities": 17,
+        "recall_pct": 84.82,
+        "recall_95ci": [
+          77.03,
+          90.3
+        ],
+        "leaked_entities": 17,
+        "leakage_pct": 15.18,
+        "leakage_95ci": [
+          9.7,
+          22.97
+        ]
+      },
+      "CREDIT_CARD": {
+        "type_name": "kartu",
+        "gold_entities": 100,
+        "recalled_entities": 100,
+        "fn_entities": 0,
+        "recall_pct": 100.0,
+        "recall_95ci": [
+          96.3,
+          100.0
+        ],
+        "leaked_entities": 0,
+        "leakage_pct": 0.0,
+        "leakage_95ci": [
+          0.0,
+          3.7
+        ]
+      },
+      "API_KEY": {
+        "type_name": "API key",
+        "gold_entities": 100,
+        "recalled_entities": 100,
+        "fn_entities": 0,
+        "recall_pct": 100.0,
+        "recall_95ci": [
+          96.3,
+          100.0
+        ],
+        "leaked_entities": 0,
+        "leakage_pct": 0.0,
+        "leakage_95ci": [
+          0.0,
+          3.7
+        ]
+      }
+    }
+  }
+}

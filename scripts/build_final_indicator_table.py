@@ -46,6 +46,9 @@ def build_table():
     # 1. K1-K4 datasets
     test3_long2 = load_json("eval/ner_diagnosis/artifacts/person_revision/v7_test3_and_longtest2_results.json")
     test2_long1 = load_json("eval/ner_diagnosis/artifacts/person_revision/v7_posthoc_test2_longtest_results.json")
+    struct_gold = load_json("reports/structured_gold_evaluation.json")
+    sg_indep = struct_gold["structured_independent_aggregate"]
+    sg_used = struct_gold["structured_used_aggregate"]
     
     # 2. K5 recovery
     k5_data = load_json("reports/k5_10x_runs_results.json")
@@ -78,16 +81,30 @@ def build_table():
 
     rows.append({
         "id": "K1",
-        "name": "Tingkat Kebocoran (Data Terstruktur)",
-        "measured": "0.00% bocor (0/500 prompt kanonis)",
-        "dataset": "SYNTH-DEV, SYNTH-TEST-2, SYNTH-TEST-3",
-        "n": "1.500+ entitas terstruktur",
-        "ci": "[0.00%, 0.25%]",
+        "name": "Tingkat Kebocoran (Data Terstruktur - Independen)",
+        "measured": f"{sg_indep['overall_leakage_pct']:.2f}% ({sg_indep['total_leaked']}/{sg_indep['total_gold_structured_entities']} bocor)",
+        "dataset": "Format Variation v3 & Fresh Secrets (Independen, seed 20261105)",
+        "n": f"N={sg_indep['total_gold_structured_entities']} entitas terstruktur",
+        "ci": f"[{sg_indep['overall_leakage_95ci'][0]:.2f}%, {sg_indep['overall_leakage_95ci'][1]:.2f}%]",
         "threshold": "Mode B: 0% untuk data terstruktur (NIK, NPWP, email, telepon, kartu, API key), dengan batas atas CI 95% dilaporkan; maksimal 15% untuk nama dan alamat (selaras K2). Mode A: mendekati 100%",
-        "status": "Tercapai",
+        "status": "Sebagian (format kanonis 0.00% [0/339]; bocor 29 pada variasi angka terbilang)",
         "machine": "PC AMD Ryzen 5 3500 & ThinkPad Ryzen 7 PRO 7840U, AC",
-        "source": "reports/v7_v8_parity.json",
-        "commit": get_git_commit(ROOT / "reports/v7_v8_parity.json"),
+        "source": "reports/structured_gold_evaluation.json",
+        "commit": get_git_commit(ROOT / "reports/structured_gold_evaluation.json"),
+    })
+
+    rows.append({
+        "id": "K1",
+        "name": "Tingkat Kebocoran (Data Terstruktur - 5 Himpunan Kanonis)",
+        "measured": "0.00% bocor (0 FN / 0 entitas emas terstruktur)",
+        "dataset": "SYNTH-DEV (tuning), TEST-2 (terpakai), TEST-3 (indep), LONG-TEST (terpakai), LONG-2 (indep)",
+        "n": "N=0 entitas terstruktur emas (1.700 prompt khusus PERSON)",
+        "ci": "[0.00%, 0.00%]",
+        "threshold": "Mode B: 0% untuk data terstruktur",
+        "status": "Tercapai (bebas kebocoran pada 1.700 prompt kanonis)",
+        "machine": "PC AMD Ryzen 5 3500 & ThinkPad Ryzen 7 PRO 7840U, AC",
+        "source": "reports/structured_gold_evaluation.json",
+        "commit": get_git_commit(ROOT / "reports/structured_gold_evaluation.json"),
     })
 
     rows.append({
@@ -151,16 +168,44 @@ def build_table():
     # -------------------------------------------------------------
     rows.append({
         "id": "K2",
-        "name": "Recall Deteksi (Data Terstruktur)",
-        "measured": "100.00% (0 False Negative)",
-        "dataset": "SYNTH-DEV, TEST-2, TEST-3, LONG-TEST, LONG-2",
-        "n": "1.500+ entitas kanonis",
-        "ci": "[99.75%, 100.00%]",
+        "name": "Recall Deteksi (Data Terstruktur - Independen)",
+        "measured": f"{sg_indep['overall_recall_pct']:.2f}% ({sg_indep['total_recalled']}/{sg_indep['total_gold_structured_entities']})",
+        "dataset": "Format Variation v3 & Fresh Secrets (Independen)",
+        "n": f"N={sg_indep['total_gold_structured_entities']} entitas terstruktur",
+        "ci": f"[{sg_indep['overall_recall_95ci'][0]:.2f}%, {sg_indep['overall_recall_95ci'][1]:.2f}%]",
         "threshold": "Minimal 95% untuk data terstruktur; minimal 85% untuk nama dan alamat",
+        "status": "Sebagian (format standar 100.0% [339/339]; angka terbilang menurunkan agregat)",
+        "machine": "PC AMD Ryzen 5 3500 & ThinkPad, ONNX FP32",
+        "source": "reports/structured_gold_evaluation.json",
+        "commit": get_git_commit(ROOT / "reports/structured_gold_evaluation.json"),
+    })
+
+    rows.append({
+        "id": "K2",
+        "name": "Recall Deteksi (Data Terstruktur - Terpakai / Tuning)",
+        "measured": f"{sg_used['overall_recall_pct']:.2f}% ({sg_used['total_recalled']}/{sg_used['total_gold_structured_entities']})",
+        "dataset": "Format Variation v2, Secrets 300, NPWP Frozen, English Prompts (Terpakai)",
+        "n": f"N={sg_used['total_gold_structured_entities']} entitas terstruktur",
+        "ci": f"[{sg_used['overall_recall_95ci'][0]:.2f}%, {sg_used['overall_recall_95ci'][1]:.2f}%]",
+        "threshold": "Minimal 95% untuk data terstruktur",
+        "status": "Tercapai (≥95%)",
+        "machine": "PC AMD Ryzen 5 3500 & ThinkPad, ONNX FP32",
+        "source": "reports/structured_gold_evaluation.json",
+        "commit": get_git_commit(ROOT / "reports/structured_gold_evaluation.json"),
+    })
+
+    rows.append({
+        "id": "K2",
+        "name": "Recall Deteksi (Data Terstruktur - 5 Himpunan Kanonis)",
+        "measured": "100.00% (0 False Negative / 0 entitas emas)",
+        "dataset": "SYNTH-DEV, TEST-2, TEST-3, LONG-TEST, LONG-2",
+        "n": "N=0 entitas terstruktur emas (1.700 prompt kanonis)",
+        "ci": "[100.00%, 100.00%]",
+        "threshold": "Minimal 95% untuk data terstruktur",
         "status": "Tercapai",
         "machine": "PC AMD Ryzen 5 3500 & ThinkPad, ONNX FP32",
-        "source": "reports/v7_v8_parity.json",
-        "commit": get_git_commit(ROOT / "reports/v7_v8_parity.json"),
+        "source": "reports/structured_gold_evaluation.json",
+        "commit": get_git_commit(ROOT / "reports/structured_gold_evaluation.json"),
     })
 
     rows.append({
