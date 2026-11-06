@@ -1,0 +1,7958 @@
+{
+  "dataset_name": "structured_realistic_500",
+  "seed": 20261107,
+  "total_prompts": 500,
+  "positive_prompts": 400,
+  "control_prompts": 100,
+  "total_entities": 720,
+  "entity_counts": {
+    "NIK": 120,
+    "NPWP": 120,
+    "CARD": 120,
+    "EMAIL": 120,
+    "PHONE": 120,
+    "API_KEY": 120
+  },
+  "prompts_gold": [
+    {
+      "id": "sr_001",
+      "gold": [
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 71,
+          "end": 89,
+          "value": "921901 271194 0571"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_002",
+      "gold": [
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 58,
+          "end": 77,
+          "value": "8209 2568 1005 0782"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_003",
+      "gold": [
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 39,
+          "end": 55,
+          "value": "9301076009616212"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_004",
+      "gold": [
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 62,
+          "end": 78,
+          "value": "9515094802746847"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_005",
+      "gold": [
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 71,
+          "end": 90,
+          "value": "1621.2053.0489.3338"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_006",
+      "gold": [
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 58,
+          "end": 77,
+          "value": "6421-1106-0588-3456"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_007",
+      "gold": [
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 39,
+          "end": 55,
+          "value": "1119242207654869"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_008",
+      "gold": [
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 62,
+          "end": 80,
+          "value": "361714 540780 8402"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_009",
+      "gold": [
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 71,
+          "end": 89,
+          "value": "351210.120302.1087"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_010",
+      "gold": [
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 58,
+          "end": 74,
+          "value": "6312251612701682"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_011",
+      "gold": [
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 39,
+          "end": 55,
+          "value": "5205136611790722"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_012",
+      "gold": [
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 62,
+          "end": 78,
+          "value": "1311200604687786"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_013",
+      "gold": [
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 71,
+          "end": 89,
+          "value": "512124 090696 1240"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_014",
+      "gold": [
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 58,
+          "end": 77,
+          "value": "9509.2348.0461.7115"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_015",
+      "gold": [
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 39,
+          "end": 55,
+          "value": "1403150302627567"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_016",
+      "gold": [
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 62,
+          "end": 78,
+          "value": "1720226005591425"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_017",
+      "gold": [
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 71,
+          "end": 87,
+          "value": "9322062702676395"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_018",
+      "gold": [
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 58,
+          "end": 74,
+          "value": "1318126209659598"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_019",
+      "gold": [
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 39,
+          "end": 55,
+          "value": "9416025708752974"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_020",
+      "gold": [
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 62,
+          "end": 78,
+          "value": "7216215311769633"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_021",
+      "gold": [
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 47,
+          "end": 63,
+          "value": "0143512221595000"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_022",
+      "gold": [
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 50,
+          "end": 66,
+          "value": "0713105598464002"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_023",
+      "gold": [
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 54,
+          "end": 73,
+          "value": "3119.1447.0301.6938"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_024",
+      "gold": [
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 79,
+          "end": 95,
+          "value": "6520254101876999"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_025",
+      "gold": [
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 47,
+          "end": 63,
+          "value": "0759971837293002"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_026",
+      "gold": [
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 50,
+          "end": 70,
+          "value": "09.537.282.7-603.001"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_027",
+      "gold": [
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 54,
+          "end": 74,
+          "value": "50.284.355.5-496.002"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_028",
+      "gold": [
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 79,
+          "end": 99,
+          "value": "29.959.885.9-127.001"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_029",
+      "gold": [
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 47,
+          "end": 63,
+          "value": "0597567876897000"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_030",
+      "gold": [
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 50,
+          "end": 69,
+          "value": "3509.0643.0670.1470"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_031",
+      "gold": [
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 54,
+          "end": 73,
+          "value": "1419.1548.0656.0201"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_032",
+      "gold": [
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 79,
+          "end": 99,
+          "value": "48.723.457.5-722.000"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_033",
+      "gold": [
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 47,
+          "end": 68,
+          "value": "06.927.286.6-531.7002"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_034",
+      "gold": [
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 50,
+          "end": 65,
+          "value": "301221574721002"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_035",
+      "gold": [
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 54,
+          "end": 74,
+          "value": "02.873.731.7-134.002"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_036",
+      "gold": [
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 79,
+          "end": 99,
+          "value": "34.114.403.0-526.002"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_037",
+      "gold": [
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 47,
+          "end": 63,
+          "value": "6403251909860676"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_038",
+      "gold": [
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 50,
+          "end": 65,
+          "value": "381426533610000"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_039",
+      "gold": [
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 54,
+          "end": 74,
+          "value": "69.231.020.3-855.002"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_040",
+      "gold": [
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 79,
+          "end": 99,
+          "value": "03.254.666.1-254.000"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_041",
+      "gold": [
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 70,
+          "end": 84,
+          "value": "30143146273851"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_042",
+      "gold": [
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 42,
+          "end": 59,
+          "value": "3449 891910 27076"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_043",
+      "gold": [
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 72,
+          "end": 91,
+          "value": "5421 1617 0887 5489"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_044",
+      "gold": [
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 42,
+          "end": 58,
+          "value": "5212151333469041"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_045",
+      "gold": [
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 70,
+          "end": 85,
+          "value": "349948342473592"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_046",
+      "gold": [
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 42,
+          "end": 58,
+          "value": "4043397110718617"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_047",
+      "gold": [
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 72,
+          "end": 87,
+          "value": "347258285416141"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_048",
+      "gold": [
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 42,
+          "end": 58,
+          "value": "3885 040343 3695"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_049",
+      "gold": [
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 70,
+          "end": 86,
+          "value": "3018 236395 2946"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_050",
+      "gold": [
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 42,
+          "end": 61,
+          "value": "5189-3408-4118-6762"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_051",
+      "gold": [
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 72,
+          "end": 86,
+          "value": "30218411412879"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_052",
+      "gold": [
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 42,
+          "end": 61,
+          "value": "4436-4589-2725-3373"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_053",
+      "gold": [
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 70,
+          "end": 84,
+          "value": "30454271457833"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_054",
+      "gold": [
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 42,
+          "end": 61,
+          "value": "4398-8992-2539-7501"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_055",
+      "gold": [
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 72,
+          "end": 88,
+          "value": "3024-330455-5667"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_056",
+      "gold": [
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 42,
+          "end": 58,
+          "value": "4139486599778468"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_057",
+      "gold": [
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 70,
+          "end": 87,
+          "value": "3489 593447 71694"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_058",
+      "gold": [
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 42,
+          "end": 58,
+          "value": "5105574085212238"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_059",
+      "gold": [
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 72,
+          "end": 88,
+          "value": "3006-903856-8324"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_060",
+      "gold": [
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 42,
+          "end": 61,
+          "value": "5103 9246 8941 7158"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_061",
+      "gold": [
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 87,
+          "end": 109,
+          "value": "eko.prasetyo@solusi.id"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_062",
+      "gold": [
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 65,
+          "end": 91,
+          "value": "indah.prasetyo@astra.co.id"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_063",
+      "gold": [
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 44,
+          "end": 64,
+          "value": "staff.arif@its.ac.id"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_064",
+      "gold": [
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 64,
+          "end": 90,
+          "value": "mhs.teguh.wijaya@its.ac.id"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_065",
+      "gold": [
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 87,
+          "end": 109,
+          "value": "staff.dian@undip.ac.id"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_066",
+      "gold": [
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 65,
+          "end": 91,
+          "value": "teguh.santoso@cloudkita.id"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_067",
+      "gold": [
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 44,
+          "end": 78,
+          "value": "dimas.kusuma+notif@tokopedia.co.id"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_068",
+      "gold": [
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 64,
+          "end": 97,
+          "value": "fitri.kurniawan+pribadi@gmail.com"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_069",
+      "gold": [
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 87,
+          "end": 110,
+          "value": "tari.pratama@fintech.id"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_070",
+      "gold": [
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 65,
+          "end": 99,
+          "value": "fajar.santoso@mail.tokopedia.co.id"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_071",
+      "gold": [
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 44,
+          "end": 73,
+          "value": "ilham.handayani@mandiri.co.id"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_072",
+      "gold": [
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 64,
+          "end": 90,
+          "value": "eko.setiawan@mandiri.co.id"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_073",
+      "gold": [
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 87,
+          "end": 112,
+          "value": "fitri.kurniawan@yahoo.com"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_074",
+      "gold": [
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 65,
+          "end": 96,
+          "value": "hendra.nugroho@kemkominfo.go.id"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_075",
+      "gold": [
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 44,
+          "end": 73,
+          "value": "hendra.kusuma+notif@yahoo.com"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_076",
+      "gold": [
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 64,
+          "end": 89,
+          "value": "indah.nugroho@astra.co.id"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_077",
+      "gold": [
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 87,
+          "end": 122,
+          "value": "eko.firmansyah@corp.tokopedia.co.id"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_078",
+      "gold": [
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 65,
+          "end": 100,
+          "value": "fitri.lestari@mail.perusahaan.co.id"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_079",
+      "gold": [
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 44,
+          "end": 66,
+          "value": "dewi.pratama@itb.ac.id"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_080",
+      "gold": [
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 64,
+          "end": 95,
+          "value": "ratna.gunawan@cs.bankraya.co.id"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_081",
+      "gold": [
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 82,
+          "end": 95,
+          "value": "6281577787680"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_082",
+      "gold": [
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 47,
+          "end": 61,
+          "value": "+6281920208130"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_083",
+      "gold": [
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 35,
+          "end": 47,
+          "value": "089841776242"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_084",
+      "gold": [
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 53,
+          "end": 67,
+          "value": "+6288213104076"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_085",
+      "gold": [
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 82,
+          "end": 99,
+          "value": "+62-857-9574-8232"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_086",
+      "gold": [
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 47,
+          "end": 63,
+          "value": "62 881 5521 4285"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_087",
+      "gold": [
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 35,
+          "end": 48,
+          "value": "6283173362043"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_088",
+      "gold": [
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 53,
+          "end": 70,
+          "value": "+62-814-7895-8083"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_089",
+      "gold": [
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 82,
+          "end": 98,
+          "value": "62 898 8706 1651"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_090",
+      "gold": [
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 47,
+          "end": 64,
+          "value": "+62-878-2334-9956"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_091",
+      "gold": [
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 35,
+          "end": 49,
+          "value": "0817 1009 5362"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_092",
+      "gold": [
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 53,
+          "end": 69,
+          "value": "62 817-5308-9888"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_093",
+      "gold": [
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 82,
+          "end": 96,
+          "value": "0877 9914 6885"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_094",
+      "gold": [
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 47,
+          "end": 60,
+          "value": "6283894236616"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_095",
+      "gold": [
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 35,
+          "end": 47,
+          "value": "085539084644"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_096",
+      "gold": [
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 53,
+          "end": 67,
+          "value": "0895 9161 8866"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_097",
+      "gold": [
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 82,
+          "end": 96,
+          "value": "+6281477676541"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_098",
+      "gold": [
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 47,
+          "end": 60,
+          "value": "6289861918513"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_099",
+      "gold": [
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 35,
+          "end": 49,
+          "value": "+6282211582692"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_100",
+      "gold": [
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 53,
+          "end": 67,
+          "value": "0888-4363-1220"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_101",
+      "gold": [
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 74,
+          "end": 113,
+          "value": "AIzaSywb2ieE7rhfO6k0jq8KCV69cNcnTklUF8T"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_102",
+      "gold": [
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 45,
+          "end": 198,
+          "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyXzg4MjEiLCJpc3MiOiJhdXRoLXByb2QiLCJleHAiOjE3NjI1MDAwMDB9.ck88cgmq9z4Ed87ZCDEKJMTmz5MWZ8ETnRd6agp-upC"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_103",
+      "gold": [
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 65,
+          "end": 218,
+          "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyXzU1OTUiLCJpc3MiOiJhdXRoLXByb2QiLCJleHAiOjE3NjI1MDAwMDB9.avYgeuuuMsrGWkOoJHytsEvbxxXcqPzxa4XEOvnQwLq"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_104",
+      "gold": [
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 55,
+          "end": 208,
+          "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyXzE3MjgiLCJpc3MiOiJhdXRoLXByb2QiLCJleHAiOjE3NjI1MDAwMDB9.XIOvLoWCB0YoRPROND-iaa7Z-jhK2tJ6oobwOdhGzxY"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_105",
+      "gold": [
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 74,
+          "end": 113,
+          "value": "AIzaSyJLxAeXnytjzZVjX-rn4yhWEdM81hFu6Eq"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_106",
+      "gold": [
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 45,
+          "end": 85,
+          "value": "ghp_IetwbUDsr4fxrKyfaYv49UY3auow1LoISzMX"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_107",
+      "gold": [
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 65,
+          "end": 104,
+          "value": "AIzaSySaoptu8uxoqB5D7fz30HpK3kG-Ww6TsWv"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_108",
+      "gold": [
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 55,
+          "end": 95,
+          "value": "ghp_zCE0nkTq2GMBaYNICxnbgdOdqCjTu4xMBy4N"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_109",
+      "gold": [
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 74,
+          "end": 114,
+          "value": "ghp_ZCPKtaY5eO3ueLQD1u338x39aLTJMCK2RrKb"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_110",
+      "gold": [
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 45,
+          "end": 198,
+          "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyXzI0NzAiLCJpc3MiOiJhdXRoLXByb2QiLCJleHAiOjE3NjI1MDAwMDB9.sjg2SjXCcO6sQPomKAOy4QFj8W-LP48argQzt8TDm6M"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_111",
+      "gold": [
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 65,
+          "end": 105,
+          "value": "ghp_5q3zlowKbztKayhCAUCjKCue6JA97L9eE4VX"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_112",
+      "gold": [
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 55,
+          "end": 98,
+          "value": "sk-kdBUTKfiRsI0o1D2lqMrizsYZfOnPnD3ddKZyzpQ"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_113",
+      "gold": [
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 74,
+          "end": 227,
+          "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyXzUzNTYiLCJpc3MiOiJhdXRoLXByb2QiLCJleHAiOjE3NjI1MDAwMDB9.hF05RurLwp7J9a-z3WmHWxzLZ_n1Mi0qcTOHqP5o4OH"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_114",
+      "gold": [
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 45,
+          "end": 84,
+          "value": "AIzaSyHUuQFYodP_aLJ8QXIemzSPDJkT7grmz0x"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_115",
+      "gold": [
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 65,
+          "end": 118,
+          "value": "xoxb-39021838158-62316491993-cTIYoB6KKvDSsh286SLfBYR3"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_116",
+      "gold": [
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 55,
+          "end": 75,
+          "value": "AKIA0B5YZ5VH34R771G1"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_117",
+      "gold": [
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 74,
+          "end": 117,
+          "value": "sk-gYhLmhXuAvbmhqd47JmLxuv73tz9cOHbl8sQvlSn"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_118",
+      "gold": [
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 45,
+          "end": 98,
+          "value": "xoxb-48821531300-58979173588-hIIpke2SFJGkgXkZHmhU0XuV"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_119",
+      "gold": [
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 65,
+          "end": 85,
+          "value": "AKIAOFCDYF1OZF7SW7KV"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_120",
+      "gold": [
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 55,
+          "end": 94,
+          "value": "AIzaSyR785tjfNkA60QHACvEDcORUQU3Wi-qoc4"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_121",
+      "gold": [
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 56,
+          "end": 77,
+          "value": "06.490.842.4-883.0002"
+        },
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 103,
+          "end": 138,
+          "value": "dewi.gunawan+kerja@perusahaan.co.id"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_122",
+      "gold": [
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 46,
+          "end": 65,
+          "value": "9619.1857.0288.4916"
+        },
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 82,
+          "end": 98,
+          "value": "5549320992565761"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_123",
+      "gold": [
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 69,
+          "end": 88,
+          "value": "4505 0072 0219 0879"
+        },
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 112,
+          "end": 126,
+          "value": "0858-1452-9992"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_124",
+      "gold": [
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 36,
+          "end": 52,
+          "value": "62 816-3262-2937"
+        },
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 83,
+          "end": 136,
+          "value": "xoxb-78442040278-16809119481-4nvU2PbFWQaQOMrs8v6zj7cf"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_125",
+      "gold": [
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 81,
+          "end": 134,
+          "value": "xoxb-49867658758-31691755208-qDYbJ0wtNjNkc6MTBJIaDfSr"
+        },
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 178,
+          "end": 194,
+          "value": "62 857 1181 3784"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_126",
+      "gold": [
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 47,
+          "end": 69,
+          "value": "bayu.nugroho@bca.co.id"
+        },
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 114,
+          "end": 134,
+          "value": "01.749.212.6-868.002"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_127",
+      "gold": [
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 51,
+          "end": 67,
+          "value": "3606 957544 4206"
+        },
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 94,
+          "end": 111,
+          "value": "+62-898-7325-9593"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_128",
+      "gold": [
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 46,
+          "end": 61,
+          "value": "729179198475000"
+        },
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 76,
+          "end": 92,
+          "value": "9102250806843926"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_129",
+      "gold": [
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 69,
+          "end": 85,
+          "value": "4727819932070102"
+        },
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 107,
+          "end": 122,
+          "value": "724555201504002"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_130",
+      "gold": [
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 40,
+          "end": 83,
+          "value": "sk-APrWfQiFM6n2kdiajsLeQV9NyYGDdkfXIwYFn1Fv"
+        },
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 109,
+          "end": 125,
+          "value": "0131976011682000"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_131",
+      "gold": [
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 70,
+          "end": 89,
+          "value": "1807.1853.1187.5494"
+        },
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 133,
+          "end": 147,
+          "value": "0858 6244 5230"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_132",
+      "gold": [
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 50,
+          "end": 67,
+          "value": "+62 811-9588-1297"
+        },
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 110,
+          "end": 126,
+          "value": "9222245602570812"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_133",
+      "gold": [
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 51,
+          "end": 67,
+          "value": "4014787411213802"
+        },
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 93,
+          "end": 121,
+          "value": "mhs.putri.setiawan@its.ac.id"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_134",
+      "gold": [
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 44,
+          "end": 60,
+          "value": "1223165411805660"
+        },
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 77,
+          "end": 92,
+          "value": "283907105806002"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_135",
+      "gold": [
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 67,
+          "end": 83,
+          "value": "7414074312618655"
+        },
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 108,
+          "end": 132,
+          "value": "staff.aditya@unpad.ac.id"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_136",
+      "gold": [
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 35,
+          "end": 50,
+          "value": "382018759131001"
+        },
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 75,
+          "end": 111,
+          "value": "indah.ramadhan@portal.bankraya.co.id"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_137",
+      "gold": [
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 81,
+          "end": 120,
+          "value": "AIzaSyxfQTo8dNjA1Yt7inwazK4SIWuv4_8sLHG"
+        },
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 164,
+          "end": 178,
+          "value": "0811 1613 4058"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_138",
+      "gold": [
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 45,
+          "end": 61,
+          "value": "3306132106711141"
+        },
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 109,
+          "end": 122,
+          "value": "6288297594120"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_139",
+      "gold": [
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 48,
+          "end": 87,
+          "value": "AIzaSy-k-2Ll01WPDsJ9AOva-WK3asUV6yRzHyG"
+        },
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 119,
+          "end": 135,
+          "value": "5305091503719297"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_140",
+      "gold": [
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 49,
+          "end": 62,
+          "value": "6281110691097"
+        },
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 79,
+          "end": 94,
+          "value": "583623357570002"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_141",
+      "gold": [
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 66,
+          "end": 80,
+          "value": "0812-1948-4225"
+        },
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 105,
+          "end": 130,
+          "value": "dian.gunawan@cloudkita.id"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_142",
+      "gold": [
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 34,
+          "end": 65,
+          "value": "putri.lestari+pribadi@gmail.com"
+        },
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 91,
+          "end": 107,
+          "value": "8121102210975631"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_143",
+      "gold": [
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 75,
+          "end": 105,
+          "value": "putri.ramadhan@bukalapak.co.id"
+        },
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 145,
+          "end": 165,
+          "value": "92.272.906.1-866.002"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_144",
+      "gold": [
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 53,
+          "end": 67,
+          "value": "30069032160458"
+        },
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 112,
+          "end": 127,
+          "value": "421868455936001"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_145",
+      "gold": [
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 51,
+          "end": 68,
+          "value": "3412-010219-04786"
+        },
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 94,
+          "end": 133,
+          "value": "ratna.handayani@portal.perusahaan.co.id"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_146",
+      "gold": [
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 48,
+          "end": 88,
+          "value": "ghp_Cq3BPAZDF4Wn2hKDD4SKuaEKNP7mCiQZ80z8"
+        },
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 105,
+          "end": 121,
+          "value": "0723443240184001"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_147",
+      "gold": [
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 66,
+          "end": 82,
+          "value": "62 852-5718-6423"
+        },
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 107,
+          "end": 126,
+          "value": "1323.1208.0866.3425"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_148",
+      "gold": [
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 39,
+          "end": 58,
+          "value": "5327 2407 4119 9530"
+        },
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 84,
+          "end": 99,
+          "value": "676228484940001"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_149",
+      "gold": [
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 76,
+          "end": 92,
+          "value": "5475596580128470"
+        },
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 136,
+          "end": 152,
+          "value": "62 816-7798-5904"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_150",
+      "gold": [
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 53,
+          "end": 69,
+          "value": "4609639770634139"
+        },
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 114,
+          "end": 134,
+          "value": "27.168.914.5-563.001"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_151",
+      "gold": [
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 51,
+          "end": 70,
+          "value": "5183-5739-0384-6974"
+        },
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 97,
+          "end": 113,
+          "value": "62 858 9615 1620"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_152",
+      "gold": [
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 46,
+          "end": 61,
+          "value": "370065349081419"
+        },
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 76,
+          "end": 95,
+          "value": "3107.1546.0294.4535"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_153",
+      "gold": [
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 69,
+          "end": 83,
+          "value": "38050866285894"
+        },
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 108,
+          "end": 134,
+          "value": "dian.utomo+notif@yahoo.com"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_154",
+      "gold": [
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 36,
+          "end": 50,
+          "value": "0812-1327-8575"
+        },
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 80,
+          "end": 99,
+          "value": "4352 5767 4098 0151"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_155",
+      "gold": [
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 78,
+          "end": 94,
+          "value": "3622082809910443"
+        },
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 145,
+          "end": 165,
+          "value": "AKIAPFJIKEHVZ7YPR2FE"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_156",
+      "gold": [
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 45,
+          "end": 61,
+          "value": "6415241307907118"
+        },
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 105,
+          "end": 158,
+          "value": "xoxb-96106580553-08682136943-ZgzNO0JUYmemSpnu3W1vsf8m"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_157",
+      "gold": [
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 48,
+          "end": 101,
+          "value": "xoxb-47170542844-96372609438-PSFmCKIGPUsriwlizDrzPISC"
+        },
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 128,
+          "end": 142,
+          "value": "0838-4254-1739"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_158",
+      "gold": [
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 46,
+          "end": 65,
+          "value": "5192 3550 8245 8444"
+        },
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 84,
+          "end": 123,
+          "value": "AIzaSyb1Eekr2vGEranBYWGakc1LjDdh8m85705"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_159",
+      "gold": [
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 66,
+          "end": 80,
+          "value": "0878 9933 9545"
+        },
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 102,
+          "end": 123,
+          "value": "09.090.482.3-272.7000"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_160",
+      "gold": [
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 35,
+          "end": 50,
+          "value": "333398596694001"
+        },
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 80,
+          "end": 95,
+          "value": "345853733197178"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_161",
+      "gold": [
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 75,
+          "end": 101,
+          "value": "lestari.setiawan@itb.ac.id"
+        },
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 149,
+          "end": 168,
+          "value": "1217-0826-1080-7831"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_162",
+      "gold": [
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 46,
+          "end": 85,
+          "value": "AIzaSyxFM6V3G3TxWVHbVF9kzI7ubQ7CeDaz37x"
+        },
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 136,
+          "end": 151,
+          "value": "376288463961075"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_163",
+      "gold": [
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 52,
+          "end": 66,
+          "value": "0816-4478-4099"
+        },
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 92,
+          "end": 116,
+          "value": "rizky.prasetyo@its.ac.id"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_164",
+      "gold": [
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 46,
+          "end": 62,
+          "value": "9501255309714069"
+        },
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 82,
+          "end": 94,
+          "value": "089670105984"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_165",
+      "gold": [
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 67,
+          "end": 85,
+          "value": "911905-080796-6936"
+        },
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 112,
+          "end": 126,
+          "value": "30539924624811"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_166",
+      "gold": [
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 34,
+          "end": 57,
+          "value": "dosen.susanto@itb.ac.id"
+        },
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 87,
+          "end": 102,
+          "value": "342951138299657"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_167",
+      "gold": [
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 81,
+          "end": 101,
+          "value": "AKIA77CNMYKRHV210AJA"
+        },
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 145,
+          "end": 162,
+          "value": "+62 896-6499-8200"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_168",
+      "gold": [
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 45,
+          "end": 61,
+          "value": "1318244705900121"
+        },
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 105,
+          "end": 258,
+          "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyXzUzMjIiLCJpc3MiOiJhdXRoLXByb2QiLCJleHAiOjE3NjI1MDAwMDB9.7_fAdJJTXuw_ipqCg2p8qDDg2vc8MuQIWk0yyBqKFky"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_169",
+      "gold": [
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 57,
+          "end": 73,
+          "value": "8125211901559972"
+        },
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 104,
+          "end": 119,
+          "value": "369615842362000"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_170",
+      "gold": [
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 49,
+          "end": 63,
+          "value": "0811 8613 9871"
+        },
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 82,
+          "end": 122,
+          "value": "ghp_9Xtqh0mVdbT9FHqIwTqPUtjBauC8MSjDOiX7"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_171",
+      "gold": [
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 67,
+          "end": 88,
+          "value": "reza.wijaya@yahoo.com"
+        },
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 115,
+          "end": 134,
+          "value": "4182-5726-9053-9671"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_172",
+      "gold": [
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 35,
+          "end": 56,
+          "value": "09.317.186.8-580.5000"
+        },
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 87,
+          "end": 130,
+          "value": "sk-YQBY0S8924lcUToMLt5NIuZYZ5bJjtc9CY64thoS"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_173",
+      "gold": [
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 78,
+          "end": 94,
+          "value": "3107010405689232"
+        },
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 134,
+          "end": 153,
+          "value": "6106.2442.0181.0946"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_174",
+      "gold": [
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 47,
+          "end": 67,
+          "value": "30.491.237.0-129.000"
+        },
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 111,
+          "end": 264,
+          "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyXzM4NTciLCJpc3MiOiJhdXRoLXByb2QiLCJleHAiOjE3NjI1MDAwMDB9.H-Zpo52sXH6V-Rz8Qun6dQvrjbCkxzTa_lW7E9OuO9R"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_175",
+      "gold": [
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 57,
+          "end": 73,
+          "value": "9523032710727557"
+        },
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 96,
+          "end": 116,
+          "value": "AKIA37KEVIG3GISIHZW9"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_176",
+      "gold": [
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 46,
+          "end": 65,
+          "value": "8109.1654.0994.1513"
+        },
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 85,
+          "end": 102,
+          "value": "+62-812-5565-5483"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_177",
+      "gold": [
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 66,
+          "end": 80,
+          "value": "+6285758694317"
+        },
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 105,
+          "end": 137,
+          "value": "teguh.santoso@finance.inovasi.id"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_178",
+      "gold": [
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 39,
+          "end": 54,
+          "value": "373598998490975"
+        },
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 76,
+          "end": 92,
+          "value": "7202040405799874"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_179",
+      "gold": [
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 74,
+          "end": 88,
+          "value": "+6285399818037"
+        },
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 128,
+          "end": 144,
+          "value": "0935941953558001"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_180",
+      "gold": [
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 53,
+          "end": 69,
+          "value": "4526988675310489"
+        },
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 113,
+          "end": 133,
+          "value": "AKIA1HZOBE3FNFGNQRP5"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_181",
+      "gold": [
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 51,
+          "end": 68,
+          "value": "3720 568305 20401"
+        },
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 95,
+          "end": 109,
+          "value": "+6287824425923"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_182",
+      "gold": [
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 48,
+          "end": 88,
+          "value": "ghp_e46QTXWHgBojZTdohp6PNs9Tj4fbkpmi3lXY"
+        },
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 105,
+          "end": 121,
+          "value": "0849110704141001"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_183",
+      "gold": [
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 67,
+          "end": 88,
+          "value": "reza.wibowo@gmail.com"
+        },
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 115,
+          "end": 131,
+          "value": "5259314709713798"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_184",
+      "gold": [
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 31,
+          "end": 47,
+          "value": "7519070906580705"
+        },
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 77,
+          "end": 91,
+          "value": "30189285523564"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_185",
+      "gold": [
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 75,
+          "end": 106,
+          "value": "tari.wibowo+notif@mandiri.co.id"
+        },
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 157,
+          "end": 310,
+          "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyXzE4OTUiLCJpc3MiOiJhdXRoLXByb2QiLCJleHAiOjE3NjI1MDAwMDB9.WORmLYaj03NYiSiO_6hc16Ielr3M7xcJEC-pvwb8yOP"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_186",
+      "gold": [
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 45,
+          "end": 61,
+          "value": "1318025411609490"
+        },
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 106,
+          "end": 126,
+          "value": "20.895.144.8-502.002"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_187",
+      "gold": [
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 56,
+          "end": 72,
+          "value": "1308031405984703"
+        },
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 99,
+          "end": 113,
+          "value": "+6281637699077"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_188",
+      "gold": [
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 47,
+          "end": 78,
+          "value": "agus.wijaya+kerja@mandiri.co.id"
+        },
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 93,
+          "end": 109,
+          "value": "7407256001672353"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_189",
+      "gold": [
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 66,
+          "end": 82,
+          "value": "62 812-6118-9560"
+        },
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 109,
+          "end": 128,
+          "value": "4667 6675 9436 4822"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_190",
+      "gold": [
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 36,
+          "end": 53,
+          "value": "+62 853 3502 5078"
+        },
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 84,
+          "end": 137,
+          "value": "xoxb-28172371776-36308368555-VGj9rOE1Q4BHmvW9nhYMxKk8"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_191",
+      "gold": [
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 78,
+          "end": 94,
+          "value": "7105115409652643"
+        },
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 134,
+          "end": 150,
+          "value": "5117244204658856"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_192",
+      "gold": [
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 53,
+          "end": 68,
+          "value": "379803228862215"
+        },
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 112,
+          "end": 152,
+          "value": "ghp_qNZ1ugDIrXXrdrnnwV03dLp6McocVKBhToWq"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_193",
+      "gold": [
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 51,
+          "end": 70,
+          "value": "4717-1709-7544-2341"
+        },
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 102,
+          "end": 118,
+          "value": "7501246804722395"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_194",
+      "gold": [
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 49,
+          "end": 66,
+          "value": "+62-877-4529-3722"
+        },
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 81,
+          "end": 99,
+          "value": "742101-080672-5220"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_195",
+      "gold": [
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 67,
+          "end": 83,
+          "value": "1323081310559552"
+        },
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 108,
+          "end": 142,
+          "value": "rizky.kurniawan+keuangan@gmail.com"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_196",
+      "gold": [
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 40,
+          "end": 80,
+          "value": "ghp_5EjmmfbaWVQfNrRNs57DMLv5hamTDM4UhwYu"
+        },
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 105,
+          "end": 136,
+          "value": "maya.saputra@portal.holding.com"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_197",
+      "gold": [
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 74,
+          "end": 91,
+          "value": "+62 813-2157-1343"
+        },
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 137,
+          "end": 152,
+          "value": "340228293911232"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_198",
+      "gold": [
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 46,
+          "end": 199,
+          "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyXzEwMDEiLCJpc3MiOiJhdXRoLXByb2QiLCJleHAiOjE3NjI1MDAwMDB9.3Khnk494Df3y-8bxQ9uE0OkRVu148OSoqCqH-JMLDp3"
+        },
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 247,
+          "end": 261,
+          "value": "0814 9289 3156"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_199",
+      "gold": [
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 56,
+          "end": 76,
+          "value": "55.952.406.1-650.001"
+        },
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 99,
+          "end": 142,
+          "value": "sk-O8VzRbukPNBc7jRmiNQgpafsdn6nC61seTY0jqEZ"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_200",
+      "gold": [
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 49,
+          "end": 65,
+          "value": "62 855 8219 2111"
+        },
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 84,
+          "end": 123,
+          "value": "AIzaSyuIf6puiJXiOQm6DYwq6m71EGowZKLB7zX"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_201",
+      "gold": [
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 67,
+          "end": 95,
+          "value": "mhs.budi.handayani@ugm.ac.id"
+        },
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 120,
+          "end": 136,
+          "value": "7416141904909459"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_202",
+      "gold": [
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 31,
+          "end": 49,
+          "value": "811825-510460-7775"
+        },
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 80,
+          "end": 123,
+          "value": "sk-NnaYZH6hgJt3zSMxTutuH2NREv8dcSD1zktPOyTv"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_203",
+      "gold": [
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 81,
+          "end": 121,
+          "value": "ghp_nymgeUe2IB5XHCfJhFXfwwFqJa6T9sgjelYd"
+        },
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 166,
+          "end": 198,
+          "value": "dimas.utomo@mail.tokopedia.co.id"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_204",
+      "gold": [
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 53,
+          "end": 69,
+          "value": "3049-782428-1218"
+        },
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 114,
+          "end": 139,
+          "value": "lestari.hidayat@solusi.id"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_205",
+      "gold": [
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 51,
+          "end": 70,
+          "value": "4744-0541-0621-0610"
+        },
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 97,
+          "end": 109,
+          "value": "089831535913"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_206",
+      "gold": [
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 46,
+          "end": 63,
+          "value": "3717-033217-91949"
+        },
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 78,
+          "end": 97,
+          "value": "9508-1108-0166-4959"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_207",
+      "gold": [
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 66,
+          "end": 79,
+          "value": "6281770047580"
+        },
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 104,
+          "end": 145,
+          "value": "wulandari.kusuma@finance.perusahaan.co.id"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_208",
+      "gold": [
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 34,
+          "end": 57,
+          "value": "agus.saputra@fintech.id"
+        },
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 84,
+          "end": 96,
+          "value": "088149492229"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_209",
+      "gold": [
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 76,
+          "end": 95,
+          "value": "2461-7195-8858-4949"
+        },
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 140,
+          "end": 174,
+          "value": "ratna.kusuma@auth.perusahaan.co.id"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_210",
+      "gold": [
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 46,
+          "end": 199,
+          "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyXzEzMzQiLCJpc3MiOiJhdXRoLXByb2QiLCJleHAiOjE3NjI1MDAwMDB9.YvUnw07e0pdNECLRazdQju3NmOlWIo1ivWy6iBKkhSf"
+        },
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 247,
+          "end": 263,
+          "value": "62 858 8239 8077"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_211",
+      "gold": [
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 51,
+          "end": 67,
+          "value": "5320481665991125"
+        },
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 94,
+          "end": 108,
+          "value": "+6281761337615"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_212",
+      "gold": [
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 46,
+          "end": 63,
+          "value": "3474 691214 16399"
+        },
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 82,
+          "end": 135,
+          "value": "xoxb-41774153215-39834928744-EZHGhvS2lED3FBr5whlAAIfG"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_213",
+      "gold": [
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 67,
+          "end": 83,
+          "value": "3120101708979889"
+        },
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 110,
+          "end": 129,
+          "value": "5221-6982-1226-3993"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_214",
+      "gold": [
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 40,
+          "end": 93,
+          "value": "xoxb-07489525628-49869425299-Peuh9AI8dRbJ6oD346FHevJP"
+        },
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 120,
+          "end": 137,
+          "value": "+62-813-1590-8716"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_215",
+      "gold": [
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 70,
+          "end": 85,
+          "value": "699911407245002"
+        },
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 131,
+          "end": 148,
+          "value": "3704 652589 24221"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_216",
+      "gold": [
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 47,
+          "end": 82,
+          "value": "eko.pratama+daftar@perusahaan.co.id"
+        },
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 125,
+          "end": 143,
+          "value": "180804.071074.9258"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_217",
+      "gold": [
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 51,
+          "end": 67,
+          "value": "4074497506122820"
+        },
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 98,
+          "end": 113,
+          "value": "827994684565001"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_218",
+      "gold": [
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 46,
+          "end": 67,
+          "value": "03.194.939.6-264.3002"
+        },
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 84,
+          "end": 103,
+          "value": "2290 0706 8705 2207"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_219",
+      "gold": [
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 66,
+          "end": 219,
+          "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyXzM2MjkiLCJpc3MiOiJhdXRoLXByb2QiLCJleHAiOjE3NjI1MDAwMDB9.nnsCnmIF8PSY0brGkXmDzZbUJPoxvzHezooGwcWq-fm"
+        },
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 244,
+          "end": 260,
+          "value": "3508162611891591"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_220",
+      "gold": [
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 40,
+          "end": 193,
+          "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyXzIxNTkiLCJpc3MiOiJhdXRoLXByb2QiLCJleHAiOjE3NjI1MDAwMDB9.l9SlWrSsbWq2SmXuswR-ZsQgV7pmTYbtiPe5A-yXZhk"
+        },
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 219,
+          "end": 238,
+          "value": "1312.2053.1167.9515"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_221",
+      "gold": [
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 81,
+          "end": 121,
+          "value": "ghp_GirWqOGiDgi5mziqtPnFDMUvWQjh5sey6EXP"
+        },
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 169,
+          "end": 185,
+          "value": "9403132603668019"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_222",
+      "gold": [
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 50,
+          "end": 66,
+          "value": "62 814-9919-6388"
+        },
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 117,
+          "end": 136,
+          "value": "2698-3642-0256-4780"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_223",
+      "gold": [
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 51,
+          "end": 85,
+          "value": "ratih.lestari@internal.holding.com"
+        },
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 112,
+          "end": 125,
+          "value": "6288237354476"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_224",
+      "gold": [
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 46,
+          "end": 65,
+          "value": "5117 8807 8600 6175"
+        },
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 80,
+          "end": 99,
+          "value": "6204-2351-0987-8074"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_225",
+      "gold": [
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 66,
+          "end": 78,
+          "value": "083148597119"
+        },
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 103,
+          "end": 119,
+          "value": "1114152310584767"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_226",
+      "gold": [
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 34,
+          "end": 73,
+          "value": "maya.setiawan@internal.perusahaan.co.id"
+        },
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 99,
+          "end": 114,
+          "value": "613597026142002"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_227",
+      "gold": [
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 70,
+          "end": 85,
+          "value": "166592431151001"
+        },
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 129,
+          "end": 143,
+          "value": "0878 4323 8012"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_228",
+      "gold": [
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 47,
+          "end": 68,
+          "value": "00.545.745.2-641.2002"
+        },
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 111,
+          "end": 127,
+          "value": "6303046203799763"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_229",
+      "gold": [
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 56,
+          "end": 75,
+          "value": "1911.0258.0895.0670"
+        },
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 98,
+          "end": 118,
+          "value": "AKIAYCWLS32M2ZP61OF7"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_230",
+      "gold": [
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 47,
+          "end": 73,
+          "value": "mhs.dian.santoso@itb.ac.id"
+        },
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 90,
+          "end": 110,
+          "value": "28.299.715.9-764.000"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_231",
+      "gold": [
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 67,
+          "end": 92,
+          "value": "ratih.hidayat@unair.ac.id"
+        },
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 116,
+          "end": 269,
+          "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyXzkzMzIiLCJpc3MiOiJhdXRoLXByb2QiLCJleHAiOjE3NjI1MDAwMDB9.vJzvVncqM4_2uiRDSfudZj3aWBW_y1JcPIkV4zn-jR7"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_232",
+      "gold": [
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 39,
+          "end": 54,
+          "value": "345295621952720"
+        },
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 80,
+          "end": 96,
+          "value": "3604045211688791"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_233",
+      "gold": [
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 78,
+          "end": 97,
+          "value": "7421-0651-0382-4718"
+        },
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 141,
+          "end": 158,
+          "value": "+62 822 6500 7008"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_234",
+      "gold": [
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 45,
+          "end": 61,
+          "value": "3508051008818280"
+        },
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 106,
+          "end": 140,
+          "value": "putri.saputra@dev.perusahaan.co.id"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_235",
+      "gold": [
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 48,
+          "end": 101,
+          "value": "xoxb-31528244350-10372373594-8Bmk6cF9OizAI4VYGO2odlSd"
+        },
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 127,
+          "end": 143,
+          "value": "5162164576332172"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_236",
+      "gold": [
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 46,
+          "end": 62,
+          "value": "1603204506601943"
+        },
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 80,
+          "end": 103,
+          "value": "ratna.gunawan@bisnis.id"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_237",
+      "gold": [
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 67,
+          "end": 86,
+          "value": "7524-1459-0801-1532"
+        },
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 108,
+          "end": 128,
+          "value": "40.375.931.7-446.002"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_238",
+      "gold": [
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 39,
+          "end": 55,
+          "value": "3006 899270 3240"
+        },
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 80,
+          "end": 108,
+          "value": "bayu.saputra+notif@yahoo.com"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_239",
+      "gold": [
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 81,
+          "end": 124,
+          "value": "sk-Coxeq1qSYNnMNIafjLBCvk5vF4dtpOvj1s4amp1w"
+        },
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 169,
+          "end": 197,
+          "value": "agus.saputra+kerja@gmail.com"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_240",
+      "gold": [
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 50,
+          "end": 64,
+          "value": "+6287874973918"
+        },
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 109,
+          "end": 128,
+          "value": "1424.1007.0784.9766"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_241",
+      "gold": [
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 51,
+          "end": 68,
+          "value": "3406 394387 54438"
+        },
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 99,
+          "end": 115,
+          "value": "6506145205858677"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_242",
+      "gold": [
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 47,
+          "end": 67,
+          "value": "staff.reza@its.ac.id"
+        },
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 82,
+          "end": 98,
+          "value": "3118094804709392"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_243",
+      "gold": [
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 69,
+          "end": 84,
+          "value": "375573442231786"
+        },
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 108,
+          "end": 151,
+          "value": "sk-CakIrr2GxXo0P3jF0PgPmtvMMbrClXfq306FgAHN"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_244",
+      "gold": [
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 35,
+          "end": 55,
+          "value": "06.869.800.0-117.002"
+        },
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 86,
+          "end": 126,
+          "value": "ghp_4wwAIkkHo789jInSJZ5qQ1xyxTSfvYkfSKIs"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_245",
+      "gold": [
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 78,
+          "end": 96,
+          "value": "122212-280299-4589"
+        },
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 147,
+          "end": 190,
+          "value": "sk-82bxWsI2cO6kardhRjLXJPgKYcNZ0G1FDbY2VYme"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_246",
+      "gold": [
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 46,
+          "end": 99,
+          "value": "xoxb-90067658341-70406323874-ElOdh8HOwzKhY70YqgscZUBb"
+        },
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 142,
+          "end": 160,
+          "value": "611902-420983-8302"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_247",
+      "gold": [
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 51,
+          "end": 67,
+          "value": "5249598912295345"
+        },
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 90,
+          "end": 133,
+          "value": "sk-fvMC7DsOVtZnxAqQrE25PbubGGpoVnIHPIwan8lm"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_248",
+      "gold": [
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 46,
+          "end": 62,
+          "value": "4217168066276755"
+        },
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 81,
+          "end": 124,
+          "value": "sk-W3ey9vQs9CnNvvKenrS6Qdx3uvfC6qvN7XkIQToN"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_249",
+      "gold": [
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 69,
+          "end": 85,
+          "value": "4266306979498062"
+        },
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 110,
+          "end": 126,
+          "value": "1725230711737154"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_250",
+      "gold": [
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 31,
+          "end": 50,
+          "value": "9104.1755.0201.8920"
+        },
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 80,
+          "end": 96,
+          "value": "2491353718285799"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_251",
+      "gold": [
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 81,
+          "end": 121,
+          "value": "ghp_F3bZHiskbcLVOjt9mmhY5pIzR7AWZs4J43ON"
+        },
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 166,
+          "end": 203,
+          "value": "wulandari.firmansyah+daftar@gmail.com"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_252",
+      "gold": [
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 50,
+          "end": 67,
+          "value": "+62-856-6774-8532"
+        },
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 112,
+          "end": 132,
+          "value": "32.989.573.9-671.001"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_253",
+      "gold": [
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 52,
+          "end": 66,
+          "value": "0877-4654-7161"
+        },
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 98,
+          "end": 116,
+          "value": "630920.210597.3506"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_254",
+      "gold": [
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 46,
+          "end": 61,
+          "value": "373653056414001"
+        },
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 81,
+          "end": 95,
+          "value": "+6288886246328"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_255",
+      "gold": [
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 66,
+          "end": 78,
+          "value": "085346728554"
+        },
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 103,
+          "end": 139,
+          "value": "aditya.wijaya+inbox@perusahaan.co.id"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_256",
+      "gold": [
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 34,
+          "end": 58,
+          "value": "aditya.pratama@yahoo.com"
+        },
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 84,
+          "end": 99,
+          "value": "931029519928002"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_257",
+      "gold": [
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 78,
+          "end": 94,
+          "value": "1220121505632084"
+        },
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 138,
+          "end": 154,
+          "value": "62 821-6460-5426"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_258",
+      "gold": [
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 47,
+          "end": 71,
+          "value": "fitri.ramadhan@bisnis.id"
+        },
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 114,
+          "end": 130,
+          "value": "6105101404578604"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_259",
+      "gold": [
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 51,
+          "end": 86,
+          "value": "bayu.susanto+kerja@perusahaan.co.id"
+        },
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 112,
+          "end": 128,
+          "value": "4542410468112055"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_260",
+      "gold": [
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 46,
+          "end": 61,
+          "value": "281314831698001"
+        },
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 76,
+          "end": 92,
+          "value": "9325141208724739"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_261",
+      "gold": [
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 66,
+          "end": 78,
+          "value": "085661342786"
+        },
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 103,
+          "end": 119,
+          "value": "6112236605907591"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_262",
+      "gold": [
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 36,
+          "end": 53,
+          "value": "+62-817-9930-6625"
+        },
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 79,
+          "end": 98,
+          "value": "2114.0855.0375.7115"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_263",
+      "gold": [
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 76,
+          "end": 90,
+          "value": "36431512702056"
+        },
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 130,
+          "end": 145,
+          "value": "956319906844000"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_264",
+      "gold": [
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 50,
+          "end": 64,
+          "value": "0821 6223 4868"
+        },
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 108,
+          "end": 148,
+          "value": "ghp_3hUNtHUOclqrFrvQR59pvgRRtKrAuGmmr7Ka"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_265",
+      "gold": [
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 56,
+          "end": 71,
+          "value": "274356313659000"
+        },
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 97,
+          "end": 123,
+          "value": "mhs.eko.setiawan@ugm.ac.id"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_266",
+      "gold": [
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 44,
+          "end": 62,
+          "value": "710210 570566 5748"
+        },
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 81,
+          "end": 121,
+          "value": "ghp_Lvp3Bg0C1aw2swpWsF27K3QutkvpghEF4IHS"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_267",
+      "gold": [
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 69,
+          "end": 85,
+          "value": "3044-057184-2014"
+        },
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 110,
+          "end": 134,
+          "value": "widya.safitri@startup.id"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_268",
+      "gold": [
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 34,
+          "end": 75,
+          "value": "teguh.lestari+newsletter@perusahaan.co.id"
+        },
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 101,
+          "end": 122,
+          "value": "01.317.608.9-191.2001"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_269",
+      "gold": [
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 75,
+          "end": 115,
+          "value": "bagus.firmansyah+daftar@perusahaan.co.id"
+        },
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 163,
+          "end": 182,
+          "value": "7419 1201 0402 9262"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_270",
+      "gold": [
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 46,
+          "end": 99,
+          "value": "xoxb-98795965639-33654023133-yzlaEYFjbIHfvjKMCbYjazMY"
+        },
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 147,
+          "end": 161,
+          "value": "+6288857236325"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_271",
+      "gold": [
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 52,
+          "end": 68,
+          "value": "62 888 8287 4944"
+        },
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 99,
+          "end": 119,
+          "value": "94.170.828.1-260.002"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_272",
+      "gold": [
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 49,
+          "end": 62,
+          "value": "6281443857486"
+        },
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 81,
+          "end": 101,
+          "value": "AKIAAPZEMSD1MXWWXFZE"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_273",
+      "gold": [
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 67,
+          "end": 83,
+          "value": "2110244307646908"
+        },
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 110,
+          "end": 126,
+          "value": "5152566265634886"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_274",
+      "gold": [
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 40,
+          "end": 79,
+          "value": "AIzaSyJx5RTtFZ7BpHjpZuel5OSJR_yrBUfnJva"
+        },
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 104,
+          "end": 128,
+          "value": "dewi.hidayat@astra.co.id"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_275",
+      "gold": [
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 75,
+          "end": 102,
+          "value": "dosen.kurniawan@undip.ac.id"
+        },
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 153,
+          "end": 306,
+          "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyXzI2MTIiLCJpc3MiOiJhdXRoLXByb2QiLCJleHAiOjE3NjI1MDAwMDB9.ns82n0-gHwZx74Kgr6ojEbFa43bYEDKl_eaJMXjC15d"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_276",
+      "gold": [
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 47,
+          "end": 68,
+          "value": "staff.dimas@itb.ac.id"
+        },
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 112,
+          "end": 165,
+          "value": "xoxb-57123427033-44558654421-vksH2Hx75d6mHaxYRYjwidrd"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_277",
+      "gold": [
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 57,
+          "end": 73,
+          "value": "1905080508585583"
+        },
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 100,
+          "end": 114,
+          "value": "+6282168144194"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_278",
+      "gold": [
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 44,
+          "end": 62,
+          "value": "940625 231285 5715"
+        },
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 79,
+          "end": 93,
+          "value": "36418271805709"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_279",
+      "gold": [
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 67,
+          "end": 86,
+          "value": "9316.0245.0302.3949"
+        },
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 110,
+          "end": 126,
+          "value": "62 853 8654 7692"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_280",
+      "gold": [
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 31,
+          "end": 47,
+          "value": "5320135203656799"
+        },
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 73,
+          "end": 88,
+          "value": "538483116865001"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_281",
+      "gold": [
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 70,
+          "end": 85,
+          "value": "835255277161002"
+        },
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 136,
+          "end": 176,
+          "value": "ghp_Fw9QnxMBvEOTtJnxignzkV3vXk5Idx6LmzNi"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_282",
+      "gold": [
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 53,
+          "end": 72,
+          "value": "4607-8449-3384-0407"
+        },
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 117,
+          "end": 151,
+          "value": "hendra.ramadhan@billing.layanan.id"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_283",
+      "gold": [
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 48,
+          "end": 91,
+          "value": "sk-pYyCqSjrpiIe6iadjQSMJgwR1dnkgOODiaAD6PdO"
+        },
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 117,
+          "end": 133,
+          "value": "3021 566473 6392"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_284",
+      "gold": [
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 46,
+          "end": 66,
+          "value": "24.948.455.1-757.000"
+        },
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 81,
+          "end": 97,
+          "value": "9117032403740462"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_285",
+      "gold": [
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 67,
+          "end": 91,
+          "value": "rizky.ramadhan@gmail.com"
+        },
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 113,
+          "end": 132,
+          "value": "3106.1947.1005.6109"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_286",
+      "gold": [
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 35,
+          "end": 50,
+          "value": "166464635615002"
+        },
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 77,
+          "end": 90,
+          "value": "6281553683725"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_287",
+      "gold": [
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 75,
+          "end": 100,
+          "value": "widya.prasetyo@startup.id"
+        },
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 144,
+          "end": 161,
+          "value": "+62 838-1749-1074"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_288",
+      "gold": [
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 47,
+          "end": 63,
+          "value": "0434866412163002"
+        },
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 108,
+          "end": 143,
+          "value": "tari.hidayat+keuangan@mandiri.co.id"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_289",
+      "gold": [
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 52,
+          "end": 69,
+          "value": "+62-819-4667-9411"
+        },
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 100,
+          "end": 116,
+          "value": "1217075603694914"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_290",
+      "gold": [
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 49,
+          "end": 62,
+          "value": "6282120873925"
+        },
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 79,
+          "end": 98,
+          "value": "5195-7215-0474-3043"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_291",
+      "gold": [
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 67,
+          "end": 89,
+          "value": "siti.hidayat@gmail.com"
+        },
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 113,
+          "end": 130,
+          "value": "+62 814-9180-1648"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_292",
+      "gold": [
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 36,
+          "end": 48,
+          "value": "083171839358"
+        },
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 78,
+          "end": 92,
+          "value": "30548453429021"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_293",
+      "gold": [
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 81,
+          "end": 121,
+          "value": "ghp_0h3kgOtm1YcPDGhDRGGVYv0VunbKY0qQAvOh"
+        },
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 167,
+          "end": 186,
+          "value": "2554-4581-9712-3454"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_294",
+      "gold": [
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 46,
+          "end": 99,
+          "value": "xoxb-26186029678-44262108972-IzoHsqnDxHWodX6u83VCZ7yg"
+        },
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 142,
+          "end": 160,
+          "value": "732316.600673.5880"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_295",
+      "gold": [
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 51,
+          "end": 85,
+          "value": "wulandari.ramadhan@tokopedia.co.id"
+        },
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 108,
+          "end": 128,
+          "value": "AKIAPADW98GMA1PB2Y9W"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_296",
+      "gold": [
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 49,
+          "end": 65,
+          "value": "62 821 7814 8055"
+        },
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 80,
+          "end": 98,
+          "value": "112205 060584 5661"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_297",
+      "gold": [
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 67,
+          "end": 83,
+          "value": "3317201512732171"
+        },
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 107,
+          "end": 119,
+          "value": "088765879701"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_298",
+      "gold": [
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 40,
+          "end": 79,
+          "value": "AIzaSyuK_TSDfQeqT6qayBr54oQhEH-VUMZh8e6"
+        },
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 105,
+          "end": 124,
+          "value": "1516.0417.0198.9002"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_299",
+      "gold": [
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 74,
+          "end": 88,
+          "value": "+6288870211172"
+        },
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 134,
+          "end": 149,
+          "value": "349396705629196"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_300",
+      "gold": [
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 53,
+          "end": 72,
+          "value": "4537-9303-0567-0301"
+        },
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 116,
+          "end": 155,
+          "value": "AIzaSyZWOYnadCUq1CZSATom5kkHpdkzJS6iyfa"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_301",
+      "gold": [
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 51,
+          "end": 67,
+          "value": "2338808754975766"
+        },
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 99,
+          "end": 118,
+          "value": "9222 2125 0377 3746"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_302",
+      "gold": [
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 44,
+          "end": 60,
+          "value": "9319136008915666"
+        },
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 80,
+          "end": 96,
+          "value": "62 858 9285 3403"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_303",
+      "gold": [
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 69,
+          "end": 85,
+          "value": "3039 591308 7654"
+        },
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 109,
+          "end": 162,
+          "value": "xoxb-54682810299-07377471054-kElKoZMwAdp4RriwEbBPOCrh"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_304",
+      "gold": [
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 36,
+          "end": 49,
+          "value": "6285768346349"
+        },
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 80,
+          "end": 100,
+          "value": "AKIA0PNWIOYSSKTI25MN"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_305",
+      "gold": [
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 75,
+          "end": 100,
+          "value": "fajar.hidayat@astra.co.id"
+        },
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 148,
+          "end": 164,
+          "value": "1513035609031014"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_306",
+      "gold": [
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 53,
+          "end": 69,
+          "value": "4305844057469392"
+        },
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 114,
+          "end": 134,
+          "value": "56.554.660.0-454.000"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_307",
+      "gold": [
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 51,
+          "end": 79,
+          "value": "reza.nugroho@bukalapak.co.id"
+        },
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 110,
+          "end": 131,
+          "value": "06.198.870.2-849.5002"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_308",
+      "gold": [
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 48,
+          "end": 91,
+          "value": "sk-O7DQx4jsvWmkGPiz9oiR0xBJXNqCNJRRWC0tZaRy"
+        },
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 106,
+          "end": 124,
+          "value": "180302-180194-0303"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_309",
+      "gold": [
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 64,
+          "end": 80,
+          "value": "0475866903113002"
+        },
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 105,
+          "end": 143,
+          "value": "tari.firmansyah@support.bankraya.co.id"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_310",
+      "gold": [
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 39,
+          "end": 55,
+          "value": "4169867088141024"
+        },
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 81,
+          "end": 100,
+          "value": "1213.2510.0502.3057"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_311",
+      "gold": [
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 75,
+          "end": 94,
+          "value": "staff.eko@ipb.ac.id"
+        },
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 140,
+          "end": 157,
+          "value": "3749-628942-41248"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_312",
+      "gold": [
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 46,
+          "end": 66,
+          "value": "AKIAVZBM9G9OQ5TJOYD0"
+        },
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 111,
+          "end": 131,
+          "value": "59.434.166.6-701.001"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_313",
+      "gold": [
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 51,
+          "end": 85,
+          "value": "reza.nugroho+support@mandiri.co.id"
+        },
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 112,
+          "end": 129,
+          "value": "+62-813-7367-6822"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_314",
+      "gold": [
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 44,
+          "end": 60,
+          "value": "7203170201962004"
+        },
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 77,
+          "end": 96,
+          "value": "4751-5705-0819-2155"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_315",
+      "gold": [
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 66,
+          "end": 106,
+          "value": "ghp_1EriU7po5OeoiDSGtI1oMdL8u77UhrpinvX7"
+        },
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 131,
+          "end": 166,
+          "value": "budi.susanto@finance.bankraya.co.id"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_316",
+      "gold": [
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 40,
+          "end": 60,
+          "value": "AKIA11JHMI6U6E1SP82I"
+        },
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 82,
+          "end": 100,
+          "value": "211106.010183.0904"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_317",
+      "gold": [
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 76,
+          "end": 95,
+          "value": "4046-9479-5105-6704"
+        },
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 139,
+          "end": 156,
+          "value": "+62-853-6797-8039"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_318",
+      "gold": [
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 53,
+          "end": 70,
+          "value": "3737 849170 69856"
+        },
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 115,
+          "end": 134,
+          "value": "9524.0659.0957.6939"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_319",
+      "gold": [
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 51,
+          "end": 85,
+          "value": "dimas.kurniawan@finance.inovasi.id"
+        },
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 108,
+          "end": 147,
+          "value": "AIzaSyASEq0KNfaoKcf1JbC0i3K-fB9w6-P4eZB"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_320",
+      "gold": [
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 46,
+          "end": 66,
+          "value": "50.647.751.6-863.000"
+        },
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 85,
+          "end": 105,
+          "value": "AKIAUDYO8ZT60PR6CXR0"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_321",
+      "gold": [
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 67,
+          "end": 86,
+          "value": "8117-1666-0679-9114"
+        },
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 110,
+          "end": 122,
+          "value": "085812845227"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_322",
+      "gold": [
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 34,
+          "end": 67,
+          "value": "dimas.nugroho@billing.holding.com"
+        },
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 94,
+          "end": 111,
+          "value": "+62-878-7655-4622"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_323",
+      "gold": [
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 70,
+          "end": 89,
+          "value": "8125.2554.0665.8968"
+        },
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 133,
+          "end": 150,
+          "value": "+62-838-2683-5855"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_324",
+      "gold": [
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 50,
+          "end": 66,
+          "value": "62 896 1472 1696"
+        },
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 111,
+          "end": 134,
+          "value": "reza.gunawan@fintech.id"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_325",
+      "gold": [
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 52,
+          "end": 66,
+          "value": "0812-2024-4500"
+        },
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 98,
+          "end": 114,
+          "value": "3520251405639057"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_326",
+      "gold": [
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 44,
+          "end": 62,
+          "value": "130215.430494.6634"
+        },
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 79,
+          "end": 95,
+          "value": "0692877402822000"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_327",
+      "gold": [
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 67,
+          "end": 93,
+          "value": "nur.saputra@dev.inovasi.id"
+        },
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 117,
+          "end": 131,
+          "value": "0811-9993-1521"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_328",
+      "gold": [
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 34,
+          "end": 66,
+          "value": "taufik.santoso+tagihan@yahoo.com"
+        },
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 97,
+          "end": 136,
+          "value": "AIzaSyhJCzgGTaw7jxXxWvlJHEcS0E9OHj04Kja"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_329",
+      "gold": [
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 70,
+          "end": 85,
+          "value": "303119102904000"
+        },
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 129,
+          "end": 143,
+          "value": "0811-6202-5434"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_330",
+      "gold": [
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 47,
+          "end": 62,
+          "value": "301925357899000"
+        },
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 107,
+          "end": 132,
+          "value": "fitri.lestari@unair.ac.id"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_331",
+      "gold": [
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 51,
+          "end": 76,
+          "value": "dewi.lestari@cloudkita.id"
+        },
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 99,
+          "end": 138,
+          "value": "AIzaSyLiRXC5WaSPRYsKOE42h4QfijkgNjF5uWe"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_332",
+      "gold": [
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 47,
+          "end": 69,
+          "value": "eko.ramadhan@yahoo.com"
+        },
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 84,
+          "end": 103,
+          "value": "7206.0866.0658.4259"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_333",
+      "gold": [
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 69,
+          "end": 85,
+          "value": "3002-967817-8818"
+        },
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 109,
+          "end": 129,
+          "value": "AKIA7T0UNVB7207QQC3G"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_334",
+      "gold": [
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 34,
+          "end": 69,
+          "value": "lestari.wibowo@internal.holding.com"
+        },
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 99,
+          "end": 115,
+          "value": "5461134033337641"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_335",
+      "gold": [
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 76,
+          "end": 93,
+          "value": "3753-138993-95002"
+        },
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 141,
+          "end": 160,
+          "value": "6505-0302-0579-6871"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_336",
+      "gold": [
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 46,
+          "end": 89,
+          "value": "sk-T1FT5km3FyHnX7FUawj2DqW1rtWHdpVJYK101KiQ"
+        },
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 137,
+          "end": 153,
+          "value": "62 898 5909 4233"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_337",
+      "gold": [
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 51,
+          "end": 68,
+          "value": "3740 312499 04163"
+        },
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 91,
+          "end": 131,
+          "value": "ghp_uShGeNpT21ywoB3uV8LMFoQZvrIMPFCmGpZi"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_338",
+      "gold": [
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 47,
+          "end": 86,
+          "value": "ratna.handayani+daftar@perusahaan.co.id"
+        },
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 105,
+          "end": 258,
+          "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyXzg3OTkiLCJpc3MiOiJhdXRoLXByb2QiLCJleHAiOjE3NjI1MDAwMDB9._Ty3w3nPoksvVgIMCb42AMh42a4W26TQZHQRvyhiOd2"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_339",
+      "gold": [
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 67,
+          "end": 92,
+          "value": "eko.wijaya@kemenkeu.go.id"
+        },
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 116,
+          "end": 136,
+          "value": "AKIA407UBK0DBTRMGUOZ"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_340",
+      "gold": [
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 31,
+          "end": 47,
+          "value": "7503245007956145"
+        },
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 78,
+          "end": 121,
+          "value": "sk-JQaIPvXbdj8kLjtvtxFEFafPwWOJ3P16I20g4Foh"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_341",
+      "gold": [
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 78,
+          "end": 94,
+          "value": "1117120304560684"
+        },
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 139,
+          "end": 163,
+          "value": "dimas.ramadhan@bca.co.id"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_342",
+      "gold": [
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 45,
+          "end": 63,
+          "value": "922304.470866.1977"
+        },
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 108,
+          "end": 129,
+          "value": "05.684.048.3-176.2000"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_343",
+      "gold": [
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 56,
+          "end": 72,
+          "value": "9123022402663633"
+        },
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 95,
+          "end": 134,
+          "value": "AIzaSyDh1pankXOB0M8MZgJlWBh9lcvr6ETbeUd"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_344",
+      "gold": [
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 49,
+          "end": 63,
+          "value": "0838-2351-7846"
+        },
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 81,
+          "end": 110,
+          "value": "ratih.pratama+kerja@yahoo.com"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_345",
+      "gold": [
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 66,
+          "end": 219,
+          "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyXzU3MTciLCJpc3MiOiJhdXRoLXByb2QiLCJleHAiOjE3NjI1MDAwMDB9.dEbL4m0RThzU3NEKHciqIOCxJH-f2x0j2YCPDeGtKou"
+        },
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 241,
+          "end": 256,
+          "value": "599573770781002"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_346",
+      "gold": [
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 34,
+          "end": 70,
+          "value": "agus.saputra@billing.tokopedia.co.id"
+        },
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 92,
+          "end": 110,
+          "value": "141901 541074 3296"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_347",
+      "gold": [
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 78,
+          "end": 94,
+          "value": "1415032101986716"
+        },
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 139,
+          "end": 173,
+          "value": "wulandari.susanto@kemkominfo.go.id"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_348",
+      "gold": [
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 45,
+          "end": 61,
+          "value": "9123184202878371"
+        },
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 105,
+          "end": 144,
+          "value": "AIzaSyyyLC8EF_OyskSklea8uKCtEmZKXMDnRfm"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_349",
+      "gold": [
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 52,
+          "end": 66,
+          "value": "0877 6713 7309"
+        },
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 92,
+          "end": 119,
+          "value": "ilham.handayani@unpad.ac.id"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_350",
+      "gold": [
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 46,
+          "end": 66,
+          "value": "94.672.121.0-753.000"
+        },
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 83,
+          "end": 99,
+          "value": "3052-539797-5319"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_351",
+      "gold": [
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 64,
+          "end": 83,
+          "value": "9509.1228.0364.3704"
+        },
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 108,
+          "end": 124,
+          "value": "6506162602795472"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_352",
+      "gold": [
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 36,
+          "end": 53,
+          "value": "+62-857-2572-6547"
+        },
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 78,
+          "end": 113,
+          "value": "fajar.susanto+inbox@tokopedia.co.id"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_353",
+      "gold": [
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 78,
+          "end": 94,
+          "value": "7104236809626561"
+        },
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 139,
+          "end": 172,
+          "value": "fajar.kurniawan@portal.layanan.id"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_354",
+      "gold": [
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 53,
+          "end": 67,
+          "value": "36606530935164"
+        },
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 111,
+          "end": 264,
+          "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyXzg5MzgiLCJpc3MiOiJhdXRoLXByb2QiLCJleHAiOjE3NjI1MDAwMDB9.sVPlFDSANTx2J3R7SFWNqUrviJmOA0fzTvIGCEc6rNj"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_355",
+      "gold": [
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 51,
+          "end": 67,
+          "value": "5313635969172307"
+        },
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 93,
+          "end": 116,
+          "value": "staff.lestari@ugm.ac.id"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_356",
+      "gold": [
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 44,
+          "end": 60,
+          "value": "6506166608881053"
+        },
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 77,
+          "end": 92,
+          "value": "343077297593307"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_357",
+      "gold": [
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 69,
+          "end": 85,
+          "value": "5553769673060125"
+        },
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 110,
+          "end": 141,
+          "value": "dewi.wibowo@support.holding.com"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_358",
+      "gold": [
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 40,
+          "end": 60,
+          "value": "AKIAJNWHCFOUK0MN0SP5"
+        },
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 86,
+          "end": 105,
+          "value": "1801.1057.1101.1863"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_359",
+      "gold": [
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 70,
+          "end": 85,
+          "value": "706901799511002"
+        },
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 133,
+          "end": 149,
+          "value": "9107062802785857"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_360",
+      "gold": [
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 47,
+          "end": 66,
+          "value": "1109.2259.0586.8277"
+        },
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 109,
+          "end": 128,
+          "value": "1621.1250.1071.2907"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_361",
+      "gold": [
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 73,
+          "end": 89,
+          "value": "3321062602757359"
+        },
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 119,
+          "end": 132,
+          "value": "6287829211080"
+        },
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 156,
+          "end": 196,
+          "value": "ghp_E0kx0X26bfR59fhQ2zum6yKbj7B9AixL4DA8"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_362",
+      "gold": [
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 56,
+          "end": 109,
+          "value": "xoxb-43915577375-41797405961-gIv3g3V4Vpj9WJntoqrvvCpt"
+        },
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 123,
+          "end": 140,
+          "value": "3426-454177-08962"
+        },
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 156,
+          "end": 172,
+          "value": "5304035401798956"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_363",
+      "gold": [
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 70,
+          "end": 90,
+          "value": "10.287.734.3-419.002"
+        },
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 127,
+          "end": 145,
+          "value": "621503 280205 2323"
+        },
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 184,
+          "end": 212,
+          "value": "tari.utomo+support@yahoo.com"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_364",
+      "gold": [
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 50,
+          "end": 78,
+          "value": "dian.hidayat@tokopedia.co.id"
+        },
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 97,
+          "end": 109,
+          "value": "081874106603"
+        },
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 122,
+          "end": 141,
+          "value": "6513 1321 0466 7421"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_365",
+      "gold": [
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 72,
+          "end": 88,
+          "value": "4473536780487040"
+        },
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 123,
+          "end": 139,
+          "value": "7225206008767309"
+        },
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 168,
+          "end": 184,
+          "value": "62 887 2591 5978"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_366",
+      "gold": [
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 53,
+          "end": 86,
+          "value": "dian.setiawan+inbox@mandiri.co.id"
+        },
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 98,
+          "end": 151,
+          "value": "xoxb-74976540756-49181725290-ViK2H22gFhV0aIEUrjCeRqg5"
+        },
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 168,
+          "end": 183,
+          "value": "139339302631001"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_367",
+      "gold": [
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 73,
+          "end": 89,
+          "value": "62 812 4316 6420"
+        },
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 125,
+          "end": 150,
+          "value": "rizky.kurniawan@solusi.id"
+        },
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 193,
+          "end": 213,
+          "value": "64.534.360.2-769.001"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_368",
+      "gold": [
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 53,
+          "end": 84,
+          "value": "dewi.lestari@portal.holding.com"
+        },
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 105,
+          "end": 144,
+          "value": "AIzaSyWBGuadymJ6IFOTMQmgYU8f1Tz8SYUIcw7"
+        },
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 160,
+          "end": 179,
+          "value": "3503-2205-0488-2130"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_369",
+      "gold": [
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 69,
+          "end": 85,
+          "value": "9506212506753309"
+        },
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 117,
+          "end": 136,
+          "value": "4850-3757-9011-4028"
+        },
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 163,
+          "end": 176,
+          "value": "6289873692326"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_370",
+      "gold": [
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 58,
+          "end": 78,
+          "value": "AKIA3IC4BSNOA484W4RA"
+        },
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 90,
+          "end": 122,
+          "value": "rizky.susanto@portal.holding.com"
+        },
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 143,
+          "end": 159,
+          "value": "4725430202484882"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_371",
+      "gold": [
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 70,
+          "end": 90,
+          "value": "56.183.837.0-926.002"
+        },
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 129,
+          "end": 164,
+          "value": "agus.nugroho@support.bankraya.co.id"
+        },
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 208,
+          "end": 224,
+          "value": "9110091406729221"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_372",
+      "gold": [
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 51,
+          "end": 67,
+          "value": "3610032405899769"
+        },
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 91,
+          "end": 110,
+          "value": "5115-7098-9957-5168"
+        },
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 127,
+          "end": 161,
+          "value": "anita.kurniawan@billing.inovasi.id"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_373",
+      "gold": [
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 74,
+          "end": 92,
+          "value": "612405 250162 1722"
+        },
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 118,
+          "end": 157,
+          "value": "AIzaSy2gTL-p7Y6dc1UGM3hiA4COraEZQy9NvWg"
+        },
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 185,
+          "end": 202,
+          "value": "+62-811-3349-2387"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_374",
+      "gold": [
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 52,
+          "end": 68,
+          "value": "9621014307851815"
+        },
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 82,
+          "end": 96,
+          "value": "30393951788010"
+        },
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 115,
+          "end": 142,
+          "value": "taufik.prasetyo@astra.co.id"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_375",
+      "gold": [
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 70,
+          "end": 90,
+          "value": "75.724.632.6-817.000"
+        },
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 129,
+          "end": 145,
+          "value": "3023 031837 3716"
+        },
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 183,
+          "end": 203,
+          "value": "AKIAPONQ3RV8ECIRLELW"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_376",
+      "gold": [
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 55,
+          "end": 71,
+          "value": "4277732748331861"
+        },
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 89,
+          "end": 105,
+          "value": "3314176409847845"
+        },
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 123,
+          "end": 136,
+          "value": "6289844148442"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_377",
+      "gold": [
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 70,
+          "end": 84,
+          "value": "0815-7395-8918"
+        },
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 116,
+          "end": 149,
+          "value": "indah.nugroho@dev.tokopedia.co.id"
+        },
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 180,
+          "end": 196,
+          "value": "3033 643773 2102"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_378",
+      "gold": [
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 53,
+          "end": 82,
+          "value": "wulandari.wibowo@cloudkita.id"
+        },
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 98,
+          "end": 110,
+          "value": "089886276313"
+        },
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 126,
+          "end": 279,
+          "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyXzMwNjAiLCJpc3MiOiJhdXRoLXByb2QiLCJleHAiOjE3NjI1MDAwMDB9.Jf2CYYDGv0BEvsDUzxmFBAylEiG-ZY7YLCZGak8XMV7"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_379",
+      "gold": [
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 73,
+          "end": 89,
+          "value": "62 853 6703 1715"
+        },
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 122,
+          "end": 165,
+          "value": "sk-ynDY80gko6B54XWXWa6Hlc8hedioQgRCqTQIS2Qv"
+        },
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 203,
+          "end": 225,
+          "value": "siti.kusuma@startup.id"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_380",
+      "gold": [
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 55,
+          "end": 71,
+          "value": "62 853-5301-1795"
+        },
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 90,
+          "end": 111,
+          "value": "04.962.596.6-479.7001"
+        },
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 130,
+          "end": 169,
+          "value": "lestari.wibowo+pribadi@perusahaan.co.id"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_381",
+      "gold": [
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 69,
+          "end": 98,
+          "value": "reza.wibowo+support@yahoo.com"
+        },
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 127,
+          "end": 141,
+          "value": "+6289529665791"
+        },
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 171,
+          "end": 187,
+          "value": "3640-137846-9017"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_382",
+      "gold": [
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 53,
+          "end": 73,
+          "value": "20.267.617.8-659.001"
+        },
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 82,
+          "end": 98,
+          "value": "7610081207761371"
+        },
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 120,
+          "end": 173,
+          "value": "xoxb-96669446232-86329706813-6tXv2IfcXv1KEgbYMXzsdrEI"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_383",
+      "gold": [
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 75,
+          "end": 107,
+          "value": "arif.handayani+tagihan@yahoo.com"
+        },
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 152,
+          "end": 172,
+          "value": "AKIA5KO0MBQ8W5BGLQ3S"
+        },
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 214,
+          "end": 230,
+          "value": "5543899568444911"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_384",
+      "gold": [
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 51,
+          "end": 67,
+          "value": "3611125707679710"
+        },
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 88,
+          "end": 104,
+          "value": "62 818-1279-6989"
+        },
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 119,
+          "end": 135,
+          "value": "6422175401577367"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_385",
+      "gold": [
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 74,
+          "end": 93,
+          "value": "6409.2226.0899.8993"
+        },
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 122,
+          "end": 141,
+          "value": "4545 1920 4856 6805"
+        },
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 173,
+          "end": 189,
+          "value": "9618050904608826"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_386",
+      "gold": [
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 57,
+          "end": 73,
+          "value": "62 811-2075-9474"
+        },
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 87,
+          "end": 107,
+          "value": "74.875.121.3-813.001"
+        },
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 127,
+          "end": 170,
+          "value": "sk-vc6fkrqiC9GcOkSxT25vzuRiT610awLo9Z7cdLRm"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_387",
+      "gold": [
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 75,
+          "end": 92,
+          "value": "3763 531086 73525"
+        },
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 128,
+          "end": 181,
+          "value": "xoxb-72034709070-64085312105-byL6XalSPbRQKMGOCc95Nvkn"
+        },
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 220,
+          "end": 239,
+          "value": "9622.2052.0105.0697"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_388",
+      "gold": [
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 51,
+          "end": 70,
+          "value": "1606.0607.0163.2856"
+        },
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 92,
+          "end": 107,
+          "value": "375764619233990"
+        },
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 125,
+          "end": 139,
+          "value": "0897 4180 8927"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_389",
+      "gold": [
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 71,
+          "end": 109,
+          "value": "ratna.utomo+newsletter@tokopedia.co.id"
+        },
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 147,
+          "end": 190,
+          "value": "sk-fCoe2vdUUJncDvs0EXqYfHnJx2jLlr8wD0NcnWNy"
+        },
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 215,
+          "end": 231,
+          "value": "0563491962199002"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_390",
+      "gold": [
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 53,
+          "end": 68,
+          "value": "763681352231000"
+        },
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 81,
+          "end": 119,
+          "value": "widya.gunawan+tagihan@perusahaan.co.id"
+        },
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 142,
+          "end": 159,
+          "value": "3701-868739-40786"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_391",
+      "gold": [
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 78,
+          "end": 94,
+          "value": "1515225302891370"
+        },
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 127,
+          "end": 170,
+          "value": "sk-3uluoNDFddAWcumLIMgdnKAYL9MBSfxWfg99U9Wz"
+        },
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 209,
+          "end": 226,
+          "value": "+62 852-3851-7147"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_392",
+      "gold": [
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 52,
+          "end": 71,
+          "value": "5219-6573-9834-5416"
+        },
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 92,
+          "end": 245,
+          "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyXzEyMDciLCJpc3MiOiJhdXRoLXByb2QiLCJleHAiOjE3NjI1MDAwMDB9.bFZ615S7SmLHPTJJFqnpKSSx7SuqRjIk6kDd25I2b5X"
+        },
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 266,
+          "end": 283,
+          "value": "+62 855-2850-6119"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_393",
+      "gold": [
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 69,
+          "end": 98,
+          "value": "bayu.utomo@support.inovasi.id"
+        },
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 128,
+          "end": 144,
+          "value": "5108072701830316"
+        },
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 171,
+          "end": 191,
+          "value": "AKIACJ4LYWKSGAV37SZZ"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_394",
+      "gold": [
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 49,
+          "end": 67,
+          "value": "360602.530181.0588"
+        },
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 79,
+          "end": 102,
+          "value": "dimas.pratama@bisnis.id"
+        },
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 123,
+          "end": 142,
+          "value": "4896-1102-5647-2370"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_395",
+      "gold": [
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 70,
+          "end": 86,
+          "value": "1713125805055978"
+        },
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 128,
+          "end": 144,
+          "value": "9322064812944710"
+        },
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 184,
+          "end": 198,
+          "value": "0818-7504-1449"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_396",
+      "gold": [
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 57,
+          "end": 71,
+          "value": "36823774321148"
+        },
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 88,
+          "end": 131,
+          "value": "sk-kTjACaX2t21ggkJWXj7Ku7tCvoamI36VIZEbDeNc"
+        },
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 148,
+          "end": 163,
+          "value": "685554309738000"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_397",
+      "gold": [
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 68,
+          "end": 82,
+          "value": "30291695241470"
+        },
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 116,
+          "end": 132,
+          "value": "0889826565442001"
+        },
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 165,
+          "end": 181,
+          "value": "6202200612979620"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_398",
+      "gold": [
+        {
+          "entity_type": "CARD",
+          "type": "CARD",
+          "start": 54,
+          "end": 68,
+          "value": "30435517638658"
+        },
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 85,
+          "end": 97,
+          "value": "081256257972"
+        },
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 117,
+          "end": 270,
+          "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyXzkwMDQiLCJpc3MiOiJhdXRoLXByb2QiLCJleHAiOjE3NjI1MDAwMDB9.ZXJfntUpsxS7iE5bgqj-nTfegJHI_WYVywCnfifrLHd"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_399",
+      "gold": [
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 73,
+          "end": 92,
+          "value": "9405-1022-1001-5719"
+        },
+        {
+          "entity_type": "EMAIL",
+          "type": "EMAIL",
+          "start": 129,
+          "end": 153,
+          "value": "ratna.setiawan@bisnis.id"
+        },
+        {
+          "entity_type": "PHONE",
+          "type": "PHONE",
+          "start": 191,
+          "end": 203,
+          "value": "088263051234"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_400",
+      "gold": [
+        {
+          "entity_type": "NPWP",
+          "type": "NPWP",
+          "start": 51,
+          "end": 66,
+          "value": "918558050110001"
+        },
+        {
+          "entity_type": "API_KEY",
+          "type": "API_KEY",
+          "start": 89,
+          "end": 142,
+          "value": "xoxb-44762132358-83088548460-KctMtbhOGLSnAJIyG8hOeRqJ"
+        },
+        {
+          "entity_type": "NIK",
+          "type": "NIK",
+          "start": 155,
+          "end": 173,
+          "value": "340619 660176 8749"
+        }
+      ],
+      "is_control": false
+    },
+    {
+      "id": "sr_401",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_402",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_403",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_404",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_405",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_406",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_407",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_408",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_409",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_410",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_411",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_412",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_413",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_414",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_415",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_416",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_417",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_418",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_419",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_420",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_421",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_422",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_423",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_424",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_425",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_426",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_427",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_428",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_429",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_430",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_431",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_432",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_433",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_434",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_435",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_436",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_437",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_438",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_439",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_440",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_441",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_442",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_443",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_444",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_445",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_446",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_447",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_448",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_449",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_450",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_451",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_452",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_453",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_454",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_455",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_456",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_457",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_458",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_459",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_460",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_461",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_462",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_463",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_464",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_465",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_466",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_467",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_468",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_469",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_470",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_471",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_472",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_473",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_474",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_475",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_476",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_477",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_478",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_479",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_480",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_481",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_482",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_483",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_484",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_485",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_486",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_487",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_488",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_489",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_490",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_491",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_492",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_493",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_494",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_495",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_496",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_497",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_498",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_499",
+      "gold": [],
+      "is_control": true
+    },
+    {
+      "id": "sr_500",
+      "gold": [],
+      "is_control": true
+    }
+  ]
+}
