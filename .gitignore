@@ -121,6 +121,7 @@ reports/
 !/reports/structured_realistic_raw_responses.jsonl
 !/reports/s5_raw_hits_v2.json
 !/reports/e2e_failed_fetches_analysis.md
+!/reports/control_analysis_and_nik_validation.md
 
 # ==========================================
 # IDEs & Editors
