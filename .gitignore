@@ -112,6 +112,7 @@ reports/
 !/reports/s5_raw_hits.json
 !/reports/s2_e2e_per_entity.json
 !/reports/structured_k1_k2_reconciliation.md
+!/reports/secret_origins_reconciliation.md
 
 # ==========================================
 # IDEs & Editors
