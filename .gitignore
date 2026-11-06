@@ -122,6 +122,7 @@ reports/
 !/reports/s5_raw_hits_v2.json
 !/reports/e2e_failed_fetches_analysis.md
 !/reports/control_analysis_and_nik_validation.md
+!/reports/npwp_regex_analysis.md
 
 # ==========================================
 # IDEs & Editors
