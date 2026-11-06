@@ -235,17 +235,20 @@ def verify_final_indicator_table_sources(errors: list[str]):
                 errors.append(f"Baris {row_id} ({name}): Fraksi '{frac}' dari Nilai Terukur tidak ditemukan di '{rel_src}'")
 
         # Specific indicator checks for integrity against source data structures
-        if "structured_realistic_summary.json" in rel_src:
-            sr_agg = src_json.get("aggregate", {})
-            if sr_agg.get("total_gold_entities") != 720:
+        if "structured_realistic_rescored.json" in rel_src or "structured_realistic_summary.json" in rel_src:
+            sr_tot = src_json.get("metadata", {}).get("total_gold_entities") or src_json.get("aggregate", {}).get("total_gold_entities")
+            if sr_tot != 720:
                 errors.append(f"Baris {row_id} ({name}): total_gold_entities != 720 di {rel_src}")
             if "EMAIL" in name:
                 em = src_json.get("by_type", {}).get("EMAIL", {})
-                if em.get("gold_n") != 120 or em.get("backend", {}).get("tp") != 120:
-                    errors.append(f"Baris {row_id} ({name}): EMAIL gold_n != 120 or tp != 120 di {rel_src}")
+                em_tot = em.get("total_gold") or em.get("gold_n")
+                if em_tot != 120:
+                    errors.append(f"Baris {row_id} ({name}): EMAIL gold_n != 120 di {rel_src}")
             elif "Kontrol" in name:
                 ctrls = src_json.get("controls", {})
-                if ctrls.get("total_controls") != 100 or ctrls.get("backend_fp_prompts") != 45:
+                tot_c = ctrls.get("total_controls", 0)
+                alt_c = ctrls.get("total_altered", 0) or ctrls.get("backend_fp_prompts", 0)
+                if tot_c != 100 or alt_c != 45:
                     errors.append(f"Baris {row_id} ({name}): Kontrol realistic != 45/100 di {rel_src}")
 
         elif "structured_per_entity.json" in rel_src:

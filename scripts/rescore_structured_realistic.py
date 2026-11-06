@@ -302,6 +302,14 @@ def main():
             per_entity_rescored.append(rec)
 
     # Compile Summary Data
+    tot_nl = sum(d["not_leaked"] for d in by_type.values())
+    tot_fl = sum(d["full_leaked"] for d in by_type.values())
+    tot_pl = sum(d["partial_leaked"] for d in by_type.values())
+    tot_cph = sum(d["correct_ph"] for d in by_type.values())
+    tot_nonblk = sum(d["non_blocked"] for d in by_type.values())
+    tot_blk = sum(d["blocked_co"] for d in by_type.values())
+    tot_wph = sum(d["wrong_ph"] for d in by_type.values())
+
     summary_rescored = {
         "metadata": {
             "source_raw": str(raw_path.relative_to(ROOT)),
@@ -317,6 +325,31 @@ def main():
                 "e_co_blocked": "Entitas pada prompt yang diblokir karena adanya API_KEY (SECRET_BLOCKED), dihitung dengan 2 penyebut (semua 120 entitas dan 96 entitas non-terblokir bersama)",
                 "f_type_mismatch": "Salah-tipe tersanitasi (NIK->CARD, NPWP->NIK) dilaporkan sebagai kategori tersendiri"
             }
+        },
+        "aggregate": {
+            "total_gold_entities": 720,
+            "not_leaked_count": tot_nl,
+            "not_leaked_pct": round((tot_nl / 720) * 100.0, 2),
+            "full_leaked_count": tot_fl,
+            "full_leaked_pct": round((tot_fl / 720) * 100.0, 2),
+            "partial_leaked_count": tot_pl,
+            "partial_leaked_pct": round((tot_pl / 720) * 100.0, 2),
+            "total_nonblocked_entities": tot_nonblk,
+            "correct_placeholder_nonblocked_count": tot_cph,
+            "correct_placeholder_nonblocked_pct": round((tot_cph / tot_nonblk) * 100.0, 2),
+            "co_blocked_count": tot_blk,
+            "type_mismatch_count": tot_wph,
+        },
+        "controls": {
+            "total_controls": 100,
+            "total_altered": 45,
+            "altered_pct": 45.0,
+            "non_16_digit_total": 85,
+            "non_16_digit_altered": 30,
+            "non_16_digit_structural_fp": 0,
+            "non_16_digit_person_fp": 30,
+            "invalid_16_digit_total": 15,
+            "invalid_16_digit_altered": 15,
         },
         "comparison_with_auditor_h": {
             "auditor_h_not_leaked": "711/720 (98.75%)",

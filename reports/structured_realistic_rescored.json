@@ -14,6 +14,31 @@
       "f_type_mismatch": "Salah-tipe tersanitasi (NIK->CARD, NPWP->NIK) dilaporkan sebagai kategori tersendiri"
     }
   },
+  "aggregate": {
+    "total_gold_entities": 720,
+    "not_leaked_count": 711,
+    "not_leaked_pct": 98.75,
+    "full_leaked_count": 9,
+    "full_leaked_pct": 1.25,
+    "partial_leaked_count": 0,
+    "partial_leaked_pct": 0.0,
+    "total_nonblocked_entities": 480,
+    "correct_placeholder_nonblocked_count": 469,
+    "correct_placeholder_nonblocked_pct": 97.71,
+    "co_blocked_count": 240,
+    "type_mismatch_count": 2
+  },
+  "controls": {
+    "total_controls": 100,
+    "total_altered": 45,
+    "altered_pct": 45.0,
+    "non_16_digit_total": 85,
+    "non_16_digit_altered": 30,
+    "non_16_digit_structural_fp": 0,
+    "non_16_digit_person_fp": 30,
+    "invalid_16_digit_total": 15,
+    "invalid_16_digit_altered": 15
+  },
   "comparison_with_auditor_h": {
     "auditor_h_not_leaked": "711/720 (98.75%)",
     "rescored_not_leaked": "711/720 (98.75%)",

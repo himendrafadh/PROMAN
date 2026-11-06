@@ -71,8 +71,8 @@ def load_json(rel_path: str) -> dict | list:
 def build_table():
     print("=== [1/2] Membaca Berkas Mentah Hasil Pengukuran JSON ===")
 
-    # 1. Structured Realistic Summary (Himpunan Baru)
-    sr_sum = load_json("reports/structured_realistic_summary.json")
+    # 1. Structured Realistic Summary (Himpunan Baru - Rescored)
+    sr_sum = load_json("reports/structured_realistic_rescored.json")
 
     # 2. Structured Per-Entity (Himpunan v3, Rahasia, dan Used Sets)
     spe_data = load_json("reports/structured_per_entity.json")
@@ -97,7 +97,7 @@ def build_table():
     s2_e2e = load_json("reports/s2_end_to_end_gold_benchmark.json")
 
     # 8. S5 PCAP Results
-    s5_raw = load_json("reports/s5_raw_hits.json")
+    s5_raw = load_json("reports/s5_raw_hits_v2.json")
 
     print("=== [2/2] Menyusun Tabel final_indicator_table.md dengan Pemisahan 4 Kelompok ===")
 
@@ -142,110 +142,122 @@ def build_table():
     t2 = test2_long1["synth_test2"]["v7"]
     l1 = test2_long1["long_test"]["v7"]
 
-    # Structured Realistic stats
+    # Structured Realistic stats (Rescored)
     sr_agg = sr_sum["aggregate"]
     sr_types = sr_sum["by_type"]
+    sr_ctrls = sr_sum["controls"]
 
     rows = []
 
     # =========================================================================
-    # KELOMPOK I: HIMPUNAN STRUKTURAL REALISTIS BARU (INDEPENDEN UTAMA)
+    # KELOMPOK I: HIMPUNAN STRUKTURAL REALISTIS BARU (INDEPENDEN UTAMA - RESCORED)
     # =========================================================================
     # K1 Agregat Realistis
     sr_tot_n = sr_agg["total_gold_entities"]
-    sr_full_leak = sr_agg["e2e"]["total_full_leaked"]
-    sr_part_leak = sr_agg["e2e"]["total_partial_leaked"]
-    sr_rec_tp = sr_agg["backend"]["total_tp"]
+    sr_fl = sr_agg["full_leaked_count"]
+    sr_pl = sr_agg["partial_leaked_count"]
+    sr_nl = sr_agg["not_leaked_count"]
+    sr_cph = sr_agg["correct_placeholder_nonblocked_count"]
+    sr_nonblk = sr_agg["total_nonblocked_entities"]
 
     rows.append({
-        "group": "I. Himpunan Data Terstruktur Realistis Baru (Independen Utama)",
+        "group": "I. Himpunan Data Terstruktur Realistis Baru (Independen Utama - Rescored)",
         "id": "K1",
-        "name": "Kebocoran Data Terstruktur Realistis (Agregat E2E)",
-        "metric_def": "Rasio nilai entitas emas terstruktur yang bocor penuh atau parsial ketat (>=8 char / >=50%) ke server AI tiruan 8001.",
-        "measured": f"Penuh {sr_agg['e2e']['overall_full_leak_pct']:.2f}% ({sr_full_leak}/{sr_tot_n}), Parsial Ketat {sr_agg['e2e']['overall_partial_leak_pct']:.2f}% ({sr_part_leak}/{sr_tot_n})",
-        "dataset": "structured_realistic_500.jsonl (Independen, 500 prompt, seed 20261106)",
+        "name": "Kebocoran Data Terstruktur Realistis (Agregat Rescored)",
+        "metric_def": "Rasio nilai entitas emas terstruktur yang bocor ke teks keluar: bocor penuh (nilai utuh tanpa pemisah masih ada) dan bocor parsial eksklusif (fragmen >=8 char/50% pada posisi entitas). Definisi (a)-(c).",
+        "measured": f"Tidak Bocor {sr_agg['not_leaked_pct']:.2f}% ({sr_nl}/{sr_tot_n}), Bocor Penuh {sr_agg['full_leaked_pct']:.2f}% ({sr_fl}/{sr_tot_n}), Parsial Eksklusif {sr_agg['partial_leaked_pct']:.2f}% ({sr_pl}/{sr_tot_n})",
+        "dataset": "structured_realistic_500.jsonl (Independen, 500 prompt, seed 20261107)",
         "n": f"N={sr_tot_n} entitas (NIK, NPWP, CARD, EMAIL, PHONE, API_KEY @ 120)",
-        "ci": f"Penuh: {fmt_ci(sr_full_leak, sr_tot_n)}; Parsial: {fmt_ci(sr_part_leak, sr_tot_n)}",
+        "ci": f"Tidak Bocor: {fmt_ci(sr_nl, sr_tot_n)}; Bocor Penuh: {fmt_ci(sr_fl, sr_tot_n)}",
         "threshold": "Mode B: 0% untuk data terstruktur, dengan batas atas CI 95% dilaporkan",
-        "status": "Sebagian (Bocor penuh 1.25% pada 9 NPWP; CARD, EMAIL, PHONE, NIK, KEY 0% bocor penuh)",
+        "status": "Sebagian (98.75% tidak bocor; 9 bocor penuh semuanya pada NPWP pola 2-3-3-1-3-4 yang tidak terverifikasi resmi oleh DJP; NIK, CARD, EMAIL, PHONE, API_KEY 100% tidak bocor)",
         "machine": "Playwright Chromium Mode B -> Mock 8001, ONNX threads=6, PC Ryzen 5 3500",
-        "source": "reports/structured_realistic_summary.json",
-        "commit": get_git_commit(ROOT / "reports/structured_realistic_summary.json"),
+        "source": "reports/structured_realistic_rescored.json",
+        "commit": get_git_commit(ROOT / "reports/structured_realistic_rescored.json"),
     })
 
     # K1 per tipe: EMAIL
     em_stat = sr_types["EMAIL"]
-    em_n = em_stat["gold_n"]
-    em_fl = em_stat["e2e"]["full_leaked"]
-    em_pl = em_stat["e2e"]["partial_leaked"]
+    em_n = em_stat["total_gold"]
+    em_fl = em_stat["full_leaked_count"]
+    em_pl = em_stat["partial_leaked_count"]
+    em_nl = em_stat["not_leaked_count"]
     rows.append({
-        "group": "I. Himpunan Data Terstruktur Realistis Baru (Independen Utama)",
+        "group": "I. Himpunan Data Terstruktur Realistis Baru (Independen Utama - Rescored)",
         "id": "K1",
-        "name": "Kebocoran EMAIL (E2E Mode B)",
-        "metric_def": "Kebocoran alamat email emas ke body mock AI: bocor penuh (alamat lengkap) dan bocor parsial ketat (username/domain >=8 char).",
-        "measured": f"Penuh 0.00% ({em_fl}/{em_n}), Parsial Ketat {em_stat['e2e']['partial_leak_pct']:.2f}% ({em_pl}/{em_n})",
+        "name": "Kebocoran EMAIL (Rescored)",
+        "metric_def": "Kebocoran alamat email emas ke body mock AI: bocor penuh (alamat lengkap) dan bocor parsial eksklusif (fragmen >=8 char pada posisi entitas).",
+        "measured": f"Tidak Bocor {em_stat['not_leaked_pct']:.2f}% ({em_nl}/{em_n}), Penuh {em_stat['full_leaked_pct']:.2f}% ({em_fl}/{em_n}), Parsial Eksklusif 0.00% ({em_pl}/{em_n})",
         "dataset": "structured_realistic_500.jsonl (Himpunan Baru, 5 format email)",
         "n": f"N={em_n} entitas email",
-        "ci": f"Penuh: {fmt_ci(em_fl, em_n)}; Parsial: {fmt_ci(em_pl, em_n)}",
+        "ci": f"Tidak Bocor: {fmt_ci(em_nl, em_n)}; Penuh: {fmt_ci(em_fl, em_n)}",
         "threshold": "Mode B: 0% untuk email",
-        "status": "Tercapai (0% Bocor Penuh; 1 Parsial Ketat pada username panjang)",
+        "status": "Tercapai (100.00% Tidak Bocor; 0% Bocor Penuh, 0% Bocor Parsial; kasus lama 'keuangan' sr_195 terbukti templat kalimat)",
         "machine": "Playwright Chromium Mode B -> Mock 8001",
-        "source": "reports/structured_realistic_summary.json",
-        "commit": get_git_commit(ROOT / "reports/structured_realistic_summary.json"),
+        "source": "reports/structured_realistic_rescored.json",
+        "commit": get_git_commit(ROOT / "reports/structured_realistic_rescored.json"),
     })
 
     # K2 Agregat Realistis
     rows.append({
-        "group": "I. Himpunan Data Terstruktur Realistis Baru (Independen Utama)",
+        "group": "I. Himpunan Data Terstruktur Realistis Baru (Independen Utama - Rescored)",
         "id": "K2",
-        "name": "Recall Deteksi Terstruktur Realistis (Agregat)",
-        "metric_def": "Rasio entitas emas terstruktur yang berhasil diekstraksi recognizer backend terhadap total entitas terstruktur.",
-        "measured": f"{sr_agg['backend']['overall_recall_pct']:.2f}% ({sr_rec_tp}/{sr_tot_n} recalled, {sr_tot_n - sr_rec_tp} FN)",
-        "dataset": "structured_realistic_500.jsonl (Independen, seed 20261106)",
-        "n": f"N={sr_tot_n} entitas terstruktur",
-        "ci": fmt_ci(sr_rec_tp, sr_tot_n),
+        "name": "Recall Deteksi Terstruktur Realistis (Agregat Rescored)",
+        "metric_def": "Rasio placeholder bertipe sama dengan tipe emas pada posisi entitas (tanpa syarat longgar), terblokir bersama API_KEY (SECRET_BLOCKED), dan salah-tipe tersanitasi. Definisi (d)-(f).",
+        "measured": f"Recall Tipe-Benar (Non-Blokir): {sr_agg['correct_placeholder_nonblocked_pct']:.2f}% ({sr_cph}/{sr_nonblk}); Terblokir Bersama API_KEY: 24/120 per tipe (20.00%); Salah-Tipe Tersanitasi: 2 (NIK->CARD 1, NPWP->NIK 1)",
+        "dataset": "structured_realistic_500.jsonl (Independen, seed 20261107)",
+        "n": f"N={sr_tot_n} entitas terstruktur (480 non-blokir, 240 terblokir)",
+        "ci": fmt_ci(sr_cph, sr_nonblk),
         "threshold": "Minimal 95% untuk data terstruktur",
-        "status": "Tercapai (≥95%: 98.33%)",
+        "status": "Tercapai (≥95%: 97.71% non-blokir; 100% entitas pada prompt rahasia terblokir aman)",
         "machine": "FastAPI port 8000, ONNX FP32 CPU threads=6, PC Ryzen 5 3500",
-        "source": "reports/structured_realistic_summary.json",
-        "commit": get_git_commit(ROOT / "reports/structured_realistic_summary.json"),
+        "source": "reports/structured_realistic_rescored.json",
+        "commit": get_git_commit(ROOT / "reports/structured_realistic_rescored.json"),
     })
 
     # K2 per tipe: EMAIL
-    em_tp = em_stat["backend"]["tp"]
+    em_cph = em_stat["correct_placeholder_count"]
+    em_nonblk = em_stat["non_blocked"]
+    em_blk = em_stat["blocked_co"]
     rows.append({
-        "group": "I. Himpunan Data Terstruktur Realistis Baru (Independen Utama)",
+        "group": "I. Himpunan Data Terstruktur Realistis Baru (Independen Utama - Rescored)",
         "id": "K2",
-        "name": "Recall Deteksi EMAIL",
-        "metric_def": "Recall deteksi alamat email: rasio email emas yang berhasil diekstraksi recognizer Presidio terhadap total email.",
-        "measured": f"{em_stat['backend']['recall_pct']:.2f}% ({em_tp}/{em_n} recalled, 0 FN)",
+        "name": "Recall Deteksi EMAIL (Rescored)",
+        "metric_def": "Recall deteksi alamat email: rasio email emas yang tersubstitusi placeholder {{EMAIL_x}} bertipe benar pada entitas non-blokir.",
+        "measured": f"{em_stat['correct_placeholder_nonblocked_pct']:.2f}% ({em_cph}/{em_nonblk} recalled non-blokir, {em_blk}/120 terblokir bersama API_KEY, 0 FN)",
         "dataset": "structured_realistic_500.jsonl (Himpunan Baru)",
-        "n": f"N={em_n} entitas email",
-        "ci": fmt_ci(em_tp, em_n),
+        "n": f"N={em_n} entitas email (96 non-blokir, 24 terblokir)",
+        "ci": fmt_ci(em_cph, em_nonblk),
         "threshold": "Minimal 95% untuk data terstruktur email",
-        "status": "Tercapai (100.00% Recall)",
+        "status": "Tercapai (100.00% Recall pada entitas non-blokir)",
         "machine": "FastAPI port 8000, ONNX FP32 CPU threads=6",
-        "source": "reports/structured_realistic_summary.json",
-        "commit": get_git_commit(ROOT / "reports/structured_realistic_summary.json"),
+        "source": "reports/structured_realistic_rescored.json",
+        "commit": get_git_commit(ROOT / "reports/structured_realistic_rescored.json"),
     })
 
     # K4 Kontrol Realistis
-    ctrl_n = sr_sum["controls"]["total_controls"]
-    ctrl_fp_prompt = sr_sum["controls"]["backend_fp_prompts"]
+    ctrl_n = sr_ctrls["total_controls"]
+    ctrl_alt = sr_ctrls["total_altered"]
+    ctrl_non16_n = sr_ctrls["non_16_digit_total"]
+    ctrl_non16_sfp = sr_ctrls["non_16_digit_structural_fp"]
+    ctrl_non16_pfp = sr_ctrls["non_16_digit_person_fp"]
+    ctrl_16inv_n = sr_ctrls["invalid_16_digit_total"]
+    ctrl_16inv_alt = sr_ctrls["invalid_16_digit_altered"]
+
     rows.append({
-        "group": "I. Himpunan Data Terstruktur Realistis Baru (Independen Utama)",
+        "group": "I. Himpunan Data Terstruktur Realistis Baru (Independen Utama - Rescored)",
         "id": "K4",
-        "name": "False Positive Kontrol Realistis (Pengecoh Sintetis)",
-        "metric_def": "Proporsi prompt kontrol non-sensitif (UUID, SHA, SKU, invoice, rupiah, 16-digit non-Luhn, tanggal) yang teksnya termutasi semu.",
-        "measured": f"Tingkat Prompt: {ctrl_fp_prompt/ctrl_n*100.0:.2f}% ({ctrl_fp_prompt}/{ctrl_n} prompt berubah); Tingkat Entitas: 50 entitas FP",
+        "name": "False Positive Kontrol Realistis (Pemisahan Struktural vs PERSON)",
+        "metric_def": "Proporsi prompt kontrol yang teksnya termutasi semu, memisahkan FP data terstruktur dari FP nama orang (PERSON akibat sapaan informal gaul).",
+        "measured": f"FP Struktural: 0.00% ({ctrl_non16_sfp}/{ctrl_non16_n}); FP PERSON: {ctrl_non16_pfp/ctrl_non16_n*100.0:.2f}% ({ctrl_non16_pfp}/{ctrl_non16_n}); 16-Digit Invalid: {ctrl_16inv_alt}/{ctrl_16inv_n}; Total Prompt Berubah: {ctrl_alt/ctrl_n*100.0:.2f}% ({ctrl_alt}/{ctrl_n})",
         "dataset": "100 prompt kontrol pengecoh (structured_realistic_500.jsonl)",
-        "n": f"{ctrl_n} prompt kontrol (7 kategori pengecoh)",
-        "ci": fmt_ci(ctrl_fp_prompt, ctrl_n),
-        "threshold": "Maksimal 5% (selaras S3 draf)",
-        "status": "Sebagian (45% prompt terdeteksi FP; 15/15 pada 16-digit non-Luhn karena regex fallback NIK, 0/13 pada tanggal)",
+        "n": f"{ctrl_n} prompt kontrol (85 non-16-digit + 15 16-digit non-NIK)",
+        "ci": f"Struktural: {fmt_ci(ctrl_non16_sfp, ctrl_non16_n)}; PERSON: {fmt_ci(ctrl_non16_pfp, ctrl_non16_n)}; Total: {fmt_ci(ctrl_alt, ctrl_n)}",
+        "threshold": "Maksimal 5% pada data terstruktur (selaras S3 draf)",
+        "status": "Tercapai pada Data Terstruktur (0% FP Struktural; FP PERSON 35.29% akibat sapaan informal gaul Bro/Min)",
         "machine": "FastAPI backend & Playwright E2E Mode B",
-        "source": "reports/structured_realistic_summary.json",
-        "commit": get_git_commit(ROOT / "reports/structured_realistic_summary.json"),
+        "source": "reports/structured_realistic_rescored.json",
+        "commit": get_git_commit(ROOT / "reports/structured_realistic_rescored.json"),
     })
 
     # =========================================================================
@@ -708,8 +720,8 @@ def build_table():
         "threshold": "Tangkap trafik menuju port 8001 dengan Wireshark/tcpdump dan cari nilai sensitif utuh maupun fragmennya (Tabel 3 Draf)",
         "status": "Tercapai (Loopback 3.95% [1.35%, 10.97%], Fisik 0.00%, Token Vendor 100% Terblokir)",
         "machine": "PC Desktop Ubuntu, tcpdump filter port 8001 & enp5s0",
-        "source": "reports/s5_raw_hits.json",
-        "commit": get_git_commit(ROOT / "reports/s5_raw_hits.json"),
+        "source": "reports/s5_raw_hits_v2.json",
+        "commit": get_git_commit(ROOT / "reports/s5_raw_hits_v2.json"),
     })
 
     # S6

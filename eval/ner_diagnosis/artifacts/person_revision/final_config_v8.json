@@ -358,6 +358,17 @@
         "regression_gate": "PASSED (142/142 tests passing, 100% parity across 1,200 prompts, 0 FP on control)",
         "independent_audit_reconciliation": "PASSED (python3 /tmp/audit_independen/audit_all.py reconciles 100% with final_indicator_table.md)",
         "scope": "Tahap 13 evaluasi satu kali himpunan baru structured_realistic_500.jsonl (720 entitas emas + 100 kontrol), rekonsiliasi K1/K2 per entitas v3 dan rahasia lama, tabel indikator final otomatis 4-kelompok dengan Wilson CI dinamis, pembaruan laporan S5 dengan 15 fragmen terpendek dan definisi ketat auditor, rekonsiliasi 57 rahasia unik dengan reproduksi seed dan lokasi literal git grep, dokumentasi isolasi monkeypatch RecognizerListLoader di eval_changes_justification.md, serta penyelesaian audit independen ulang dan verifikasi gerbang regresi 142 tes."
+      },
+      "tahap14_closure": {
+        "verified_head_base_sha": "9d597d553f64b941b06b00683ad87c14107390bf",
+        "code_diff_vs_v8_2_1_final": "none (0 differences across main.py, extension/, and tests/)",
+        "regression_gate": "PASSED (142/142 tests passing in 292.73s, 100% parity across 1,200 prompts, 0 diff vs v8.2.1-final)",
+        "independent_audit_reconciliation": "PASSED (python3 /tmp/audit_independen/audit_all.py reconciles 100% with final_indicator_table.md: 711/720 not leaked [98.75%], 9 full leaks NPWP non-DJP, 0 partial exclusive, 2 type-mismatches)",
+        "annotated_tags": {
+          "v7-frozen": "c161064",
+          "v8-final": "ee3e373"
+        },
+        "scope": "Tahap 14 Penutupan: Verifikasi konsistensi riwayat git reflog dan pelaporan koreksi commit, penilaian ulang (rescore) himpunan realistis dengan definisi resmi (a)-(f) selaras Auditor Independen H (711/720 tidak bocor, 9 NPWP bocor format 2-3-3-1-3-4 non-DJP, 0 parsial eksklusif, 2 salah-tipe), analisis 7 kegagalan fetch browser E2E (fail-closed, cold start 5/7 pada 18 prompt awal, tanpa dampak pada klaim K7), analisis kontrol 15 decoy 16-digit non-NIK secara struktural dan pemisahan FP struktural 0.00% vs FP PERSON 35.29%, pengujian read-only regex NPWP dan pembuktian empiris 4 variasi sintetis, pembaruan s5_raw_hits_v2.json dengan penjelasan indeterminasi API key, pembuatan tag anotasi v7-frozen dan v8-final, pembaruan tabel indikator final otomatis, serta kelulusan gerbang 142 tes."
       }
     }
   }
