@@ -116,6 +116,11 @@ reports/
 !/reports/structured_realistic_summary.json
 !/reports/structured_realistic_per_entity.json
 !/reports/structured_per_entity.json
+!/reports/structured_realistic_rescored.json
+!/reports/structured_realistic_rescored.md
+!/reports/structured_realistic_raw_responses.jsonl
+!/reports/s5_raw_hits_v2.json
+!/reports/e2e_failed_fetches_analysis.md
 
 # ==========================================
 # IDEs & Editors
