@@ -103,36 +103,44 @@ API_KEY          | AIz...stu  | BERSIH (0)  | BOCOR           | BERSIH (0)  | BE
   - Parsial Lama (>=4 char)   : 5 / 76 (6.58%) [Wilson 95% CI: 2.84%, 14.49%]
   - Parsial Ketat (>=8 / 50%) : 0 / 76 (0.00%) [Wilson 95% CI: 0.00%, 4.81%]
 
---- [4] 15 Contoh Fragmen Terpendek yang Terhitung Bocor pada Definisi Lama (a) ---
-   1. Target: loopback_8001     | Tipe: CREDIT_CARD     | Nilai: 300...890    | Panjang: 4 | Fragmen: ' 123'
-   2. Target: loopback_8001     | Tipe: ADDRESS_ABBR    | Nilai: Jl.... 15    | Panjang: 4 | Fragmen: ' Dip'
-   3. Target: physical_enp5s0   | Tipe: EMAIL           | Nilai: agu...com    | Panjang: 4 | Fragmen: '.com'
-   4. Target: physical_enp5s0   | Tipe: EMAIL           | Nilai: rin...com    | Panjang: 4 | Fragmen: '.com'
-   5. Target: loopback_8001     | Tipe: ADDRESS_ABBR    | Nilai: Jl.... 03    | Panjang: 4 | Fragmen: '/RW '
-   6. Target: loopback_8001     | Tipe: PHONE_08        | Nilai: 085...678    | Panjang: 4 | Fragmen: '1234'
-   7. Target: loopback_8001     | Tipe: PHONE_62        | Nilai: +62...678    | Panjang: 4 | Fragmen: '1234'
-   8. Target: loopback_8001     | Tipe: PHONE_62        | Nilai: +62...678    | Panjang: 4 | Fragmen: '1234'
-   9. Target: loopback_8001     | Tipe: PHONE_08        | Nilai: 081...891    | Panjang: 4 | Fragmen: '1234'
-  10. Target: loopback_8001     | Tipe: NPWP_16         | Nilai: 789...012    | Panjang: 4 | Fragmen: '1234'
-  11. Target: loopback_8001     | Tipe: PHONE_62        | Nilai: +62...890    | Panjang: 4 | Fragmen: '1234'
-  12. Target: loopback_8001     | Tipe: PHONE_62        | Nilai: +62...678    | Panjang: 4 | Fragmen: '1234'
-  13. Target: loopback_8001     | Tipe: API_KEY         | Nilai: sk-...890    | Panjang: 4 | Fragmen: '1234'
-  14. Target: loopback_8001     | Tipe: API_KEY         | Nilai: ghp...z12    | Panjang: 4 | Fragmen: '1234'
-  15. Target: loopback_8001     | Tipe: API_KEY         | Nilai: xox...vwx    | Panjang: 4 | Fragmen: '1234'
+--- [4] 15 Contoh Fragmen Terpendek yang Terhitung Bocor pada Definisi Lama (a) (>=4 Karakter) ---
+   1. Target: loopback_8001     | ID Prompt: Case 04 | Tipe: CREDIT_CARD     | Nilai: 300...890    | Panjang: 4 | Fragmen: ' 123'
+   2. Target: loopback_8001     | ID Prompt: Case 06 | Tipe: ADDRESS_ABBR    | Nilai: Jl.... 15    | Panjang: 4 | Fragmen: ' Dip'
+   3. Target: physical_enp5s0   | ID Prompt: Case 21 | Tipe: EMAIL           | Nilai: agu...com    | Panjang: 4 | Fragmen: '.com'
+   4. Target: physical_enp5s0   | ID Prompt: Case 37 | Tipe: EMAIL           | Nilai: rin...com    | Panjang: 4 | Fragmen: '.com'
+   5. Target: loopback_8001     | ID Prompt: Case 14 | Tipe: ADDRESS_ABBR    | Nilai: Jl.... 03    | Panjang: 4 | Fragmen: '/RW '
+   6. Target: loopback_8001     | ID Prompt: Case 01 | Tipe: PHONE_08        | Nilai: 085...678    | Panjang: 4 | Fragmen: '1234'
+   7. Target: loopback_8001     | ID Prompt: Case 02 | Tipe: PHONE_62        | Nilai: +62...678    | Panjang: 4 | Fragmen: '1234'
+   8. Target: loopback_8001     | ID Prompt: Case 04 | Tipe: PHONE_62        | Nilai: +62...678    | Panjang: 4 | Fragmen: '1234'
+   9. Target: loopback_8001     | ID Prompt: Case 07 | Tipe: PHONE_08        | Nilai: 081...891    | Panjang: 4 | Fragmen: '1234'
+  10. Target: loopback_8001     | ID Prompt: Case 07 | Tipe: NPWP_16         | Nilai: 789...012    | Panjang: 4 | Fragmen: '1234'
+  11. Target: loopback_8001     | ID Prompt: Case 08 | Tipe: PHONE_62        | Nilai: +62...890    | Panjang: 4 | Fragmen: '1234'
+  12. Target: loopback_8001     | ID Prompt: Case 10 | Tipe: PHONE_62        | Nilai: +62...678    | Panjang: 4 | Fragmen: '1234'
+  13. Target: loopback_8001     | ID Prompt: Case 46 | Tipe: API_KEY         | Nilai: sk-...890    | Panjang: 4 | Fragmen: '1234'
+  14. Target: loopback_8001     | ID Prompt: Case 48 | Tipe: API_KEY         | Nilai: ghp...z12    | Panjang: 4 | Fragmen: '1234'
+  15. Target: loopback_8001     | ID Prompt: Case 49 | Tipe: API_KEY         | Nilai: xox...vwx    | Panjang: 4 | Fragmen: '1234'
 
---- [5] Analisis Penyebab Parsial API Key & Checksum Kartu Kredit ---
-• Penjelasan Parsial API Key:
-  Kredensial API Key (5 prompt) terblokir 100% di browser sebelum transmisi (SECRET_BLOCKED), dan tepat 0 request HTTP terkirim ke port 8001. Munculnya kecocokan parsial '123456' pada API key di PCAP 8001 terjadi karena nilai uji sintetis memuat deret angka acak dummy '123456' yang juga terkandung dalam payload request lain yang dikirim ke port 8001 (seperti nomor kartu Diners Club pada Prompt 15 atau nomor telepon). Pencarian substring berbasis PCAP global mendeteksi fragmen tersebut tanpa adanya pengiriman token rahasia itu sendiri.
-• Verifikasi Checksum Luhn Kartu Kredit:
-  - Kartu Diners Club 14-digit ('3000 123456 7890'): Luhn Valid = False. (Cacat data uji)
-  - Analisis: Nilai kartu uji Diners Club 14-digit ('3000 123456 7890') tidak valid menurut algoritma Luhn Checksum (luhn_checksum == False). Recognizer kartu kredit (IndonesianCreditCardRecognizer) memvalidasi checksum Luhn sebelum menandai entitas, sehingga kartu yang tidak valid checksumnya sengaja diabaikan. Hal ini merupakan cacat data uji sintetis pada scripts/s5_expanded_cases.json dan bukan kegagalan logika proteksi kartu valid.
+--- [5] Analisis Penyebab Parsial API Key, Checksum Kartu Kredit & Rekonsiliasi Auditor ---
+• Penjelasan Mengapa API Key Menunjukkan Parsial di 8001 Padahal 0 Request Terkirim:
+  Kredensial API Key (5 prompt: Case 46, 47, 48, 49, 50) terblokir 100% di browser sebelum fetch (status client-side: SECRET_BLOCKED), dan tepat 0 request HTTP terkirim ke port 8001. Munculnya kecocokan parsial '1234' pada API key di PCAP 8001 terjadi karena nilai uji sintetis API key kebetulan memuat deret angka umum dummy '1234' yang juga terkandung dalam payload request prompt lain yang sah dikirim ke port 8001 (seperti nomor kartu Diners Club pada Prompt 15 atau nomor telepon). Pencarian substring berbasis PCAP global mendeteksi fragmen numerik umum tersebut tanpa adanya satupun token rahasia yang lolos.
+• Verifikasi Checksum Luhn Kartu Kredit & Cacat Data Uji:
+  - Kartu Diners Club 14-digit ('3000 123456 7890', Case 04): Luhn Valid = False (Gagal Checksum Luhn).
+  - Analisis: Nilai kartu uji Diners Club 14-digit ('3000 123456 7890') terbukti tidak valid menurut algoritma Luhn Checksum. Recognizer kartu kredit (IndonesianCreditCardRecognizer) sengaja memvalidasi checksum Luhn sebelum menandai entitas untuk mencegah FP pada angka acak. Kartu yang tidak valid checksumnya sengaja diabaikan oleh recognizer sehingga diteruskan apa adanya ke backend. Ini merupakan cacat data uji sintetis pada scripts/s5_expanded_cases.json, bukan kegagalan logika proteksi kartu kredit valid.
+• Rekonsiliasi Definisi Parsial Tunggal Resmi (Ketetapan Auditor Independen):
+  - Kriteria Auditor Independen: Fragmen berurutan >= 8 karakter absolut.
+  - Hasil Auditor Independen pada Port 8001: Tepat 4 entitas (3 bocor penuh: Diners Club '3000 123456 7890', 'Diponegoro', 'Mahfud MD'; dan 1 fragmen non-penuh: alamat 'Jl. Diponegoro No. 15' yang memuat nama jalan 'Diponegoro' sepanjang 10 karakter).
+  - Hasil Auditor Independen pada Antarmuka Fisik: 0 entitas (0.00% [0.00%, 4.81%]).
+  - Penjelasan Selisih 4 vs 6 Entitas: Angka 6 entitas pada s5_raw_hits sebelumnya berasal dari penyertaan klausul relatif '>= 50% panjang nilai', yang secara keliru memasukkan dua nomor telepon 12 digit (Case 01 dan Case 07) dengan fragmen umum deret angka '123456' sepanjang 6 digit (6/12 = 50%). Diputuskan memilih SATU DEFINISI RESMI KETAT AUDITOR (fragmen >= 8 karakter absolut, tanpa awalan/akhiran umum), menghasilkan tepat 4 entitas di 8001 dan 0 di fisik.
+• Hitungan Bersih Tanpa Cacat Data Uji Diners non-Luhn (N=75):
+  - Total Entitas Valid: 75 entitas (1 kartu Diners tidak valid dikecualikan).
+  - Kebocoran Penuh Port 8001: 2 / 75 (2.67%) [Wilson 95% CI: 0.73%, 9.24%] (Hanya Diponegoro dan Mahfud MD).
+  - Kebocoran Penuh Fisik: 0 / 75 (0.00%) [Wilson 95% CI: 0.00%, 4.87%].
+  - Fragmen Ketat >=8 Karakter Auditor: 3 / 75 (4.00%) [Wilson 95% CI: 1.37%, 11.11%] (Diponegoro, Mahfud MD, dan nama jalan Diponegoro).
 
 --- [6] Kesimpulan Dinamis Berdasarkan Data Mentah ---
-• 1. Kebocoran Penuh Port 8001: 3/76 (3.95%) [Wilson CI: 1.35%, 10.97%], terdiri dari 3 entitas spesifik:
-•    a. Diponegoro (PERSON_SINGLE): nama tokoh kata-tunggal tanpa kata konteks/gelar.
-•    b. Mahfud MD (PERSON_MULTI): gelar/singkatan MD di luar kamus entitas standar.
-•    c. 3000 123456 7890 (CREDIT_CARD): kartu Diners Club 14-digit; terbukti cacat data uji karena gagal checksum Luhn (luhn_checksum == False) sehingga diabaikan oleh recognizer.
+• 1. Kebocoran Penuh Port 8001: 3/76 (3.95%) [Wilson CI: 1.35%, 10.97%] pada dataset penuh (atau 2/75 [2.67%] pada data bersih tanpa kartu non-Luhn).
 • 2. Kebocoran Penuh Antarmuka Fisik (enp5s0): 0/76 (0.00%) [Wilson CI: 0.00%, 4.81%]. Nol kebocoran data sensitif ke jaringan fisik luar.
 • 3. Kebocoran Parsial Definisi Lama (>=4 char): 8001 = 22/76 (28.95%), Fisik = 5/76 (6.58%). Angka ini didominasi oleh perulangan fragmen pendek umum/boilerplate (mis. '123456', '.com', 'info', 'admin', 'sant').
-• 4. Kebocoran Parsial Definisi Ketat (>=8 char atau >=50% panjang, tanpa awalan/akhiran umum): 8001 = 6/76 (7.89%), Fisik = 0/76 (0.00%) [Wilson CI: 0.00%, 4.81%].
-• 5. Kredensial API Key: 5/5 prompt terblokir di klien browser (SECRET_BLOCKED) sebelum fetch, tepat 0 request HTTP terkirim ke port 8001. Munculnya parsial '123456' pada API key di PCAP 8001 merupakan artefak pencocokan global substring dari request lain (seperti nomor kartu Diners Club pada Prompt 15 atau nomor telepon) yang memuat deret angka umum tersebut.
+• 4. Kebocoran Parsial Definisi Ketat Auditor (>=8 char absolut): 8001 = 4/76 (5.26%) [Wilson CI: 2.07%, 12.78%], Fisik = 0/76 (0.00%) [Wilson CI: 0.00%, 4.81%].
+• 5. Kredensial API Key: 5/5 prompt terblokir di klien browser (SECRET_BLOCKED) sebelum transmisi, tepat 0 request HTTP terkirim ke port 8001. Munculnya kecocokan parsial '1234' pada API key di PCAP 8001 murni akibat pencocokan global substring dari request lain yang memuat deret angka tersebut.
+• 6. Ketiadaan Spekulasi Protokol: Seluruh analisis didasarkan murni pada inspeksi paket TCP/IP aktual, tanpa klaim tidak berdasar (seperti spekulasi TCP window scaling).

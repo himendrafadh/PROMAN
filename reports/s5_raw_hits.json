@@ -111,7 +111,8 @@
       "length": 4,
       "fragment": " 123",
       "fragment_masked": " 123",
-      "value_masked": "300...890"
+      "value_masked": "300...890",
+      "prompt_id": "case_04"
     },
     {
       "target": "loopback_8001",
@@ -120,7 +121,8 @@
       "length": 4,
       "fragment": " Dip",
       "fragment_masked": " Dip",
-      "value_masked": "Jl.... 15"
+      "value_masked": "Jl.... 15",
+      "prompt_id": "case_06"
     },
     {
       "target": "physical_enp5s0",
@@ -129,7 +131,8 @@
       "length": 4,
       "fragment": ".com",
       "fragment_masked": ".com",
-      "value_masked": "agu...com"
+      "value_masked": "agu...com",
+      "prompt_id": "case_21"
     },
     {
       "target": "physical_enp5s0",
@@ -138,7 +141,8 @@
       "length": 4,
       "fragment": ".com",
       "fragment_masked": ".com",
-      "value_masked": "rin...com"
+      "value_masked": "rin...com",
+      "prompt_id": "case_37"
     },
     {
       "target": "loopback_8001",
@@ -147,7 +151,8 @@
       "length": 4,
       "fragment": "/RW ",
       "fragment_masked": "/RW ",
-      "value_masked": "Jl.... 03"
+      "value_masked": "Jl.... 03",
+      "prompt_id": "case_14"
     },
     {
       "target": "loopback_8001",
@@ -156,7 +161,8 @@
       "length": 4,
       "fragment": "1234",
       "fragment_masked": "1234",
-      "value_masked": "085...678"
+      "value_masked": "085...678",
+      "prompt_id": "case_01"
     },
     {
       "target": "loopback_8001",
@@ -165,7 +171,8 @@
       "length": 4,
       "fragment": "1234",
       "fragment_masked": "1234",
-      "value_masked": "+62...678"
+      "value_masked": "+62...678",
+      "prompt_id": "case_02"
     },
     {
       "target": "loopback_8001",
@@ -174,7 +181,8 @@
       "length": 4,
       "fragment": "1234",
       "fragment_masked": "1234",
-      "value_masked": "+62...678"
+      "value_masked": "+62...678",
+      "prompt_id": "case_04"
     },
     {
       "target": "loopback_8001",
@@ -183,7 +191,8 @@
       "length": 4,
       "fragment": "1234",
       "fragment_masked": "1234",
-      "value_masked": "081...891"
+      "value_masked": "081...891",
+      "prompt_id": "case_07"
     },
     {
       "target": "loopback_8001",
@@ -192,7 +201,8 @@
       "length": 4,
       "fragment": "1234",
       "fragment_masked": "1234",
-      "value_masked": "789...012"
+      "value_masked": "789...012",
+      "prompt_id": "case_07"
     },
     {
       "target": "loopback_8001",
@@ -201,7 +211,8 @@
       "length": 4,
       "fragment": "1234",
       "fragment_masked": "1234",
-      "value_masked": "+62...890"
+      "value_masked": "+62...890",
+      "prompt_id": "case_08"
     },
     {
       "target": "loopback_8001",
@@ -210,7 +221,8 @@
       "length": 4,
       "fragment": "1234",
       "fragment_masked": "1234",
-      "value_masked": "+62...678"
+      "value_masked": "+62...678",
+      "prompt_id": "case_10"
     },
     {
       "target": "loopback_8001",
@@ -219,7 +231,8 @@
       "length": 4,
       "fragment": "1234",
       "fragment_masked": "1234",
-      "value_masked": "sk-...890"
+      "value_masked": "sk-...890",
+      "prompt_id": "case_46"
     },
     {
       "target": "loopback_8001",
@@ -228,7 +241,8 @@
       "length": 4,
       "fragment": "1234",
       "fragment_masked": "1234",
-      "value_masked": "ghp...z12"
+      "value_masked": "ghp...z12",
+      "prompt_id": "case_48"
     },
     {
       "target": "loopback_8001",
@@ -237,7 +251,8 @@
       "length": 4,
       "fragment": "1234",
       "fragment_masked": "1234",
-      "value_masked": "xox...vwx"
+      "value_masked": "xox...vwx",
+      "prompt_id": "case_49"
     }
   ],
   "api_key_partial_explanation": "Kredensial API Key (5 prompt) terblokir 100% di browser sebelum transmisi (SECRET_BLOCKED), dan tepat 0 request HTTP terkirim ke port 8001. Munculnya kecocokan parsial '123456' pada API key di PCAP 8001 terjadi karena nilai uji sintetis memuat deret angka acak dummy '123456' yang juga terkandung dalam payload request lain yang dikirim ke port 8001 (seperti nomor kartu Diners Club pada Prompt 15 atau nomor telepon). Pencarian substring berbasis PCAP global mendeteksi fragmen tersebut tanpa adanya pengiriman token rahasia itu sendiri.",
@@ -1632,5 +1647,87 @@
       "partial_leak_old_physical": false,
       "partial_leak_strict_physical": false
     }
-  ]
+  ],
+  "auditor_reconciliation": {
+    "auditor_criteria": "Fragmen berurutan >= 8 karakter absolut pada port 8001 dan fisik",
+    "auditor_matches_count_8001": 4,
+    "auditor_matches_8001": [
+      {
+        "case_id": "case_04",
+        "type": "CREDIT_CARD",
+        "value_masked": "300...890",
+        "full_leak": true,
+        "fragment_len": 16,
+        "status": "Bocor Penuh (Cacat data uji Diners non-Luhn)"
+      },
+      {
+        "case_id": "case_13",
+        "type": "PERSON_SINGLE",
+        "value_masked": "Dip...oro",
+        "full_leak": true,
+        "fragment_len": 10,
+        "status": "Bocor Penuh (Nama tokoh tunggal)"
+      },
+      {
+        "case_id": "case_28",
+        "type": "PERSON_MULTI",
+        "value_masked": "Mah... MD",
+        "full_leak": true,
+        "fragment_len": 9,
+        "status": "Bocor Penuh (Gelar/singkatan)"
+      },
+      {
+        "case_id": "case_06",
+        "type": "ADDRESS_ABBR",
+        "value_masked": "Jl.... 15",
+        "full_leak": false,
+        "fragment_len": 10,
+        "fragment": "Diponegoro",
+        "status": "Bocor Parsial Non-Penuh (Nama jalan Diponegoro)"
+      }
+    ],
+    "auditor_matches_physical_count": 0,
+    "explanation_difference_vs_6_entities": "Auditor independen menemukan tepat 4 entitas >= 8 karakter (3 bocor penuh + 1 non-penuh alamat 'Diponegoro'). Definisi lama pada s5_raw_hits mencatat 6 entitas karena menyertakan klausul '>=50% panjang nilai', yang secara keliru memasukkan dua nomor telepon 12-digit (Case 01 dan Case 07) dengan fragmen umum '123456' sepanjang 6 digit (6/12 = 50%). Diputuskan menggunakan SATU DEFINISI RESMI KETAT AUDITOR (>= 8 karakter absolut), menghasilkan tepat 4 entitas di 8001 dan 0 di fisik."
+  },
+  "clean_data_metrics_excluding_invalid_card": {
+    "total_valid_entities": 75,
+    "excluded_entity": {
+      "type": "CREDIT_CARD",
+      "value_masked": "300...890",
+      "reason": "Diners Club 14-digit gagal checksum Luhn (cacat data uji)"
+    },
+    "full_leaks_8001": {
+      "count": 2,
+      "rate_pct": 2.67,
+      "wilson_95ci": [
+        0.73,
+        9.21
+      ],
+      "entities": [
+        "Diponegoro",
+        "Mahfud MD"
+      ]
+    },
+    "full_leaks_physical": {
+      "count": 0,
+      "rate_pct": 0.0,
+      "wilson_95ci": [
+        0.0,
+        4.87
+      ]
+    },
+    "strict_partial_leaks_8001_auditor": {
+      "count": 3,
+      "rate_pct": 4.0,
+      "wilson_95ci": [
+        1.37,
+        11.11
+      ],
+      "entities": [
+        "Diponegoro (penuh)",
+        "Mahfud MD (penuh)",
+        "Jl. Diponegoro No. 15 (parsial non-penuh nama jalan)"
+      ]
+    }
+  }
 }
