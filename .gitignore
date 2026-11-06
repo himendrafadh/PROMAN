@@ -107,6 +107,7 @@ reports/
 !/reports/spacy_rule_filtered_full_counts.json
 !/reports/structured_gold_evaluation.json
 !/reports/final_indicator_table.md
+!/reports/s1_mode_a_500_benchmark.json
 
 # ==========================================
 # IDEs & Editors

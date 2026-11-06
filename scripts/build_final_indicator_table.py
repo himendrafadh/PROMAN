@@ -438,15 +438,15 @@ def build_table():
     rows.append({
         "id": "S1",
         "name": "Baseline Tanpa Proteksi (Mode A)",
-        "measured": "Passthrough terverifikasi (payload diteruskan utuh)",
-        "dataset": "Playwright unit passthrough (tests/test_extension.py#L494)",
-        "n": "2 request uji peramban",
-        "ci": "N/A",
+        "measured": "100.00% identik (500/500 prompt diteruskan utuh ke port 8001; 0 panggilan ke backend)",
+        "dataset": "SYNTH-DEV (500 prompt, eval/ner_diagnosis/artifacts/synthetic_person_prompts.jsonl)",
+        "n": "500 prompt uji",
+        "ci": "[99.26%, 100.00%]",
         "threshold": "Kirim 500 prompt dari peramban Client-PC, lalu periksa log Mock AI Server (Tabel 3 Draf)",
-        "status": "Sebagian (Perilaku passthrough terverifikasi; 500 prompt Mode A penuh belum dijalankan)",
-        "machine": "Playwright Chromium (PC Host)",
-        "source": "tests/test_extension.py",
-        "commit": get_git_commit(ROOT / "tests/test_extension.py"),
+        "status": "Tercapai (Identik 500/500, 0 Panggilan ke /sanitize)",
+        "machine": "Playwright Chromium (PC AMD Ryzen 5 3500)",
+        "source": "reports/s1_mode_a_500_benchmark.json",
+        "commit": get_git_commit(ROOT / "reports/s1_mode_a_500_benchmark.json"),
     })
 
     rows.append({
