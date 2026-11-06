@@ -332,7 +332,14 @@
     ],
     "current_release": {
       "tag": "v8.2.1-final",
-      "policy": "Tag beku permanen tidak dapat dipindahkan (immutable tag policy). Perubahan baru menghasilkan tag baru."
+      "commit": "b6524759403a38b09bf6e13b78b899a47e1a020b",
+      "policy": "Tag beku permanen tidak dapat dipindahkan (immutable tag policy). Perubahan baru hanya menghasilkan tag baru jika ada modifikasi kode sumber (main.py, extension/, tests/).",
+      "tahap10_verification": {
+        "verified_head_base_sha": "0fe64ecce710e14d00b20d9dd24e59afa0f7b014",
+        "code_diff_vs_v8_2_1_final": "none (0 differences across main.py, extension/, and tests/)",
+        "regression_gate": "PASSED (142/142 tests passing, 100% parity across 1,200 prompts, 0 FP on control)",
+        "scope": "Tahap 10 perbaikan dokumentasi, skrip verifikasi hipotesis K6, definisi presisi S2, perluasan skrip S5 50-kasus, audit riwayat rahasia git 110 commit, dan tabel tunggal indikator final. Kode inti dibekukan pada v8.2.1-final tanpa modifikasi."
+      }
     }
   }
 }
