@@ -127,3 +127,95 @@ Tingkat keberhasilan pengiriman E2E dilaporkan sebagai indikator tersendiri:
 - **Berhasil Disanitasi dan Terkirim ke Server AI**: **393 prompt (98.25%)**
 - **Wilson 95% Score Interval**: `[96.44%, 99.16%]`
 - **Tingkat Kegagalan Transmisi**: 7 prompt (1.75%), seluruhnya diblokir secara gagal-tertutup (*fail-closed*) dengan 0 byte data sensitif bocor ke jaringan luar.
+
+---
+
+## 6. Detail Fungsi `getEntityResidueTokens`, Panjang Minimum Token, dan Kerentanan Tabrakan Sintaks
+
+### (a) Implementasi Fungsi `getEntityResidueTokens` (`extension/content_main.js:413-448`)
+Kutipan langsung kode sumber ekstensi:
+```javascript
+  function getEntityResidueTokens(entityValue) {
+    if (!entityValue || typeof entityValue !== "string") return [];
+    const val = entityValue.trim();
+    if (!val) return [];
+
+    const tokens = new Set();
+    // Raw
+    tokens.add(val);
+
+    // JSON-escaped
+    const jsonVal = JSON.stringify(val).slice(1, -1);
+    tokens.add(jsonVal);
+    tokens.add(jsonVal.replace(/\//g, "\\/"));
+
+    // Double JSON-escaped
+    const dblJson = JSON.stringify(jsonVal).slice(1, -1);
+    tokens.add(dblJson);
+
+    // URL-encoded
+    const urlVal = encodeURIComponent(val);
+    tokens.add(urlVal);
+    tokens.add(urlVal.replace(/%20/g, "+"));
+
+    // URL-encoded of JSON-escaped
+    const urlJson = encodeURIComponent(jsonVal);
+    tokens.add(urlJson);
+    tokens.add(urlJson.replace(/%20/g, "+"));
+
+    // URL-encoded of double JSON-escaped
+    const urlDblJson = encodeURIComponent(dblJson);
+    tokens.add(urlDblJson);
+    tokens.add(urlDblJson.replace(/%20/g, "+"));
+
+    // Filter out trivial tokens (empty or whitespace)
+    return Array.from(tokens).filter((t) => t.length > 0);
+  }
+```
+
+- **Aturan Normalisasi**:
+  1. Melakukan `.trim()` pada string nilai entitas asli.
+  2. Membangun representasi serialisasi berlapis: nilai mentah (*raw*), *JSON-escaped*, *double JSON-escaped*, *URL-encoded*, serta kombinasi spasi `%20` $\leftrightarrow$ `+`.
+- **Panjang Minimum Token**:
+  Filter akhir hanya menyaring token tidak kosong: `filter((t) => t.length > 0)`. **Tidak terdapat batas ambang panjang minimum token** (misalnya $\ge 3$ atau $\ge 4$). Semua string dengan panjang $\ge 1$ karakter diizinkan lolos sebagai token residu.
+- **Format Persis Placeholder yang Digunakan**:
+  `{{TYPE_INDEX}}` (misalnya: `{{NIK_1}}`, `{{PERSON_1}}`, `{{EMAIL_1}}`, `{{PHONE_1}}`, `{{CARD_1}}`, `{{NPWP_1}}`, `{{ADDRESS_1}}`).
+
+### (b) Daftar String yang Rawan Bertabrakan dengan Sintaks Placeholder
+Karena pengecekan residu menggunakan operator substring mentah `rewrittenBody.includes(token)`, string apa pun yang terdeteksi sebagai entitas dan merupakan substring dari struktur nama placeholder akan memicu pembatalan *fail-closed*:
+
+| Placeholder Sasaran | Substring Rawan Bertabrakan (Panjang $\ge 2$) | Potensi Muncul pada Teks Bahasa Indonesia |
+| :--- | :--- | :--- |
+| `{{NIK_n}}` | `"NIK"`, `"NI"`, `"IK"` | **Tinggi**: Kata `"NIK"` sering muncul dalam kalimat percakapan dan rentan dideteksi sebagai *False Positive* `PERSON` oleh model NER. |
+| `{{PERSON_n}}` | `"PERSON"`, `"PERSO"`, `"ERSON"`, `"PER"`, `"SON"`, `"PE"`, `"ON"` | Sedang: Kata pinjaman bahasa Inggris atau singkatan. |
+| `{{EMAIL_n}}` | `"EMAIL"`, `"MAIL"`, `"EMA"` | **Tinggi**: Kata `"EMAIL"` dan `"mail"` sangat umum dalam instruksi/percakapan. |
+| `{{PHONE_n}}` | `"PHONE"`, `"HON"`, `"ONE"` | Sedang: Kata `"phone"` dan kata numerik bahasa Inggris `"one"`. |
+| `{{CARD_n}}` | `"CARD"`, `"CAR"`, `"ARD"` | Sedang: Kata `"card"` dan `"car"`. |
+| `{{NPWP_n}}` | `"NPWP"`, `"NPW"`, `"PWP"` | **Tinggi**: Kata singkatan `"NPWP"` umum dalam konteks perpajakan Indonesia. |
+| `{{ADDRESS_n}}` | `"ADDRESS"`, `"ADD"`, `"DRESS"` | Sedang: Kata `"address"` atau istilah pakaian `"dress"`. |
+
+---
+
+## 7. Audit Seluruh Berkas Mentah E2E di Repositori
+
+Pemeriksaan komparatif dengan skrip otomatis terhadap seluruh berkas evaluasi E2E yang tersimpan di repositori menghasilkan ringkasan berikut:
+
+| No | Dataset / Evaluasi | Berkas Data Mentah | Total Entitas / Kasus Uji | Jumlah Prompt Gagal `RESIDUE_AFTER_REWRITE` | Status |
+| :-: | :--- | :--- | :---: | :---: | :---: |
+| 1 | **S2 DEV (Mode B)** | [`reports/s2_e2e_per_entity.json`](file:///home/himendra/Documents/folderhimend/code/AI-PromptSecurity/reports/s2_e2e_per_entity.json) | 508 entitas (608 audit records) | **0** | Bersih (100% lolos E2E) |
+| 2 | **S2 TEST-3 (Mode B)** | [`reports/s2_e2e_per_entity.json`](file:///home/himendra/Documents/folderhimend/code/AI-PromptSecurity/reports/s2_e2e_per_entity.json) | 492 entitas (592 audit records) | **0** | Bersih (100% lolos E2E) |
+| 3 | **S5 Network Privacy Capture** | [`reports/s5_raw_hits_v2.json`](file:///home/himendra/Documents/folderhimend/code/AI-PromptSecurity/reports/s5_raw_hits_v2.json) | 50 prompt (76 nilai sintetis) | **0** | Bersih (100% lolos E2E) |
+| 4 | **Kontrol Negatif (Decoy)** | [`reports/structured_realistic_summary.json`](file:///home/himendra/Documents/folderhimend/code/AI-PromptSecurity/reports/structured_realistic_summary.json) | 100 prompt kontrol | **0** | Bersih (0 diblokir E2E) |
+| 5 | **S1 Passthrough (Mode A)** | [`reports/s1_mode_a_500_benchmark.json`](file:///home/himendra/Documents/folderhimend/code/AI-PromptSecurity/reports/s1_mode_a_500_benchmark.json) | 500 prompt passthrough | **0** | Bersih (Mode A passthrough) |
+| 6 | **Himpunan Realistis 500 (Mode B)** | [`reports/structured_realistic_per_entity.json`](file:///home/himendra/Documents/folderhimend/code/AI-PromptSecurity/reports/structured_realistic_per_entity.json) | 400 prompt positif (720 entitas) | **7** | `sr_002`, `006`, `010`, `014`, `018`, `346`, `394` |
+
+---
+
+## 8. Evaluasi Kasus Residu Sungguhan vs Tabrakan Nama Placeholder
+
+> [!IMPORTANT]
+> **Pernyataan Tegas**: Dari seluruh berkas data mentah evaluasi E2E yang tersimpan di repositori ini, **TIDAK ADA SATU PUN KASUS `RESIDUE_AFTER_REWRITE` YANG BUKAN AKIBAT TABRAKAN NAMA PLACEHOLDER**.
+>
+> Tepat **7 dari 7 kasus (100.0%)** kegagalan `RESIDUE_AFTER_REWRITE` yang terjadi adalah akibat tabrakan langsung antara nilai entitas *False Positive* Presidio (`entity_value: "NIK"`) dengan tag nama placeholder (`{{NIK_1}}`) di dalam *rewritten body*. 
+>
+> **Jumlah kasus residu sungguhan (kebocoran nilai sensitif asli yang gagal disanitasi lalu tertahan oleh residu) adalah TEPAT 0 KASUS (NOL)**.
