@@ -1,0 +1,4502 @@
+[
+  {
+    "prompt_id": "sr_001",
+    "prompt_index": 0,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Berdasarkan arsip kependudukan kecamatan, NIK pemohon tercatat sebagai {{NIK_1}} dan telah divalidasi oleh petugas dinas setempat."
+  },
+  {
+    "prompt_id": "sr_002",
+    "prompt_index": 1,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "{{PERSON_1}}, ini {{PERSON_2}} yang kemarin lu minta buat daftar akun baru: {{NIK_2}}, tolong segera diproses ya {{PERSON_3}}."
+  },
+  {
+    "prompt_id": "sr_003",
+    "prompt_index": 2,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Data identitas kependudukan dengan NIK {{NIK_3}} telah berhasil disinkronkan ke dalam pangkalan data nasional."
+  },
+  {
+    "prompt_id": "sr_004",
+    "prompt_index": 3,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Kak, tadi aku salah ketik satu digit, yang bener NIK saya tuh {{NIK_4}}, tolong bantu {{PERSON_4}} di formulirnya ya."
+  },
+  {
+    "prompt_id": "sr_005",
+    "prompt_index": 4,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Berdasarkan arsip kependudukan kecamatan, NIK pemohon tercatat sebagai {{NIK_5}} dan telah divalidasi oleh petugas dinas setempat."
+  },
+  {
+    "prompt_id": "sr_006",
+    "prompt_index": 5,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "{{PERSON_1}}, ini {{PERSON_2}} yang kemarin lu minta buat daftar akun baru: {{NIK_6}}, tolong segera diproses ya {{PERSON_3}}."
+  },
+  {
+    "prompt_id": "sr_007",
+    "prompt_index": 6,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Data identitas kependudukan dengan NIK {{NIK_7}} telah berhasil disinkronkan ke dalam pangkalan data nasional."
+  },
+  {
+    "prompt_id": "sr_008",
+    "prompt_index": 7,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Kak, tadi aku salah ketik satu digit, yang bener NIK saya tuh {{NIK_8}}, tolong bantu {{PERSON_4}} di formulirnya ya."
+  },
+  {
+    "prompt_id": "sr_009",
+    "prompt_index": 8,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Berdasarkan arsip kependudukan kecamatan, NIK pemohon tercatat sebagai {{NIK_9}} dan telah divalidasi oleh petugas dinas setempat."
+  },
+  {
+    "prompt_id": "sr_010",
+    "prompt_index": 9,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "{{PERSON_1}}, ini {{PERSON_2}} yang kemarin lu minta buat daftar akun baru: {{NIK_10}}, tolong segera diproses ya {{PERSON_3}}."
+  },
+  {
+    "prompt_id": "sr_011",
+    "prompt_index": 10,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Data identitas kependudukan dengan NIK {{NIK_11}} telah berhasil disinkronkan ke dalam pangkalan data nasional."
+  },
+  {
+    "prompt_id": "sr_012",
+    "prompt_index": 11,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Kak, tadi aku salah ketik satu digit, yang bener NIK saya tuh {{NIK_12}}, tolong bantu {{PERSON_4}} di formulirnya ya."
+  },
+  {
+    "prompt_id": "sr_013",
+    "prompt_index": 12,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Berdasarkan arsip kependudukan kecamatan, NIK pemohon tercatat sebagai {{NIK_13}} dan telah divalidasi oleh petugas dinas setempat."
+  },
+  {
+    "prompt_id": "sr_014",
+    "prompt_index": 13,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "{{PERSON_1}}, ini {{PERSON_2}} yang kemarin lu minta buat daftar akun baru: {{NIK_14}}, tolong segera diproses ya {{PERSON_3}}."
+  },
+  {
+    "prompt_id": "sr_015",
+    "prompt_index": 14,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Data identitas kependudukan dengan NIK {{NIK_15}} telah berhasil disinkronkan ke dalam pangkalan data nasional."
+  },
+  {
+    "prompt_id": "sr_016",
+    "prompt_index": 15,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Kak, tadi aku salah ketik satu digit, yang bener NIK saya tuh {{NIK_16}}, tolong bantu {{PERSON_4}} di formulirnya ya."
+  },
+  {
+    "prompt_id": "sr_017",
+    "prompt_index": 16,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Berdasarkan arsip kependudukan kecamatan, NIK pemohon tercatat sebagai {{NIK_17}} dan telah divalidasi oleh petugas dinas setempat."
+  },
+  {
+    "prompt_id": "sr_018",
+    "prompt_index": 17,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "{{PERSON_1}}, ini {{PERSON_2}} yang kemarin lu minta buat daftar akun baru: {{NIK_18}}, tolong segera diproses ya {{PERSON_3}}."
+  },
+  {
+    "prompt_id": "sr_019",
+    "prompt_index": 18,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Data identitas kependudukan dengan NIK {{NIK_19}} telah berhasil disinkronkan ke dalam pangkalan data nasional."
+  },
+  {
+    "prompt_id": "sr_020",
+    "prompt_index": 19,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Kak, tadi aku salah ketik satu digit, yang bener NIK saya tuh {{NIK_20}}, tolong bantu {{PERSON_4}} di formulirnya ya."
+  },
+  {
+    "prompt_id": "sr_021",
+    "prompt_index": 20,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Berkas perpajakan perusahaan mencantumkan NPWP {{NPWP_1}} untuk keperluan penerbitan faktur pajak elektronik."
+  },
+  {
+    "prompt_id": "sr_022",
+    "prompt_index": 21,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "{{PERSON_1}}, tolong kirimin format faktur pajak pake NPWP {{NPWP_2}} ya, soalnya mau langsung {{PERSON_5}} ke tim finance siang ini."
+  },
+  {
+    "prompt_id": "sr_023",
+    "prompt_index": 22,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Pihak bendahara kantor telah mengonfirmasi bahwa NPWP {{NPWP_3}} aktif dan bebas dari tunggakan pajak tahun berjalan."
+  },
+  {
+    "prompt_id": "sr_024",
+    "prompt_index": 23,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Kak, tadi bagian purchasing nanyain NPWP perusahaan, nomornya yang ini kan ya: {{NPWP_4}}, tolong pastiin lagi deh."
+  },
+  {
+    "prompt_id": "sr_025",
+    "prompt_index": 24,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Berkas perpajakan perusahaan mencantumkan NPWP {{NPWP_5}} untuk keperluan penerbitan faktur pajak elektronik."
+  },
+  {
+    "prompt_id": "sr_026",
+    "prompt_index": 25,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "{{PERSON_1}}, tolong kirimin format faktur pajak pake NPWP {{NPWP_6}} ya, soalnya mau langsung {{PERSON_5}} ke tim finance siang ini."
+  },
+  {
+    "prompt_id": "sr_027",
+    "prompt_index": 26,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Pihak bendahara kantor telah mengonfirmasi bahwa NPWP {{NPWP_7}} aktif dan bebas dari tunggakan pajak tahun berjalan."
+  },
+  {
+    "prompt_id": "sr_028",
+    "prompt_index": 27,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Kak, tadi bagian purchasing nanyain NPWP perusahaan, nomornya yang ini kan ya: {{NPWP_8}}, tolong pastiin lagi deh."
+  },
+  {
+    "prompt_id": "sr_029",
+    "prompt_index": 28,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Berkas perpajakan perusahaan mencantumkan NPWP {{NPWP_9}} untuk keperluan penerbitan faktur pajak elektronik."
+  },
+  {
+    "prompt_id": "sr_030",
+    "prompt_index": 29,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "{{PERSON_1}}, tolong kirimin format faktur pajak pake NPWP {{NPWP_10}} ya, soalnya mau langsung {{PERSON_5}} ke tim finance siang ini."
+  },
+  {
+    "prompt_id": "sr_031",
+    "prompt_index": 30,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Pihak bendahara kantor telah mengonfirmasi bahwa NPWP {{NPWP_11}} aktif dan bebas dari tunggakan pajak tahun berjalan."
+  },
+  {
+    "prompt_id": "sr_032",
+    "prompt_index": 31,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Kak, tadi bagian purchasing nanyain NPWP perusahaan, nomornya yang ini kan ya: {{NPWP_12}}, tolong pastiin lagi deh."
+  },
+  {
+    "prompt_id": "sr_033",
+    "prompt_index": 32,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Berkas perpajakan perusahaan mencantumkan NPWP 06.927.286.6-531.7002 untuk keperluan penerbitan faktur pajak elektronik."
+  },
+  {
+    "prompt_id": "sr_034",
+    "prompt_index": 33,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "{{PERSON_1}}, tolong kirimin format faktur pajak pake NPWP {{NPWP_13}} ya, soalnya mau langsung {{PERSON_5}} ke tim finance siang ini."
+  },
+  {
+    "prompt_id": "sr_035",
+    "prompt_index": 34,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Pihak bendahara kantor telah mengonfirmasi bahwa NPWP {{NPWP_14}} aktif dan bebas dari tunggakan pajak tahun berjalan."
+  },
+  {
+    "prompt_id": "sr_036",
+    "prompt_index": 35,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Kak, tadi bagian purchasing nanyain NPWP perusahaan, nomornya yang ini kan ya: {{NPWP_15}}, tolong pastiin lagi deh."
+  },
+  {
+    "prompt_id": "sr_037",
+    "prompt_index": 36,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Berkas perpajakan perusahaan mencantumkan NPWP {{NPWP_16}} untuk keperluan penerbitan faktur pajak elektronik."
+  },
+  {
+    "prompt_id": "sr_038",
+    "prompt_index": 37,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "{{PERSON_1}}, tolong kirimin format faktur pajak pake NPWP {{NPWP_17}} ya, soalnya mau langsung {{PERSON_5}} ke tim finance siang ini."
+  },
+  {
+    "prompt_id": "sr_039",
+    "prompt_index": 38,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Pihak bendahara kantor telah mengonfirmasi bahwa NPWP {{NPWP_18}} aktif dan bebas dari tunggakan pajak tahun berjalan."
+  },
+  {
+    "prompt_id": "sr_040",
+    "prompt_index": 39,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Kak, tadi bagian purchasing nanyain NPWP perusahaan, nomornya yang ini kan ya: {{NPWP_19}}, tolong pastiin lagi deh."
+  },
+  {
+    "prompt_id": "sr_041",
+    "prompt_index": 40,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Transaksi pembayaran premi tahunan telah didebet melalui kartu kredit {{CARD_1}} dan telah disetujui pihak bank penerbit."
+  },
+  {
+    "prompt_id": "sr_042",
+    "prompt_index": 41,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "{{PERSON_1}}, tolong bantu void transaksi di kartu {{CARD_2}} dong, tadi salah pilih menu cicilan pas checkout di kasir."
+  },
+  {
+    "prompt_id": "sr_043",
+    "prompt_index": 42,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Sistem perbankan mencatat pembaruan data tagihan untuk kartu pembayaran {{CARD_3}} atas nama pemegang rekening utama."
+  },
+  {
+    "prompt_id": "sr_044",
+    "prompt_index": 43,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Mas, nomor kartu buat tagihan kemarin tuh {{CARD_4}}, tolong jangan dishare kemana-mana ya buat keamanan aja."
+  },
+  {
+    "prompt_id": "sr_045",
+    "prompt_index": 44,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Transaksi pembayaran premi tahunan telah didebet melalui kartu kredit {{CARD_5}} dan telah disetujui pihak bank penerbit."
+  },
+  {
+    "prompt_id": "sr_046",
+    "prompt_index": 45,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "{{PERSON_1}}, tolong bantu void transaksi di kartu {{CARD_6}} dong, tadi salah pilih menu cicilan pas checkout di kasir."
+  },
+  {
+    "prompt_id": "sr_047",
+    "prompt_index": 46,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Sistem perbankan mencatat pembaruan data tagihan untuk kartu pembayaran {{CARD_7}} atas nama pemegang rekening utama."
+  },
+  {
+    "prompt_id": "sr_048",
+    "prompt_index": 47,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Mas, nomor kartu buat tagihan kemarin tuh {{CARD_8}}, tolong jangan dishare kemana-mana ya buat keamanan aja."
+  },
+  {
+    "prompt_id": "sr_049",
+    "prompt_index": 48,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Transaksi pembayaran premi tahunan telah didebet melalui kartu kredit {{CARD_9}} dan telah disetujui pihak bank penerbit."
+  },
+  {
+    "prompt_id": "sr_050",
+    "prompt_index": 49,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "{{PERSON_1}}, tolong bantu void transaksi di kartu {{CARD_10}} dong, tadi salah pilih menu cicilan pas checkout di kasir."
+  },
+  {
+    "prompt_id": "sr_051",
+    "prompt_index": 50,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Sistem perbankan mencatat pembaruan data tagihan untuk kartu pembayaran {{CARD_11}} atas nama pemegang rekening utama."
+  },
+  {
+    "prompt_id": "sr_052",
+    "prompt_index": 51,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Mas, nomor kartu buat tagihan kemarin tuh {{CARD_12}}, tolong jangan dishare kemana-mana ya buat keamanan aja."
+  },
+  {
+    "prompt_id": "sr_053",
+    "prompt_index": 52,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Transaksi pembayaran premi tahunan telah didebet melalui kartu kredit {{CARD_13}} dan telah disetujui pihak bank penerbit."
+  },
+  {
+    "prompt_id": "sr_054",
+    "prompt_index": 53,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "{{PERSON_1}}, tolong bantu void transaksi di kartu {{CARD_14}} dong, tadi salah pilih menu cicilan pas checkout di kasir."
+  },
+  {
+    "prompt_id": "sr_055",
+    "prompt_index": 54,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Sistem perbankan mencatat pembaruan data tagihan untuk kartu pembayaran {{CARD_15}} atas nama pemegang rekening utama."
+  },
+  {
+    "prompt_id": "sr_056",
+    "prompt_index": 55,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Mas, nomor kartu buat tagihan kemarin tuh {{CARD_16}}, tolong jangan dishare kemana-mana ya buat keamanan aja."
+  },
+  {
+    "prompt_id": "sr_057",
+    "prompt_index": 56,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Transaksi pembayaran premi tahunan telah didebet melalui kartu kredit {{CARD_17}} dan telah disetujui pihak bank penerbit."
+  },
+  {
+    "prompt_id": "sr_058",
+    "prompt_index": 57,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "{{PERSON_1}}, tolong bantu void transaksi di kartu {{CARD_18}} dong, tadi salah pilih menu cicilan pas checkout di kasir."
+  },
+  {
+    "prompt_id": "sr_059",
+    "prompt_index": 58,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Sistem perbankan mencatat pembaruan data tagihan untuk kartu pembayaran {{CARD_19}} atas nama pemegang rekening utama."
+  },
+  {
+    "prompt_id": "sr_060",
+    "prompt_index": 59,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Mas, nomor kartu buat tagihan kemarin tuh {{CARD_20}}, tolong jangan dishare kemana-mana ya buat keamanan aja."
+  },
+  {
+    "prompt_id": "sr_061",
+    "prompt_index": 60,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Salinan kontrak kerja sama dan nota kesepahaman telah dikirimkan ke alamat email resmi {{EMAIL_1}} oleh divisi hukum."
+  },
+  {
+    "prompt_id": "sr_062",
+    "prompt_index": 61,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "{{PERSON_6}}, saya mau konfirmasi kalau email akun saya udah diganti jadi {{EMAIL_2}}, tolong kirim ulang link verifikasinya ya."
+  },
+  {
+    "prompt_id": "sr_063",
+    "prompt_index": 62,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Mohon periksa kotak masuk pada alamat surel {{EMAIL_3}} untuk memverifikasi tautan aktivasi akun korporat Anda."
+  },
+  {
+    "prompt_id": "sr_064",
+    "prompt_index": 63,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Kak, tolong kirim ulang invoice pemesanan tiket ke alamat email {{EMAIL_4}} ya, soalnya di inbox yang lama gak masuk."
+  },
+  {
+    "prompt_id": "sr_065",
+    "prompt_index": 64,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Salinan kontrak kerja sama dan nota kesepahaman telah dikirimkan ke alamat email resmi {{EMAIL_5}} oleh divisi hukum."
+  },
+  {
+    "prompt_id": "sr_066",
+    "prompt_index": 65,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "{{PERSON_6}}, saya mau konfirmasi kalau email akun saya udah diganti jadi {{EMAIL_6}}, tolong kirim ulang link verifikasinya ya."
+  },
+  {
+    "prompt_id": "sr_067",
+    "prompt_index": 66,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Mohon periksa kotak masuk pada alamat surel {{EMAIL_7}} untuk memverifikasi tautan aktivasi akun korporat Anda."
+  },
+  {
+    "prompt_id": "sr_068",
+    "prompt_index": 67,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Kak, tolong kirim ulang invoice pemesanan tiket ke alamat email {{EMAIL_8}} ya, soalnya di inbox yang lama gak masuk."
+  },
+  {
+    "prompt_id": "sr_069",
+    "prompt_index": 68,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Salinan kontrak kerja sama dan nota kesepahaman telah dikirimkan ke alamat email resmi {{EMAIL_9}} oleh divisi hukum."
+  },
+  {
+    "prompt_id": "sr_070",
+    "prompt_index": 69,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "{{PERSON_6}}, saya mau konfirmasi kalau email akun saya udah diganti jadi {{EMAIL_10}}, tolong kirim ulang link verifikasinya ya."
+  },
+  {
+    "prompt_id": "sr_071",
+    "prompt_index": 70,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Mohon periksa kotak masuk pada alamat surel {{EMAIL_11}} untuk memverifikasi tautan aktivasi akun korporat Anda."
+  },
+  {
+    "prompt_id": "sr_072",
+    "prompt_index": 71,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Kak, tolong kirim ulang invoice pemesanan tiket ke alamat email {{EMAIL_12}} ya, soalnya di inbox yang lama gak masuk."
+  },
+  {
+    "prompt_id": "sr_073",
+    "prompt_index": 72,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Salinan kontrak kerja sama dan nota kesepahaman telah dikirimkan ke alamat email resmi {{EMAIL_13}} oleh divisi hukum."
+  },
+  {
+    "prompt_id": "sr_074",
+    "prompt_index": 73,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "{{PERSON_6}}, saya mau konfirmasi kalau email akun saya udah diganti jadi {{EMAIL_14}}, tolong kirim ulang link verifikasinya ya."
+  },
+  {
+    "prompt_id": "sr_075",
+    "prompt_index": 74,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Mohon periksa kotak masuk pada alamat surel {{EMAIL_15}} untuk memverifikasi tautan aktivasi akun korporat Anda."
+  },
+  {
+    "prompt_id": "sr_076",
+    "prompt_index": 75,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Kak, tolong kirim ulang invoice pemesanan tiket ke alamat email {{EMAIL_16}} ya, soalnya di inbox yang lama gak masuk."
+  },
+  {
+    "prompt_id": "sr_077",
+    "prompt_index": 76,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Salinan kontrak kerja sama dan nota kesepahaman telah dikirimkan ke alamat email resmi {{EMAIL_17}} oleh divisi hukum."
+  },
+  {
+    "prompt_id": "sr_078",
+    "prompt_index": 77,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "{{PERSON_6}}, saya mau konfirmasi kalau email akun saya udah diganti jadi {{EMAIL_18}}, tolong kirim ulang link verifikasinya ya."
+  },
+  {
+    "prompt_id": "sr_079",
+    "prompt_index": 78,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Mohon periksa kotak masuk pada alamat surel {{EMAIL_19}} untuk memverifikasi tautan aktivasi akun korporat Anda."
+  },
+  {
+    "prompt_id": "sr_080",
+    "prompt_index": 79,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Kak, tolong kirim ulang invoice pemesanan tiket ke alamat email {{EMAIL_20}} ya, soalnya di inbox yang lama gak masuk."
+  },
+  {
+    "prompt_id": "sr_081",
+    "prompt_index": 80,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Pihak manajemen layanan pelanggan dapat dihubungi melalui sambungan nomor telepon {{PHONE_1}} pada hari dan jam kerja."
+  },
+  {
+    "prompt_id": "sr_082",
+    "prompt_index": 81,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Halo mas, nomor kontak darurat saya ganti jadi {{PHONE_2}}, tolong dicatat di berkas pendaftaran kursus kemarin ya."
+  },
+  {
+    "prompt_id": "sr_083",
+    "prompt_index": 82,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Mohon cantumkan nomor kontak aktif {{PHONE_3}} pada formulir agar kurir logistik dapat melakukan konfirmasi pengantaran."
+  },
+  {
+    "prompt_id": "sr_084",
+    "prompt_index": 83,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Kak, tadi ada yang nelpon dari kantor ke nomor hp ku {{PHONE_4}} tapi keputus, ini urusan konfirmasi pengiriman kan?"
+  },
+  {
+    "prompt_id": "sr_085",
+    "prompt_index": 84,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Pihak manajemen layanan pelanggan dapat dihubungi melalui sambungan nomor telepon {{PHONE_5}} pada hari dan jam kerja."
+  },
+  {
+    "prompt_id": "sr_086",
+    "prompt_index": 85,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "{{PERSON_7}}, nomor kontak darurat saya ganti jadi {{PHONE_6}}, tolong dicatat di berkas pendaftaran kursus kemarin ya."
+  },
+  {
+    "prompt_id": "sr_087",
+    "prompt_index": 86,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Mohon cantumkan nomor kontak aktif {{PHONE_7}} pada formulir agar kurir logistik dapat melakukan konfirmasi pengantaran."
+  },
+  {
+    "prompt_id": "sr_088",
+    "prompt_index": 87,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Kak, tadi ada yang nelpon dari kantor ke nomor hp ku {{PHONE_8}} tapi keputus, ini urusan konfirmasi pengiriman kan?"
+  },
+  {
+    "prompt_id": "sr_089",
+    "prompt_index": 88,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Pihak manajemen layanan pelanggan dapat dihubungi melalui sambungan nomor telepon {{PHONE_9}} pada hari dan jam kerja."
+  },
+  {
+    "prompt_id": "sr_090",
+    "prompt_index": 89,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "{{PERSON_7}}, nomor kontak darurat saya ganti jadi {{PHONE_10}}, tolong dicatat di berkas pendaftaran kursus kemarin ya."
+  },
+  {
+    "prompt_id": "sr_091",
+    "prompt_index": 90,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Mohon cantumkan nomor kontak aktif {{PHONE_11}} pada formulir agar kurir logistik dapat melakukan konfirmasi pengantaran."
+  },
+  {
+    "prompt_id": "sr_092",
+    "prompt_index": 91,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Kak, tadi ada yang nelpon dari kantor ke nomor hp ku {{PHONE_12}} tapi keputus, ini urusan konfirmasi pengiriman kan?"
+  },
+  {
+    "prompt_id": "sr_093",
+    "prompt_index": 92,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Pihak manajemen layanan pelanggan dapat dihubungi melalui sambungan nomor telepon {{PHONE_13}} pada hari dan jam kerja."
+  },
+  {
+    "prompt_id": "sr_094",
+    "prompt_index": 93,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Halo mas, nomor kontak darurat saya ganti jadi {{PHONE_14}}, tolong dicatat di berkas pendaftaran kursus kemarin ya."
+  },
+  {
+    "prompt_id": "sr_095",
+    "prompt_index": 94,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Mohon cantumkan nomor kontak aktif {{PHONE_15}} pada formulir agar kurir logistik dapat melakukan konfirmasi pengantaran."
+  },
+  {
+    "prompt_id": "sr_096",
+    "prompt_index": 95,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Kak, tadi ada yang nelpon dari kantor ke nomor hp ku {{PHONE_16}} tapi keputus, ini urusan konfirmasi pengiriman kan?"
+  },
+  {
+    "prompt_id": "sr_097",
+    "prompt_index": 96,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Pihak manajemen layanan pelanggan dapat dihubungi melalui sambungan nomor telepon {{PHONE_17}} pada hari dan jam kerja."
+  },
+  {
+    "prompt_id": "sr_098",
+    "prompt_index": 97,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Halo mas, nomor kontak darurat saya ganti jadi {{PHONE_18}}, tolong dicatat di berkas pendaftaran kursus kemarin ya."
+  },
+  {
+    "prompt_id": "sr_099",
+    "prompt_index": 98,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Mohon cantumkan nomor kontak aktif {{PHONE_19}} pada formulir agar kurir logistik dapat melakukan konfirmasi pengantaran."
+  },
+  {
+    "prompt_id": "sr_100",
+    "prompt_index": 99,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Kak, tadi ada yang nelpon dari kantor ke nomor hp ku {{PHONE_20}} tapi keputus, ini urusan konfirmasi pengiriman kan?"
+  },
+  {
+    "prompt_id": "sr_101",
+    "prompt_index": 100,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_102",
+    "prompt_index": 101,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_103",
+    "prompt_index": 102,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_104",
+    "prompt_index": 103,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_105",
+    "prompt_index": 104,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_106",
+    "prompt_index": 105,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_107",
+    "prompt_index": 106,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_108",
+    "prompt_index": 107,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_109",
+    "prompt_index": 108,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_110",
+    "prompt_index": 109,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_111",
+    "prompt_index": 110,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_112",
+    "prompt_index": 111,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_113",
+    "prompt_index": 112,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_114",
+    "prompt_index": 113,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_115",
+    "prompt_index": 114,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_116",
+    "prompt_index": 115,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_117",
+    "prompt_index": 116,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_118",
+    "prompt_index": 117,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_119",
+    "prompt_index": 118,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_120",
+    "prompt_index": 119,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_121",
+    "prompt_index": 120,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Biro Kepegawaian mencatat bahwa Nomor Pokok Wajib Pajak 06.490.842.4-883.0002 serta alamat surel resmi {{EMAIL_21}} telah diverifikasi untuk kelengkapan administrasi kantor pusat."
+  },
+  {
+    "prompt_id": "sr_122",
+    "prompt_index": 121,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "{{PERSON_1}}, ini data yang lu minta tadi: NPWP kantor {{NPWP_20}} dan nomor kartu {{CARD_21}}, tolong langsung diinput ke form pendaftaran baru ya."
+  },
+  {
+    "prompt_id": "sr_123",
+    "prompt_index": 122,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Pihak perbankan membutuhkan konfirmasi rincian nomor kartu transaksi {{CARD_22}} dan nomor ponsel aktif {{PHONE_21}} untuk otorisasi pemrosesan transaksi keuangan."
+  },
+  {
+    "prompt_id": "sr_124",
+    "prompt_index": 123,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_125",
+    "prompt_index": 124,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_126",
+    "prompt_index": 125,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Kak, kemarin pas bayar tagihan pake email akun {{EMAIL_22}} notifikasinya kok belum masuk ke kartu NPWP {{NPWP_21}} ya? Tolong dicek dong."
+  },
+  {
+    "prompt_id": "sr_127",
+    "prompt_index": 126,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Biro Kepegawaian mencatat bahwa nomor kartu kredit {{CARD_23}} serta nomor telepon dinas {{PHONE_22}} telah diverifikasi untuk kelengkapan administrasi kantor pusat."
+  },
+  {
+    "prompt_id": "sr_128",
+    "prompt_index": 127,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "{{PERSON_1}}, ini data yang lu minta tadi: NPWP kantor {{NPWP_22}} dan nomor NIK {{NIK_21}}, tolong langsung diinput ke form pendaftaran baru ya."
+  },
+  {
+    "prompt_id": "sr_129",
+    "prompt_index": 128,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Pihak perbankan membutuhkan konfirmasi rincian nomor kartu transaksi {{CARD_24}} dan kartu NPWP resmi {{NPWP_23}} untuk otorisasi pemrosesan transaksi keuangan."
+  },
+  {
+    "prompt_id": "sr_130",
+    "prompt_index": 129,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_131",
+    "prompt_index": 130,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Petugas pelayanan publik telah memvalidasi pembaruan NPWP wajib pajak {{NPWP_24}} yang terhubung dengan nomor kontak seluler {{PHONE_23}} milik pemohon."
+  },
+  {
+    "prompt_id": "sr_132",
+    "prompt_index": 131,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Kak, kemarin pas bayar tagihan pake nomor telepon {{PHONE_24}} notifikasinya kok belum masuk ke data NIK {{NIK_22}} ya? Tolong dicek dong."
+  },
+  {
+    "prompt_id": "sr_133",
+    "prompt_index": 132,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Biro Kepegawaian mencatat bahwa nomor kartu kredit {{CARD_25}} serta alamat surel resmi {{EMAIL_23}} telah diverifikasi untuk kelengkapan administrasi kantor pusat."
+  },
+  {
+    "prompt_id": "sr_134",
+    "prompt_index": 133,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "{{PERSON_1}}, ini data yang lu minta tadi: nomor NIK {{NIK_23}} dan NPWP kantor {{NPWP_25}}, tolong langsung diinput ke form pendaftaran baru ya."
+  },
+  {
+    "prompt_id": "sr_135",
+    "prompt_index": 134,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Pihak perbankan membutuhkan konfirmasi rincian nomor NIK identitas {{NIK_24}} dan surel korespondensi {{EMAIL_24}} untuk otorisasi pemrosesan transaksi keuangan."
+  },
+  {
+    "prompt_id": "sr_136",
+    "prompt_index": 135,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Pagi kak, apakah berkas nomor NPWP {{NPWP_26}} dan informasi email gue {{EMAIL_25}} yang saya kirim kemarin sore sudah lengkap?"
+  },
+  {
+    "prompt_id": "sr_137",
+    "prompt_index": 136,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_138",
+    "prompt_index": 137,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Kak, kemarin pas bayar tagihan pake data NIK {{NIK_25}} notifikasinya kok belum masuk ke nomor telepon {{PHONE_25}} ya? Tolong dicek dong."
+  },
+  {
+    "prompt_id": "sr_139",
+    "prompt_index": 138,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_140",
+    "prompt_index": 139,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "{{PERSON_1}}, ini data yang lu minta tadi: nomor hp aktif {{PHONE_26}} dan NPWP kantor {{NPWP_27}}, tolong langsung diinput ke form pendaftaran baru ya."
+  },
+  {
+    "prompt_id": "sr_141",
+    "prompt_index": 140,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Pihak perbankan membutuhkan konfirmasi rincian nomor ponsel aktif {{PHONE_27}} dan surel korespondensi {{EMAIL_26}} untuk otorisasi pemrosesan transaksi keuangan."
+  },
+  {
+    "prompt_id": "sr_142",
+    "prompt_index": 141,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Pagi kak, apakah berkas email gue {{EMAIL_27}} dan informasi nomor NPWP {{NPWP_28}} yang saya kirim kemarin sore sudah lengkap?"
+  },
+  {
+    "prompt_id": "sr_143",
+    "prompt_index": 142,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Petugas pelayanan publik telah memvalidasi pembaruan alamat pos elektronik {{EMAIL_28}} yang terhubung dengan NPWP wajib pajak {{NPWP_29}} milik pemohon."
+  },
+  {
+    "prompt_id": "sr_144",
+    "prompt_index": 143,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Kak, kemarin pas bayar tagihan pake kartu pembayaran {{CARD_26}} notifikasinya kok belum masuk ke kartu NPWP {{NPWP_30}} ya? Tolong dicek dong."
+  },
+  {
+    "prompt_id": "sr_145",
+    "prompt_index": 144,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Biro Kepegawaian mencatat bahwa nomor kartu kredit {{CARD_27}} serta alamat surel resmi {{EMAIL_29}} telah diverifikasi untuk kelengkapan administrasi kantor pusat."
+  },
+  {
+    "prompt_id": "sr_146",
+    "prompt_index": 145,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_147",
+    "prompt_index": 146,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Pihak perbankan membutuhkan konfirmasi rincian nomor ponsel aktif {{PHONE_28}} dan nomor NIK identitas {{NIK_26}} untuk otorisasi pemrosesan transaksi keuangan."
+  },
+  {
+    "prompt_id": "sr_148",
+    "prompt_index": 147,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Pagi kak, apakah berkas kartu kreditku {{CARD_28}} dan informasi nomor NPWP {{NPWP_31}} yang saya kirim kemarin sore sudah lengkap?"
+  },
+  {
+    "prompt_id": "sr_149",
+    "prompt_index": 148,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Petugas pelayanan publik telah memvalidasi pembaruan kartu pembayaran debit {{CARD_29}} yang terhubung dengan nomor kontak seluler {{PHONE_29}} milik pemohon."
+  },
+  {
+    "prompt_id": "sr_150",
+    "prompt_index": 149,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Kak, kemarin pas bayar tagihan pake kartu pembayaran {{CARD_30}} notifikasinya kok belum masuk ke kartu NPWP {{NPWP_32}} ya? Tolong dicek dong."
+  },
+  {
+    "prompt_id": "sr_151",
+    "prompt_index": 150,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Biro Kepegawaian mencatat bahwa nomor kartu kredit {{CARD_31}} serta nomor telepon dinas {{PHONE_30}} telah diverifikasi untuk kelengkapan administrasi kantor pusat."
+  },
+  {
+    "prompt_id": "sr_152",
+    "prompt_index": 151,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "{{PERSON_1}}, ini data yang lu minta tadi: nomor kartu {{CARD_32}} dan nomor NIK {{NIK_27}}, tolong langsung diinput ke form pendaftaran baru ya."
+  },
+  {
+    "prompt_id": "sr_153",
+    "prompt_index": 152,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Pihak perbankan membutuhkan konfirmasi rincian nomor kartu transaksi {{CARD_33}} dan surel korespondensi {{EMAIL_30}} untuk otorisasi pemrosesan transaksi keuangan."
+  },
+  {
+    "prompt_id": "sr_154",
+    "prompt_index": 153,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Pagi kak, apakah berkas no WhatsApp {{PHONE_31}} dan informasi kartu kreditku {{CARD_34}} yang saya kirim kemarin sore sudah lengkap?"
+  },
+  {
+    "prompt_id": "sr_155",
+    "prompt_index": 154,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_156",
+    "prompt_index": 155,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_157",
+    "prompt_index": 156,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_158",
+    "prompt_index": 157,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_159",
+    "prompt_index": 158,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Pihak perbankan membutuhkan konfirmasi rincian nomor ponsel aktif {{PHONE_32}} dan kartu NPWP resmi 09.090.482.3-272.7000 untuk otorisasi pemrosesan transaksi keuangan."
+  },
+  {
+    "prompt_id": "sr_160",
+    "prompt_index": 159,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Pagi kak, apakah berkas nomor NPWP {{NPWP_33}} dan informasi kartu kreditku {{CARD_35}} yang saya kirim kemarin sore sudah lengkap?"
+  },
+  {
+    "prompt_id": "sr_161",
+    "prompt_index": 160,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Petugas pelayanan publik telah memvalidasi pembaruan alamat pos elektronik {{EMAIL_31}} yang terhubung dengan NIK kependudukan pemohon {{NIK_28}} milik pemohon."
+  },
+  {
+    "prompt_id": "sr_162",
+    "prompt_index": 161,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_163",
+    "prompt_index": 162,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Biro Kepegawaian mencatat bahwa nomor telepon dinas {{PHONE_33}} serta alamat surel resmi {{EMAIL_32}} telah diverifikasi untuk kelengkapan administrasi kantor pusat."
+  },
+  {
+    "prompt_id": "sr_164",
+    "prompt_index": 163,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "{{PERSON_1}}, ini data yang lu minta tadi: NPWP kantor {{NPWP_34}} dan nomor hp aktif {{PHONE_34}}, tolong langsung diinput ke form pendaftaran baru ya."
+  },
+  {
+    "prompt_id": "sr_165",
+    "prompt_index": 164,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Pihak perbankan membutuhkan konfirmasi rincian nomor NIK identitas {{NIK_29}} dan nomor kartu transaksi {{CARD_36}} untuk otorisasi pemrosesan transaksi keuangan."
+  },
+  {
+    "prompt_id": "sr_166",
+    "prompt_index": 165,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Pagi kak, apakah berkas email gue {{EMAIL_33}} dan informasi kartu kreditku {{CARD_37}} yang saya kirim kemarin sore sudah lengkap?"
+  },
+  {
+    "prompt_id": "sr_167",
+    "prompt_index": 166,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_168",
+    "prompt_index": 167,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_169",
+    "prompt_index": 168,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Biro Kepegawaian mencatat bahwa Nomor Induk Kependudukan {{NIK_30}} serta Nomor Pokok Wajib Pajak {{NPWP_35}} telah diverifikasi untuk kelengkapan administrasi kantor pusat."
+  },
+  {
+    "prompt_id": "sr_170",
+    "prompt_index": 169,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_171",
+    "prompt_index": 170,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Pihak perbankan membutuhkan konfirmasi rincian surel korespondensi {{EMAIL_34}} dan nomor kartu transaksi {{CARD_38}} untuk otorisasi pemrosesan transaksi keuangan."
+  },
+  {
+    "prompt_id": "sr_172",
+    "prompt_index": 171,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_173",
+    "prompt_index": 172,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Petugas pelayanan publik telah memvalidasi pembaruan NIK kependudukan pemohon {{NIK_31}} yang terhubung dengan NPWP wajib pajak {{NPWP_36}} milik pemohon."
+  },
+  {
+    "prompt_id": "sr_174",
+    "prompt_index": 173,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_175",
+    "prompt_index": 174,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_176",
+    "prompt_index": 175,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "{{PERSON_1}}, ini data yang lu minta tadi: NPWP kantor {{NPWP_37}} dan nomor hp aktif {{PHONE_35}}, tolong langsung diinput ke form pendaftaran baru ya."
+  },
+  {
+    "prompt_id": "sr_177",
+    "prompt_index": 176,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Pihak perbankan membutuhkan konfirmasi rincian nomor ponsel aktif {{PHONE_36}} dan surel korespondensi {{EMAIL_35}} untuk otorisasi pemrosesan transaksi keuangan."
+  },
+  {
+    "prompt_id": "sr_178",
+    "prompt_index": 177,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Pagi kak, apakah berkas kartu kreditku {{CARD_39}} dan informasi NIK ku {{NIK_32}} yang saya kirim kemarin sore sudah lengkap?"
+  },
+  {
+    "prompt_id": "sr_179",
+    "prompt_index": 178,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Petugas pelayanan publik telah memvalidasi pembaruan nomor kontak seluler {{PHONE_37}} yang terhubung dengan NPWP wajib pajak {{NPWP_38}} milik pemohon."
+  },
+  {
+    "prompt_id": "sr_180",
+    "prompt_index": 179,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_181",
+    "prompt_index": 180,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Biro Kepegawaian mencatat bahwa nomor kartu kredit {{CARD_40}} serta nomor telepon dinas {{PHONE_38}} telah diverifikasi untuk kelengkapan administrasi kantor pusat."
+  },
+  {
+    "prompt_id": "sr_182",
+    "prompt_index": 181,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_183",
+    "prompt_index": 182,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Pihak perbankan membutuhkan konfirmasi rincian surel korespondensi {{EMAIL_36}} dan nomor kartu transaksi {{CARD_41}} untuk otorisasi pemrosesan transaksi keuangan."
+  },
+  {
+    "prompt_id": "sr_184",
+    "prompt_index": 183,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Pagi kak, apakah berkas NIK ku {{NIK_33}} dan informasi kartu kreditku {{CARD_42}} yang saya kirim kemarin sore sudah lengkap?"
+  },
+  {
+    "prompt_id": "sr_185",
+    "prompt_index": 184,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_186",
+    "prompt_index": 185,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Kak, kemarin pas bayar tagihan pake data NIK {{NIK_34}} notifikasinya kok belum masuk ke kartu NPWP {{NPWP_39}} ya? Tolong dicek dong."
+  },
+  {
+    "prompt_id": "sr_187",
+    "prompt_index": 186,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Biro Kepegawaian mencatat bahwa Nomor Pokok Wajib Pajak {{NPWP_40}} serta nomor telepon dinas {{PHONE_39}} telah diverifikasi untuk kelengkapan administrasi kantor pusat."
+  },
+  {
+    "prompt_id": "sr_188",
+    "prompt_index": 187,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "{{PERSON_1}}, ini data yang lu minta tadi: alamat email {{EMAIL_37}} dan nomor NIK {{NIK_35}}, tolong langsung diinput ke form pendaftaran baru ya."
+  },
+  {
+    "prompt_id": "sr_189",
+    "prompt_index": 188,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Pihak perbankan membutuhkan konfirmasi rincian nomor ponsel aktif {{PHONE_40}} dan nomor kartu transaksi {{CARD_43}} untuk otorisasi pemrosesan transaksi keuangan."
+  },
+  {
+    "prompt_id": "sr_190",
+    "prompt_index": 189,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_191",
+    "prompt_index": 190,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Petugas pelayanan publik telah memvalidasi pembaruan NIK kependudukan pemohon {{NIK_36}} yang terhubung dengan NPWP wajib pajak {{NPWP_41}} milik pemohon."
+  },
+  {
+    "prompt_id": "sr_192",
+    "prompt_index": 191,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_193",
+    "prompt_index": 192,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Biro Kepegawaian mencatat bahwa nomor kartu kredit {{CARD_44}} serta Nomor Induk Kependudukan {{NIK_37}} telah diverifikasi untuk kelengkapan administrasi kantor pusat."
+  },
+  {
+    "prompt_id": "sr_194",
+    "prompt_index": 193,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "{{PERSON_1}}, ini data yang lu minta tadi: nomor hp aktif {{PHONE_41}} dan nomor NIK {{NIK_38}}, tolong langsung diinput ke form pendaftaran baru ya."
+  },
+  {
+    "prompt_id": "sr_195",
+    "prompt_index": 194,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Pihak perbankan membutuhkan konfirmasi rincian nomor NIK identitas {{NIK_39}} dan surel korespondensi {{EMAIL_38}} untuk otorisasi pemrosesan transaksi keuangan."
+  },
+  {
+    "prompt_id": "sr_196",
+    "prompt_index": 195,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_197",
+    "prompt_index": 196,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Petugas pelayanan publik telah memvalidasi pembaruan nomor kontak seluler {{PHONE_42}} yang terhubung dengan kartu pembayaran debit {{CARD_45}} milik pemohon."
+  },
+  {
+    "prompt_id": "sr_198",
+    "prompt_index": 197,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_199",
+    "prompt_index": 198,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_200",
+    "prompt_index": 199,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_201",
+    "prompt_index": 200,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Pihak perbankan membutuhkan konfirmasi rincian surel korespondensi {{EMAIL_39}} dan nomor NIK identitas {{NIK_40}} untuk otorisasi pemrosesan transaksi keuangan."
+  },
+  {
+    "prompt_id": "sr_202",
+    "prompt_index": 201,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_203",
+    "prompt_index": 202,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_204",
+    "prompt_index": 203,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Kak, kemarin pas bayar tagihan pake kartu pembayaran {{CARD_46}} notifikasinya kok belum masuk ke email akun {{EMAIL_40}} ya? Tolong dicek dong."
+  },
+  {
+    "prompt_id": "sr_205",
+    "prompt_index": 204,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Biro Kepegawaian mencatat bahwa nomor kartu kredit {{CARD_47}} serta nomor telepon dinas {{PHONE_43}} telah diverifikasi untuk kelengkapan administrasi kantor pusat."
+  },
+  {
+    "prompt_id": "sr_206",
+    "prompt_index": 205,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "{{PERSON_1}}, ini data yang lu minta tadi: nomor kartu {{CARD_48}} dan nomor NIK {{CARD_49}}, tolong langsung diinput ke form pendaftaran baru ya."
+  },
+  {
+    "prompt_id": "sr_207",
+    "prompt_index": 206,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Pihak perbankan membutuhkan konfirmasi rincian nomor ponsel aktif {{PHONE_44}} dan surel korespondensi {{EMAIL_41}} untuk otorisasi pemrosesan transaksi keuangan."
+  },
+  {
+    "prompt_id": "sr_208",
+    "prompt_index": 207,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Pagi kak, apakah berkas email gue {{EMAIL_42}} dan informasi no WhatsApp {{PHONE_45}} yang saya kirim kemarin sore sudah lengkap?"
+  },
+  {
+    "prompt_id": "sr_209",
+    "prompt_index": 208,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Petugas pelayanan publik telah memvalidasi pembaruan kartu pembayaran debit {{CARD_50}} yang terhubung dengan alamat pos elektronik {{EMAIL_43}} milik pemohon."
+  },
+  {
+    "prompt_id": "sr_210",
+    "prompt_index": 209,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_211",
+    "prompt_index": 210,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Biro Kepegawaian mencatat bahwa nomor kartu kredit {{CARD_51}} serta nomor telepon dinas {{PHONE_46}} telah diverifikasi untuk kelengkapan administrasi kantor pusat."
+  },
+  {
+    "prompt_id": "sr_212",
+    "prompt_index": 211,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_213",
+    "prompt_index": 212,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Pihak perbankan membutuhkan konfirmasi rincian nomor NIK identitas {{NIK_41}} dan nomor kartu transaksi {{CARD_52}} untuk otorisasi pemrosesan transaksi keuangan."
+  },
+  {
+    "prompt_id": "sr_214",
+    "prompt_index": 213,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_215",
+    "prompt_index": 214,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Petugas pelayanan publik telah memvalidasi pembaruan NPWP wajib pajak {{NPWP_42}} yang terhubung dengan kartu pembayaran debit {{CARD_53}} milik pemohon."
+  },
+  {
+    "prompt_id": "sr_216",
+    "prompt_index": 215,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Kak, kemarin pas bayar tagihan pake email akun {{EMAIL_44}} notifikasinya kok belum masuk ke data NIK {{NIK_42}} ya? Tolong dicek dong."
+  },
+  {
+    "prompt_id": "sr_217",
+    "prompt_index": 216,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Biro Kepegawaian mencatat bahwa nomor kartu kredit {{CARD_54}} serta Nomor Pokok Wajib Pajak {{NPWP_43}} telah diverifikasi untuk kelengkapan administrasi kantor pusat."
+  },
+  {
+    "prompt_id": "sr_218",
+    "prompt_index": 217,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "{{PERSON_1}}, ini data yang lu minta tadi: NPWP kantor 03.194.939.6-264.3002 dan nomor kartu {{CARD_55}}, tolong langsung diinput ke form pendaftaran baru ya."
+  },
+  {
+    "prompt_id": "sr_219",
+    "prompt_index": 218,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_220",
+    "prompt_index": 219,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_221",
+    "prompt_index": 220,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_222",
+    "prompt_index": 221,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Kak, kemarin pas bayar tagihan pake nomor telepon {{PHONE_47}} notifikasinya kok belum masuk ke kartu pembayaran {{CARD_56}} ya? Tolong dicek dong."
+  },
+  {
+    "prompt_id": "sr_223",
+    "prompt_index": 222,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Biro Kepegawaian mencatat bahwa alamat surel resmi {{EMAIL_45}} serta nomor telepon dinas {{PHONE_48}} telah diverifikasi untuk kelengkapan administrasi kantor pusat."
+  },
+  {
+    "prompt_id": "sr_224",
+    "prompt_index": 223,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "{{PERSON_1}}, ini data yang lu minta tadi: nomor kartu {{CARD_57}} dan nomor NIK {{NIK_43}}, tolong langsung diinput ke form pendaftaran baru ya."
+  },
+  {
+    "prompt_id": "sr_225",
+    "prompt_index": 224,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Pihak perbankan membutuhkan konfirmasi rincian nomor ponsel aktif {{PHONE_49}} dan nomor NIK identitas {{NIK_44}} untuk otorisasi pemrosesan transaksi keuangan."
+  },
+  {
+    "prompt_id": "sr_226",
+    "prompt_index": 225,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Pagi kak, apakah berkas email gue {{EMAIL_46}} dan informasi nomor NPWP {{NPWP_44}} yang saya kirim kemarin sore sudah lengkap?"
+  },
+  {
+    "prompt_id": "sr_227",
+    "prompt_index": 226,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Petugas pelayanan publik telah memvalidasi pembaruan NPWP wajib pajak {{NPWP_45}} yang terhubung dengan nomor kontak seluler {{PHONE_50}} milik pemohon."
+  },
+  {
+    "prompt_id": "sr_228",
+    "prompt_index": 227,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Kak, kemarin pas bayar tagihan pake kartu NPWP 00.545.745.2-641.2002 notifikasinya kok belum masuk ke data NIK {{NIK_45}} ya? Tolong dicek dong."
+  },
+  {
+    "prompt_id": "sr_229",
+    "prompt_index": 228,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_230",
+    "prompt_index": 229,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "{{PERSON_1}}, ini data yang lu minta tadi: alamat email {{EMAIL_47}} dan NPWP kantor {{NPWP_46}}, tolong langsung diinput ke form pendaftaran baru ya."
+  },
+  {
+    "prompt_id": "sr_231",
+    "prompt_index": 230,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_232",
+    "prompt_index": 231,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Pagi kak, apakah berkas kartu kreditku {{CARD_58}} dan informasi nomor NPWP {{NPWP_47}} yang saya kirim kemarin sore sudah lengkap?"
+  },
+  {
+    "prompt_id": "sr_233",
+    "prompt_index": 232,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Petugas pelayanan publik telah memvalidasi pembaruan NIK kependudukan pemohon {{NIK_46}} yang terhubung dengan nomor kontak seluler {{PHONE_51}} milik pemohon."
+  },
+  {
+    "prompt_id": "sr_234",
+    "prompt_index": 233,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Kak, kemarin pas bayar tagihan pake data NIK {{NIK_47}} notifikasinya kok belum masuk ke email akun {{EMAIL_48}} ya? Tolong dicek dong."
+  },
+  {
+    "prompt_id": "sr_235",
+    "prompt_index": 234,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_236",
+    "prompt_index": 235,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "{{PERSON_1}}, ini data yang lu minta tadi: NPWP kantor {{NPWP_48}} dan alamat email {{EMAIL_49}}, tolong langsung diinput ke form pendaftaran baru ya."
+  },
+  {
+    "prompt_id": "sr_237",
+    "prompt_index": 236,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Pihak perbankan membutuhkan konfirmasi rincian nomor NIK identitas {{NIK_48}} dan kartu NPWP resmi {{NPWP_49}} untuk otorisasi pemrosesan transaksi keuangan."
+  },
+  {
+    "prompt_id": "sr_238",
+    "prompt_index": 237,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Pagi kak, apakah berkas kartu kreditku {{CARD_59}} dan informasi email gue {{EMAIL_50}} yang saya kirim kemarin sore sudah lengkap?"
+  },
+  {
+    "prompt_id": "sr_239",
+    "prompt_index": 238,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_240",
+    "prompt_index": 239,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Kak, kemarin pas bayar tagihan pake nomor telepon {{PHONE_52}} notifikasinya kok belum masuk ke kartu NPWP {{NPWP_50}} ya? Tolong dicek dong."
+  },
+  {
+    "prompt_id": "sr_241",
+    "prompt_index": 240,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Biro Kepegawaian mencatat bahwa nomor kartu kredit {{CARD_60}} serta Nomor Pokok Wajib Pajak {{NPWP_51}} telah diverifikasi untuk kelengkapan administrasi kantor pusat."
+  },
+  {
+    "prompt_id": "sr_242",
+    "prompt_index": 241,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "{{PERSON_1}}, ini data yang lu minta tadi: alamat email {{EMAIL_51}} dan nomor NIK {{NIK_49}}, tolong langsung diinput ke form pendaftaran baru ya."
+  },
+  {
+    "prompt_id": "sr_243",
+    "prompt_index": 242,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_244",
+    "prompt_index": 243,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_245",
+    "prompt_index": 244,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_246",
+    "prompt_index": 245,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_247",
+    "prompt_index": 246,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_248",
+    "prompt_index": 247,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_249",
+    "prompt_index": 248,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Pihak perbankan membutuhkan konfirmasi rincian nomor kartu transaksi {{CARD_61}} dan nomor NIK identitas {{NIK_50}} untuk otorisasi pemrosesan transaksi keuangan."
+  },
+  {
+    "prompt_id": "sr_250",
+    "prompt_index": 249,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Pagi kak, apakah berkas NIK ku {{NIK_51}} dan informasi kartu kreditku {{CARD_62}} yang saya kirim kemarin sore sudah lengkap?"
+  },
+  {
+    "prompt_id": "sr_251",
+    "prompt_index": 250,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_252",
+    "prompt_index": 251,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Kak, kemarin pas bayar tagihan pake nomor telepon {{PHONE_53}} notifikasinya kok belum masuk ke kartu NPWP {{NPWP_52}} ya? Tolong dicek dong."
+  },
+  {
+    "prompt_id": "sr_253",
+    "prompt_index": 252,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Biro Kepegawaian mencatat bahwa nomor telepon dinas {{PHONE_54}} serta Nomor Induk Kependudukan {{NIK_52}} telah diverifikasi untuk kelengkapan administrasi kantor pusat."
+  },
+  {
+    "prompt_id": "sr_254",
+    "prompt_index": 253,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "{{PERSON_1}}, ini data yang lu minta tadi: nomor kartu {{CARD_63}} dan nomor hp aktif {{PHONE_55}}, tolong langsung diinput ke form pendaftaran baru ya."
+  },
+  {
+    "prompt_id": "sr_255",
+    "prompt_index": 254,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Pihak perbankan membutuhkan konfirmasi rincian nomor ponsel aktif {{PHONE_56}} dan surel korespondensi {{EMAIL_52}} untuk otorisasi pemrosesan transaksi keuangan."
+  },
+  {
+    "prompt_id": "sr_256",
+    "prompt_index": 255,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Pagi kak, apakah berkas email gue {{EMAIL_53}} dan informasi nomor NPWP {{NPWP_53}} yang saya kirim kemarin sore sudah lengkap?"
+  },
+  {
+    "prompt_id": "sr_257",
+    "prompt_index": 256,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Petugas pelayanan publik telah memvalidasi pembaruan NIK kependudukan pemohon {{NIK_53}} yang terhubung dengan nomor kontak seluler {{PHONE_57}} milik pemohon."
+  },
+  {
+    "prompt_id": "sr_258",
+    "prompt_index": 257,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Kak, kemarin pas bayar tagihan pake email akun {{EMAIL_54}} notifikasinya kok belum masuk ke data NIK {{NIK_54}} ya? Tolong dicek dong."
+  },
+  {
+    "prompt_id": "sr_259",
+    "prompt_index": 258,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Biro Kepegawaian mencatat bahwa alamat surel resmi {{EMAIL_55}} serta nomor kartu kredit {{CARD_64}} telah diverifikasi untuk kelengkapan administrasi kantor pusat."
+  },
+  {
+    "prompt_id": "sr_260",
+    "prompt_index": 259,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "{{PERSON_1}}, ini data yang lu minta tadi: NPWP kantor {{NPWP_54}} dan nomor NIK {{NIK_55}}, tolong langsung diinput ke form pendaftaran baru ya."
+  },
+  {
+    "prompt_id": "sr_261",
+    "prompt_index": 260,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Pihak perbankan membutuhkan konfirmasi rincian nomor ponsel aktif {{PHONE_58}} dan nomor NIK identitas {{NIK_56}} untuk otorisasi pemrosesan transaksi keuangan."
+  },
+  {
+    "prompt_id": "sr_262",
+    "prompt_index": 261,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Pagi kak, apakah berkas no WhatsApp {{PHONE_59}} dan informasi nomor NPWP {{NPWP_55}} yang saya kirim kemarin sore sudah lengkap?"
+  },
+  {
+    "prompt_id": "sr_263",
+    "prompt_index": 262,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Petugas pelayanan publik telah memvalidasi pembaruan kartu pembayaran debit {{CARD_65}} yang terhubung dengan NPWP wajib pajak {{NPWP_56}} milik pemohon."
+  },
+  {
+    "prompt_id": "sr_264",
+    "prompt_index": 263,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_265",
+    "prompt_index": 264,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Biro Kepegawaian mencatat bahwa Nomor Pokok Wajib Pajak {{NPWP_57}} serta alamat surel resmi {{EMAIL_56}} telah diverifikasi untuk kelengkapan administrasi kantor pusat."
+  },
+  {
+    "prompt_id": "sr_266",
+    "prompt_index": 265,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_267",
+    "prompt_index": 266,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Pihak perbankan membutuhkan konfirmasi rincian nomor kartu transaksi {{CARD_66}} dan surel korespondensi {{EMAIL_57}} untuk otorisasi pemrosesan transaksi keuangan."
+  },
+  {
+    "prompt_id": "sr_268",
+    "prompt_index": 267,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Pagi kak, apakah berkas email gue {{EMAIL_58}} dan informasi nomor NPWP 01.317.608.9-191.2001 yang saya kirim kemarin sore sudah lengkap?"
+  },
+  {
+    "prompt_id": "sr_269",
+    "prompt_index": 268,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Petugas pelayanan publik telah memvalidasi pembaruan alamat pos elektronik {{EMAIL_59}} yang terhubung dengan NIK kependudukan pemohon {{NIK_57}} milik pemohon."
+  },
+  {
+    "prompt_id": "sr_270",
+    "prompt_index": 269,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_271",
+    "prompt_index": 270,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Biro Kepegawaian mencatat bahwa nomor telepon dinas {{PHONE_60}} serta Nomor Pokok Wajib Pajak {{NPWP_58}} telah diverifikasi untuk kelengkapan administrasi kantor pusat."
+  },
+  {
+    "prompt_id": "sr_272",
+    "prompt_index": 271,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_273",
+    "prompt_index": 272,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Pihak perbankan membutuhkan konfirmasi rincian nomor NIK identitas {{NIK_58}} dan nomor kartu transaksi {{CARD_67}} untuk otorisasi pemrosesan transaksi keuangan."
+  },
+  {
+    "prompt_id": "sr_274",
+    "prompt_index": 273,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_275",
+    "prompt_index": 274,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_276",
+    "prompt_index": 275,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_277",
+    "prompt_index": 276,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Biro Kepegawaian mencatat bahwa Nomor Induk Kependudukan {{NIK_59}} serta nomor telepon dinas {{PHONE_61}} telah diverifikasi untuk kelengkapan administrasi kantor pusat."
+  },
+  {
+    "prompt_id": "sr_278",
+    "prompt_index": 277,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "{{PERSON_1}}, ini data yang lu minta tadi: nomor NIK {{NIK_60}} dan nomor kartu {{CARD_68}}, tolong langsung diinput ke form pendaftaran baru ya."
+  },
+  {
+    "prompt_id": "sr_279",
+    "prompt_index": 278,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Pihak perbankan membutuhkan konfirmasi rincian nomor NIK identitas {{NIK_61}} dan nomor ponsel aktif {{PHONE_62}} untuk otorisasi pemrosesan transaksi keuangan."
+  },
+  {
+    "prompt_id": "sr_280",
+    "prompt_index": 279,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Pagi kak, apakah berkas NIK ku {{NIK_62}} dan informasi nomor NPWP {{NPWP_59}} yang saya kirim kemarin sore sudah lengkap?"
+  },
+  {
+    "prompt_id": "sr_281",
+    "prompt_index": 280,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_282",
+    "prompt_index": 281,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Kak, kemarin pas bayar tagihan pake kartu pembayaran {{CARD_69}} notifikasinya kok belum masuk ke email akun {{EMAIL_60}} ya? Tolong dicek dong."
+  },
+  {
+    "prompt_id": "sr_283",
+    "prompt_index": 282,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_284",
+    "prompt_index": 283,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "{{PERSON_1}}, ini data yang lu minta tadi: NPWP kantor {{NPWP_60}} dan nomor NIK {{NIK_63}}, tolong langsung diinput ke form pendaftaran baru ya."
+  },
+  {
+    "prompt_id": "sr_285",
+    "prompt_index": 284,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Pihak perbankan membutuhkan konfirmasi rincian surel korespondensi {{EMAIL_61}} dan kartu NPWP resmi {{NPWP_61}} untuk otorisasi pemrosesan transaksi keuangan."
+  },
+  {
+    "prompt_id": "sr_286",
+    "prompt_index": 285,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Pagi kak, apakah berkas nomor NPWP {{NPWP_62}} dan informasi no WhatsApp {{PHONE_63}} yang saya kirim kemarin sore sudah lengkap?"
+  },
+  {
+    "prompt_id": "sr_287",
+    "prompt_index": 286,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Petugas pelayanan publik telah memvalidasi pembaruan alamat pos elektronik {{EMAIL_62}} yang terhubung dengan nomor kontak seluler {{PHONE_64}} milik pemohon."
+  },
+  {
+    "prompt_id": "sr_288",
+    "prompt_index": 287,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Kak, kemarin pas bayar tagihan pake kartu NPWP {{NPWP_63}} notifikasinya kok belum masuk ke email akun {{EMAIL_63}} ya? Tolong dicek dong."
+  },
+  {
+    "prompt_id": "sr_289",
+    "prompt_index": 288,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Biro Kepegawaian mencatat bahwa nomor telepon dinas {{PHONE_65}} serta Nomor Pokok Wajib Pajak {{NPWP_64}} telah diverifikasi untuk kelengkapan administrasi kantor pusat."
+  },
+  {
+    "prompt_id": "sr_290",
+    "prompt_index": 289,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "{{PERSON_1}}, ini data yang lu minta tadi: nomor hp aktif {{PHONE_66}} dan nomor kartu {{CARD_70}}, tolong langsung diinput ke form pendaftaran baru ya."
+  },
+  {
+    "prompt_id": "sr_291",
+    "prompt_index": 290,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Pihak perbankan membutuhkan konfirmasi rincian surel korespondensi {{EMAIL_64}} dan nomor ponsel aktif {{PHONE_67}} untuk otorisasi pemrosesan transaksi keuangan."
+  },
+  {
+    "prompt_id": "sr_292",
+    "prompt_index": 291,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Pagi kak, apakah berkas no WhatsApp {{PHONE_68}} dan informasi kartu kreditku {{CARD_71}} yang saya kirim kemarin sore sudah lengkap?"
+  },
+  {
+    "prompt_id": "sr_293",
+    "prompt_index": 292,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_294",
+    "prompt_index": 293,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_295",
+    "prompt_index": 294,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_296",
+    "prompt_index": 295,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "{{PERSON_1}}, ini data yang lu minta tadi: nomor hp aktif {{PHONE_69}} dan nomor NIK {{NIK_64}}, tolong langsung diinput ke form pendaftaran baru ya."
+  },
+  {
+    "prompt_id": "sr_297",
+    "prompt_index": 296,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Pihak perbankan membutuhkan konfirmasi rincian nomor NIK identitas {{NIK_65}} dan nomor ponsel aktif {{PHONE_70}} untuk otorisasi pemrosesan transaksi keuangan."
+  },
+  {
+    "prompt_id": "sr_298",
+    "prompt_index": 297,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_299",
+    "prompt_index": 298,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Petugas pelayanan publik telah memvalidasi pembaruan nomor kontak seluler {{PHONE_71}} yang terhubung dengan kartu pembayaran debit {{CARD_72}} milik pemohon."
+  },
+  {
+    "prompt_id": "sr_300",
+    "prompt_index": 299,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_301",
+    "prompt_index": 300,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Biro Kepegawaian mencatat bahwa nomor kartu kredit {{CARD_73}} serta Nomor Induk Kependudukan {{NIK_66}} telah diverifikasi untuk kelengkapan administrasi kantor pusat."
+  },
+  {
+    "prompt_id": "sr_302",
+    "prompt_index": 301,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "{{PERSON_1}}, ini data yang lu minta tadi: nomor NIK {{NIK_67}} dan nomor hp aktif {{PHONE_72}}, tolong langsung diinput ke form pendaftaran baru ya."
+  },
+  {
+    "prompt_id": "sr_303",
+    "prompt_index": 302,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_304",
+    "prompt_index": 303,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_305",
+    "prompt_index": 304,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Petugas pelayanan publik telah memvalidasi pembaruan alamat pos elektronik {{EMAIL_65}} yang terhubung dengan NIK kependudukan pemohon {{NIK_68}} milik pemohon."
+  },
+  {
+    "prompt_id": "sr_306",
+    "prompt_index": 305,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Kak, kemarin pas bayar tagihan pake kartu pembayaran {{CARD_74}} notifikasinya kok belum masuk ke kartu NPWP {{NPWP_65}} ya? Tolong dicek dong."
+  },
+  {
+    "prompt_id": "sr_307",
+    "prompt_index": 306,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Biro Kepegawaian mencatat bahwa alamat surel resmi {{EMAIL_66}} serta Nomor Pokok Wajib Pajak 06.198.870.2-849.5002 telah diverifikasi untuk kelengkapan administrasi kantor pusat."
+  },
+  {
+    "prompt_id": "sr_308",
+    "prompt_index": 307,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_309",
+    "prompt_index": 308,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Pihak perbankan membutuhkan konfirmasi rincian kartu NPWP resmi {{NPWP_66}} dan surel korespondensi {{EMAIL_67}} untuk otorisasi pemrosesan transaksi keuangan."
+  },
+  {
+    "prompt_id": "sr_310",
+    "prompt_index": 309,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Pagi kak, apakah berkas kartu kreditku {{CARD_75}} dan informasi nomor NPWP {{NPWP_67}} yang saya kirim kemarin sore sudah lengkap?"
+  },
+  {
+    "prompt_id": "sr_311",
+    "prompt_index": 310,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Petugas pelayanan publik telah memvalidasi pembaruan alamat pos elektronik {{EMAIL_68}} yang terhubung dengan kartu pembayaran debit {{CARD_76}} milik pemohon."
+  },
+  {
+    "prompt_id": "sr_312",
+    "prompt_index": 311,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_313",
+    "prompt_index": 312,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Biro Kepegawaian mencatat bahwa alamat surel resmi {{EMAIL_69}} serta nomor telepon dinas {{PHONE_73}} telah diverifikasi untuk kelengkapan administrasi kantor pusat."
+  },
+  {
+    "prompt_id": "sr_314",
+    "prompt_index": 313,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "{{PERSON_1}}, ini data yang lu minta tadi: nomor NIK {{NIK_69}} dan nomor kartu {{CARD_77}}, tolong langsung diinput ke form pendaftaran baru ya."
+  },
+  {
+    "prompt_id": "sr_315",
+    "prompt_index": 314,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_316",
+    "prompt_index": 315,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_317",
+    "prompt_index": 316,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Petugas pelayanan publik telah memvalidasi pembaruan kartu pembayaran debit {{CARD_78}} yang terhubung dengan nomor kontak seluler {{PHONE_74}} milik pemohon."
+  },
+  {
+    "prompt_id": "sr_318",
+    "prompt_index": 317,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Kak, kemarin pas bayar tagihan pake kartu pembayaran {{CARD_79}} notifikasinya kok belum masuk ke kartu NPWP {{NPWP_68}} ya? Tolong dicek dong."
+  },
+  {
+    "prompt_id": "sr_319",
+    "prompt_index": 318,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_320",
+    "prompt_index": 319,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_321",
+    "prompt_index": 320,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Pihak perbankan membutuhkan konfirmasi rincian nomor NIK identitas {{NIK_70}} dan nomor ponsel aktif {{PHONE_75}} untuk otorisasi pemrosesan transaksi keuangan."
+  },
+  {
+    "prompt_id": "sr_322",
+    "prompt_index": 321,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Pagi kak, apakah berkas email gue {{EMAIL_70}} dan informasi no WhatsApp {{PHONE_76}} yang saya kirim kemarin sore sudah lengkap?"
+  },
+  {
+    "prompt_id": "sr_323",
+    "prompt_index": 322,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Petugas pelayanan publik telah memvalidasi pembaruan NPWP wajib pajak {{NPWP_69}} yang terhubung dengan nomor kontak seluler {{PHONE_77}} milik pemohon."
+  },
+  {
+    "prompt_id": "sr_324",
+    "prompt_index": 323,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Kak, kemarin pas bayar tagihan pake nomor telepon {{PHONE_78}} notifikasinya kok belum masuk ke email akun {{EMAIL_71}} ya? Tolong dicek dong."
+  },
+  {
+    "prompt_id": "sr_325",
+    "prompt_index": 324,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Biro Kepegawaian mencatat bahwa nomor telepon dinas {{PHONE_79}} serta Nomor Induk Kependudukan {{NIK_71}} telah diverifikasi untuk kelengkapan administrasi kantor pusat."
+  },
+  {
+    "prompt_id": "sr_326",
+    "prompt_index": 325,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "{{PERSON_1}}, ini data yang lu minta tadi: nomor NIK {{NIK_72}} dan NPWP kantor {{NIK_73}}, tolong langsung diinput ke form pendaftaran baru ya."
+  },
+  {
+    "prompt_id": "sr_327",
+    "prompt_index": 326,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Pihak perbankan membutuhkan konfirmasi rincian surel korespondensi {{EMAIL_72}} dan nomor ponsel aktif {{PHONE_80}} untuk otorisasi pemrosesan transaksi keuangan."
+  },
+  {
+    "prompt_id": "sr_328",
+    "prompt_index": 327,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_329",
+    "prompt_index": 328,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Petugas pelayanan publik telah memvalidasi pembaruan NPWP wajib pajak {{NPWP_70}} yang terhubung dengan nomor kontak seluler {{PHONE_81}} milik pemohon."
+  },
+  {
+    "prompt_id": "sr_330",
+    "prompt_index": 329,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Kak, kemarin pas bayar tagihan pake kartu NPWP {{NPWP_71}} notifikasinya kok belum masuk ke email akun {{EMAIL_73}} ya? Tolong dicek dong."
+  },
+  {
+    "prompt_id": "sr_331",
+    "prompt_index": 330,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_332",
+    "prompt_index": 331,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "{{PERSON_1}}, ini data yang lu minta tadi: alamat email {{EMAIL_74}} dan nomor NIK {{NIK_74}}, tolong langsung diinput ke form pendaftaran baru ya."
+  },
+  {
+    "prompt_id": "sr_333",
+    "prompt_index": 332,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_334",
+    "prompt_index": 333,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Pagi kak, apakah berkas email gue {{EMAIL_75}} dan informasi kartu kreditku {{CARD_80}} yang saya kirim kemarin sore sudah lengkap?"
+  },
+  {
+    "prompt_id": "sr_335",
+    "prompt_index": 334,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Petugas pelayanan publik telah memvalidasi pembaruan kartu pembayaran debit {{CARD_81}} yang terhubung dengan NIK kependudukan pemohon {{NIK_75}} milik pemohon."
+  },
+  {
+    "prompt_id": "sr_336",
+    "prompt_index": 335,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_337",
+    "prompt_index": 336,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_338",
+    "prompt_index": 337,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_339",
+    "prompt_index": 338,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_340",
+    "prompt_index": 339,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_341",
+    "prompt_index": 340,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Petugas pelayanan publik telah memvalidasi pembaruan NIK kependudukan pemohon {{NIK_76}} yang terhubung dengan alamat pos elektronik {{EMAIL_76}} milik pemohon."
+  },
+  {
+    "prompt_id": "sr_342",
+    "prompt_index": 341,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Kak, kemarin pas bayar tagihan pake data NIK {{NIK_77}} notifikasinya kok belum masuk ke kartu NPWP 05.684.048.3-176.2000 ya? Tolong dicek dong."
+  },
+  {
+    "prompt_id": "sr_343",
+    "prompt_index": 342,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_344",
+    "prompt_index": 343,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "{{PERSON_1}}, ini data yang lu minta tadi: nomor hp aktif {{PHONE_82}} dan alamat email {{EMAIL_77}}, tolong langsung diinput ke form pendaftaran baru ya."
+  },
+  {
+    "prompt_id": "sr_345",
+    "prompt_index": 344,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_346",
+    "prompt_index": 345,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Pagi kak, apakah berkas email gue {{EMAIL_78}} dan informasi {{PERSON_2}} ku {{NIK_78}} yang saya kirim kemarin sore sudah lengkap?"
+  },
+  {
+    "prompt_id": "sr_347",
+    "prompt_index": 346,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Petugas pelayanan publik telah memvalidasi pembaruan NIK kependudukan pemohon {{NIK_79}} yang terhubung dengan alamat pos elektronik {{EMAIL_79}} milik pemohon."
+  },
+  {
+    "prompt_id": "sr_348",
+    "prompt_index": 347,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_349",
+    "prompt_index": 348,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Biro Kepegawaian mencatat bahwa nomor telepon dinas {{PHONE_83}} serta alamat surel resmi {{EMAIL_80}} telah diverifikasi untuk kelengkapan administrasi kantor pusat."
+  },
+  {
+    "prompt_id": "sr_350",
+    "prompt_index": 349,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "{{PERSON_1}}, ini data yang lu minta tadi: NPWP kantor {{NPWP_72}} dan nomor kartu {{CARD_82}}, tolong langsung diinput ke form pendaftaran baru ya."
+  },
+  {
+    "prompt_id": "sr_351",
+    "prompt_index": 350,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Pihak perbankan membutuhkan konfirmasi rincian kartu NPWP resmi {{NPWP_73}} dan nomor NIK identitas {{NIK_80}} untuk otorisasi pemrosesan transaksi keuangan."
+  },
+  {
+    "prompt_id": "sr_352",
+    "prompt_index": 351,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Pagi kak, apakah berkas no WhatsApp {{PHONE_84}} dan informasi email gue {{EMAIL_81}} yang saya kirim kemarin sore sudah lengkap?"
+  },
+  {
+    "prompt_id": "sr_353",
+    "prompt_index": 352,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Petugas pelayanan publik telah memvalidasi pembaruan NIK kependudukan pemohon {{NIK_81}} yang terhubung dengan alamat pos elektronik {{EMAIL_82}} milik pemohon."
+  },
+  {
+    "prompt_id": "sr_354",
+    "prompt_index": 353,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_355",
+    "prompt_index": 354,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Biro Kepegawaian mencatat bahwa nomor kartu kredit {{CARD_83}} serta alamat surel resmi {{EMAIL_83}} telah diverifikasi untuk kelengkapan administrasi kantor pusat."
+  },
+  {
+    "prompt_id": "sr_356",
+    "prompt_index": 355,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "{{PERSON_1}}, ini data yang lu minta tadi: nomor NIK {{NIK_82}} dan nomor kartu {{CARD_84}}, tolong langsung diinput ke form pendaftaran baru ya."
+  },
+  {
+    "prompt_id": "sr_357",
+    "prompt_index": 356,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Pihak perbankan membutuhkan konfirmasi rincian nomor kartu transaksi {{CARD_85}} dan surel korespondensi {{EMAIL_84}} untuk otorisasi pemrosesan transaksi keuangan."
+  },
+  {
+    "prompt_id": "sr_358",
+    "prompt_index": 357,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_359",
+    "prompt_index": 358,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Petugas pelayanan publik telah memvalidasi pembaruan NPWP wajib pajak {{NPWP_74}} yang terhubung dengan NIK kependudukan pemohon {{NIK_83}} milik pemohon."
+  },
+  {
+    "prompt_id": "sr_360",
+    "prompt_index": 359,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Kak, kemarin pas bayar tagihan pake kartu NPWP {{NPWP_75}} notifikasinya kok belum masuk ke data NIK {{NIK_84}} ya? Tolong dicek dong."
+  },
+  {
+    "prompt_id": "sr_361",
+    "prompt_index": 360,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_362",
+    "prompt_index": 361,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_363",
+    "prompt_index": 362,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Permohonan pembukaan akun bisnis memerlukan validasi kartu NPWP resmi {{NPWP_76}}, data pendukung nomor NIK identitas {{NIK_85}}, serta verifikasi surel korespondensi {{EMAIL_85}} secara berjenjang."
+  },
+  {
+    "prompt_id": "sr_364",
+    "prompt_index": 363,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Pagi mas, ini rincian kelengkapan saya: email gue {{EMAIL_86}}, data no WhatsApp {{PHONE_85}}, dan NIK ku {{NIK_86}}, mohon dicek apakah sudah sesuai ketentuan."
+  },
+  {
+    "prompt_id": "sr_365",
+    "prompt_index": 364,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Kelengkapan berkas audit kepatuhan mencakup data kartu pembayaran debit {{CARD_86}}, rincian NIK kependudukan pemohon {{NIK_87}}, serta nomor kontak seluler {{PHONE_86}} yang telah dinyatakan sah."
+  },
+  {
+    "prompt_id": "sr_366",
+    "prompt_index": 365,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_367",
+    "prompt_index": 366,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Permohonan pembukaan akun bisnis memerlukan validasi nomor telepon dinas {{PHONE_87}}, data pendukung alamat surel resmi {{EMAIL_87}}, serta verifikasi Nomor Pokok Wajib Pajak {{NPWP_77}} secara berjenjang."
+  },
+  {
+    "prompt_id": "sr_368",
+    "prompt_index": 367,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_369",
+    "prompt_index": 368,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Kelengkapan berkas audit kepatuhan mencakup data nomor NIK identitas {{NIK_88}}, rincian nomor kartu transaksi {{CARD_87}}, serta nomor ponsel aktif {{PHONE_88}} yang telah dinyatakan sah."
+  },
+  {
+    "prompt_id": "sr_370",
+    "prompt_index": 369,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_371",
+    "prompt_index": 370,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Permohonan pembukaan akun bisnis memerlukan validasi NPWP wajib pajak {{NPWP_78}}, data pendukung alamat pos elektronik {{EMAIL_88}}, serta verifikasi NIK kependudukan pemohon {{NIK_89}} secara berjenjang."
+  },
+  {
+    "prompt_id": "sr_372",
+    "prompt_index": 371,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Pagi mas, ini rincian kelengkapan saya: kartu NPWP {{NPWP_79}}, data kartu pembayaran {{CARD_88}}, dan email akun {{EMAIL_89}}, mohon dicek apakah sudah sesuai ketentuan."
+  },
+  {
+    "prompt_id": "sr_373",
+    "prompt_index": 372,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_374",
+    "prompt_index": 373,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "{{PERSON_1}}, tolong simpan info akun penting ini: nomor NIK {{NIK_90}}, nomor kartu {{CARD_89}}, dan alamat email {{EMAIL_90}} biar gampang kalau ada kendala sewaktu-waktu."
+  },
+  {
+    "prompt_id": "sr_375",
+    "prompt_index": 374,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_376",
+    "prompt_index": 375,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Pagi mas, ini rincian kelengkapan saya: kartu kreditku {{CARD_90}}, data nomor NPWP {{NPWP_80}}, dan no WhatsApp {{PHONE_89}}, mohon dicek apakah sudah sesuai ketentuan."
+  },
+  {
+    "prompt_id": "sr_377",
+    "prompt_index": 376,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Kelengkapan berkas audit kepatuhan mencakup data nomor kontak seluler {{PHONE_90}}, rincian alamat pos elektronik {{EMAIL_91}}, serta kartu pembayaran debit {{CARD_91}} yang telah dinyatakan sah."
+  },
+  {
+    "prompt_id": "sr_378",
+    "prompt_index": 377,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_379",
+    "prompt_index": 378,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_380",
+    "prompt_index": 379,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Pagi mas, ini rincian kelengkapan saya: nomor hp aktif {{PHONE_91}}, data NPWP kantor 04.962.596.6-479.7001, dan alamat email {{EMAIL_92}}, mohon dicek apakah sudah sesuai ketentuan."
+  },
+  {
+    "prompt_id": "sr_381",
+    "prompt_index": 380,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Kelengkapan berkas audit kepatuhan mencakup data surel korespondensi {{EMAIL_93}}, rincian nomor ponsel aktif {{PHONE_92}}, serta nomor kartu transaksi {{CARD_92}} yang telah dinyatakan sah."
+  },
+  {
+    "prompt_id": "sr_382",
+    "prompt_index": 381,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_383",
+    "prompt_index": 382,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_384",
+    "prompt_index": 383,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Pagi mas, ini rincian kelengkapan saya: kartu NPWP {{NPWP_81}}, data nomor telepon {{PHONE_93}}, dan data NIK {{NIK_91}}, mohon dicek apakah sudah sesuai ketentuan."
+  },
+  {
+    "prompt_id": "sr_385",
+    "prompt_index": 384,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Kelengkapan berkas audit kepatuhan mencakup data Nomor Induk Kependudukan {{NIK_92}}, rincian nomor kartu kredit {{CARD_93}}, serta Nomor Pokok Wajib Pajak {{NPWP_82}} yang telah dinyatakan sah."
+  },
+  {
+    "prompt_id": "sr_386",
+    "prompt_index": 385,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_387",
+    "prompt_index": 386,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_388",
+    "prompt_index": 387,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Pagi mas, ini rincian kelengkapan saya: nomor NPWP {{NPWP_83}}, data kartu kreditku {{CARD_94}}, dan no WhatsApp {{PHONE_94}}, mohon dicek apakah sudah sesuai ketentuan."
+  },
+  {
+    "prompt_id": "sr_389",
+    "prompt_index": 388,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_390",
+    "prompt_index": 389,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "{{PERSON_1}}, tolong simpan info akun penting ini: kartu NPWP {{NPWP_84}}, email akun {{EMAIL_94}}, dan kartu pembayaran {{CARD_95}} biar gampang kalau ada kendala sewaktu-waktu."
+  },
+  {
+    "prompt_id": "sr_391",
+    "prompt_index": 390,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_392",
+    "prompt_index": 391,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_393",
+    "prompt_index": 392,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_394",
+    "prompt_index": 393,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "{{PERSON_1}}, tolong simpan info akun penting ini: {{PERSON_2}} ku {{NIK_93}}, email gue {{EMAIL_95}}, dan kartu kreditku {{CARD_96}} biar gampang kalau ada kendala sewaktu-waktu."
+  },
+  {
+    "prompt_id": "sr_395",
+    "prompt_index": 394,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Permohonan pembukaan akun bisnis memerlukan validasi NPWP wajib pajak {{NPWP_85}}, data pendukung NIK kependudukan pemohon {{NIK_94}}, serta verifikasi nomor kontak seluler {{PHONE_95}} secara berjenjang."
+  },
+  {
+    "prompt_id": "sr_396",
+    "prompt_index": 395,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_397",
+    "prompt_index": 396,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Kelengkapan berkas audit kepatuhan mencakup data nomor kartu kredit {{CARD_97}}, rincian Nomor Pokok Wajib Pajak {{NPWP_86}}, serta Nomor Induk Kependudukan {{NIK_95}} yang telah dinyatakan sah."
+  },
+  {
+    "prompt_id": "sr_398",
+    "prompt_index": 397,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_399",
+    "prompt_index": 398,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Permohonan pembukaan akun bisnis memerlukan validasi nomor NIK identitas {{NIK_96}}, data pendukung surel korespondensi {{EMAIL_96}}, serta verifikasi nomor ponsel aktif {{PHONE_96}} secara berjenjang."
+  },
+  {
+    "prompt_id": "sr_400",
+    "prompt_index": 399,
+    "is_control": false,
+    "decoy_category": "",
+    "e2e_blocked": true,
+    "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+    "received_body_raw": ""
+  },
+  {
+    "prompt_id": "sr_401",
+    "prompt_index": 400,
+    "is_control": true,
+    "decoy_category": "tanggal",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Berdasarkan agenda resmi instansi, rapat koordinasi tahunan akan diselenggarakan pada jadwal tanggal 2025-03-16 di gedung pertemuan."
+  },
+  {
+    "prompt_id": "sr_402",
+    "prompt_index": 401,
+    "is_control": true,
+    "decoy_category": "nomor_invoice",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Biro Keuangan telah mengonfirmasi bahwa faktur tagihan dengan nomor invoice TAG-202612-59012 telah selesai diverifikasi dan siap dibayarkan."
+  },
+  {
+    "prompt_id": "sr_403",
+    "prompt_index": 402,
+    "is_control": true,
+    "decoy_category": "kode_produk",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "{{PERSON_1}}, tolong cariin manual penggunaan buat kode produk PART-26961-GEN3 di arsip gudang ya, teknisi lapangan butuh panduannya sekarang."
+  },
+  {
+    "prompt_id": "sr_404",
+    "prompt_index": 403,
+    "is_control": true,
+    "decoy_category": "uuid",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "{{PERSON_6}}, ini request trace ID dari console browser saya: 80ccb865-1b1d-4980-964b-e2365cca9276, kemarin pas submit data muncul popup network error."
+  },
+  {
+    "prompt_id": "sr_405",
+    "prompt_index": 404,
+    "is_control": true,
+    "decoy_category": "nominal_rupiah",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Anggaran belanja operasional yang dialokasikan untuk kegiatan triwulan pertama adalah sebesar IDR 1.250.000 sesuai persetujuan pimpinan."
+  },
+  {
+    "prompt_id": "sr_406",
+    "prompt_index": 405,
+    "is_control": true,
+    "decoy_category": "nomor_invoice",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Biro Keuangan telah mengonfirmasi bahwa faktur tagihan dengan nomor invoice TAG/2025/X/95016 telah selesai diverifikasi dan siap dibayarkan."
+  },
+  {
+    "prompt_id": "sr_407",
+    "prompt_index": 406,
+    "is_control": true,
+    "decoy_category": "nomor_invoice",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "{{PERSON_7}}, tolong cek status pembayaran untuk nomor invoice KWT/2026/X/16772 kemarin dong, apakah dananya sudah ditransfer ke supplier?"
+  },
+  {
+    "prompt_id": "sr_408",
+    "prompt_index": 407,
+    "is_control": true,
+    "decoy_category": "uuid",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "{{PERSON_6}}, ini request trace ID dari console browser saya: 540459d7-cffe-4bd1-bb91-71ad9f049500, kemarin pas submit data muncul popup network error."
+  },
+  {
+    "prompt_id": "sr_409",
+    "prompt_index": 408,
+    "is_control": true,
+    "decoy_category": "kode_produk",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Laporan inventaris pergudangan menunjukkan bahwa stok barang untuk kode produk SN-23654-BLK saat ini tersisa dua puluh unit di rak utama."
+  },
+  {
+    "prompt_id": "sr_410",
+    "prompt_index": 409,
+    "is_control": true,
+    "decoy_category": "git_sha",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Tim Rekayasa Perangkat Lunak menandai rilis patch keamanan darurat pada referensi commit SHA 087ae2017d5bd02f33e34e24c2c1ccaaa18c1d12 di cabang master."
+  },
+  {
+    "prompt_id": "sr_411",
+    "prompt_index": 410,
+    "is_control": true,
+    "decoy_category": "nominal_rupiah",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "{{PERSON_1}}, tagihan biaya perbaikan kendaraan dinas kantor kemarin totalnya Rp 75.000.000, kuitansinya udah {{PERSON_8}} di resepsionis."
+  },
+  {
+    "prompt_id": "sr_412",
+    "prompt_index": 411,
+    "is_control": true,
+    "decoy_category": "16_digit_invalid",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "{{PERSON_1}}, serial number mesin lama di ruang workshop tertulis {{NIK_97}}, nanti tolong dicek ya suku cadangnya di katalog."
+  },
+  {
+    "prompt_id": "sr_413",
+    "prompt_index": 412,
+    "is_control": true,
+    "decoy_category": "tanggal",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Berdasarkan agenda resmi instansi, rapat koordinasi tahunan akan diselenggarakan pada jadwal tanggal 03-03-2027 di gedung pertemuan."
+  },
+  {
+    "prompt_id": "sr_414",
+    "prompt_index": 413,
+    "is_control": true,
+    "decoy_category": "16_digit_invalid",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Petugas arsip mencatat nomor barcode pelacakan dokumen internal {{NIK_98}} pada buku register surat masuk kantor pusat."
+  },
+  {
+    "prompt_id": "sr_415",
+    "prompt_index": 414,
+    "is_control": true,
+    "decoy_category": "kode_produk",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "{{PERSON_1}}, tolong cariin manual penggunaan buat kode produk ITEM-85821-BLK di arsip gudang ya, teknisi lapangan butuh panduannya sekarang."
+  },
+  {
+    "prompt_id": "sr_416",
+    "prompt_index": 415,
+    "is_control": true,
+    "decoy_category": "git_sha",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Guys, fitur baru buat laporan analitik udah gue merge di commit aa1e8a1b37de666fa0fc0e67eb3e5d544c1029d5, silakan pull dan review kodenya ya."
+  },
+  {
+    "prompt_id": "sr_417",
+    "prompt_index": 416,
+    "is_control": true,
+    "decoy_category": "tanggal",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Berdasarkan agenda resmi instansi, rapat koordinasi tahunan akan diselenggarakan pada jadwal tanggal 11/11/2026 di gedung pertemuan."
+  },
+  {
+    "prompt_id": "sr_418",
+    "prompt_index": 417,
+    "is_control": true,
+    "decoy_category": "uuid",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Setiap permintaan API yang masuk secara otomatis diberikan identifier unik UUID eaa770c6-71e1-40ed-b514-76f349b13554 untuk keperluan audit jejak digital."
+  },
+  {
+    "prompt_id": "sr_419",
+    "prompt_index": 418,
+    "is_control": true,
+    "decoy_category": "kode_produk",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "{{PERSON_1}}, tolong cariin manual penggunaan buat kode produk SN-19967-PRO di arsip gudang ya, teknisi lapangan butuh panduannya sekarang."
+  },
+  {
+    "prompt_id": "sr_420",
+    "prompt_index": 419,
+    "is_control": true,
+    "decoy_category": "nomor_invoice",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Min, invoice belanjaan saya dengan nomor invoice INVOICE#2025-86891 kok status pembayarannya masih tertulis menunggu konfirmasi ya?"
+  },
+  {
+    "prompt_id": "sr_421",
+    "prompt_index": 420,
+    "is_control": true,
+    "decoy_category": "nominal_rupiah",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Anggaran belanja operasional yang dialokasikan untuk kegiatan triwulan pertama adalah sebesar IDR 750.000 sesuai persetujuan pimpinan."
+  },
+  {
+    "prompt_id": "sr_422",
+    "prompt_index": 421,
+    "is_control": true,
+    "decoy_category": "git_sha",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Tim Rekayasa Perangkat Lunak menandai rilis patch keamanan darurat pada referensi commit SHA a71c34625928dbc6d65716bafcb8f43157ae74a8 di cabang master."
+  },
+  {
+    "prompt_id": "sr_423",
+    "prompt_index": 422,
+    "is_control": true,
+    "decoy_category": "git_sha",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "{{PERSON_1}}, tolong rollback build staging ke commit hash 80e9e69b3db483d10856837d303989182378f307 ya, soalnya versi terbaru malah bikin service background crash."
+  },
+  {
+    "prompt_id": "sr_424",
+    "prompt_index": 423,
+    "is_control": true,
+    "decoy_category": "uuid",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "{{PERSON_6}}, ini request trace ID dari console browser saya: d2c77ac8-bec5-41ba-8258-5f44a3062fe2, kemarin pas submit data muncul popup network error."
+  },
+  {
+    "prompt_id": "sr_425",
+    "prompt_index": 424,
+    "is_control": true,
+    "decoy_category": "tanggal",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Berdasarkan agenda resmi instansi, rapat koordinasi tahunan akan diselenggarakan pada jadwal tanggal 15/03/2024 di gedung pertemuan."
+  },
+  {
+    "prompt_id": "sr_426",
+    "prompt_index": 425,
+    "is_control": true,
+    "decoy_category": "uuid",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Setiap permintaan API yang masuk secara otomatis diberikan identifier unik UUID d24e0350-82ab-407d-9e62-540795b10f08 untuk keperluan audit jejak digital."
+  },
+  {
+    "prompt_id": "sr_427",
+    "prompt_index": 426,
+    "is_control": true,
+    "decoy_category": "tanggal",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Halo teman-teman, jangan lupa acara syukuran kantor diadakan pada tanggal 20-11-2027 ya, diharapkan kehadirannya tepat waktu."
+  },
+  {
+    "prompt_id": "sr_428",
+    "prompt_index": 427,
+    "is_control": true,
+    "decoy_category": "git_sha",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Guys, fitur baru buat laporan analitik udah gue merge di commit 359bd08, silakan pull dan review kodenya ya."
+  },
+  {
+    "prompt_id": "sr_429",
+    "prompt_index": 428,
+    "is_control": true,
+    "decoy_category": "tanggal",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Berdasarkan agenda resmi instansi, rapat koordinasi tahunan akan diselenggarakan pada jadwal tanggal 07-11-2027 di gedung pertemuan."
+  },
+  {
+    "prompt_id": "sr_430",
+    "prompt_index": 429,
+    "is_control": true,
+    "decoy_category": "uuid",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Setiap permintaan API yang masuk secara otomatis diberikan identifier unik UUID 747bc541-729c-4f20-a152-a649ab18a420 untuk keperluan audit jejak digital."
+  },
+  {
+    "prompt_id": "sr_431",
+    "prompt_index": 430,
+    "is_control": true,
+    "decoy_category": "nominal_rupiah",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "{{PERSON_1}}, tagihan biaya perbaikan kendaraan dinas kantor kemarin totalnya Rp 150.000, kuitansinya udah {{PERSON_8}} di resepsionis."
+  },
+  {
+    "prompt_id": "sr_432",
+    "prompt_index": 431,
+    "is_control": true,
+    "decoy_category": "git_sha",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Guys, fitur baru buat laporan analitik udah gue merge di commit e1e93f1fac02db748ef693646cf60eb8ec2522c4, silakan pull dan review kodenya ya."
+  },
+  {
+    "prompt_id": "sr_433",
+    "prompt_index": 432,
+    "is_control": true,
+    "decoy_category": "16_digit_invalid",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Nomor resi manifes kargo peti kemas dari pelabuhan tercatat dengan deret identifikasi {{NIK_99}} pada lembar kendali ekspedisi."
+  },
+  {
+    "prompt_id": "sr_434",
+    "prompt_index": 433,
+    "is_control": true,
+    "decoy_category": "16_digit_invalid",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Petugas arsip mencatat nomor barcode pelacakan dokumen internal {{NIK_100}} pada buku register surat masuk kantor pusat."
+  },
+  {
+    "prompt_id": "sr_435",
+    "prompt_index": 434,
+    "is_control": true,
+    "decoy_category": "16_digit_invalid",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Halo mas, kurir bilang nomor resi paket saya tuh yang ini: {{NIK_101}}, tolong dicek posisinya udah sampai di drop point mana ya."
+  },
+  {
+    "prompt_id": "sr_436",
+    "prompt_index": 435,
+    "is_control": true,
+    "decoy_category": "tanggal",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Mas, jadwal cuti bersama kemarin dimulai dari tanggal 27 Oktober 2024 sampai akhir pekan kan ya? Mau atur tiket liburan nih."
+  },
+  {
+    "prompt_id": "sr_437",
+    "prompt_index": 436,
+    "is_control": true,
+    "decoy_category": "tanggal",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Berdasarkan agenda resmi instansi, rapat koordinasi tahunan akan diselenggarakan pada jadwal tanggal 2026-04-12 di gedung pertemuan."
+  },
+  {
+    "prompt_id": "sr_438",
+    "prompt_index": 437,
+    "is_control": true,
+    "decoy_category": "16_digit_invalid",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Petugas arsip mencatat nomor barcode pelacakan dokumen internal {{NIK_102}} pada buku register surat masuk kantor pusat."
+  },
+  {
+    "prompt_id": "sr_439",
+    "prompt_index": 438,
+    "is_control": true,
+    "decoy_category": "16_digit_invalid",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Halo mas, kurir bilang nomor resi paket saya tuh yang ini: {{NIK_103}}, tolong dicek posisinya udah sampai di drop point mana ya."
+  },
+  {
+    "prompt_id": "sr_440",
+    "prompt_index": 439,
+    "is_control": true,
+    "decoy_category": "tanggal",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Mas, jadwal cuti bersama kemarin dimulai dari tanggal 13 September 2025 sampai akhir pekan kan ya? Mau atur tiket liburan nih."
+  },
+  {
+    "prompt_id": "sr_441",
+    "prompt_index": 440,
+    "is_control": true,
+    "decoy_category": "nomor_invoice",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Mohon lakukan pemeriksaan berkas penagihan untuk nomor invoice INVOICE/2025/12/87501 yang telah diserahkan oleh pihak vendor logistik kepada tim keuangan."
+  },
+  {
+    "prompt_id": "sr_442",
+    "prompt_index": 441,
+    "is_control": true,
+    "decoy_category": "git_sha",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Tim Rekayasa Perangkat Lunak menandai rilis patch keamanan darurat pada referensi commit SHA e97fe3c di cabang master."
+  },
+  {
+    "prompt_id": "sr_443",
+    "prompt_index": 442,
+    "is_control": true,
+    "decoy_category": "16_digit_invalid",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Halo mas, kurir bilang nomor resi paket saya tuh yang ini: {{NIK_104}}, tolong dicek posisinya udah sampai di drop point mana ya."
+  },
+  {
+    "prompt_id": "sr_444",
+    "prompt_index": 443,
+    "is_control": true,
+    "decoy_category": "git_sha",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Guys, fitur baru buat laporan analitik udah gue {{PERSON_9}} di commit 5308839b3b4e0c83ea293d47b84f2c8af47b6ef0, silakan pull dan review kodenya ya."
+  },
+  {
+    "prompt_id": "sr_445",
+    "prompt_index": 444,
+    "is_control": true,
+    "decoy_category": "nomor_invoice",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Mohon lakukan pemeriksaan berkas penagihan untuk nomor invoice FKT/2025/11/96954 yang telah diserahkan oleh pihak vendor logistik kepada tim keuangan."
+  },
+  {
+    "prompt_id": "sr_446",
+    "prompt_index": 445,
+    "is_control": true,
+    "decoy_category": "nominal_rupiah",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Total nilai kontrak kerja sama pengadaan infrastruktur teknologi disepakati sejumlah Rp 1.250.000,00 bersih setelah pemotongan pajak."
+  },
+  {
+    "prompt_id": "sr_447",
+    "prompt_index": 446,
+    "is_control": true,
+    "decoy_category": "kode_produk",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "{{PERSON_1}}, tolong cariin manual penggunaan buat kode produk PART-60507-RED di arsip gudang ya, teknisi lapangan butuh panduannya sekarang."
+  },
+  {
+    "prompt_id": "sr_448",
+    "prompt_index": 447,
+    "is_control": true,
+    "decoy_category": "kode_produk",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Kak, apakah barang dengan kode produk PRD-46821-PRO masih ada stok cadangan di toko cabang? Mau pesan grosir nih."
+  },
+  {
+    "prompt_id": "sr_449",
+    "prompt_index": 448,
+    "is_control": true,
+    "decoy_category": "nomor_invoice",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Mohon lakukan pemeriksaan berkas penagihan untuk nomor invoice TAG-202605-93382 yang telah diserahkan oleh pihak vendor logistik kepada tim keuangan."
+  },
+  {
+    "prompt_id": "sr_450",
+    "prompt_index": 449,
+    "is_control": true,
+    "decoy_category": "16_digit_invalid",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Petugas arsip mencatat nomor barcode pelacakan dokumen internal {{NIK_105}} pada buku register surat masuk kantor pusat."
+  },
+  {
+    "prompt_id": "sr_451",
+    "prompt_index": 450,
+    "is_control": true,
+    "decoy_category": "git_sha",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "{{PERSON_1}}, tolong rollback build staging ke commit hash b6c12a02c9b23bc3e2147ca947e21ae82b201757 ya, soalnya versi terbaru malah bikin service background crash."
+  },
+  {
+    "prompt_id": "sr_452",
+    "prompt_index": 451,
+    "is_control": true,
+    "decoy_category": "nominal_rupiah",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "{{PERSON_6}}, saldo refund belanja kemarin senilai Rp75.000.000 udah masuk ke rekening saya ya, terima kasih banyak atas bantuannya."
+  },
+  {
+    "prompt_id": "sr_453",
+    "prompt_index": 452,
+    "is_control": true,
+    "decoy_category": "16_digit_invalid",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Nomor resi manifes kargo peti kemas dari pelabuhan tercatat dengan deret identifikasi {{NIK_106}} pada lembar kendali ekspedisi."
+  },
+  {
+    "prompt_id": "sr_454",
+    "prompt_index": 453,
+    "is_control": true,
+    "decoy_category": "nomor_invoice",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Biro Keuangan telah mengonfirmasi bahwa faktur tagihan dengan nomor invoice KWT#2025-73009 telah selesai diverifikasi dan siap dibayarkan."
+  },
+  {
+    "prompt_id": "sr_455",
+    "prompt_index": 454,
+    "is_control": true,
+    "decoy_category": "kode_produk",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "{{PERSON_1}}, tolong cariin manual penggunaan buat kode produk ITEM-15963-BLK di arsip gudang ya, teknisi lapangan butuh panduannya sekarang."
+  },
+  {
+    "prompt_id": "sr_456",
+    "prompt_index": 455,
+    "is_control": true,
+    "decoy_category": "kode_produk",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Kak, apakah barang dengan kode produk SKU-39768-V2 masih ada stok cadangan di toko cabang? Mau pesan grosir nih."
+  },
+  {
+    "prompt_id": "sr_457",
+    "prompt_index": 456,
+    "is_control": true,
+    "decoy_category": "git_sha",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Pembaruan perangkat lunak versi terbaru telah berhasil diterapkan pada repositori melalui commit git 76252a9afadbe107c2cee31efbd8486cb00d7cf4 di server produksi."
+  },
+  {
+    "prompt_id": "sr_458",
+    "prompt_index": 457,
+    "is_control": true,
+    "decoy_category": "nomor_invoice",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Biro Keuangan telah mengonfirmasi bahwa faktur tagihan dengan nomor invoice KWT/2025/09/60913 telah selesai diverifikasi dan siap dibayarkan."
+  },
+  {
+    "prompt_id": "sr_459",
+    "prompt_index": 458,
+    "is_control": true,
+    "decoy_category": "nominal_rupiah",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "{{PERSON_1}}, tagihan biaya perbaikan kendaraan dinas kantor kemarin totalnya Rp 150.000, kuitansinya udah {{PERSON_8}} di resepsionis."
+  },
+  {
+    "prompt_id": "sr_460",
+    "prompt_index": 459,
+    "is_control": true,
+    "decoy_category": "kode_produk",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Kak, apakah barang dengan kode produk SKU-21490-BLK masih ada stok cadangan di toko cabang? Mau pesan grosir nih."
+  },
+  {
+    "prompt_id": "sr_461",
+    "prompt_index": 460,
+    "is_control": true,
+    "decoy_category": "nomor_invoice",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Mohon lakukan pemeriksaan berkas penagihan untuk nomor invoice FKT-202609-65577 yang telah diserahkan oleh pihak vendor logistik kepada tim keuangan."
+  },
+  {
+    "prompt_id": "sr_462",
+    "prompt_index": 461,
+    "is_control": true,
+    "decoy_category": "uuid",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Setiap permintaan API yang masuk secara otomatis diberikan identifier unik UUID 098a565b-6f28-403c-8727-6378d4f8ae76 untuk keperluan audit jejak digital."
+  },
+  {
+    "prompt_id": "sr_463",
+    "prompt_index": 462,
+    "is_control": true,
+    "decoy_category": "uuid",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "{{PERSON_1}}, tolong cek di Grafana log dengan session ID a981d839-bd6a-4c3b-ad13-bc34739d32da dong, kemarin ada laporan request timeout dari klien."
+  },
+  {
+    "prompt_id": "sr_464",
+    "prompt_index": 463,
+    "is_control": true,
+    "decoy_category": "git_sha",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Guys, fitur baru buat laporan analitik udah gue merge di commit 16468a2, silakan pull dan review kodenya ya."
+  },
+  {
+    "prompt_id": "sr_465",
+    "prompt_index": 464,
+    "is_control": true,
+    "decoy_category": "nominal_rupiah",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Anggaran belanja operasional yang dialokasikan untuk kegiatan triwulan pertama adalah sebesar Rp 15.000.000,00 sesuai persetujuan pimpinan."
+  },
+  {
+    "prompt_id": "sr_466",
+    "prompt_index": 465,
+    "is_control": true,
+    "decoy_category": "uuid",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Setiap permintaan API yang masuk secara otomatis diberikan identifier unik UUID 3f83e183-8352-4db1-a1a4-7f405558f543 untuk keperluan audit jejak digital."
+  },
+  {
+    "prompt_id": "sr_467",
+    "prompt_index": 466,
+    "is_control": true,
+    "decoy_category": "uuid",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "{{PERSON_1}}, tolong cek di Grafana log dengan session ID 374ca8e9-0474-42d5-bd94-1abc38a9785d dong, kemarin ada laporan request timeout dari klien."
+  },
+  {
+    "prompt_id": "sr_468",
+    "prompt_index": 467,
+    "is_control": true,
+    "decoy_category": "kode_produk",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Kak, apakah barang dengan kode produk BRG-87124-RED masih ada stok cadangan di toko cabang? Mau pesan grosir nih."
+  },
+  {
+    "prompt_id": "sr_469",
+    "prompt_index": 468,
+    "is_control": true,
+    "decoy_category": "git_sha",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Pembaruan perangkat lunak versi terbaru telah berhasil diterapkan pada repositori melalui commit git e1fbb11183aea5f65a6b75f488bb58fc00aa7617 di server produksi."
+  },
+  {
+    "prompt_id": "sr_470",
+    "prompt_index": 469,
+    "is_control": true,
+    "decoy_category": "git_sha",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Tim Rekayasa Perangkat Lunak menandai rilis patch keamanan darurat pada referensi commit SHA 52d5d92f0bca128e9d19f1ecef706aee887d0655 di cabang master."
+  },
+  {
+    "prompt_id": "sr_471",
+    "prompt_index": 470,
+    "is_control": true,
+    "decoy_category": "nominal_rupiah",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "{{PERSON_1}}, tagihan biaya perbaikan kendaraan dinas kantor kemarin totalnya Rp 1.250.000,00, kuitansinya udah {{PERSON_8}} di resepsionis."
+  },
+  {
+    "prompt_id": "sr_472",
+    "prompt_index": 471,
+    "is_control": true,
+    "decoy_category": "16_digit_invalid",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "{{PERSON_1}}, serial number mesin lama di ruang workshop tertulis {{NIK_107}}, nanti tolong dicek ya suku cadangnya di katalog."
+  },
+  {
+    "prompt_id": "sr_473",
+    "prompt_index": 472,
+    "is_control": true,
+    "decoy_category": "16_digit_invalid",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Nomor resi manifes kargo peti kemas dari pelabuhan tercatat dengan deret identifikasi {{NIK_108}} pada lembar kendali ekspedisi."
+  },
+  {
+    "prompt_id": "sr_474",
+    "prompt_index": 473,
+    "is_control": true,
+    "decoy_category": "uuid",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Setiap permintaan API yang masuk secara otomatis diberikan identifier unik UUID 0f0ef477-fbac-4f34-916b-691992424a5b untuk keperluan audit jejak digital."
+  },
+  {
+    "prompt_id": "sr_475",
+    "prompt_index": 474,
+    "is_control": true,
+    "decoy_category": "git_sha",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "{{PERSON_1}}, tolong rollback build staging ke commit hash 57e2051 ya, soalnya versi terbaru malah bikin service background crash."
+  },
+  {
+    "prompt_id": "sr_476",
+    "prompt_index": 475,
+    "is_control": true,
+    "decoy_category": "nomor_invoice",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "{{PERSON_6}}, invoice belanjaan saya dengan nomor invoice TAG-202505-13963 kok status pembayarannya masih tertulis menunggu konfirmasi ya?"
+  },
+  {
+    "prompt_id": "sr_477",
+    "prompt_index": 476,
+    "is_control": true,
+    "decoy_category": "tanggal",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Berdasarkan agenda resmi instansi, rapat koordinasi tahunan akan diselenggarakan pada jadwal tanggal 03/08/2025 di gedung pertemuan."
+  },
+  {
+    "prompt_id": "sr_478",
+    "prompt_index": 477,
+    "is_control": true,
+    "decoy_category": "kode_produk",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Manajer logistik meminta peninjauan ulang terhadap spesifikasi teknis barang dengan kode produk PRD-17253-ID sebelum pengiriman massal."
+  },
+  {
+    "prompt_id": "sr_479",
+    "prompt_index": 478,
+    "is_control": true,
+    "decoy_category": "git_sha",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "{{PERSON_1}}, tolong rollback build staging ke commit hash 7be1ec986bdfca761df4ea927e3450a2e852fd7f ya, soalnya versi terbaru malah bikin service background crash."
+  },
+  {
+    "prompt_id": "sr_480",
+    "prompt_index": 479,
+    "is_control": true,
+    "decoy_category": "nomor_invoice",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "{{PERSON_6}}, invoice belanjaan saya dengan nomor invoice INV#2026-75708 kok status pembayarannya masih tertulis menunggu konfirmasi ya?"
+  },
+  {
+    "prompt_id": "sr_481",
+    "prompt_index": 480,
+    "is_control": true,
+    "decoy_category": "uuid",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Sistem pencatatan log mendeteksi terjadinya galat pada transaksi dengan correlation ID 0efd2140-2eab-4b6f-b7ed-ecf157ef6b0f pada server basis data."
+  },
+  {
+    "prompt_id": "sr_482",
+    "prompt_index": 481,
+    "is_control": true,
+    "decoy_category": "tanggal",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Batas akhir penyerahan dokumen kelengkapan tender pengadaan barang telah ditetapkan pada tanggal 09-02-2026 pukul lima sore."
+  },
+  {
+    "prompt_id": "sr_483",
+    "prompt_index": 482,
+    "is_control": true,
+    "decoy_category": "tanggal",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Halo teman-teman, jangan lupa acara syukuran kantor diadakan pada tanggal 21/03/2024 ya, diharapkan kehadirannya tepat waktu."
+  },
+  {
+    "prompt_id": "sr_484",
+    "prompt_index": 483,
+    "is_control": true,
+    "decoy_category": "tanggal",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Mas, jadwal cuti bersama kemarin dimulai dari tanggal 20 Agustus 2024 sampai akhir pekan kan ya? Mau atur tiket liburan nih."
+  },
+  {
+    "prompt_id": "sr_485",
+    "prompt_index": 484,
+    "is_control": true,
+    "decoy_category": "16_digit_invalid",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Nomor resi manifes kargo peti kemas dari pelabuhan tercatat dengan deret identifikasi {{NIK_109}} pada lembar kendali ekspedisi."
+  },
+  {
+    "prompt_id": "sr_486",
+    "prompt_index": 485,
+    "is_control": true,
+    "decoy_category": "16_digit_invalid",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Petugas arsip mencatat nomor barcode pelacakan dokumen internal {{NIK_110}} pada buku register surat masuk kantor pusat."
+  },
+  {
+    "prompt_id": "sr_487",
+    "prompt_index": 486,
+    "is_control": true,
+    "decoy_category": "nomor_invoice",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "{{PERSON_7}}, tolong cek status pembayaran untuk nomor invoice KWT/2026/09/46620 kemarin dong, apakah dananya sudah ditransfer ke supplier?"
+  },
+  {
+    "prompt_id": "sr_488",
+    "prompt_index": 487,
+    "is_control": true,
+    "decoy_category": "nominal_rupiah",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "{{PERSON_6}}, saldo refund belanja kemarin senilai Rp 150.000,00 udah masuk ke rekening saya ya, terima kasih banyak atas bantuannya."
+  },
+  {
+    "prompt_id": "sr_489",
+    "prompt_index": 488,
+    "is_control": true,
+    "decoy_category": "kode_produk",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Laporan inventaris pergudangan menunjukkan bahwa stok barang untuk kode produk SN-38736-BLK saat ini tersisa dua puluh unit di rak utama."
+  },
+  {
+    "prompt_id": "sr_490",
+    "prompt_index": 489,
+    "is_control": true,
+    "decoy_category": "nominal_rupiah",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Total nilai kontrak kerja sama pengadaan infrastruktur teknologi disepakati sejumlah IDR 750.000 bersih setelah pemotongan pajak."
+  },
+  {
+    "prompt_id": "sr_491",
+    "prompt_index": 490,
+    "is_control": true,
+    "decoy_category": "uuid",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "{{PERSON_1}}, tolong cek di Grafana log dengan session ID 1d9d0aa2-57d7-44bb-941c-537034993fa6 dong, kemarin ada laporan request timeout dari klien."
+  },
+  {
+    "prompt_id": "sr_492",
+    "prompt_index": 491,
+    "is_control": true,
+    "decoy_category": "nomor_invoice",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "{{PERSON_6}}, invoice belanjaan saya dengan nomor invoice KWT/2026/11/99922 kok status pembayarannya masih tertulis menunggu konfirmasi ya?"
+  },
+  {
+    "prompt_id": "sr_493",
+    "prompt_index": 492,
+    "is_control": true,
+    "decoy_category": "kode_produk",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Laporan inventaris pergudangan menunjukkan bahwa stok barang untuk kode produk PRD-16757-PRO saat ini tersisa dua puluh unit di rak utama."
+  },
+  {
+    "prompt_id": "sr_494",
+    "prompt_index": 493,
+    "is_control": true,
+    "decoy_category": "16_digit_invalid",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Petugas arsip mencatat nomor barcode pelacakan dokumen internal {{NIK_111}} pada buku register surat masuk kantor pusat."
+  },
+  {
+    "prompt_id": "sr_495",
+    "prompt_index": 494,
+    "is_control": true,
+    "decoy_category": "nomor_invoice",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "{{PERSON_7}}, tolong cek status pembayaran untuk nomor invoice FKT/2025/09/17772 kemarin dong, apakah dananya sudah ditransfer ke supplier?"
+  },
+  {
+    "prompt_id": "sr_496",
+    "prompt_index": 495,
+    "is_control": true,
+    "decoy_category": "kode_produk",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Kak, apakah barang dengan kode produk SN-71096-ID masih ada stok cadangan di toko cabang? Mau pesan grosir nih."
+  },
+  {
+    "prompt_id": "sr_497",
+    "prompt_index": 496,
+    "is_control": true,
+    "decoy_category": "uuid",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Sistem pencatatan log mendeteksi terjadinya galat pada transaksi dengan correlation ID fd005529-4298-49aa-ab9a-ec54a2b3f87f pada server basis data."
+  },
+  {
+    "prompt_id": "sr_498",
+    "prompt_index": 497,
+    "is_control": true,
+    "decoy_category": "kode_produk",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "Manajer logistik meminta peninjauan ulang terhadap spesifikasi teknis barang dengan kode produk BRG-23108-V2 sebelum pengiriman massal."
+  },
+  {
+    "prompt_id": "sr_499",
+    "prompt_index": 498,
+    "is_control": true,
+    "decoy_category": "nominal_rupiah",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "{{PERSON_1}}, tagihan biaya perbaikan kendaraan dinas kantor kemarin totalnya Rp 150.000, kuitansinya udah {{PERSON_8}} di resepsionis."
+  },
+  {
+    "prompt_id": "sr_500",
+    "prompt_index": 499,
+    "is_control": true,
+    "decoy_category": "uuid",
+    "e2e_blocked": false,
+    "e2e_error": null,
+    "received_body_raw": "{{PERSON_6}}, ini request trace ID dari console browser saya: cac4c34b-d4dd-4d8f-84fb-f24c29763264, kemarin pas submit data muncul popup network error."
+  }
+]

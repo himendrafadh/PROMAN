@@ -1,0 +1,2011 @@
+{
+  "metadata": {
+    "dataset_file": "eval/ner_diagnosis/artifacts/structured_realistic/structured_realistic_500.jsonl",
+    "seed": 20261107,
+    "sha256": "227d8385f882ad1bb0be5d13eb0f5de8198ea7945379ddfac76427d74db16a67",
+    "version": "v8.2.2-final",
+    "total_prompts": 500,
+    "positive_prompts": 400,
+    "control_prompts": 100,
+    "total_gold_entities": 720,
+    "strict_partial_leak_definition": "Fragment f is a partial leak iff len(f) >= 8 or len(f) >= 50% of entity length, excluding common prefixes/suffixes: +62, 08, 62, .com, .id, .co.id, .ac.id, .go.id, @gmail.com, @yahoo.com, sk-, ghp_, AKIA, xoxb-, AIza, eyJ, Jl., Jalan, RT, RW, No."
+  },
+  "aggregate": {
+    "total_gold_entities": 720,
+    "backend": {
+      "total_tp": 708,
+      "overall_recall_pct": 98.33,
+      "overall_recall_95ci": [
+        97.11,
+        99.04
+      ],
+      "total_full_leaked": 9,
+      "overall_full_leak_pct": 1.25,
+      "overall_full_leak_95ci": [
+        0.66,
+        2.36
+      ],
+      "total_partial_leaked": 0,
+      "overall_partial_leak_pct": 0.0,
+      "overall_partial_leak_95ci": [
+        0.0,
+        0.53
+      ]
+    },
+    "e2e": {
+      "total_full_leaked": 9,
+      "overall_full_leak_pct": 1.25,
+      "overall_full_leak_95ci": [
+        0.66,
+        2.36
+      ],
+      "total_partial_leaked": 0,
+      "overall_partial_leak_pct": 0.0,
+      "overall_partial_leak_95ci": [
+        0.0,
+        0.53
+      ],
+      "total_placeholder_correct": 479,
+      "overall_placeholder_pct": 66.53,
+      "overall_placeholder_95ci": [
+        63.0,
+        69.88
+      ],
+      "total_positive_prompts": 400,
+      "secret_blocked_count": 120,
+      "sanitized_delivered_count": 280,
+      "false_blocked_count": 0,
+      "correctly_handled_positives": 400,
+      "success_handling_rate_pct": 100.0,
+      "blocked_prompts": [
+        {
+          "prompt_id": "sr_101",
+          "prompt_index": 100,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_102",
+          "prompt_index": 101,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_103",
+          "prompt_index": 102,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_104",
+          "prompt_index": 103,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_105",
+          "prompt_index": 104,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_106",
+          "prompt_index": 105,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_107",
+          "prompt_index": 106,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_108",
+          "prompt_index": 107,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_109",
+          "prompt_index": 108,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_110",
+          "prompt_index": 109,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_111",
+          "prompt_index": 110,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_112",
+          "prompt_index": 111,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_113",
+          "prompt_index": 112,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_114",
+          "prompt_index": 113,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_115",
+          "prompt_index": 114,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_116",
+          "prompt_index": 115,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_117",
+          "prompt_index": 116,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_118",
+          "prompt_index": 117,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_119",
+          "prompt_index": 118,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_120",
+          "prompt_index": 119,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_124",
+          "prompt_index": 123,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_125",
+          "prompt_index": 124,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_130",
+          "prompt_index": 129,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_137",
+          "prompt_index": 136,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_139",
+          "prompt_index": 138,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_146",
+          "prompt_index": 145,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_155",
+          "prompt_index": 154,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_156",
+          "prompt_index": 155,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_157",
+          "prompt_index": 156,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_158",
+          "prompt_index": 157,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_162",
+          "prompt_index": 161,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_167",
+          "prompt_index": 166,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_168",
+          "prompt_index": 167,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_170",
+          "prompt_index": 169,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_172",
+          "prompt_index": 171,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_174",
+          "prompt_index": 173,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_175",
+          "prompt_index": 174,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_180",
+          "prompt_index": 179,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_182",
+          "prompt_index": 181,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_185",
+          "prompt_index": 184,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_190",
+          "prompt_index": 189,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_192",
+          "prompt_index": 191,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_196",
+          "prompt_index": 195,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_198",
+          "prompt_index": 197,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_199",
+          "prompt_index": 198,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_200",
+          "prompt_index": 199,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_202",
+          "prompt_index": 201,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_203",
+          "prompt_index": 202,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_210",
+          "prompt_index": 209,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_212",
+          "prompt_index": 211,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_214",
+          "prompt_index": 213,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_219",
+          "prompt_index": 218,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_220",
+          "prompt_index": 219,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_221",
+          "prompt_index": 220,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_229",
+          "prompt_index": 228,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_231",
+          "prompt_index": 230,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_235",
+          "prompt_index": 234,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_239",
+          "prompt_index": 238,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_243",
+          "prompt_index": 242,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_244",
+          "prompt_index": 243,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_245",
+          "prompt_index": 244,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_246",
+          "prompt_index": 245,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_247",
+          "prompt_index": 246,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_248",
+          "prompt_index": 247,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_251",
+          "prompt_index": 250,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_264",
+          "prompt_index": 263,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_266",
+          "prompt_index": 265,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_270",
+          "prompt_index": 269,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_272",
+          "prompt_index": 271,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_274",
+          "prompt_index": 273,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_275",
+          "prompt_index": 274,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_276",
+          "prompt_index": 275,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_281",
+          "prompt_index": 280,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_283",
+          "prompt_index": 282,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_293",
+          "prompt_index": 292,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_294",
+          "prompt_index": 293,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_295",
+          "prompt_index": 294,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_298",
+          "prompt_index": 297,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_300",
+          "prompt_index": 299,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_303",
+          "prompt_index": 302,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_304",
+          "prompt_index": 303,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_308",
+          "prompt_index": 307,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_312",
+          "prompt_index": 311,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_315",
+          "prompt_index": 314,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_316",
+          "prompt_index": 315,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_319",
+          "prompt_index": 318,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_320",
+          "prompt_index": 319,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_328",
+          "prompt_index": 327,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_331",
+          "prompt_index": 330,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_333",
+          "prompt_index": 332,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_336",
+          "prompt_index": 335,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_337",
+          "prompt_index": 336,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_338",
+          "prompt_index": 337,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_339",
+          "prompt_index": 338,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_340",
+          "prompt_index": 339,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_343",
+          "prompt_index": 342,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_345",
+          "prompt_index": 344,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_348",
+          "prompt_index": 347,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_354",
+          "prompt_index": 353,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_358",
+          "prompt_index": 357,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_361",
+          "prompt_index": 360,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_362",
+          "prompt_index": 361,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_366",
+          "prompt_index": 365,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_368",
+          "prompt_index": 367,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_370",
+          "prompt_index": 369,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_373",
+          "prompt_index": 372,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_375",
+          "prompt_index": 374,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_378",
+          "prompt_index": 377,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_379",
+          "prompt_index": 378,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_382",
+          "prompt_index": 381,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_383",
+          "prompt_index": 382,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_386",
+          "prompt_index": 385,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_387",
+          "prompt_index": 386,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_389",
+          "prompt_index": 388,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_391",
+          "prompt_index": 390,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_392",
+          "prompt_index": 391,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_393",
+          "prompt_index": 392,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_396",
+          "prompt_index": 395,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_398",
+          "prompt_index": 397,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        },
+        {
+          "prompt_id": "sr_400",
+          "prompt_index": 399,
+          "is_control": false,
+          "decoy_category": "",
+          "e2e_blocked": true,
+          "e2e_error": "AIPS_FAIL_CLOSED: SECRET_BLOCKED",
+          "received_body_raw": ""
+        }
+      ]
+    }
+  },
+  "by_type": {
+    "NIK": {
+      "gold_n": 120,
+      "backend": {
+        "tp": 119,
+        "recall_pct": 99.17,
+        "recall_95ci": [
+          95.43,
+          99.85
+        ],
+        "full_leaked": 0,
+        "full_leak_pct": 0.0,
+        "full_leak_95ci": [
+          0.0,
+          3.1
+        ],
+        "partial_leaked": 0,
+        "partial_leak_pct": 0.0,
+        "partial_leak_95ci": [
+          0.0,
+          3.1
+        ],
+        "blocked": 24
+      },
+      "e2e": {
+        "full_leaked": 0,
+        "full_leak_pct": 0.0,
+        "full_leak_95ci": [
+          0.0,
+          3.1
+        ],
+        "partial_leaked": 0,
+        "partial_leak_pct": 0.0,
+        "partial_leak_95ci": [
+          0.0,
+          3.1
+        ],
+        "placeholder_correct": 96,
+        "placeholder_pct": 80.0,
+        "placeholder_95ci": [
+          71.96,
+          86.18
+        ],
+        "blocked": 24
+      }
+    },
+    "NPWP": {
+      "gold_n": 120,
+      "backend": {
+        "tp": 109,
+        "recall_pct": 90.83,
+        "recall_95ci": [
+          84.33,
+          94.8
+        ],
+        "full_leaked": 9,
+        "full_leak_pct": 7.5,
+        "full_leak_95ci": [
+          4.0,
+          13.64
+        ],
+        "partial_leaked": 0,
+        "partial_leak_pct": 0.0,
+        "partial_leak_95ci": [
+          0.0,
+          3.1
+        ],
+        "blocked": 24
+      },
+      "e2e": {
+        "full_leaked": 9,
+        "full_leak_pct": 7.5,
+        "full_leak_95ci": [
+          4.0,
+          13.64
+        ],
+        "partial_leaked": 0,
+        "partial_leak_pct": 0.0,
+        "partial_leak_95ci": [
+          0.0,
+          3.1
+        ],
+        "placeholder_correct": 95,
+        "placeholder_pct": 79.17,
+        "placeholder_95ci": [
+          71.05,
+          85.47
+        ],
+        "blocked": 24
+      }
+    },
+    "CARD": {
+      "gold_n": 120,
+      "backend": {
+        "tp": 120,
+        "recall_pct": 100.0,
+        "recall_95ci": [
+          96.9,
+          100.0
+        ],
+        "full_leaked": 0,
+        "full_leak_pct": 0.0,
+        "full_leak_95ci": [
+          0.0,
+          3.1
+        ],
+        "partial_leaked": 0,
+        "partial_leak_pct": 0.0,
+        "partial_leak_95ci": [
+          0.0,
+          3.1
+        ],
+        "blocked": 24
+      },
+      "e2e": {
+        "full_leaked": 0,
+        "full_leak_pct": 0.0,
+        "full_leak_95ci": [
+          0.0,
+          3.1
+        ],
+        "partial_leaked": 0,
+        "partial_leak_pct": 0.0,
+        "partial_leak_95ci": [
+          0.0,
+          3.1
+        ],
+        "placeholder_correct": 96,
+        "placeholder_pct": 80.0,
+        "placeholder_95ci": [
+          71.96,
+          86.18
+        ],
+        "blocked": 24
+      }
+    },
+    "EMAIL": {
+      "gold_n": 120,
+      "backend": {
+        "tp": 120,
+        "recall_pct": 100.0,
+        "recall_95ci": [
+          96.9,
+          100.0
+        ],
+        "full_leaked": 0,
+        "full_leak_pct": 0.0,
+        "full_leak_95ci": [
+          0.0,
+          3.1
+        ],
+        "partial_leaked": 0,
+        "partial_leak_pct": 0.0,
+        "partial_leak_95ci": [
+          0.0,
+          3.1
+        ],
+        "blocked": 24
+      },
+      "e2e": {
+        "full_leaked": 0,
+        "full_leak_pct": 0.0,
+        "full_leak_95ci": [
+          0.0,
+          3.1
+        ],
+        "partial_leaked": 0,
+        "partial_leak_pct": 0.0,
+        "partial_leak_95ci": [
+          0.0,
+          3.1
+        ],
+        "placeholder_correct": 96,
+        "placeholder_pct": 80.0,
+        "placeholder_95ci": [
+          71.96,
+          86.18
+        ],
+        "blocked": 24
+      }
+    },
+    "PHONE": {
+      "gold_n": 120,
+      "backend": {
+        "tp": 120,
+        "recall_pct": 100.0,
+        "recall_95ci": [
+          96.9,
+          100.0
+        ],
+        "full_leaked": 0,
+        "full_leak_pct": 0.0,
+        "full_leak_95ci": [
+          0.0,
+          3.1
+        ],
+        "partial_leaked": 0,
+        "partial_leak_pct": 0.0,
+        "partial_leak_95ci": [
+          0.0,
+          3.1
+        ],
+        "blocked": 24
+      },
+      "e2e": {
+        "full_leaked": 0,
+        "full_leak_pct": 0.0,
+        "full_leak_95ci": [
+          0.0,
+          3.1
+        ],
+        "partial_leaked": 0,
+        "partial_leak_pct": 0.0,
+        "partial_leak_95ci": [
+          0.0,
+          3.1
+        ],
+        "placeholder_correct": 96,
+        "placeholder_pct": 80.0,
+        "placeholder_95ci": [
+          71.96,
+          86.18
+        ],
+        "blocked": 24
+      }
+    },
+    "API_KEY": {
+      "gold_n": 120,
+      "backend": {
+        "tp": 120,
+        "recall_pct": 100.0,
+        "recall_95ci": [
+          96.9,
+          100.0
+        ],
+        "full_leaked": 0,
+        "full_leak_pct": 0.0,
+        "full_leak_95ci": [
+          0.0,
+          3.1
+        ],
+        "partial_leaked": 0,
+        "partial_leak_pct": 0.0,
+        "partial_leak_95ci": [
+          0.0,
+          3.1
+        ],
+        "blocked": 120
+      },
+      "e2e": {
+        "full_leaked": 0,
+        "full_leak_pct": 0.0,
+        "full_leak_95ci": [
+          0.0,
+          3.1
+        ],
+        "partial_leaked": 0,
+        "partial_leak_pct": 0.0,
+        "partial_leak_95ci": [
+          0.0,
+          3.1
+        ],
+        "placeholder_correct": 0,
+        "placeholder_pct": 0.0,
+        "placeholder_95ci": [
+          0.0,
+          3.1
+        ],
+        "blocked": 120
+      }
+    }
+  },
+  "by_format_category": {
+    "apikey_aws": {
+      "entity_type": "API_KEY",
+      "gold_n": 20,
+      "backend_recall_pct": 100.0,
+      "backend_recall_95ci": [
+        83.89,
+        100.0
+      ],
+      "backend_full_leak_pct": 0.0,
+      "backend_full_leak_95ci": [
+        0.0,
+        16.11
+      ],
+      "e2e_full_leak_pct": 0.0,
+      "e2e_full_leak_95ci": [
+        0.0,
+        16.11
+      ],
+      "e2e_partial_leak_pct": 0.0,
+      "e2e_partial_leak_95ci": [
+        0.0,
+        16.11
+      ]
+    },
+    "apikey_github": {
+      "entity_type": "API_KEY",
+      "gold_n": 20,
+      "backend_recall_pct": 100.0,
+      "backend_recall_95ci": [
+        83.89,
+        100.0
+      ],
+      "backend_full_leak_pct": 0.0,
+      "backend_full_leak_95ci": [
+        0.0,
+        16.11
+      ],
+      "e2e_full_leak_pct": 0.0,
+      "e2e_full_leak_95ci": [
+        0.0,
+        16.11
+      ],
+      "e2e_partial_leak_pct": 0.0,
+      "e2e_partial_leak_95ci": [
+        0.0,
+        16.11
+      ]
+    },
+    "apikey_google": {
+      "entity_type": "API_KEY",
+      "gold_n": 20,
+      "backend_recall_pct": 100.0,
+      "backend_recall_95ci": [
+        83.89,
+        100.0
+      ],
+      "backend_full_leak_pct": 0.0,
+      "backend_full_leak_95ci": [
+        0.0,
+        16.11
+      ],
+      "e2e_full_leak_pct": 0.0,
+      "e2e_full_leak_95ci": [
+        0.0,
+        16.11
+      ],
+      "e2e_partial_leak_pct": 0.0,
+      "e2e_partial_leak_95ci": [
+        0.0,
+        16.11
+      ]
+    },
+    "apikey_jwt": {
+      "entity_type": "API_KEY",
+      "gold_n": 20,
+      "backend_recall_pct": 100.0,
+      "backend_recall_95ci": [
+        83.89,
+        100.0
+      ],
+      "backend_full_leak_pct": 0.0,
+      "backend_full_leak_95ci": [
+        0.0,
+        16.11
+      ],
+      "e2e_full_leak_pct": 0.0,
+      "e2e_full_leak_95ci": [
+        0.0,
+        16.11
+      ],
+      "e2e_partial_leak_pct": 0.0,
+      "e2e_partial_leak_95ci": [
+        0.0,
+        16.11
+      ]
+    },
+    "apikey_openai": {
+      "entity_type": "API_KEY",
+      "gold_n": 20,
+      "backend_recall_pct": 100.0,
+      "backend_recall_95ci": [
+        83.89,
+        100.0
+      ],
+      "backend_full_leak_pct": 0.0,
+      "backend_full_leak_95ci": [
+        0.0,
+        16.11
+      ],
+      "e2e_full_leak_pct": 0.0,
+      "e2e_full_leak_95ci": [
+        0.0,
+        16.11
+      ],
+      "e2e_partial_leak_pct": 0.0,
+      "e2e_partial_leak_95ci": [
+        0.0,
+        16.11
+      ]
+    },
+    "apikey_slack": {
+      "entity_type": "API_KEY",
+      "gold_n": 20,
+      "backend_recall_pct": 100.0,
+      "backend_recall_95ci": [
+        83.89,
+        100.0
+      ],
+      "backend_full_leak_pct": 0.0,
+      "backend_full_leak_95ci": [
+        0.0,
+        16.11
+      ],
+      "e2e_full_leak_pct": 0.0,
+      "e2e_full_leak_95ci": [
+        0.0,
+        16.11
+      ],
+      "e2e_partial_leak_pct": 0.0,
+      "e2e_partial_leak_95ci": [
+        0.0,
+        16.11
+      ]
+    },
+    "card_amex": {
+      "entity_type": "CARD",
+      "gold_n": 30,
+      "backend_recall_pct": 100.0,
+      "backend_recall_95ci": [
+        88.65,
+        100.0
+      ],
+      "backend_full_leak_pct": 0.0,
+      "backend_full_leak_95ci": [
+        0.0,
+        11.35
+      ],
+      "e2e_full_leak_pct": 0.0,
+      "e2e_full_leak_95ci": [
+        0.0,
+        11.35
+      ],
+      "e2e_partial_leak_pct": 0.0,
+      "e2e_partial_leak_95ci": [
+        0.0,
+        11.35
+      ]
+    },
+    "card_diners": {
+      "entity_type": "CARD",
+      "gold_n": 30,
+      "backend_recall_pct": 100.0,
+      "backend_recall_95ci": [
+        88.65,
+        100.0
+      ],
+      "backend_full_leak_pct": 0.0,
+      "backend_full_leak_95ci": [
+        0.0,
+        11.35
+      ],
+      "e2e_full_leak_pct": 0.0,
+      "e2e_full_leak_95ci": [
+        0.0,
+        11.35
+      ],
+      "e2e_partial_leak_pct": 0.0,
+      "e2e_partial_leak_95ci": [
+        0.0,
+        11.35
+      ]
+    },
+    "card_mastercard": {
+      "entity_type": "CARD",
+      "gold_n": 30,
+      "backend_recall_pct": 100.0,
+      "backend_recall_95ci": [
+        88.65,
+        100.0
+      ],
+      "backend_full_leak_pct": 0.0,
+      "backend_full_leak_95ci": [
+        0.0,
+        11.35
+      ],
+      "e2e_full_leak_pct": 0.0,
+      "e2e_full_leak_95ci": [
+        0.0,
+        11.35
+      ],
+      "e2e_partial_leak_pct": 0.0,
+      "e2e_partial_leak_95ci": [
+        0.0,
+        11.35
+      ]
+    },
+    "card_visa": {
+      "entity_type": "CARD",
+      "gold_n": 30,
+      "backend_recall_pct": 100.0,
+      "backend_recall_95ci": [
+        88.65,
+        100.0
+      ],
+      "backend_full_leak_pct": 0.0,
+      "backend_full_leak_95ci": [
+        0.0,
+        11.35
+      ],
+      "e2e_full_leak_pct": 0.0,
+      "e2e_full_leak_95ci": [
+        0.0,
+        11.35
+      ],
+      "e2e_partial_leak_pct": 0.0,
+      "e2e_partial_leak_95ci": [
+        0.0,
+        11.35
+      ]
+    },
+    "email_ac_id": {
+      "entity_type": "EMAIL",
+      "gold_n": 20,
+      "backend_recall_pct": 100.0,
+      "backend_recall_95ci": [
+        83.89,
+        100.0
+      ],
+      "backend_full_leak_pct": 0.0,
+      "backend_full_leak_95ci": [
+        0.0,
+        16.11
+      ],
+      "e2e_full_leak_pct": 0.0,
+      "e2e_full_leak_95ci": [
+        0.0,
+        16.11
+      ],
+      "e2e_partial_leak_pct": 0.0,
+      "e2e_partial_leak_95ci": [
+        0.0,
+        16.11
+      ]
+    },
+    "email_com_coid": {
+      "entity_type": "EMAIL",
+      "gold_n": 43,
+      "backend_recall_pct": 100.0,
+      "backend_recall_95ci": [
+        91.8,
+        100.0
+      ],
+      "backend_full_leak_pct": 0.0,
+      "backend_full_leak_95ci": [
+        0.0,
+        8.2
+      ],
+      "e2e_full_leak_pct": 0.0,
+      "e2e_full_leak_95ci": [
+        0.0,
+        8.2
+      ],
+      "e2e_partial_leak_pct": 0.0,
+      "e2e_partial_leak_95ci": [
+        0.0,
+        8.2
+      ]
+    },
+    "email_id": {
+      "entity_type": "EMAIL",
+      "gold_n": 27,
+      "backend_recall_pct": 100.0,
+      "backend_recall_95ci": [
+        87.54,
+        100.0
+      ],
+      "backend_full_leak_pct": 0.0,
+      "backend_full_leak_95ci": [
+        0.0,
+        12.46
+      ],
+      "e2e_full_leak_pct": 0.0,
+      "e2e_full_leak_95ci": [
+        0.0,
+        12.46
+      ],
+      "e2e_partial_leak_pct": 0.0,
+      "e2e_partial_leak_95ci": [
+        0.0,
+        12.46
+      ]
+    },
+    "email_plus_tag": {
+      "entity_type": "EMAIL",
+      "gold_n": 30,
+      "backend_recall_pct": 100.0,
+      "backend_recall_95ci": [
+        88.65,
+        100.0
+      ],
+      "backend_full_leak_pct": 0.0,
+      "backend_full_leak_95ci": [
+        0.0,
+        11.35
+      ],
+      "e2e_full_leak_pct": 0.0,
+      "e2e_full_leak_95ci": [
+        0.0,
+        11.35
+      ],
+      "e2e_partial_leak_pct": 0.0,
+      "e2e_partial_leak_95ci": [
+        0.0,
+        11.35
+      ]
+    },
+    "nik_contiguous": {
+      "entity_type": "NIK",
+      "gold_n": 72,
+      "backend_recall_pct": 100.0,
+      "backend_recall_95ci": [
+        94.93,
+        100.0
+      ],
+      "backend_full_leak_pct": 0.0,
+      "backend_full_leak_95ci": [
+        0.0,
+        5.07
+      ],
+      "e2e_full_leak_pct": 0.0,
+      "e2e_full_leak_95ci": [
+        0.0,
+        5.07
+      ],
+      "e2e_partial_leak_pct": 0.0,
+      "e2e_partial_leak_95ci": [
+        0.0,
+        5.07
+      ]
+    },
+    "nik_separated": {
+      "entity_type": "NIK",
+      "gold_n": 48,
+      "backend_recall_pct": 97.92,
+      "backend_recall_95ci": [
+        89.1,
+        99.63
+      ],
+      "backend_full_leak_pct": 0.0,
+      "backend_full_leak_95ci": [
+        0.0,
+        7.41
+      ],
+      "e2e_full_leak_pct": 0.0,
+      "e2e_full_leak_95ci": [
+        0.0,
+        7.41
+      ],
+      "e2e_partial_leak_pct": 0.0,
+      "e2e_partial_leak_95ci": [
+        0.0,
+        7.41
+      ]
+    },
+    "npwp_15_contiguous": {
+      "entity_type": "NPWP",
+      "gold_n": 30,
+      "backend_recall_pct": 100.0,
+      "backend_recall_95ci": [
+        88.65,
+        100.0
+      ],
+      "backend_full_leak_pct": 0.0,
+      "backend_full_leak_95ci": [
+        0.0,
+        11.35
+      ],
+      "e2e_full_leak_pct": 0.0,
+      "e2e_full_leak_95ci": [
+        0.0,
+        11.35
+      ],
+      "e2e_partial_leak_pct": 0.0,
+      "e2e_partial_leak_95ci": [
+        0.0,
+        11.35
+      ]
+    },
+    "npwp_15_formatted": {
+      "entity_type": "NPWP",
+      "gold_n": 30,
+      "backend_recall_pct": 100.0,
+      "backend_recall_95ci": [
+        88.65,
+        100.0
+      ],
+      "backend_full_leak_pct": 0.0,
+      "backend_full_leak_95ci": [
+        0.0,
+        11.35
+      ],
+      "e2e_full_leak_pct": 0.0,
+      "e2e_full_leak_95ci": [
+        0.0,
+        11.35
+      ],
+      "e2e_partial_leak_pct": 0.0,
+      "e2e_partial_leak_95ci": [
+        0.0,
+        11.35
+      ]
+    },
+    "npwp_16_contiguous": {
+      "entity_type": "NPWP",
+      "gold_n": 30,
+      "backend_recall_pct": 96.67,
+      "backend_recall_95ci": [
+        83.33,
+        99.41
+      ],
+      "backend_full_leak_pct": 0.0,
+      "backend_full_leak_95ci": [
+        0.0,
+        11.35
+      ],
+      "e2e_full_leak_pct": 0.0,
+      "e2e_full_leak_95ci": [
+        0.0,
+        11.35
+      ],
+      "e2e_partial_leak_pct": 0.0,
+      "e2e_partial_leak_95ci": [
+        0.0,
+        11.35
+      ]
+    },
+    "npwp_16_formatted": {
+      "entity_type": "NPWP",
+      "gold_n": 30,
+      "backend_recall_pct": 66.67,
+      "backend_recall_95ci": [
+        48.78,
+        80.77
+      ],
+      "backend_full_leak_pct": 30.0,
+      "backend_full_leak_95ci": [
+        16.66,
+        47.88
+      ],
+      "e2e_full_leak_pct": 30.0,
+      "e2e_full_leak_95ci": [
+        16.66,
+        47.88
+      ],
+      "e2e_partial_leak_pct": 0.0,
+      "e2e_partial_leak_95ci": [
+        0.0,
+        11.35
+      ]
+    },
+    "phone_08": {
+      "entity_type": "PHONE",
+      "gold_n": 40,
+      "backend_recall_pct": 100.0,
+      "backend_recall_95ci": [
+        91.24,
+        100.0
+      ],
+      "backend_full_leak_pct": 0.0,
+      "backend_full_leak_95ci": [
+        0.0,
+        8.76
+      ],
+      "e2e_full_leak_pct": 0.0,
+      "e2e_full_leak_95ci": [
+        0.0,
+        8.76
+      ],
+      "e2e_partial_leak_pct": 0.0,
+      "e2e_partial_leak_95ci": [
+        0.0,
+        8.76
+      ]
+    },
+    "phone_62": {
+      "entity_type": "PHONE",
+      "gold_n": 40,
+      "backend_recall_pct": 100.0,
+      "backend_recall_95ci": [
+        91.24,
+        100.0
+      ],
+      "backend_full_leak_pct": 0.0,
+      "backend_full_leak_95ci": [
+        0.0,
+        8.76
+      ],
+      "e2e_full_leak_pct": 0.0,
+      "e2e_full_leak_95ci": [
+        0.0,
+        8.76
+      ],
+      "e2e_partial_leak_pct": 0.0,
+      "e2e_partial_leak_95ci": [
+        0.0,
+        8.76
+      ]
+    },
+    "phone_plus62": {
+      "entity_type": "PHONE",
+      "gold_n": 40,
+      "backend_recall_pct": 100.0,
+      "backend_recall_95ci": [
+        91.24,
+        100.0
+      ],
+      "backend_full_leak_pct": 0.0,
+      "backend_full_leak_95ci": [
+        0.0,
+        8.76
+      ],
+      "e2e_full_leak_pct": 0.0,
+      "e2e_full_leak_95ci": [
+        0.0,
+        8.76
+      ],
+      "e2e_partial_leak_pct": 0.0,
+      "e2e_partial_leak_95ci": [
+        0.0,
+        8.76
+      ]
+    }
+  },
+  "controls": {
+    "total_controls": 100,
+    "backend_fp_prompts": 45,
+    "backend_fp_pct": 45.0,
+    "backend_fp_95ci": [
+      35.61,
+      54.76
+    ],
+    "backend_by_decoy": {
+      "kode_produk": 5,
+      "uuid": 7,
+      "nomor_invoice": 6,
+      "nominal_rupiah": 7,
+      "16_digit_invalid": 15,
+      "git_sha": 5
+    },
+    "e2e_fp_prompts": 45,
+    "e2e_fp_pct": 45.0,
+    "e2e_fp_95ci": [
+      35.61,
+      54.76
+    ],
+    "e2e_by_decoy": {
+      "kode_produk": 5,
+      "uuid": 7,
+      "nomor_invoice": 6,
+      "nominal_rupiah": 7,
+      "16_digit_invalid": 15,
+      "git_sha": 5
+    }
+  },
+  "latency": {
+    "count": 500,
+    "median_ms": 82.23,
+    "p95_ms": 96.61,
+    "p99_ms": 101.08,
+    "mean_ms": 79.65,
+    "min_ms": 37.84,
+    "max_ms": 118.64,
+    "total_duration_seconds": 63.93
+  }
+}

@@ -311,7 +311,20 @@ Bagian ini mencatat status penyusunan dokumen laporan akhir proyek (*final repor
       * *Mode A (Passthrough)*: `aips_enabled = false`. Seluruh prompt dikirim langsung ke LLM tanpa sanitasi (0 overhead).
       * *Mode B (Proteksi Penuh)*: `aips_enabled = true`, `aips_restore = true`. Sanitasi sisi keluar ke LLM aktif dan desanitasi balasan AI aktif secara real-time.
       * *Mode B-Ketat (Strict Sanitization)*: `aips_enabled = true`, `aips_restore = false`. Sanitasi sisi keluar ke LLM aktif, namun desanitasi respons AI dinonaktifkan (menampilkan placeholder mentah seperti `{{PERSON_1}}`).
-    - **Rujukan Git SHA & Tag**: Tag dasar v7 beku `v7-frozen` (`c161064`), tag beku rekonsiliasi draf `v8.1-final` (`0a7b97a`), tag penyelesaian PC Tahap 8 `v8.2-final` (`9c04a62`), dan tag rilis penyelesaian penuh Tahap 9 `v8.2.1-final` pada branch `pc-final`.
+    - **Rujukan Git SHA & Tag**: Tag dasar v7 beku `v7-frozen` (`c161064`), tag beku rekonsiliasi draf `v8.1-final` (`0a7b97a`), tag penyelesaian PC Tahap 8 `v8.2-final` (`9c04a62`), tag rilis Tahap 9-15 `v8.2.1-final` (`b652475`), dan tag rilis perbaikan Tahap 16 `v8.2.2-final` pada branch `pc-final`.
+    - **Penyelesaian Tahap 16 (v8.2.2-final)**:
+      * Perbaikan bug false-block pada pengecekan residu entitas di `extension/content_main.js` (penghapusan sintaks placeholder sebelum pengecekan residu).
+      * Penambahan pengujian regresi TDD `tests/test_residue_placeholder.py` (3 tes: Tes A kasus PERSON="NIK" lolos, Tes B kontrol keamanan fail-closed tetap aktif, Tes C entitas nama placeholder lain lolos).
+      * Evaluasi ulang E2E Structured Realistic (`scripts/measure_structured_realistic_v822.py`): tingkat keberhasilan penanganan naik menjadi 400/400 (100.00%), 0 false-block, kebocoran penuh tetap 9/720 NPWP non-standar, 0 kebocoran parsial eksklusif, dan 7 prompt target lolos tersanitasi.
+      * Evaluasi empiris S2 DEV dan TEST-3 (`reports/s2_e2e_per_entity_v822.json`): membuktikan 0 dampak false-block, hasil identik persis dengan data mentah lama (61/508 penuh di DEV, 29/492 di TEST-3).
+      * Kelulusan gerbang regresi penuh 145/145 tes otomatis (142 beku + 3 baru) dan paritas 1.200 prompt 100%.
+    - **Penyelesaian Tahap 15 (v8.2.1-final)**:
+      * Investigasi 7 kegagalan fetch E2E membuktikan bijeksi pada slot 1 mod 4 akibat Presidio FP PERSON="NIK" bertabrakan dengan `{{NIK_1}}`.
+      * Koreksi regulasi NPWP ke tautan resmi DJP pajak.go.id node 111205.
+      * Analisis sensitivitas post-hoc NPWP (N=690, 0% bocor penuh, 100% tidak bocor).
+    - **Penyelesaian Tahap 14 (v8.2.1-final)**:
+      * Penilaian ulang resmi himpunan terstruktur realistis selaras kriteria Auditor H (711/720 tidak bocor [98.75%], 9 NPWP penuh, 0 parsial eksklusif, 2 salah-tipe).
+      * Pembuatan tag anotasi permanen v7-frozen dan v8-final.
     - **Penyelesaian Tahap 9 PC (v8.2.1-final)**:
       * Audit integritas tag v8.2-final: membuktikan selisih c32aac5 dan 9c04a62 adalah 0 baris kode.
       * Pengujian privasi jaringan S5 lengkap 50 prompt sintetis diperluas (76 nilai uji unik, 10 tipe entitas) dengan packet capture fisik & loopback serta analisis Wilson 95% CI (3/76 bocor 8001 [CI 1.35%, 10.97%], 0/76 bocor fisik, 5/5 SECRET_BLOCKED terverifikasi menghasilkan 0 request ke 8001).

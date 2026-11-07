@@ -1,5 +1,5 @@
 {
-  "architecture_version": "v8.2.1",
+  "architecture_version": "v8.2.2",
   "inference_backend": "onnx",
   "ner_engine_switch": {
     "default": "indobert",
@@ -211,7 +211,7 @@
     "docs_ui_contract_md": "c7da9c1cf44aeae8efc414af4afb55dfdc96d71293d5049a97a9a0377a86a70d",
     "docs_tasks_md": "b92d3c40099c32d8c6135eaec5245622ef3dfe2dded657acd6f977537f237d87",
     "docs_draft_quotes_md": "1a8b4701ca4f37d0aee749ce9987833d2127a1dfda6c0bd898753c35f3f45837",
-    "extension_content_main_js": "71b3c05cfd140083b7d70715127e2d3b298de26250d13d7f0e2de659a9aa917b",
+    "extension_content_main_js": "7b09d97dc4bec6d3828e135270f630851a5e33078f8958fc9621b64e92f46013",
     "extension_content_isolated_js": "02e0362ab9753bf7800584ca08ebc0434b856a98af125de01b847d1dc867cc87",
     "extension_background_js": "9702218fb209580ef82bd23f1fe5fc31ebddafd15aa7d54dc6ce2c9a3c964d3e",
     "format_variation_test_v2_jsonl": "d2febea6dbbcd8012da35130c8f0846d29982f13fae326e15ee36af94db577f8",
@@ -279,8 +279,8 @@
     "playwright": "1.64.1",
     "detect_secrets": "1.5.0"
   },
-  "release_tag": "v8.2.1-final",
-  "previous_release_tag": "v8.2-final",
+  "release_tag": "v8.2.2-final",
+  "previous_release_tag": "v8.2.1-final",
   "delta_v8_2_1_vs_v8_2": {
     "summary": "Perilisan v8.2.1-final menuntaskan seluruh butir Tahap 9: audit integritas tag v8.2-final (pembuktian selisih 0 baris kode), pengujian privasi jaringan S5 lengkap 11 prompt sintetis dengan packet capture fisik & loopback serta interval kepercayaan Wilson 95%, pembuatan dialog peringatan interaktif default pada extension/ui/stub.js yang menunggu klik pengguna sebelum transmisi, pengukuran variasi latensi 3-run stabil pada K6 dan A5, pengukuran resmi S2 pada 500 prompt SYNTH-DEV di browser PC host (median 81.14 ms, 0 kegagalan), inventarisasi pemindaian kredensial detect-secrets pada 433 berkas git-tracked (1.515 token sintetis/uji terklasifikasi, 0 kebocoran kredensial asli), serta penuntasan gerbang regresi penuh 142/142 tes lolos 100% dan paritas mutlak v7 pada 1.200 prompt.",
     "key_additions": [
@@ -328,12 +328,26 @@
         "statement": "pengukuran resmi K6, K7, A5 berjalan di c32aac5; selisih ke 9c04a62 hanya dokumen",
         "code_difference": "none (0 differences across main.py, extension/, and tests/)",
         "documentation": "Tag sempat dipindahkan dari c32aac5 ke 9c04a62 untuk menyertakan berkas laporan audit PCAP S5."
+      },
+      {
+        "tag": "v8.2.1-final",
+        "commit": "b6524759403a38b09bf6e13b78b899a47e1a020b",
+        "description": "Tag rilis penyelesaian penuh Tahap 9-15"
       }
     ],
     "current_release": {
-      "tag": "v8.2.1-final",
-      "commit": "b6524759403a38b09bf6e13b78b899a47e1a020b",
+      "tag": "v8.2.2-final",
+      "commit": "HEAD",
       "policy": "Tag beku permanen tidak dapat dipindahkan (immutable tag policy). Perubahan baru hanya menghasilkan tag baru jika ada modifikasi kode sumber (main.py, extension/, tests/).",
+      "tahap16_closure": {
+        "verified_head_base_sha": "5c6d9cc",
+        "code_diff_vs_v8_2_1_final": "extension/content_main.js (7 baris: strip sintaks placeholder sebelum pengecekan residu), tests/test_residue_placeholder.py (tes baru)",
+        "regression_gate": "PASSED (145/145 tests passing: 142 frozen + 3 new residue placeholder tests in 295.60s)",
+        "parity_1200_prompts": "PASSED (100.00% parity across 1,200 prompts, 0 diffs in reports/v7_v8_parity.json)",
+        "structured_realistic_v822": "PASSED (400/400 [100.00%] positive prompts handled correctly: 120 SECRET_BLOCKED, 280 sanitized delivered, 0 false blocks; 9 full leaks NPWP non-standar, 0 partial leaks)",
+        "s2_e2e_v822": "PASSED (empirical re-evaluation identical to old raw results: DEV 61/508 full, TEST-3 29/492 full; 0 false blocks)",
+        "scope": "Tahap 16 Perbaikan False-Block Residu Placeholder dan Tag Baru v8.2.2-final: Perbaikan minimal di extension/content_main.js dengan mengabaikan sintaks placeholder sebelum pengecekan residu entitas, pengujian TDD tests/test_residue_placeholder.py (Tes A & C gagal sebelum fix, lulus setelah fix; Tes B fail-closed tetap aman), evaluasi ulang E2E Structured Realistic ke reports/structured_realistic_summary_v822.json dan per-entity v822, evaluasi empiris S2 DEV dan TEST-3 ke reports/s2_e2e_per_entity_v822.json, penandaan status jujur S8/K8 BELUM DIUJI di tabel indikator final, dan pembaruan worktree S8 serta paket serah-terima Raihan."
+      },
       "tahap10_verification": {
         "verified_head_base_sha": "0fe64ecce710e14d00b20d9dd24e59afa0f7b014",
         "code_diff_vs_v8_2_1_final": "none (0 differences across main.py, extension/, and tests/)",
