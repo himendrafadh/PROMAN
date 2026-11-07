@@ -1011,6 +1011,29 @@
 
     // PASS-THROUGH: If not matched and no structural prompt, check Outbound Content Tripwire before passthrough
     if (!matchedInBody) {
+      const targetUrl = typeof resource === "string" ? resource : (resource && resource.url ? resource.url : "");
+      let isAiConversationTarget = /(?:backend-api\/conversation|chat_conversations|\/completion)/i.test(targetUrl);
+
+      if (!isAiConversationTarget) {
+        try {
+          const parsedTest = JSON.parse(bodyString);
+          if (
+            parsedTest &&
+            (parsedTest.action === "next" ||
+              (Array.isArray(parsedTest.messages) &&
+                parsedTest.messages.some((m) => m && (m.role === "user" || (m.author && m.author.role === "user")))))
+          ) {
+            isAiConversationTarget = true;
+          }
+        } catch (_) {}
+      }
+
+      if (isAiConversationTarget) {
+        recordBlock("PROMPT_NOT_FOUND_IN_BODY");
+        adapter.showBlockedBanner("PROMPT_NOT_FOUND_IN_BODY");
+        throw new Error("AIPS_FAIL_CLOSED: PROMPT_EXTRACTION_FAILED");
+      }
+
       // Outbound Content Tripwire:
       // If request carries known high-risk secrets, block fail-closed!
       const highRiskSecretPattern = /(?:sk-ant-api03-[A-Za-z0-9_-]{20,}|sk_live_[0-9a-zA-Z]{24}|xox[baprs]-[0-9]{10,}|AKIA[0-9A-Z]{16})/;
