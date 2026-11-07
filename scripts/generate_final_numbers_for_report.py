@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import math
+import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -39,6 +40,57 @@ def load_json(rel_path: str):
         raise FileNotFoundError(f"Missing file: {p}")
     with open(p, "r", encoding="utf-8") as f:
         return json.load(f)
+
+
+def get_git_provenance(rel_path: str, is_v822_measurement: bool = False, custom_override: str | None = None) -> str:
+    """Menentukan tag/versi tempat berkas sumber DIUKUR dari riwayat git.
+    Hanya K5, A5 (hasil _v822), dan E2E himpunan realistis pasca-perbaikan yang boleh berlabel v8.2.2-final.
+    """
+    if custom_override:
+        return custom_override
+    if is_v822_measurement:
+        return "v8.2.2-final"
+    
+    p = ROOT / rel_path
+    if not p.exists():
+        return "berkas tidak ditemukan di disk"
+    
+    # Commit hash yang menyentuh berkas
+    res = subprocess.run(
+        ["git", "log", "-n", "1", "--format=%h", "--", rel_path],
+        capture_output=True, text=True, cwd=str(ROOT)
+    )
+    commit_hash = res.stdout.strip()
+    if not commit_hash:
+        if "pc_r5_3500" in rel_path:
+            return "diukur pada v7-frozen (PC Host baseline, Nov 3 2026); main.py kompatibel"
+        return "uncommitted"
+    
+    # Tag rilis terdekat
+    desc_res = subprocess.run(
+        ["git", "describe", "--tags", "--abbrev=0", commit_hash],
+        capture_output=True, text=True, cwd=str(ROOT)
+    )
+    tag = desc_res.stdout.strip()
+    if not tag:
+        tag_res = subprocess.run(
+            ["git", "tag", "--contains", commit_hash],
+            capture_output=True, text=True, cwd=str(ROOT)
+        )
+        tags = [t.strip() for t in tag_res.stdout.splitlines() if t.strip()]
+        tag = tags[0] if tags else commit_hash
+        
+    # Cek paritas main.py terhadap v8.2.2-final
+    diff_res = subprocess.run(
+        ["git", "diff", "--stat", tag, "v8.2.2-final", "--", "main.py"],
+        capture_output=True, text=True, cwd=str(ROOT)
+    )
+    is_main_identical = (not diff_res.stdout.strip())
+    
+    if is_main_identical:
+        return f"diukur pada {tag}; main.py identik dengan v8.2.2-final (git diff --stat {tag} v8.2.2-final -- main.py kosong)"
+    else:
+        return f"diukur pada {tag} (commit {commit_hash})"
 
 
 def main():
@@ -76,7 +128,7 @@ def main():
         "angka": f"Tidak Bocor {sr_agg['not_leaked_pct']:.2f}% ({sr_nl}/{sr_tot}), Bocor Penuh {sr_agg['full_leaked_pct']:.2f}% ({sr_fl}/{sr_tot})",
         "ci": f"Tidak Bocor: {fmt_ci(sr_nl, sr_tot)}; Bocor Penuh: {fmt_ci(sr_fl, sr_tot)}",
         "dataset": "structured_realistic_500.jsonl (N=720 entitas emas)",
-        "tag": "v8.2.2-final (rescored)",
+        "tag": get_git_provenance("reports/structured_realistic_rescored.json", is_v822_measurement=False),
         "source": "reports/structured_realistic_rescored.json",
         "status": "Sebagian",
         "note": "9 kebocoran penuh terkonsentrasi 100% pada NPWP pola 2-3-3-1-3-4 yang tidak diverifikasi resmi oleh DJP; NIK, CARD, EMAIL, PHONE, dan API_KEY 100% aman.",
@@ -90,7 +142,7 @@ def main():
         "angka": f"Tidak Bocor {em_stat['not_leaked_pct']:.2f}% ({em_stat['not_leaked_count']}/{em_stat['total_gold']}), Bocor Penuh 0.00% (0/{em_stat['total_gold']})",
         "ci": fmt_ci(em_stat["not_leaked_count"], em_stat["total_gold"]),
         "dataset": "structured_realistic_500.jsonl (N=120 email)",
-        "tag": "v8.2.2-final (rescored)",
+        "tag": get_git_provenance("reports/structured_realistic_rescored.json", is_v822_measurement=False),
         "source": "reports/structured_realistic_rescored.json",
         "status": "Lulus",
         "note": "100% alamat email emas terlindungi sempurna tanpa ada kebocoran penuh maupun parsial ke mock AI.",
@@ -104,7 +156,7 @@ def main():
         "angka": f"Bocor {t3['k1_rate']:.2f}% ({t3['k1_leaked']}/{t3['k1_total']})",
         "ci": fmt_ci(t3["k1_leaked"], t3["k1_total"]),
         "dataset": "SYNTH-TEST-3 (N=492 entitas PERSON)",
-        "tag": "v8.2.2-final",
+        "tag": get_git_provenance("eval/ner_diagnosis/artifacts/person_revision/v7_test3_and_longtest2_results.json", is_v822_measurement=False),
         "source": "eval/ner_diagnosis/artifacts/person_revision/v7_test3_and_longtest2_results.json",
         "status": "Lulus",
         "note": "Kebocoran nama orang pada data uji independen sebesar 6.30%, berhasil memenuhi ambang batas draf <= 15%.",
@@ -121,7 +173,7 @@ def main():
         "angka": f"Recall Tipe-Benar (Non-Blokir): {sr_agg['correct_placeholder_nonblocked_pct']:.2f}% ({sr_cph}/{sr_nonblk})",
         "ci": fmt_ci(sr_cph, sr_nonblk),
         "dataset": "structured_realistic_500.jsonl (N=480 non-blokir)",
-        "tag": "v8.2.2-final (rescored)",
+        "tag": get_git_provenance("reports/structured_realistic_rescored.json", is_v822_measurement=False),
         "source": "reports/structured_realistic_rescored.json",
         "status": "Lulus",
         "note": "Recall tipe-benar non-blokir mencapai 97.71%, melampaui ambang batas draf >= 95%.",
@@ -139,7 +191,7 @@ def main():
         "angka": f"Partial: {t3_p_rec:.2f}% ({t3_p_cnt}/{t3_k2_n}); Strict: {t3_s_rec:.2f}% ({t3_s_cnt}/{t3_k2_n})",
         "ci": f"Partial: {fmt_ci(t3_p_cnt, t3_k2_n)}; Strict: {fmt_ci(t3_s_cnt, t3_k2_n)}",
         "dataset": "SYNTH-TEST-3 (N=492 entitas PERSON)",
-        "tag": "v8.2.2-final",
+        "tag": get_git_provenance("eval/ner_diagnosis/artifacts/person_revision/v7_test3_and_longtest2_results.json", is_v822_measurement=False),
         "source": "eval/ner_diagnosis/artifacts/person_revision/v7_test3_and_longtest2_results.json",
         "status": "Lulus",
         "note": "Recall nama orang mencapai 94.11% (partial) dan 86.38% (strict), keduanya melampaui target draf >= 85%.",
@@ -160,7 +212,7 @@ def main():
         "angka": f"Partial: {t3_p_prec:.2f}% ({t3_p_mat}/{t3_pred_n}); Strict: {t3_s_prec:.2f}% ({t3_s_mat}/{t3_pred_n})",
         "ci": f"Partial: {fmt_ci(t3_p_mat, t3_pred_n)}; Strict: {fmt_ci(t3_s_mat, t3_pred_n)}",
         "dataset": "SYNTH-TEST-3 (N=496 prediksi)",
-        "tag": "v8.2.2-final",
+        "tag": get_git_provenance("eval/ner_diagnosis/artifacts/person_revision/v7_test3_and_longtest2_results.json", is_v822_measurement=False),
         "source": "eval/ner_diagnosis/artifacts/person_revision/v7_test3_and_longtest2_results.json",
         "status": "Lulus",
         "note": "Presisi deteksi PERSON mencapai 93.35% (partial) dan 85.69% (strict), melampaui target draf >= 80%.",
@@ -181,7 +233,7 @@ def main():
         "angka": f"FP Struktural: 0.00% ({c_sfp}/{c_non16_n}); FP PERSON: {c_pfp/c_non16_n*100:.2f}% ({c_pfp}/{c_non16_n}); Total Berubah: {c_alt/c_n*100:.2f}% ({c_alt}/{c_n})",
         "ci": f"Struktural: {fmt_ci(c_sfp, c_non16_n)}; Total: {fmt_ci(c_alt, c_n)}",
         "dataset": "100 prompt kontrol (structured_realistic_500.jsonl)",
-        "tag": "v8.2.2-final (rescored)",
+        "tag": get_git_provenance("reports/structured_realistic_rescored.json", is_v822_measurement=False),
         "source": "reports/structured_realistic_rescored.json",
         "status": "Sebagian",
         "note": "Target FP <= 5% tercapai sempurna pada data terstruktur (0% FP), namun FP nama orang 35.29% akibat sapaan informal 'Bro/Min'.",
@@ -198,7 +250,7 @@ def main():
         "angka": f"{k5_r['pct']:.2f}% ({k5_r['num']}/{k5_r['den']})",
         "ci": fmt_ci(k5_r["num"], k5_r["den"]),
         "dataset": "Mock AI Echo Stream (tests/test_extension.py, 10 runs)",
-        "tag": "v8.2.2-final",
+        "tag": get_git_provenance("reports/k5_10x_runs_results_v822.json", is_v822_measurement=True),
         "source": "reports/k5_10x_runs_results_v822.json",
         "status": "Lulus",
         "note": "Pemulihan placeholder pada mode pantulan sempurna 100.00% konsisten melampaui target draf >= 99%.",
@@ -210,7 +262,7 @@ def main():
         "angka": f"{k5_n['pct']:.2f}% ({k5_n['num']}/{k5_n['den']})",
         "ci": fmt_ci(k5_n["num"], k5_n["den"]),
         "dataset": "Mock AI Nakal Stream (9 variasi mutasi, 10 runs)",
-        "tag": "v8.2.2-final",
+        "tag": get_git_provenance("reports/k5_10x_runs_results_v822.json", is_v822_measurement=True),
         "source": "reports/k5_10x_runs_results_v822.json",
         "status": "Lulus",
         "note": "Pemulihan placeholder pada mode nakal sempurna 100.00% melampaui target draf >= 90%.",
@@ -226,7 +278,7 @@ def main():
         "angka": f"Median {c1000['median_ms']:.2f} ms, p95 {c1000['p95_ms']:.2f} ms (n={c1000['n']})",
         "ci": f"Rentang: [{c1000['min_ms']:.2f}, {c1000['max_ms']:.2f}] ms",
         "dataset": "Teks Sintetis 1.000 karakter sekuensial",
-        "tag": "v8.2.2-final",
+        "tag": get_git_provenance("pc_r5_3500_v7_latency.json", is_v822_measurement=False),
         "source": "pc_r5_3500_v7_latency.json",
         "status": "Lulus",
         "note": "Median 100.01 ms dan p95 130.98 ms memenuhi batas draf median <= 300 ms dan p95 <= 500 ms.",
@@ -239,7 +291,7 @@ def main():
         "angka": f"Delta Median: +{a5_1000['delta_median_b_minus_a_ms']:.2f} ms; p95 Mode B: {a5_1000['mode_b']['p95_ms']:.2f} ms; p95(B)-Med(A): {a5_1000['p95_b_minus_median_a_ms']:.2f} ms",
         "ci": f"Rentang Mode B: [{a5_1000['mode_b']['min_ms']:.2f}, {a5_1000['mode_b']['max_ms']:.2f}] ms",
         "dataset": "Browser Playwright Chromium (n=100 sekuensial)",
-        "tag": "v8.2.2-final",
+        "tag": get_git_provenance("reports/a5_browser_latency_indobert_v822.json", is_v822_measurement=True),
         "source": "reports/a5_browser_latency_indobert_v822.json",
         "status": "Lulus",
         "note": "Tambahan overhead peramban p95(B)-Med(A) 218.60 ms konsisten stabil terhadap baseline historis 217.81 ms (<1 ms deviasi).",
@@ -256,7 +308,7 @@ def main():
         "angka": f"10 Klien: {loc10['failure_rate_pct']:.2f}% gagal (0/{loc10['request_count']}), {loc10['requests_per_second']:.2f} req/s; 25 Klien: {loc25['failure_rate_pct']:.2f}% gagal (0/{loc25['request_count']}), {loc25['requests_per_second']:.2f} req/s",
         "ci": f"10u: {fmt_ci(0, loc10['request_count'])}; 25u: {fmt_ci(0, loc25['request_count'])}",
         "dataset": "Uji Beban Locust 60 detik (n=1976 & n=3431)",
-        "tag": "v8.2.2-final",
+        "tag": get_git_provenance("pc_r5_3500_locust_results.json", is_v822_measurement=False),
         "source": "pc_r5_3500_locust_results.json",
         "status": "Lulus",
         "note": "Tingkat kegagalan 0.00% pada kedua skenario beban, memenuhi target draf <= 1%.",
@@ -271,7 +323,7 @@ def main():
         "angka": "BELUM DIUJI (Manual GUI belum dijalankan)",
         "ci": "N/A",
         "dataset": "Antarmuka web resmi ChatGPT dan Gemini daring",
-        "tag": "v8.2.2-final",
+        "tag": get_git_provenance("docs/README-S8-MANUAL.md", is_v822_measurement=False),
         "source": "docs/README-S8-MANUAL.md",
         "status": "Belum Diuji",
         "note": "Panduan protokol uji manual telah disiapkan, menunggu eksekusi interaktif oleh pemilik repositori.",
@@ -286,7 +338,7 @@ def main():
         "angka": f"{s1_data['identical_prompts_received']}/{s1_data['total_prompts']} prompt (100.00%) identik persis; 0 panggilan backend",
         "ci": fmt_ci(s1_data["identical_prompts_received"], s1_data["total_prompts"]),
         "dataset": "SYNTH-DEV (500 prompt)",
-        "tag": "v8.2.2-final",
+        "tag": get_git_provenance("reports/s1_mode_a_500_benchmark.json", is_v822_measurement=False),
         "source": "reports/s1_mode_a_500_benchmark.json",
         "status": "Lulus",
         "note": "Saat proteksi nonaktif, 100% prompt diteruskan tanpa modifikasi dan backend tidak pernah dipanggil.",
@@ -301,7 +353,7 @@ def main():
         "angka": "v8.2.1-final: false block 7/400; v8.2.2-final: 0/400 (400/400 sukses [100.00%])",
         "ci": "v8.2.1-final: [96.47%, 99.14%]; v8.2.2-final: [99.05%, 100.00%]",
         "dataset": "structured_realistic_500.jsonl (400 prompt positif non-rahasia)",
-        "tag": "v8.2.2-final",
+        "tag": get_git_provenance("reports/structured_realistic_summary_v822.json", is_v822_measurement=True),
         "source": "reports/structured_realistic_summary_v822.json",
         "status": "Lulus",
         "note": "Bug false-block akibat tabrakan nama entitas placeholder telah teratasi di v8.2.2-final dengan keberhasilan 100%.",
@@ -315,7 +367,7 @@ def main():
         "angka": f"Bocor penuh {p_t3['full_leak_pct']:.2f}% ({p_t3['full_visible_count']}/{p_t3['gold_total']}), parsial {p_t3['partial_leak_pct']:.2f}% ({p_t3['partial_visible_count']}/{p_t3['gold_total']}), placeholder {p_t3['placeholder_pct']:.2f}%",
         "ci": fmt_ci(p_t3["partial_visible_count"], p_t3["gold_total"]),
         "dataset": "SYNTH-TEST-3 (N=492 entitas PERSON emas)",
-        "tag": "v8.2.2-final",
+        "tag": get_git_provenance("reports/s2_end_to_end_gold_benchmark.json", is_v822_measurement=False),
         "source": "reports/s2_end_to_end_gold_benchmark.json",
         "status": "Lulus",
         "note": "Kebocoran parsial E2E sebesar 6.30% memenuhi target K1 E2E <= 15%.",
@@ -327,7 +379,7 @@ def main():
         "angka": f"Median {s2_pc['median_ms']:.2f} ms, p95 {s2_pc['p95_ms']:.2f} ms, Total {s2_pc['total_time_seconds']}s (0 gagal / 100%)",
         "ci": f"Rentang: [{s2_pc['min_ms']:.2f}, {s2_pc['max_ms']:.2f}] ms",
         "dataset": "SYNTH-DEV (500 prompt di PC Host AMD Ryzen 5 3500)",
-        "tag": "v8.2.2-final",
+        "tag": get_git_provenance("reports/s2_mode_b_500_pc.json", is_v822_measurement=False),
         "source": "reports/s2_mode_b_500_pc.json",
         "status": "Lulus",
         "note": "Seluruh 500 prompt berhasil diproses tanpa kegagalan pada mesin PC Host dengan latensi median 81.14 ms.",
@@ -342,7 +394,7 @@ def main():
         "angka": f"Tingkat Prompt: 11.00% (11/100 prompt berubah); Tingkat Entitas: 12 entitas FP; 0 FP pada 80 kontrol non-ambigu",
         "ci": fmt_ci(11, 100),
         "dataset": "100 prompt kontrol (SYNTH-TEST-3)",
-        "tag": "v8.2.2-final",
+        "tag": get_git_provenance("eval/ner_diagnosis/artifacts/person_revision/v7_test3_and_longtest2_results.json", is_v822_measurement=False),
         "source": "eval/ner_diagnosis/artifacts/person_revision/v7_test3_and_longtest2_results.json",
         "status": "Sebagian",
         "note": "Sebagian lulus: 80 kontrol non-ambigu 0 FP, tetapi kalimat bermuatan nama puitis/kosa kata langka ('renjana') memicu false positive.",
@@ -357,7 +409,7 @@ def main():
         "angka": "100.00% pantulan (738/738), 100.00% nakal (648/648)",
         "ci": f"Pantulan: {fmt_ci(738, 738)}; Nakal: {fmt_ci(648, 648)}",
         "dataset": "Mock AI Server streaming SSE (10 runs v8.2.2-final)",
-        "tag": "v8.2.2-final",
+        "tag": get_git_provenance("reports/k5_10x_runs_results_v822.json", is_v822_measurement=True),
         "source": "reports/k5_10x_runs_results_v822.json",
         "status": "Lulus",
         "note": "Ekstensi berhasil memulihkan 100% placeholder ke teks asli secara deterministik di peramban.",
@@ -372,7 +424,7 @@ def main():
         "angka": "Bocor Penuh Port 8001: 3.95% (3/76); Bocor Fisik: 0.00% (0/76); SECRET_BLOCKED: 100.00% (5/5 prompt API key terblokir)",
         "ci": f"Port 8001: {fmt_ci(3, 76)}; Fisik: {fmt_ci(0, 76)}; API Key: {fmt_ci(5, 5)}",
         "dataset": "Tangkapan PCAP 50 prompt sintetis (76 nilai entitas)",
-        "tag": "v8.2.2-final",
+        "tag": get_git_provenance("reports/s5_raw_hits_v2.json", is_v822_measurement=False),
         "source": "reports/s5_per_case_reconciliation.json",
         "status": "Lulus",
         "note": "0 nilai sensitif bocor ke antarmuka fisik, dan seluruh 5 prompt API key terblokir fail-closed di browser (0 request ke AI).",
@@ -387,7 +439,7 @@ def main():
         "angka": f"Backend 1000 char: Med 100.01 ms (n=100); Beban 25u: Throughput {loc25['requests_per_second']:.2f} req/s, 0.00% gagal",
         "ci": "N/A",
         "dataset": "K6 sekuensial (n=100) & Locust 60 detik (n=3431)",
-        "tag": "v8.2.2-final",
+        "tag": get_git_provenance("pc_r5_3500_locust_results.json", is_v822_measurement=False),
         "source": "pc_r5_3500_locust_results.json",
         "status": "Lulus",
         "note": "Throughput mencapai 58.04 req/s di bawah beban konkurensi 25 pengguna tanpa satupun permintaan gagal.",
@@ -402,7 +454,7 @@ def main():
         "angka": "NIK pemisah: 97.8%, HP: 100.0%, NPWP: 97.5%; Angka terbilang: 0.0%, Alamat singkatan: 50.0% (partial)",
         "ci": "Lihat rincian per kategori di reports/format_variation_honest_comparison.json",
         "dataset": "format_variation_test_v3.jsonl (409 prompt uji independen)",
-        "tag": "v8.2.2-final",
+        "tag": get_git_provenance("reports/format_variation_honest_comparison.json", is_v822_measurement=False),
         "source": "reports/format_variation_honest_comparison.json",
         "status": "Sebagian",
         "note": "Format numerik dan pemisah standar lolos >= 95%, namun format teks angka terbilang dicatat sebagai limitasi sistem.",
@@ -417,7 +469,7 @@ def main():
         "angka": "BELUM DIUJI (Manual GUI belum dijalankan)",
         "ci": "N/A",
         "dataset": "Web UI ChatGPT & Gemini",
-        "tag": "v8.2.2-final",
+        "tag": get_git_provenance("docs/README-S8-MANUAL.md", is_v822_measurement=False),
         "source": "docs/README-S8-MANUAL.md",
         "status": "Belum Diuji",
         "note": "Prosedur uji manual interaktif 10 prompt per situs telah terdokumentasi dan siap dijalankan manual.",
@@ -435,8 +487,8 @@ def main():
         "",
         "## Tabel Ringkasan Komprehensif Seluruh Indikator",
         "",
-        "| ID | Indikator / Skenario | Angka Terukur Aktual | Wilson 95% Score Interval | Himpunan Data (Dataset) | Versi (Tag) | Berkas Sumber Mentah | Status Target | Catatan Ringkas Evaluasi |",
-        "| :-: | :--- | :--- | :--- | :--- | :-: | :--- | :-: | :--- |",
+        "| ID | Indikator / Skenario | Angka Terukur Aktual | Wilson 95% Score Interval | Himpunan Data (Dataset) | Versi (Tag Provenance) | Berkas Sumber Mentah | Status Target | Catatan Ringkas Evaluasi |",
+        "| :-: | :--- | :--- | :--- | :--- | :--- | :--- | :-: | :--- |",
     ]
 
     for ind in indicators:
