@@ -1145,8 +1145,9 @@ def sanitize_prompt(request: PromptRequest):
 
                 candidates = list(structured_results)
                 if pipe is not None:
+                    safe_batch_size = min(len(seg_texts), 16)
                     with _INFERENCE_SEMAPHORE, torch.inference_mode():
-                        seg_preds = pipe(seg_texts, batch_size=len(seg_texts))
+                        seg_preds = pipe(seg_texts, batch_size=safe_batch_size)
                         if isinstance(seg_preds, dict):
                             seg_preds = [seg_preds]
 
