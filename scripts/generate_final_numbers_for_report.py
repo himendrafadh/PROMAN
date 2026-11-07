@@ -222,21 +222,24 @@ def main():
     # K4: False Positive Kontrol
     # -------------------------------------------------------------
     ctrls = sr_res["controls"]
-    c_n = ctrls["total_controls"]
-    c_sfp = ctrls["non_16_digit_structural_fp"]
-    c_pfp = ctrls["non_16_digit_person_fp"]
-    c_alt = ctrls["total_altered"]
-    c_non16_n = ctrls["non_16_digit_total"]
+    c_tot = ctrls["total_controls"]       # 100
+    c_alt = ctrls["total_altered"]        # 45
+    c_sfp = ctrls["invalid_16_digit_altered"]   # 15
+    c_decoy_n = ctrls["non_16_digit_total"]     # 85
+    c_decoy_sfp = ctrls["non_16_digit_structural_fp"]  # 0
+    c_pfp = ctrls["non_16_digit_person_fp"]     # 30
+    status_k4 = "Lulus" if (c_alt / c_tot * 100) <= 5.0 else "Sebagian"
+
     indicators.append({
         "id": "K4",
         "name": "False Positive Kontrol Realistis",
-        "angka": f"FP Struktural: 0.00% ({c_sfp}/{c_non16_n}); FP PERSON: {c_pfp/c_non16_n*100:.2f}% ({c_pfp}/{c_non16_n}); Total Berubah: {c_alt/c_n*100:.2f}% ({c_alt}/{c_n})",
-        "ci": f"Struktural: {fmt_ci(c_sfp, c_non16_n)}; Total: {fmt_ci(c_alt, c_n)}",
+        "angka": f"Total {c_alt}/{c_tot} prompt berubah ({c_alt/c_tot*100:.2f}%); FP Struktural: {c_sfp}/{c_tot} (seluruhnya kategori 16_digit_invalid: 16 digit non-NIK tersamarkan sebagai NIK; sikap konservatif karena NIK tak punya checksum); {c_decoy_sfp}/{c_decoy_n} pada kategori decoy lain; FP PERSON: {c_pfp/c_decoy_n*100:.2f}% ({c_pfp}/{c_decoy_n})",
+        "ci": f"Total: {fmt_ci(c_alt, c_tot)}; FP Struktural: {fmt_ci(c_sfp, c_tot)}; FP PERSON: {fmt_ci(c_pfp, c_decoy_n)}",
         "dataset": "100 prompt kontrol (structured_realistic_500.jsonl)",
         "tag": get_git_provenance("reports/structured_realistic_rescored.json", is_v822_measurement=False),
         "source": "reports/structured_realistic_rescored.json",
-        "status": "Sebagian",
-        "note": "Target FP <= 5% tercapai sempurna pada data terstruktur (0% FP), namun FP nama orang 35.29% akibat sapaan informal 'Bro/Min'.",
+        "status": status_k4,
+        "note": "Total prompt berubah 45/100 melebihi ambang batas draf <= 5%, dipicu oleh 15 decoy 16-digit non-NIK yang disamarkan konservatif sebagai NIK dan 30 false positive nama orang akibat sapaan informal gaul 'Bro/Min'. Kategori decoy struktural non-16-digit lainnya bersih 0 FP (0/85).",
     })
 
     # -------------------------------------------------------------
@@ -503,7 +506,7 @@ def main():
         "## Ringkasan Status Pencapaian terhadap Target Draf Skripsi",
         "",
         "- **Lulus Sempurna**: K1 PERSON, K1 EMAIL, K2 Terstruktur, K2 PERSON, K3 PERSON, K5 Pantulan, K5 Nakal, K6 Backend, K6 Browser A5, K7 Beban 10u & 25u, S1 Baseline, S2 E2E Realistis & TEST-3, S2 Latensi PC, S4 Pemulihan Ekstensi, S5 Trafik Jaringan, S6 Kinerja.",
-        "- **Sebagian Tercapai (Dicatat Batasan Metodologis)**: K1 Realistis (9 bocor penuh NPWP format non-resmi 2-3-3-1-3-4), K4 False Positive Kontrol (0% struktural, FP pada sapaan informal gaul 'Bro/Min'), S3 Kontrol (FP pada nama puitis/kosa kata langka), S7 Variasi Format (angka terbilang).",
+        "- **Sebagian Tercapai (Dicatat Batasan Metodologis)**: K1 Realistis (9 bocor penuh NPWP format non-resmi 2-3-3-1-3-4), K4 False Positive Kontrol (45/100 prompt berubah; 15 FP struktural pada kategori 16_digit_invalid yang disamarkan konservatif dan 30 FP PERSON pada sapaan informal gaul 'Bro/Min'; 0 FP pada 85 decoy lain), S3 Kontrol (FP pada nama puitis/kosa kata langka), S7 Variasi Format (angka terbilang).",
         "- **Belum Diuji (Manual Daring)**: K8 dan S8 (pengujian interaktif manual pada web resmi ChatGPT & Gemini sesuai panduan `docs/README-S8-MANUAL.md`).",
         "",
         "> [!NOTE]",
