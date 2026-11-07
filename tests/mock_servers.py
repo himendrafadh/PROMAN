@@ -165,6 +165,173 @@ async def get_index():
     return MOCK_CHAT_HTML
 
 
+MOCK_CHATGPT_HTML = """<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>ChatGPT Mock Interface</title>
+  <style>
+    body { font-family: sans-serif; margin: 20px; }
+    .composer-form { margin-bottom: 20px; }
+    #prompt-textarea { width: 100%; min-height: 80px; padding: 10px; font-size: 14px; box-sizing: border-box; }
+    #send-button { margin-top: 8px; padding: 8px 16px; cursor: pointer; }
+    .writing-card { border: 2px dashed #4f46e5; background: #f5f3ff; border-radius: 6px; padding: 14px; margin-top: 15px; min-height: 50px; }
+    #response-area { border: 1px solid #ccc; background: #fafafa; border-radius: 4px; margin-top: 15px; padding: 12px; min-height: 60px; white-space: pre-wrap; }
+    #status-indicator { margin: 10px 0; font-weight: bold; color: #444; }
+  </style>
+</head>
+<body>
+  <h2>Mock ChatGPT Workspace</h2>
+  
+  <form id="composer-form" class="composer-form" onsubmit="event.preventDefault();">
+    <textarea id="prompt-textarea" placeholder="Send a message..." data-testid="chatgpt-prompt"></textarea>
+    <div>
+      <button id="send-button" data-testid="chatgpt-send">Send</button>
+    </div>
+  </form>
+
+  <div id="status-indicator" data-testid="status-indicator">Ready</div>
+
+  <h3>Writing Blocks (Artifact Card)</h3>
+  <div class="writing-card ProseMirror" contenteditable="true" id="writing-card-area" data-testid="writing-card">
+    [Writing card initially empty]
+  </div>
+
+  <h3>Chat Response Stream</h3>
+  <div id="response-area" data-testid="response-area"></div>
+
+  <script>
+    const promptInput = document.getElementById("prompt-textarea");
+    const sendBtn = document.getElementById("send-button");
+    const writingCard = document.getElementById("writing-card-area");
+    const responseArea = document.getElementById("response-area");
+    const statusIndicator = document.getElementById("status-indicator");
+
+    window.__LAST_RESULT__ = null;
+
+    async function executeTurn(opts = {}) {
+      const text = opts.text !== undefined ? opts.text : promptInput.value;
+      statusIndicator.innerText = "Processing...";
+      window.__LAST_RESULT__ = { status: "pending", error: null, body: "" };
+
+      if (opts.clearBeforeFetch) {
+        promptInput.value = "";
+        promptInput.dispatchEvent(new Event("input", { bubbles: true }));
+      }
+
+      const payload = {
+        action: "next",
+        messages: [
+          {
+            id: "msg-" + Math.random().toString(36).slice(2, 9),
+            author: { role: "user" },
+            content: { content_type: "text", parts: [text] }
+          }
+        ],
+        conversation_id: opts.conversationId || undefined,
+        parent_message_id: opts.parentMessageId || "client-created-root",
+        model: "gpt-4o"
+      };
+
+      const url = "http://127.0.0.1:8001/backend-api/conversation" + (opts.mode ? "?mode=" + opts.mode : "");
+      let resp;
+      try {
+        if (opts.useRequestObject) {
+          const req = new Request(url, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          resp = await window.fetch(req);
+        } else {
+          resp = await window.fetch(url, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+        }
+
+        if (!resp.ok) {
+          statusIndicator.innerText = "HTTP Error: " + resp.status;
+          window.__LAST_RESULT__ = { status: resp.status, error: "HTTP_" + resp.status, blocked: false, body: "" };
+          return window.__LAST_RESULT__;
+        }
+
+        statusIndicator.innerText = "Streaming...";
+        const reader = resp.body.getReader();
+        const decoder = new TextDecoder();
+        let fullText = "";
+        let sseBuffer = "";
+
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          const chunkStr = decoder.decode(value, { stream: true });
+          fullText += chunkStr;
+          sseBuffer += chunkStr;
+
+          // Parse SSE lines
+          const lines = sseBuffer.split("\\n\\n");
+          sseBuffer = lines.pop();
+
+          for (const block of lines) {
+            if (!block.trim()) continue;
+            let currentEvent = "message";
+            let currentData = "";
+            for (const line of block.split("\\n")) {
+              if (line.startsWith("event: ")) {
+                currentEvent = line.slice(7).trim();
+              } else if (line.startsWith("data: ")) {
+                currentData = line.slice(6);
+              }
+            }
+
+            if (currentEvent === "delta" && currentData) {
+              try {
+                const parsed = JSON.parse(currentData);
+                if (parsed.v) {
+                  responseArea.innerText += parsed.v;
+                }
+              } catch (e) {
+                console.error("SSE JSON Parse error:", e);
+              }
+            } else if (currentEvent === "writing_blocks" && currentData) {
+              try {
+                const parsed = JSON.parse(currentData);
+                if (parsed.blocks && parsed.blocks[0]) {
+                  writingCard.innerText = parsed.blocks[0].content;
+                }
+              } catch (e) {
+                console.error("Writing blocks parse error:", e);
+              }
+            }
+          }
+        }
+
+        statusIndicator.innerText = "Completed";
+        window.__LAST_RESULT__ = { status: resp.status, error: null, blocked: false, body: fullText };
+        return window.__LAST_RESULT__;
+      } catch (err) {
+        statusIndicator.innerText = "Blocked or Failed: " + err.message;
+        window.__LAST_RESULT__ = { status: 0, error: err.message, blocked: true, body: "" };
+        return window.__LAST_RESULT__;
+      }
+    }
+
+    sendBtn.addEventListener("click", () => {
+      executeTurn({ clearBeforeFetch: false });
+    });
+  </script>
+</body>
+</html>
+"""
+
+@chat_app.get("/chatgpt", response_class=HTMLResponse)
+@chat_app.get("/c/{conv_id}", response_class=HTMLResponse)
+async def get_chatgpt_page(conv_id: str = ""):
+    return MOCK_CHATGPT_HTML
+
+
 # =============================================================================
 # 2. Mock AI Server (Port 8001)
 # =============================================================================
@@ -285,6 +452,56 @@ async def chat_endpoint(request: Request):
                 await asyncio.sleep(0.01)
 
     return StreamingResponse(stream_generator(), media_type="text/plain")
+
+
+@ai_app.post("/backend-api/conversation")
+async def chatgpt_conversation_endpoint(request: Request, mode: str = "standard"):
+    raw_body = await request.body()
+    body_str = raw_body.decode("utf-8", errors="replace")
+
+    RECORDED_REQUESTS.append({
+        "headers": dict(request.headers),
+        "body": body_str,
+        "content_type": request.headers.get("content-type", ""),
+        "url": str(request.url),
+    })
+
+    if mode == "sse_delta":
+        async def sse_delta_generator():
+            # Event 1: partial placeholder {{PER
+            yield b'event: delta\ndata: {"p": "/message/content/parts/0", "o": "append", "v": "Draft data: Halo {{PER"}\n\n'
+            await asyncio.sleep(0.01)
+            # Event 2: complete PERSON_1 and partial EMAIL_1
+            yield b'event: delta\ndata: {"p": "/message/content/parts/0", "o": "append", "v": "SON_1}}, email Anda {{EMA"}\n\n'
+            await asyncio.sleep(0.01)
+            # Event 3: complete EMAIL_1 and partial NIK_1
+            yield b'event: delta\ndata: {"p": "/message/content/parts/0", "o": "append", "v": "IL_1}} dan NIK {{N"}\n\n'
+            await asyncio.sleep(0.01)
+            # Event 4: complete NIK_1
+            yield b'event: delta\ndata: {"p": "/message/content/parts/0", "o": "append", "v": "IK_1}} sudah tercatat."}\n\n'
+            await asyncio.sleep(0.01)
+            # Event 5: writing_blocks with contenteditable ProseMirror target
+            yield b'event: writing_blocks\ndata: {"blocks": [{"type": "text", "content": "Dokumen resmi: {{PERSON_1}} - {{EMAIL_1}} - {{NIK_1}}"}]}\n\n'
+            await asyncio.sleep(0.01)
+            # Event 6: message_stream_complete
+            yield b'event: message_stream_complete\ndata: {}\n\n'
+            yield b'data: [DONE]\n\n'
+
+        return StreamingResponse(sse_delta_generator(), media_type="text/event-stream")
+    else:
+        # Standard echo
+        try:
+            data = json.loads(body_str)
+            parts = data.get("messages", [{}])[-1].get("content", {}).get("parts", [""])
+            prompt_text = parts[0] if parts else ""
+        except Exception:
+            prompt_text = body_str
+
+        async def sse_echo_generator():
+            yield f'event: delta\ndata: {{"p": "/message/content/parts/0", "o": "append", "v": "Diterima: {prompt_text}"}}\n\n'.encode("utf-8")
+            yield b'data: [DONE]\n\n'
+
+        return StreamingResponse(sse_echo_generator(), media_type="text/event-stream")
 
 
 @ai_app.get("/api/requests")
