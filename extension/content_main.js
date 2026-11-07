@@ -835,6 +835,12 @@
 
     // 5. Fail-Closed Verification (CRITICAL)
     // Verify no original entity values remain in any serialization format
+    // Strip valid placeholder syntax from inspection copy so placeholder tokens like {{NIK_1}}
+    // do not trigger false residue detection when entity value happens to be "NIK"
+    const bodyForResidueCheck = rewrittenBody
+      .replace(/\{\{[A-Za-z_]+_\d+\}\}/g, "")
+      .replace(/%7B%7B[A-Za-z_]+_\d+%7D%7D/gi, "");
+
     let entityResidueDetected = false;
     for (const ent of updatedEntities) {
       const entVal = ent.entity_value || ent.value;
@@ -842,7 +848,7 @@
 
       const tokens = getEntityResidueTokens(entVal);
       for (const token of tokens) {
-        if (rewrittenBody.includes(token)) {
+        if (bodyForResidueCheck.includes(token)) {
           entityResidueDetected = true;
           break;
         }
