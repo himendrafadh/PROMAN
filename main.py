@@ -655,6 +655,9 @@ def hash_conversation_id(raw_id: str) -> str:
     return hashlib.sha256(salted).hexdigest()[:8]
 
 
+MAX_CONVERSATION_STATS = 5000
+
+
 def _record_audit_stats(entity_types: List[str], conversation_id: Optional[str] = None, blocked: bool = False):
     with _AUDIT_LOCK:
         _AUDIT_STATS["total_requests"] += 1
@@ -664,7 +667,11 @@ def _record_audit_stats(entity_types: List[str], conversation_id: Optional[str] 
             _AUDIT_STATS["entity_counts"][etype] = _AUDIT_STATS["entity_counts"].get(etype, 0) + 1
         if conversation_id:
             conv_hash = hash_conversation_id(conversation_id)
-            conv_counts = _AUDIT_STATS["by_conversation"].setdefault(conv_hash, {})
+            by_conv = _AUDIT_STATS["by_conversation"]
+            if conv_hash not in by_conv and len(by_conv) >= MAX_CONVERSATION_STATS:
+                oldest_key = next(iter(by_conv))
+                del by_conv[oldest_key]
+            conv_counts = by_conv.setdefault(conv_hash, {})
             for etype in entity_types:
                 conv_counts[etype] = conv_counts.get(etype, 0) + 1
 
