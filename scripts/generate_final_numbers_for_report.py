@@ -601,18 +601,30 @@ def main():
     })
 
     # -------------------------------------------------------------
-    # S5: Inspeksi Trafik Jaringan (PCAP)
+    # S5: Inspeksi Trafik Jaringan (PCAP - Butir 5)
     # -------------------------------------------------------------
+    s5_comp = s5_v2["comparative_summary"]
+    s5_loop_fl = s5_comp["loopback_8001_mock_ai"]["full_leaks"]["count"]       # 3
+    s5_loop_tot = s5_comp["loopback_8001_mock_ai"]["full_leaks"]["total"]     # 76
+    s5_phys_fl = s5_comp["physical_interface_enp5s0"]["full_leaks"]["count"]  # 0
+    s5_phys_tot = s5_comp["physical_interface_enp5s0"]["full_leaks"]["total"] # 76
+    s5_blk_cnt = s5_recon["prompts_blocked_secret"]                            # 5
+    s5_api_tot = s5_recon["prompts_with_api_key"]                             # 5
+    status_s5 = "Lulus" if (s5_phys_fl == 0 and s5_blk_cnt == s5_api_tot) else "Sebagian"
+
+    s5_ver_label = "diukur pada v8.2.1-final (pcap); main.py identik; ekstensi berubah satu fungsi pemeriksaan residu; tidak ada prompt S5 non-API-key yang diblokir (lihat s5_per_case_reconciliation.json)"
+    s5_source_label = "reports/s5_raw_hits_v2.json (pcap loopback port 8001: 3/76 [3.95%]; pcap fisik enp5s0: 0/76 [0.00%]; reports/s5_loopback_8001.pcap & reports/s5_physical_any.pcap)"
+
     indicators.append({
         "target_key": "S5_network_privacy",
         "id": "S5",
         "name": "Inspeksi Trafik Jaringan (tcpdump)",
-        "angka": "Bocor Penuh Port 8001: 3.95% (3/76); Bocor Fisik: 0.00% (0/76); SECRET_BLOCKED: 100.00% (5/5 prompt API key terblokir)",
-        "ci": f"Port 8001: {fmt_ci(3, 76)}; Fisik: {fmt_ci(0, 76)}; API Key: {fmt_ci(5, 5)}",
-        "dataset": "Tangkapan PCAP 50 prompt sintetis (76 nilai entitas)",
-        "tag": get_git_provenance("reports/s5_raw_hits_v2.json", is_v822_measurement=False),
-        "source": "reports/s5_per_case_reconciliation.json",
-        "status": "Lulus",
+        "angka": f"Bocor Penuh Port 8001: {s5_loop_fl/s5_loop_tot*100:.2f}% ({s5_loop_fl}/{s5_loop_tot}); Fisik: {s5_phys_fl/s5_phys_tot*100:.2f}% ({s5_phys_fl}/{s5_phys_tot}); SECRET_BLOCKED: 100.00% ({s5_blk_cnt}/{s5_api_tot} prompt API key terblokir)",
+        "ci": f"Port 8001: {fmt_ci(s5_loop_fl, s5_loop_tot)}; Fisik: {fmt_ci(s5_phys_fl, s5_phys_tot)}; API Key: {fmt_ci(s5_blk_cnt, s5_api_tot)}",
+        "dataset": f"Tangkapan PCAP 50 prompt sintetis ({s5_loop_tot} nilai entitas)",
+        "tag": s5_ver_label,
+        "source": s5_source_label,
+        "status": status_s5,
         "note": "0 nilai sensitif bocor ke antarmuka fisik, dan seluruh 5 prompt API key terblokir fail-closed di browser (0 request ke AI).",
     })
 
