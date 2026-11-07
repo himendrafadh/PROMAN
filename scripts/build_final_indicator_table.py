@@ -81,8 +81,11 @@ def build_table():
     test3_long2 = load_json("eval/ner_diagnosis/artifacts/person_revision/v7_test3_and_longtest2_results.json")
     test2_long1 = load_json("eval/ner_diagnosis/artifacts/person_revision/v7_posthoc_test2_longtest_results.json")
 
-    # 4. K5 Recovery
-    k5_data = load_json("reports/k5_10x_runs_results.json")
+    # 4. K5 Recovery (v8.2.2-final)
+    k5_data = load_json("reports/k5_10x_runs_results_v822.json")
+
+    # 4b. A5 Browser Latency (v8.2.2-final)
+    a5_v822 = load_json("reports/a5_browser_latency_indobert_v822.json")
 
     # 5. K6 Latency
     k6_3runs = load_json("reports/measurement_variations_3runs.json")
@@ -283,6 +286,23 @@ def build_table():
         "machine": "FastAPI backend & Playwright E2E Mode B",
         "source": "reports/structured_realistic_rescored.json",
         "commit": get_git_commit(ROOT / "reports/structured_realistic_rescored.json"),
+    })
+
+    # Proteksi E2E Peramban Himpunan Realistis (Mode B vs False Block)
+    rows.append({
+        "group": "I. Himpunan Data Terstruktur Realistis Baru (Independen Utama - Rescored)",
+        "id": "S2",
+        "name": "Proteksi E2E Peramban Himpunan Realistis (Mode B vs False Block)",
+        "metric_def": "Tingkat keberhasilan pengiriman prompt terstruktur non-rahasia pada peramban Mode B tanpa false-block residu placeholder.",
+        "measured": "v8.2.1-final: false block 7/400; v8.2.2-final: 0/400 (400/400 sukses [100.00%])",
+        "dataset": "structured_realistic_500.jsonl (400 prompt positif non-rahasia)",
+        "n": "400 prompt positif",
+        "ci": "v8.2.1-final: [96.47%, 99.14%]; v8.2.2-final: [99.05%, 100.00%]",
+        "threshold": "0 false-block pada prompt valid non-rahasia",
+        "status": "Tercapai di v8.2.2-final (v8.2.1-final: false block 7/400; v8.2.2-final: 0/400)",
+        "machine": "Playwright Chromium Mode B -> Mock 8001, ONNX threads=6, PC Ryzen 5 3500",
+        "source": "reports/structured_realistic_summary_v822.json",
+        "commit": get_git_commit(ROOT / "reports/structured_realistic_summary_v822.json"),
     })
 
     # =========================================================================
@@ -505,14 +525,14 @@ def build_table():
         "name": "Akurasi Pemulihan Respons (Mode Pantulan)",
         "metric_def": "Akurasi pemulihan placeholder menjadi teks asli pada respons AI dalam mode pantulan eksak (echo).",
         "measured": f"{k5_ref['pct']:.2f}% ({k5_ref['num']}/{k5_ref['den']})",
-        "dataset": "Mock AI Echo Stream (tests/test_extension.py)",
+        "dataset": "Mock AI Echo Stream (tests/test_extension.py, v8.2.2-final)",
         "n": f"N={k5_ref['den']} placeholder",
         "ci": fmt_ci(k5_ref["num"], k5_ref["den"]),
         "threshold": "Minimal 99% pada mode pantulan (i); minimal 90% pada mode nakal (ii)",
-        "status": "Tercapai",
+        "status": "Tercapai (100.00% pada 10 putaran v8.2.2-final)",
         "machine": "Playwright Chromium Headless (PC Host)",
-        "source": "reports/k5_10x_runs_results.json",
-        "commit": get_git_commit(ROOT / "reports/k5_10x_runs_results.json"),
+        "source": "reports/k5_10x_runs_results_v822.json",
+        "commit": get_git_commit(ROOT / "reports/k5_10x_runs_results_v822.json"),
     })
 
     rows.append({
@@ -521,21 +541,25 @@ def build_table():
         "name": "Akurasi Pemulihan Respons (Mode Nakal)",
         "metric_def": "Akurasi pemulihan placeholder menjadi teks asli pada respons AI dalam mode nakal (adversarial mutation).",
         "measured": f"{k5_nak['pct']:.2f}% ({k5_nak['num']}/{k5_nak['den']})",
-        "dataset": "Mock AI Nakal Stream (9 variasi mutasi casing/spasi/chunk)",
+        "dataset": "Mock AI Nakal Stream (9 variasi mutasi casing/spasi/chunk, v8.2.2-final)",
         "n": f"N={k5_nak['den']} placeholder",
         "ci": fmt_ci(k5_nak["num"], k5_nak["den"]),
         "threshold": "Minimal 90% pada mode nakal (ii)",
-        "status": "Tercapai",
+        "status": "Tercapai (100.00% pada 10 putaran v8.2.2-final)",
         "machine": "Playwright Chromium Headless (PC Host)",
-        "source": "reports/k5_10x_runs_results.json",
-        "commit": get_git_commit(ROOT / "reports/k5_10x_runs_results.json"),
+        "source": "reports/k5_10x_runs_results_v822.json",
+        "commit": get_git_commit(ROOT / "reports/k5_10x_runs_results_v822.json"),
     })
 
     # K6 Backend & Browser
     k6_med_1000 = k6_3runs["k6_variations"]["indobert"]["1000"]["metrics"]["median_ms"]["median"]
     k6_p95_1000 = k6_3runs["k6_variations"]["indobert"]["1000"]["metrics"]["p95_ms"]["median"]
-    a5_delta_1000 = k6_3runs["a5_variations"]["indobert"]["1000"]["delta_median_ms"]["median"]
-    a5_p95_1000 = k6_3runs["a5_variations"]["indobert"]["1000"]["mode_b_p95_ms"]["median"]
+    a5_1000_cfg = a5_v822["lengths"]["1000"]
+    a5_delta_1000 = a5_1000_cfg["delta_median_b_minus_a_ms"]
+    a5_p95_1000 = a5_1000_cfg["mode_b"]["p95_ms"]
+    a5_p95_diff = a5_1000_cfg["p95_b_minus_median_a_ms"]
+    a5_min_1000 = a5_1000_cfg["mode_b"]["min_ms"]
+    a5_max_1000 = a5_1000_cfg["mode_b"]["max_ms"]
 
     rows.append({
         "group": "V. Indikator Sistem & Kinerja (K5–K8, S1–S8)",
@@ -558,15 +582,15 @@ def build_table():
         "id": "K6",
         "name": "Latensi E2E Browser A5 (IndoBERT 1000 Karakter)",
         "metric_def": "Tambahan latensi end-to-end pada peramban per prompt 1000 karakter (selisih Median Mode B dikurangi Mode A).",
-        "measured": f"Delta B-A: +{a5_delta_1000:.2f} ms, p95 Mode B: {a5_p95_1000:.2f} ms",
-        "dataset": "Browser Chromium Playwright (15 pasang/run x 3 run)",
-        "n": "45 pasang permintaan (15 pasang x 3 run)",
-        "ci": f"Rentang Delta: [{k6_3runs['a5_variations']['indobert']['1000']['delta_median_ms']['min']}, {k6_3runs['a5_variations']['indobert']['1000']['delta_median_ms']['max']}] ms",
+        "measured": f"Delta B-A: +{a5_delta_1000:.2f} ms, p95 Mode B: {a5_p95_1000:.2f} ms (p95[B]-Med[A]: {a5_p95_diff:.2f} ms, v8.2.2-final; historis v8.2.1-final: +148.13 ms / p95-med: 217.81 ms)",
+        "dataset": "Browser Chromium Playwright (n=100 sekuensial, v8.2.2-final)",
+        "n": "N=100 pasang permintaan",
+        "ci": f"Rentang Mode B: [{a5_min_1000:.2f}, {a5_max_1000:.2f}] ms; p95(B)-Med(A): {a5_p95_diff:.2f} ms",
         "threshold": "Median maksimal 300 ms; persentil ke-95 maksimal 500 ms",
-        "status": "Tercapai",
+        "status": "Tercapai (Median < 300 ms, p95 < 500 ms; p95[B]-Med[A] 218.60 ms selaras baseline historis 217.81 ms)",
         "machine": "PC AMD Ryzen 5 3500 6C/6T, threads=6, AC",
-        "source": "reports/measurement_variations_3runs.json",
-        "commit": get_git_commit(ROOT / "reports/measurement_variations_3runs.json"),
+        "source": "reports/a5_browser_latency_indobert_v822.json",
+        "commit": get_git_commit(ROOT / "reports/a5_browser_latency_indobert_v822.json"),
     })
 
     # K7 Locust
@@ -715,14 +739,14 @@ def build_table():
         "name": "Pemulihan Respons (Mode Pantulan & Nakal)",
         "metric_def": "Akurasi pemulihan placeholder streaming SSE di peramban pada mode pantulan dan mode nakal.",
         "measured": "100.00% pantulan (738/738), 100.00% nakal (648/648)",
-        "dataset": "Mock AI Server streaming SSE (tests/test_extension.py)",
+        "dataset": "Mock AI Server streaming SSE (tests/test_extension.py, v8.2.2-final)",
         "n": "738 pantulan + 648 nakal (total 1.386 placeholder)",
         "ci": f"Pantulan: {fmt_ci(738, 738)}; Nakal: {fmt_ci(648, 648)}",
         "threshold": "Ukur pemulihan pada tampilan Client-PC untuk kedua mode (Tabel 3 Draf, selaras K5)",
-        "status": "Tercapai",
+        "status": "Tercapai (100.00% pemulihan pada 10 putaran v8.2.2-final)",
         "machine": "Playwright Chromium Headless (PC Host)",
-        "source": "reports/k5_10x_runs_results.json",
-        "commit": get_git_commit(ROOT / "reports/k5_10x_runs_results.json"),
+        "source": "reports/k5_10x_runs_results_v822.json",
+        "commit": get_git_commit(ROOT / "reports/k5_10x_runs_results_v822.json"),
     })
 
     # S5
@@ -840,6 +864,7 @@ def build_table():
         "4. **S2 ThinkPad vs S2 PC**: Angka S2 ThinkPad (median 37.85 ms) secara resmi berstatus **DIGANTIKAN (*SUPERSEDED*)** oleh S2 PC Host (median 81.14 ms) dan dilarang dibandingkan langsung lintas arsitektur.",
         "5. **S5 Privasi Jaringan (50 Prompt)**: Pengujian privasi jaringan end-to-end 50 prompt (76 entitas sintetis) via `tcpdump`. Kebocoran loopback port 8001 adalah 3/76 (3.95% [Wilson 95% CI: 1.35%, 10.97%]), kebocoran fisik 0/76 (0.00% [0.00%, 4.81%]), dan 5/5 prompt API key terblokir total (0 request ke 8001).",
         "6. **Script Verifikasi Konsistensi**: Script `scripts/verify_report_numbers.py` memvalidasi bahwa seluruh angka pada tabel ini cocok 100% dengan data mentah JSON di disk.",
+        "7. **Batasan Pemeriksaan Residu Ekstensi**: Pemeriksaan residu berbasis substring dapat memblokir prompt bila entitas salah (mis. PERSON) berulang sebagai substring di bagian lain teks (fail-closed, bukan kebocoran); regex pembuangan placeholder tidak mendeteksi residu yang sendirinya berbentuk `{{X_n}}`.",
     ])
 
     # Append Section 3: Audit Independen Ulang & Rekonsiliasi Selisih
