@@ -1,5 +1,6 @@
 import logging
 import threading
+from collections import OrderedDict
 from typing import Dict, List, NamedTuple, Optional, Tuple
 import numpy as np
 
@@ -365,6 +366,66 @@ class ApiKeyRecognizer(PatternRecognizer):
         )
 
 
+def _parse_custom_secret_patterns() -> List[Pattern]:
+    raw = os.getenv("CUSTOM_SECRET_PATTERNS", "").strip()
+    if not raw:
+        return []
+    patterns = []
+    if raw.startswith("[") and raw.endswith("]"):
+        try:
+            import json
+            items = json.loads(raw)
+            if isinstance(items, list):
+                for i, item in enumerate(items):
+                    if isinstance(item, str) and item.strip():
+                        patterns.append(Pattern(name=f"custom_secret_{i+1}", regex=item.strip(), score=0.95))
+                    elif isinstance(item, dict) and "regex" in item:
+                        patterns.append(
+                            Pattern(
+                                name=item.get("name", f"custom_secret_{i+1}"),
+                                regex=item["regex"],
+                                score=float(item.get("score", 0.95)),
+                            )
+                        )
+                return patterns
+        except Exception as e:
+            logger.warning("Gagal mem-parsing CUSTOM_SECRET_PATTERNS sebagai JSON: %s", type(e).__name__)
+
+    for i, part in enumerate(raw.split(",")):
+        clean = part.strip()
+        if clean:
+            patterns.append(Pattern(name=f"custom_secret_{i+1}", regex=clean, score=0.95))
+    return patterns
+
+
+class EnterpriseSecretRecognizer(PatternRecognizer):
+    """Recognizer kustom untuk mendeteksi kredensial/rahasia perusahaan berdasarkan pola regex dinamis."""
+
+    def __init__(self, **kwargs):
+        patterns = _parse_custom_secret_patterns()
+        if not patterns:
+            patterns = [Pattern(name="enterprise_secret_none", regex=r"(?!)", score=0.0)]
+        super().__init__(
+            supported_entity="API_KEY",
+            supported_language=LANGUAGE,
+            name=kwargs.get("name", "EnterpriseSecretRecognizer"),
+            patterns=patterns,
+            context=["api", "key", "token", "secret", "bearer", "auth", "credential", "corp", "internal"],
+        )
+
+    def analyze(self, text: str, entities: List[str], nlp_artifacts=None) -> List[RecognizerResult]:
+        if "API_KEY" not in entities:
+            return []
+        current_env = os.getenv("CUSTOM_SECRET_PATTERNS", "").strip()
+        if current_env:
+            self.patterns = _parse_custom_secret_patterns()
+        else:
+            self.patterns = [Pattern(name="enterprise_secret_none", regex=r"(?!)", score=0.0)]
+        if not self.patterns or (len(self.patterns) == 1 and self.patterns[0].name == "enterprise_secret_none"):
+            return []
+        return super().analyze(text, entities, nlp_artifacts)
+
+
 ENABLE_DETECT_SECRETS = os.getenv("ENABLE_DETECT_SECRETS", "true").lower() in ("true", "1", "yes")
 
 
@@ -472,6 +533,7 @@ for recognizer in (
     AddressRecognizer(),
     IndonesianCreditCardRecognizer(),
     ApiKeyRecognizer(),
+    EnterpriseSecretRecognizer(),
     DetectSecretsRecognizer(),
 ):
     analyzer.registry.add_recognizer(recognizer)
@@ -632,7 +694,7 @@ _AUDIT_STATS = {
     "total_requests": 0,
     "blocked_requests": 0,
     "entity_counts": {},
-    "by_conversation": {},
+    "by_conversation": OrderedDict(),
 }
 
 POLICY_ACTIONS_CONFIG = {
@@ -668,9 +730,10 @@ def _record_audit_stats(entity_types: List[str], conversation_id: Optional[str] 
         if conversation_id:
             conv_hash = hash_conversation_id(conversation_id)
             by_conv = _AUDIT_STATS["by_conversation"]
-            if conv_hash not in by_conv and len(by_conv) >= MAX_CONVERSATION_STATS:
-                oldest_key = next(iter(by_conv))
-                del by_conv[oldest_key]
+            if conv_hash in by_conv:
+                by_conv.move_to_end(conv_hash)
+            elif len(by_conv) >= MAX_CONVERSATION_STATS:
+                by_conv.popitem(last=False)
             conv_counts = by_conv.setdefault(conv_hash, {})
             for etype in entity_types:
                 conv_counts[etype] = conv_counts.get(etype, 0) + 1

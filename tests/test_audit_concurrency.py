@@ -116,3 +116,66 @@ def test_audit_stats_concurrency(servers):
     assert "PERSON" in final_stats["entity_counts"]
     assert final_stats["entity_counts"]["PERSON"] >= 50
     assert len(final_stats["by_conversation"]) == 5
+
+
+def test_audit_stats_ordered_dict_fifo_eviction():
+    """Verifies that _AUDIT_STATS['by_conversation'] is an OrderedDict and evicts oldest entries at limit."""
+    import main
+    from collections import OrderedDict
+
+    assert isinstance(main._AUDIT_STATS["by_conversation"], OrderedDict)
+    old_limit = main.MAX_CONVERSATION_STATS
+    main.MAX_CONVERSATION_STATS = 5
+
+    try:
+        main.reset_audit_stats()
+        for i in range(7):
+            main._record_audit_stats(["PERSON"], conversation_id=f"session_test_{i}")
+
+        stats = main._AUDIT_STATS["by_conversation"]
+        assert len(stats) == 5
+
+        # session_test_0 and session_test_1 must be evicted
+        h0 = main.hash_conversation_id("session_test_0")
+        h1 = main.hash_conversation_id("session_test_1")
+        h2 = main.hash_conversation_id("session_test_2")
+        h6 = main.hash_conversation_id("session_test_6")
+
+        assert h0 not in stats
+        assert h1 not in stats
+        assert h2 in stats
+        assert h6 in stats
+    finally:
+        main.MAX_CONVERSATION_STATS = old_limit
+        main.reset_audit_stats()
+
+
+def test_enterprise_secret_recognizer_custom_env_blocking(monkeypatch):
+    """Verifies that EnterpriseSecretRecognizer dynamically reads CUSTOM_SECRET_PATTERNS and triggers SECRET_BLOCKED."""
+    import main
+
+    custom_regex = r"\bCORP-SECRET-[A-Z0-9]{12}\b"
+    monkeypatch.setenv("CUSTOM_SECRET_PATTERNS", custom_regex)
+
+    test_prompt = "Tolong jaga rahasia perusahaan ini: CORP-SECRET-ABC123XYZ999 jangan sampai bocor."
+    req = main.PromptRequest(text=test_prompt)
+    resp = main.sanitize_prompt(req)
+
+    assert resp.blocked is True
+    assert resp.block_reason == "SECRET_BLOCKED"
+    assert any(ent.entity_type == "API_KEY" for ent in resp.extracted_entities)
+    assert any(pa.action == "block" for pa in resp.policy_actions)
+
+
+def test_prompt_request_max_length_validation():
+    """Verifies that PromptRequest enforces max_length=20000 characters."""
+    import main
+    from pydantic import ValidationError
+
+    # Valid input <= 20000 characters
+    valid_req = main.PromptRequest(text="A" * 20000)
+    assert len(valid_req.text) == 20000
+
+    # Invalid input > 20000 characters must raise ValidationError
+    with pytest.raises(ValidationError):
+        main.PromptRequest(text="A" * 20001)
