@@ -774,6 +774,23 @@
   // =========================================================================
   // 5.5 MAIN World XMLHttpRequest Interception (Tripwire Fail-Closed)
   // =========================================================================
+  function isMonitoredLlmTarget(targetUrl) {
+    const currentOrigin = (typeof window !== "undefined" && window.location && window.location.origin) || "";
+    const currentHref = (typeof window !== "undefined" && window.location && window.location.href) || "";
+    const fullTarget = String(targetUrl || currentHref);
+    const monitoredPatterns = [
+      /chatgpt\.com/i,
+      /claude\.ai/i,
+      /gemini\.google\.com/i,
+      /127\.0\.0\.1:8001/i,
+      /localhost:8001/i,
+      /\/api\/chat/i,
+      /\/backend-api\/conversation/i,
+      /\/completion/i,
+    ];
+    return monitoredPatterns.some((pattern) => pattern.test(fullTarget) || pattern.test(currentOrigin));
+  }
+
   const originalXHROpen = window.XMLHttpRequest.prototype.open;
   const originalXHRSend = window.XMLHttpRequest.prototype.send;
 
@@ -800,6 +817,12 @@
     } else if (body instanceof URLSearchParams) {
       bodyString = body.toString();
     } else {
+      if (isMonitoredLlmTarget(this._aips_url)) {
+        recordBlock("XHR_TRIPWIRE");
+        const adapter = getAdapter();
+        adapter.showBlockedBanner("XHR_TRIPWIRE");
+        throw new Error("AIPS_FAIL_CLOSED: UNSUPPORTED_PAYLOAD_TYPE");
+      }
       return originalXHRSend.apply(this, arguments);
     }
 
@@ -887,7 +910,13 @@
       isURLSearchParams = true;
       bodyString = rawBody.toString();
     } else {
-      // For binary or unhandled body types, pass through without altering
+      const targetUrl = typeof resource === "string" ? resource : (resource && resource.url ? resource.url : "");
+      if (isMonitoredLlmTarget(targetUrl)) {
+        recordBlock("XHR_TRIPWIRE");
+        adapter.showBlockedBanner("XHR_TRIPWIRE");
+        throw new Error("AIPS_FAIL_CLOSED: UNSUPPORTED_PAYLOAD_TYPE");
+      }
+      // For binary or unhandled body types on non-monitored targets, pass through without altering
       return originalFetch.apply(this, arguments);
     }
 
