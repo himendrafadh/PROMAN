@@ -1,0 +1,712 @@
+[
+  {
+    "run": 1,
+    "version": "v8.2.2-final",
+    "passed": true,
+    "reflect": {
+      "num": 738,
+      "den": 738,
+      "pct": 100.0
+    },
+    "nakal": {
+      "num": 648,
+      "den": 648,
+      "pct": 100.0
+    },
+    "categories": {
+      "lowercase": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      },
+      "spaces_inside": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      },
+      "missing_opening_brace": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      },
+      "missing_closing_brace": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      },
+      "trailing_punctuation": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      },
+      "markdown_wrapped": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      },
+      "adjacent_placeholders": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      },
+      "stream_start_boundary": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      },
+      "stream_end_boundary": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      }
+    }
+  },
+  {
+    "run": 2,
+    "version": "v8.2.2-final",
+    "passed": true,
+    "reflect": {
+      "num": 738,
+      "den": 738,
+      "pct": 100.0
+    },
+    "nakal": {
+      "num": 648,
+      "den": 648,
+      "pct": 100.0
+    },
+    "categories": {
+      "lowercase": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      },
+      "spaces_inside": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      },
+      "missing_opening_brace": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      },
+      "missing_closing_brace": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      },
+      "trailing_punctuation": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      },
+      "markdown_wrapped": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      },
+      "adjacent_placeholders": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      },
+      "stream_start_boundary": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      },
+      "stream_end_boundary": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      }
+    }
+  },
+  {
+    "run": 3,
+    "version": "v8.2.2-final",
+    "passed": true,
+    "reflect": {
+      "num": 738,
+      "den": 738,
+      "pct": 100.0
+    },
+    "nakal": {
+      "num": 648,
+      "den": 648,
+      "pct": 100.0
+    },
+    "categories": {
+      "lowercase": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      },
+      "spaces_inside": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      },
+      "missing_opening_brace": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      },
+      "missing_closing_brace": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      },
+      "trailing_punctuation": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      },
+      "markdown_wrapped": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      },
+      "adjacent_placeholders": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      },
+      "stream_start_boundary": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      },
+      "stream_end_boundary": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      }
+    }
+  },
+  {
+    "run": 4,
+    "version": "v8.2.2-final",
+    "passed": true,
+    "reflect": {
+      "num": 738,
+      "den": 738,
+      "pct": 100.0
+    },
+    "nakal": {
+      "num": 648,
+      "den": 648,
+      "pct": 100.0
+    },
+    "categories": {
+      "lowercase": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      },
+      "spaces_inside": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      },
+      "missing_opening_brace": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      },
+      "missing_closing_brace": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      },
+      "trailing_punctuation": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      },
+      "markdown_wrapped": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      },
+      "adjacent_placeholders": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      },
+      "stream_start_boundary": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      },
+      "stream_end_boundary": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      }
+    }
+  },
+  {
+    "run": 5,
+    "version": "v8.2.2-final",
+    "passed": true,
+    "reflect": {
+      "num": 738,
+      "den": 738,
+      "pct": 100.0
+    },
+    "nakal": {
+      "num": 648,
+      "den": 648,
+      "pct": 100.0
+    },
+    "categories": {
+      "lowercase": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      },
+      "spaces_inside": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      },
+      "missing_opening_brace": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      },
+      "missing_closing_brace": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      },
+      "trailing_punctuation": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      },
+      "markdown_wrapped": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      },
+      "adjacent_placeholders": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      },
+      "stream_start_boundary": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      },
+      "stream_end_boundary": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      }
+    }
+  },
+  {
+    "run": 6,
+    "version": "v8.2.2-final",
+    "passed": true,
+    "reflect": {
+      "num": 738,
+      "den": 738,
+      "pct": 100.0
+    },
+    "nakal": {
+      "num": 648,
+      "den": 648,
+      "pct": 100.0
+    },
+    "categories": {
+      "lowercase": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      },
+      "spaces_inside": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      },
+      "missing_opening_brace": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      },
+      "missing_closing_brace": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      },
+      "trailing_punctuation": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      },
+      "markdown_wrapped": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      },
+      "adjacent_placeholders": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      },
+      "stream_start_boundary": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      },
+      "stream_end_boundary": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      }
+    }
+  },
+  {
+    "run": 7,
+    "version": "v8.2.2-final",
+    "passed": true,
+    "reflect": {
+      "num": 738,
+      "den": 738,
+      "pct": 100.0
+    },
+    "nakal": {
+      "num": 648,
+      "den": 648,
+      "pct": 100.0
+    },
+    "categories": {
+      "lowercase": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      },
+      "spaces_inside": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      },
+      "missing_opening_brace": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      },
+      "missing_closing_brace": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      },
+      "trailing_punctuation": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      },
+      "markdown_wrapped": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      },
+      "adjacent_placeholders": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      },
+      "stream_start_boundary": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      },
+      "stream_end_boundary": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      }
+    }
+  },
+  {
+    "run": 8,
+    "version": "v8.2.2-final",
+    "passed": true,
+    "reflect": {
+      "num": 738,
+      "den": 738,
+      "pct": 100.0
+    },
+    "nakal": {
+      "num": 648,
+      "den": 648,
+      "pct": 100.0
+    },
+    "categories": {
+      "lowercase": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      },
+      "spaces_inside": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      },
+      "missing_opening_brace": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      },
+      "missing_closing_brace": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      },
+      "trailing_punctuation": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      },
+      "markdown_wrapped": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      },
+      "adjacent_placeholders": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      },
+      "stream_start_boundary": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      },
+      "stream_end_boundary": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      }
+    }
+  },
+  {
+    "run": 9,
+    "version": "v8.2.2-final",
+    "passed": true,
+    "reflect": {
+      "num": 738,
+      "den": 738,
+      "pct": 100.0
+    },
+    "nakal": {
+      "num": 648,
+      "den": 648,
+      "pct": 100.0
+    },
+    "categories": {
+      "lowercase": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      },
+      "spaces_inside": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      },
+      "missing_opening_brace": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      },
+      "missing_closing_brace": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      },
+      "trailing_punctuation": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      },
+      "markdown_wrapped": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      },
+      "adjacent_placeholders": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      },
+      "stream_start_boundary": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      },
+      "stream_end_boundary": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      }
+    }
+  },
+  {
+    "run": 10,
+    "version": "v8.2.2-final",
+    "passed": true,
+    "reflect": {
+      "num": 738,
+      "den": 738,
+      "pct": 100.0
+    },
+    "nakal": {
+      "num": 648,
+      "den": 648,
+      "pct": 100.0
+    },
+    "categories": {
+      "lowercase": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      },
+      "spaces_inside": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      },
+      "missing_opening_brace": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      },
+      "missing_closing_brace": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      },
+      "trailing_punctuation": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      },
+      "markdown_wrapped": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      },
+      "adjacent_placeholders": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      },
+      "stream_start_boundary": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      },
+      "stream_end_boundary": {
+        "num": 72,
+        "den": 72,
+        "pct": 100.0,
+        "fail": 0
+      }
+    }
+  }
+]
