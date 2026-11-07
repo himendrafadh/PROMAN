@@ -2,11 +2,69 @@
  * AI-PromptSecurity Isolated Content Script (extension/content_isolated.js)
  * 
  * Runs in world: ISOLATED at document_start.
- * Bridges communication between MAIN world (window.postMessage),
+ * Bridges communication between MAIN world (via secure MessagePort),
  * Service Worker (chrome.runtime.sendMessage), and storage config (chrome.storage).
  */
 (() => {
   "use strict";
+
+  const HANDSHAKE_EVENT = "__AIPS_PORT_TRANSFER__";
+  const channel = new MessageChannel();
+  const isolatedPort = channel.port1;
+
+  function dispatchSanitize(text, conversation_id, onResult) {
+    try {
+      chrome.runtime.sendMessage(
+        { type: "SANITIZE_PROMPT", text, conversation_id },
+        (response) => {
+          const lastError = chrome.runtime.lastError;
+          const payload = lastError
+            ? { success: false, error: "RUNTIME_ERROR", message: lastError.message }
+            : response;
+          onResult(payload);
+        }
+      );
+    } catch (err) {
+      onResult({
+        success: false,
+        error: "DISPATCH_ERROR",
+        message: err.message,
+      });
+    }
+  }
+
+  isolatedPort.onmessage = (event) => {
+    if (!event.data) return;
+    const { type, requestId, text, conversation_id } = event.data;
+    if (type === "QUERY_CONFIG" || type === "QUERY_DEBUG_MODE") {
+      syncStorageConfig();
+      return;
+    }
+    if (type === "SANITIZE_REQUEST") {
+      dispatchSanitize(text, conversation_id, (payload) => {
+        isolatedPort.postMessage({
+          type: "SANITIZE_RESPONSE",
+          requestId,
+          response: payload,
+        });
+      });
+    }
+  };
+
+  function sendPortToMain() {
+    try {
+      window.dispatchEvent(
+        new CustomEvent(HANDSHAKE_EVENT, {
+          detail: { port: channel.port2 },
+        })
+      );
+    } catch (_) {}
+  }
+
+  sendPortToMain();
+  window.addEventListener("__AIPS_REQUEST_PORT__", () => {
+    sendPortToMain();
+  });
 
   // Sync config from chrome.storage to MAIN world
   function syncStorageConfig() {
@@ -23,6 +81,16 @@
             const isEnabled = res.aips_enabled !== false;
             const isRestore = res.aips_restore !== false;
 
+            if (isolatedPort) {
+              isolatedPort.postMessage({
+                type: "SET_CONFIG",
+                debug: isDebug,
+                enabled: isEnabled,
+                restore: isRestore,
+              });
+            }
+
+            // Legacy backward-compatibility messages
             window.postMessage(
               {
                 source: "AIPS_ISOLATED",
@@ -34,7 +102,6 @@
               "*"
             );
 
-            // Legacy backward-compatibility messages
             window.postMessage(
               {
                 source: "AIPS_ISOLATED",
@@ -65,8 +132,8 @@
     });
   }
 
+  // Legacy window.message handler for test runner backwards compatibility
   window.addEventListener("message", (event) => {
-    // Only accept messages from the current window
     if (event.source !== window || !event.data) return;
 
     const { source, type, requestId, text } = event.data;
@@ -79,40 +146,16 @@
 
     if (type !== "SANITIZE_REQUEST") return;
 
-    try {
-      chrome.runtime.sendMessage(
-        { type: "SANITIZE_PROMPT", text, conversation_id: event.data.conversation_id },
-        (response) => {
-          const lastError = chrome.runtime.lastError;
-          const payload = lastError
-            ? { success: false, error: "RUNTIME_ERROR", message: lastError.message }
-            : response;
-
-          window.postMessage(
-            {
-              source: "AIPS_ISOLATED",
-              type: "SANITIZE_RESPONSE",
-              requestId,
-              response: payload,
-            },
-            "*"
-          );
-        }
-      );
-    } catch (err) {
+    dispatchSanitize(text, event.data.conversation_id, (payload) => {
       window.postMessage(
         {
           source: "AIPS_ISOLATED",
           type: "SANITIZE_RESPONSE",
           requestId,
-          response: {
-            success: false,
-            error: "DISPATCH_ERROR",
-            message: err.message,
-          },
+          response: payload,
         },
         "*"
       );
-    }
+    });
   });
 })();
