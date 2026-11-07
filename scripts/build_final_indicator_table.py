@@ -84,7 +84,8 @@ def build_table():
     # 4. K5 Recovery (v8.2.2-final)
     k5_data = load_json("reports/k5_10x_runs_results_v822.json")
 
-    # 4b. A5 Browser Latency (v8.2.2-final)
+    # 4b. A5 Browser Latency (v8.2.1-final & v8.2.2-final)
+    a5_old = load_json("reports/a5_browser_latency_indobert.json")
     a5_v822 = load_json("reports/a5_browser_latency_indobert_v822.json")
 
     # 5. K6 Latency
@@ -554,12 +555,12 @@ def build_table():
     # K6 Backend & Browser
     k6_med_1000 = k6_3runs["k6_variations"]["indobert"]["1000"]["metrics"]["median_ms"]["median"]
     k6_p95_1000 = k6_3runs["k6_variations"]["indobert"]["1000"]["metrics"]["p95_ms"]["median"]
-    a5_1000_cfg = a5_v822["lengths"]["1000"]
-    a5_delta_1000 = a5_1000_cfg["delta_median_b_minus_a_ms"]
-    a5_p95_1000 = a5_1000_cfg["mode_b"]["p95_ms"]
-    a5_p95_diff = a5_1000_cfg["p95_b_minus_median_a_ms"]
-    a5_min_1000 = a5_1000_cfg["mode_b"]["min_ms"]
-    a5_max_1000 = a5_1000_cfg["mode_b"]["max_ms"]
+    a5_old_1000 = a5_old["lengths"]["1000"]
+    a5_v822_1000 = a5_v822["lengths"]["1000"]
+    a5_delta_1000 = a5_v822_1000["delta_median_b_minus_a_ms"]
+    a5_p95_1000 = a5_v822_1000["mode_b"]["p95_ms"]
+    a5_min_1000 = a5_v822_1000["mode_b"]["min_ms"]
+    a5_max_1000 = a5_v822_1000["mode_b"]["max_ms"]
 
     rows.append({
         "group": "V. Indikator Sistem & Kinerja (K5–K8, S1–S8)",
@@ -582,12 +583,12 @@ def build_table():
         "id": "K6",
         "name": "Latensi E2E Browser A5 (IndoBERT 1000 Karakter)",
         "metric_def": "Tambahan latensi end-to-end pada peramban per prompt 1000 karakter (selisih Median Mode B dikurangi Mode A).",
-        "measured": f"Delta B-A: +{a5_delta_1000:.2f} ms, p95 Mode B: {a5_p95_1000:.2f} ms (p95[B]-Med[A]: {a5_p95_diff:.2f} ms, v8.2.2-final; historis v8.2.1-final: +148.13 ms / p95-med: 217.81 ms)",
-        "dataset": "Browser Chromium Playwright (n=100 sekuensial, v8.2.2-final)",
+        "measured": f"v8.2.1-final (resmi, sebelumnya: Mode A median {a5_old_1000['mode_a']['median_ms']:.2f} ms; Mode B−A median +{a5_old_1000['delta_median_b_minus_a_ms']:.2f} ms pada 1000 karakter) dan v8.2.2-final (Mode A median {a5_v822_1000['mode_a']['median_ms']:.2f} ms; selisih +{a5_v822_1000['delta_median_b_minus_a_ms']:.2f} ms)",
+        "dataset": "Browser Chromium Playwright (n=100 sekuensial)",
         "n": "N=100 pasang permintaan",
-        "ci": f"Rentang Mode B: [{a5_min_1000:.2f}, {a5_max_1000:.2f}] ms; p95(B)-Med(A): {a5_p95_diff:.2f} ms",
+        "ci": f"v8.2.1-final rentang: [{a5_old_1000['mode_b']['min_ms']:.2f}, {a5_old_1000['mode_b']['max_ms']:.2f}] ms; v8.2.2-final rentang: [{a5_min_1000:.2f}, {a5_max_1000:.2f}] ms; kondisi beban mesin tidak tercatat",
         "threshold": "Median maksimal 300 ms; persentil ke-95 maksimal 500 ms",
-        "status": "Tercapai (Median < 300 ms, p95 < 500 ms; p95[B]-Med[A] 218.60 ms selaras baseline historis 217.81 ms)",
+        "status": "tidak konsisten; menunggu pengukuran ulang pada mesin idle",
         "machine": "PC AMD Ryzen 5 3500 6C/6T, threads=6, AC",
         "source": "reports/a5_browser_latency_indobert_v822.json",
         "commit": get_git_commit(ROOT / "reports/a5_browser_latency_indobert_v822.json"),

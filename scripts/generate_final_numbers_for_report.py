@@ -248,6 +248,7 @@ def main():
     test3_long2 = load_json("eval/ner_diagnosis/artifacts/person_revision/v7_test3_and_longtest2_results.json")
     k5_v822 = load_json("reports/k5_10x_runs_results_v822.json")
     k6_lat = load_json("pc_r5_3500_v7_latency.json")
+    a5_old = load_json("reports/a5_browser_latency_indobert.json")
     a5_v822 = load_json("reports/a5_browser_latency_indobert_v822.json")
     k7_locust = load_json("pc_r5_3500_locust_results.json")
     s1_data = load_json("reports/s1_mode_a_500_benchmark.json")
@@ -452,18 +453,20 @@ def main():
         "note": "Median 100.01 ms dan p95 130.98 ms memenuhi batas draf median <= 300 ms dan p95 <= 500 ms.",
     })
 
-    a5_1000 = a5_v822["lengths"]["1000"]
+    # A5: DUA pengukuran berdampingan (Butir 4)
+    a5_old_1000 = a5_old["lengths"]["1000"]
+    a5_v822_1000 = a5_v822["lengths"]["1000"]
     indicators.append({
         "target_key": "K6_browser_a5",
         "id": "K6",
         "name": "Latensi E2E Browser A5 (IndoBERT 1000 Karakter)",
-        "angka": f"Delta Median: +{a5_1000['delta_median_b_minus_a_ms']:.2f} ms; p95 Mode B: {a5_1000['mode_b']['p95_ms']:.2f} ms; p95(B)-Med(A): {a5_1000['p95_b_minus_median_a_ms']:.2f} ms",
-        "ci": f"Rentang Mode B: [{a5_1000['mode_b']['min_ms']:.2f}, {a5_1000['mode_b']['max_ms']:.2f}] ms",
-        "dataset": "Browser Playwright Chromium (n=100 sekuensial)",
-        "tag": get_git_provenance("reports/a5_browser_latency_indobert_v822.json", is_v822_measurement=True),
-        "source": "reports/a5_browser_latency_indobert_v822.json",
-        "status": "Lulus",
-        "note": "Tambahan overhead peramban p95(B)-Med(A) 218.60 ms konsisten stabil terhadap baseline historis 217.81 ms (<1 ms deviasi).",
+        "angka": f"v8.2.1-final (resmi): Mode A median {a5_old_1000['mode_a']['median_ms']:.2f} ms, selisih median Mode B−A +{a5_old_1000['delta_median_b_minus_a_ms']:.2f} ms (p95 Mode B: {a5_old_1000['mode_b']['p95_ms']:.2f} ms) pada 1000 karakter; v8.2.2-final: Mode A median {a5_v822_1000['mode_a']['median_ms']:.2f} ms, selisih median Mode B−A +{a5_v822_1000['delta_median_b_minus_a_ms']:.2f} ms (p95 Mode B: {a5_v822_1000['mode_b']['p95_ms']:.2f} ms)",
+        "ci": f"v8.2.1-final rentang: [{a5_old_1000['mode_b']['min_ms']:.2f}, {a5_old_1000['mode_b']['max_ms']:.2f}] ms; v8.2.2-final rentang: [{a5_v822_1000['mode_b']['min_ms']:.2f}, {a5_v822_1000['mode_b']['max_ms']:.2f}] ms",
+        "dataset": "Browser Chromium Playwright (n=100 sekuensial)",
+        "tag": "v8.2.1-final (resmi lama) vs v8.2.2-final (baru)",
+        "source": "reports/a5_browser_latency_indobert.json & reports/a5_browser_latency_indobert_v822.json",
+        "status": "tidak konsisten; menunggu pengukuran ulang pada mesin idle",
+        "note": "Ukuran utama selisih median Mode B−A menunjukkan deviasi (+148.13 ms pada v8.2.1-final vs +206.98 ms pada v8.2.2-final); kondisi beban mesin tidak tercatat.",
     })
 
     # -------------------------------------------------------------
@@ -717,8 +720,9 @@ def main():
         "",
         "## 3. Ringkasan Status Pencapaian terhadap Target Draf Skripsi",
         "",
-        "- **Lulus Sempurna**: K1 PERSON, K1 EMAIL, K2 Terstruktur, K2 PERSON, K3 PERSON, K5 Pantulan, K5 Nakal, K6 Backend, K6 Browser A5, K7 Beban 10u & 25u, S1 Baseline, S2 E2E Realistis & TEST-3, S2 Latensi PC, S4 Pemulihan Ekstensi, S5 Trafik Jaringan, S6 Kinerja.",
+        "- **Lulus Sempurna**: K1 PERSON, K1 EMAIL, K2 Terstruktur, K2 PERSON, K3 PERSON, K5 Pantulan, K5 Nakal, K6 Backend, K7 Beban 10u & 25u, S1 Baseline, S2 E2E Realistis & TEST-3, S2 Latensi PC, S4 Pemulihan Ekstensi, S5 Trafik Jaringan, S6 Kinerja.",
         "- **Sebagian Tercapai (Dicatat Batasan Metodologis)**: K1 Realistis (9 bocor penuh NPWP format non-resmi 2-3-3-1-3-4), K4 False Positive Kontrol (45/100 prompt berubah; 15 FP struktural pada kategori 16_digit_invalid yang disamarkan konservatif dan 30 FP PERSON pada sapaan informal gaul 'Bro/Min'; 0 FP pada 85 decoy lain), S3 Kontrol (FP pada nama puitis/kosa kata langka), S7 Variasi Format (angka terbilang).",
+        "- **Tidak Konsisten (Menunggu Pengujian Idle)**: K6 / A5 Latensi E2E Browser (+148.13 ms pada v8.2.1-final vs +206.98 ms pada v8.2.2-final; kondisi beban mesin tidak tercatat).",
         "- **Belum Diuji (Manual Daring)**: K8 dan S8 (pengujian interaktif manual pada web resmi ChatGPT & Gemini sesuai panduan `docs/README-S8-MANUAL.md`).",
         "",
         "> [!NOTE]",
