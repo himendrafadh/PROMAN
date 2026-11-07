@@ -337,7 +337,7 @@
     ],
     "current_release": {
       "tag": "v8.2.2-final",
-      "commit": "HEAD",
+      "commit": "325521117c6d297ee54c8e3ea1f0a6bcfe434376",
       "policy": "Tag beku permanen tidak dapat dipindahkan (immutable tag policy). Perubahan baru hanya menghasilkan tag baru jika ada modifikasi kode sumber (main.py, extension/, tests/).",
       "tahap16_closure": {
         "verified_head_base_sha": "5c6d9cc",
