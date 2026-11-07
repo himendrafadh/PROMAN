@@ -268,7 +268,7 @@
   }
 
   // =========================================================================
-  // 3. DOM Editor Hook (Only to Read Text, Never Mutating Input)
+  // 3. DOM Editor Hook & Structural Payload Extraction (Anti-Fail-Open)
   // =========================================================================
   let capturedPromptText = "";
   let latestEditorText = "";
@@ -277,6 +277,7 @@
     const selectors = [
       "#prompt-input", // Mock Chat Page
       "#prompt-textarea", // ChatGPT
+      "form textarea",
       "div.ProseMirror[contenteditable='true']",
       "div[contenteditable='true']",
       "textarea",
@@ -285,6 +286,15 @@
     for (const sel of selectors) {
       const el = document.querySelector(sel);
       if (el) {
+        // Do not read from assistant response cards or artifact components
+        if (
+          el.closest &&
+          el.closest(
+            '.writing-card, #writing-card-area, #response-area, [data-message-author-role="assistant"], [data-message-author-role="system"], .agent-turn, .model-response'
+          )
+        ) {
+          continue;
+        }
         if (el.tagName === "TEXTAREA" || el.tagName === "INPUT") {
           const val = el.value;
           if (val && val.trim().length > 0) return val;
@@ -297,24 +307,32 @@
     return "";
   }
 
-  // Listen to input and submit events non-blockingly
-  window.addEventListener(
-    "input",
-    () => {
-      const current = readEditorText();
-      if (current) latestEditorText = current;
-    },
-    true
-  );
+  function updateLatestEditor(e) {
+    const el = e.target;
+    if (!el) return;
+    if (
+      el.closest &&
+      el.closest(
+        '.writing-card, #writing-card-area, #response-area, [data-message-author-role="assistant"], [data-message-author-role="system"], .agent-turn, .model-response'
+      )
+    ) {
+      return;
+    }
+    let text = "";
+    if (el.tagName === "TEXTAREA" || el.tagName === "INPUT") {
+      text = el.value;
+    } else if (el.isContentEditable || (el.getAttribute && el.getAttribute("contenteditable") === "true")) {
+      text = el.innerText || el.textContent;
+    }
+    if (text && text.trim().length > 0) {
+      latestEditorText = text.trim();
+    }
+  }
 
-  window.addEventListener(
-    "beforeinput",
-    () => {
-      const current = readEditorText();
-      if (current) latestEditorText = current;
-    },
-    true
-  );
+  window.addEventListener("input", updateLatestEditor, true);
+  window.addEventListener("beforeinput", updateLatestEditor, true);
+  window.addEventListener("keyup", updateLatestEditor, true);
+  window.addEventListener("change", updateLatestEditor, true);
 
   window.addEventListener(
     "keydown",
@@ -330,7 +348,7 @@
   window.addEventListener(
     "click",
     (e) => {
-      const btn = e.target.closest("button, [role='button']");
+      const btn = e.target.closest("button, [role='button'], input[type='submit']");
       if (btn) {
         const text = readEditorText() || latestEditorText;
         if (text) capturedPromptText = text;
@@ -347,6 +365,82 @@
     },
     true
   );
+
+  /**
+   * Structural Payload Detection (Bebas Ketergantungan DOM):
+   * Extracts user prompt directly from outgoing JSON or form body across ChatGPT, Claude, and Gemini formats.
+   */
+  function extractPromptFromPayload(bodyString) {
+    if (!bodyString || typeof bodyString !== "string") return null;
+    try {
+      const parsed = JSON.parse(bodyString);
+      if (parsed && typeof parsed === "object") {
+        // 1. ChatGPT format: messages array with role user and content.parts
+        if (Array.isArray(parsed.messages)) {
+          for (let i = parsed.messages.length - 1; i >= 0; i--) {
+            const msg = parsed.messages[i];
+            if (!msg) continue;
+            const isUser = (msg.author && msg.author.role === "user") || msg.role === "user";
+            if (isUser && msg.content) {
+              if (Array.isArray(msg.content.parts) && msg.content.parts.length > 0) {
+                const textParts = msg.content.parts.filter(
+                  (p) => typeof p === "string" && p.trim().length > 0
+                );
+                if (textParts.length > 0) {
+                  return textParts.join("\n");
+                }
+              } else if (typeof msg.content === "string" && msg.content.trim().length > 0) {
+                return msg.content;
+              } else if (Array.isArray(msg.content)) {
+                // Anthropic format: content: [{type: "text", text: "..."}]
+                const textBlocks = msg.content
+                  .filter((b) => b && b.type === "text" && typeof b.text === "string")
+                  .map((b) => b.text);
+                if (textBlocks.length > 0) {
+                  return textBlocks.join("\n");
+                }
+              }
+            }
+          }
+        }
+
+        // 2. Standard Chat / Claude / Copilot format: { message: "...", prompt: "...", input: "...", text: "..." }
+        if (typeof parsed.message === "string" && parsed.message.trim().length > 0) {
+          return parsed.message;
+        }
+        if (typeof parsed.prompt === "string" && parsed.prompt.trim().length > 0) {
+          return parsed.prompt;
+        }
+        if (typeof parsed.text === "string" && parsed.text.trim().length > 0) {
+          return parsed.text;
+        }
+        if (typeof parsed.input === "string" && parsed.input.trim().length > 0) {
+          return parsed.input;
+        }
+      }
+    } catch {
+      // Not plain JSON
+    }
+
+    // 3. Gemini format (URL-encoded f.req parameter)
+    if (bodyString.includes("f.req=")) {
+      try {
+        const match = bodyString.match(/(?:^|&)f\.req=([^&]+)/);
+        if (match) {
+          const outerRaw = decodeURIComponent(match[1]);
+          const outer = JSON.parse(outerRaw);
+          if (Array.isArray(outer) && typeof outer[1] === "string") {
+            const inner = JSON.parse(outer[1]);
+            if (Array.isArray(inner) && Array.isArray(inner[0]) && typeof inner[0][0] === "string") {
+              return inner[0][0];
+            }
+          }
+        }
+      } catch {}
+    }
+
+    return null;
+  }
 
   // =========================================================================
   // 4. Serialization Helpers: Multi-Format Matching & Replacement
@@ -464,43 +558,112 @@
 
   function createDesanitizingStream(placeholderMap) {
     let buffer = "";
+    let isSSE = null;
+    let pendingDeltaText = "";
     const decoder = new TextDecoder();
     const encoder = new TextEncoder();
+
+    function processSSELine(line) {
+      if (line.startsWith("data: ") && line.length > 6) {
+        const dataStr = line.slice(6).trim();
+        if (dataStr === "[DONE]") {
+          return line;
+        }
+        try {
+          const parsed = JSON.parse(dataStr);
+          if (typeof parsed.v === "string") {
+            let combined = pendingDeltaText + parsed.v;
+            pendingDeltaText = "";
+
+            const partialMatch = combined.match(/(\{\{[A-Za-z0-9_]*|\{)$/);
+            if (partialMatch) {
+              const cutIdx = combined.length - partialMatch[0].length;
+              pendingDeltaText = combined.slice(cutIdx);
+              combined = combined.slice(0, cutIdx);
+            }
+
+            parsed.v = restorePlaceholders(combined, placeholderMap);
+            return "data: " + JSON.stringify(parsed);
+          } else if (Array.isArray(parsed.blocks)) {
+            for (const b of parsed.blocks) {
+              if (b && typeof b.content === "string") {
+                b.content = restorePlaceholders(b.content, placeholderMap);
+              }
+            }
+            return "data: " + JSON.stringify(parsed);
+          }
+        } catch (e) {
+          // Fallback to text replace if JSON parse fails
+        }
+      }
+      return restorePlaceholders(line, placeholderMap);
+    }
 
     return new TransformStream({
       transform(chunk, controller) {
         buffer += decoder.decode(chunk, { stream: true });
 
-        // Check for an incomplete placeholder at the tail of the buffer
-        let safeIndex = buffer.length;
-        const lastOpenDouble = buffer.lastIndexOf("{{");
-        const lastCloseDouble = buffer.lastIndexOf("}}");
-        const lastOpenSingle = buffer.lastIndexOf("{");
-
-        let potentialOpen = -1;
-        if (lastOpenDouble !== -1 && lastOpenDouble > lastCloseDouble) {
-          potentialOpen = lastOpenDouble;
-        } else if (buffer.endsWith("{") || (lastOpenSingle !== -1 && buffer.lastIndexOf("}") < lastOpenSingle)) {
-          potentialOpen = lastOpenSingle;
+        if (isSSE === null && buffer.length > 0) {
+          isSSE =
+            buffer.startsWith("event: ") ||
+            buffer.startsWith("data: ") ||
+            buffer.includes("\ndata: ") ||
+            buffer.includes("\nevent: ");
         }
 
-        if (potentialOpen !== -1 && (buffer.length - potentialOpen) <= 60) {
-          safeIndex = potentialOpen;
-        }
+        if (isSSE) {
+          const lines = buffer.split("\n");
+          buffer = lines.pop(); // keep trailing partial line
 
-        const safePart = buffer.slice(0, safeIndex);
-        buffer = buffer.slice(safeIndex);
+          for (const l of lines) {
+            const processed = processSSELine(l) + "\n";
+            controller.enqueue(encoder.encode(processed));
+          }
+        } else {
+          // Plain text sliding buffer
+          let safeIndex = buffer.length;
+          const lastOpenDouble = buffer.lastIndexOf("{{");
+          const lastCloseDouble = buffer.lastIndexOf("}}");
+          const lastOpenSingle = buffer.lastIndexOf("{");
 
-        if (safePart) {
-          const restored = restorePlaceholders(safePart, placeholderMap);
-          controller.enqueue(encoder.encode(restored));
+          let potentialOpen = -1;
+          if (lastOpenDouble !== -1 && lastOpenDouble > lastCloseDouble) {
+            potentialOpen = lastOpenDouble;
+          } else if (buffer.endsWith("{") || (lastOpenSingle !== -1 && buffer.lastIndexOf("}") < lastOpenSingle)) {
+            potentialOpen = lastOpenSingle;
+          }
+
+          if (potentialOpen !== -1 && (buffer.length - potentialOpen) <= 60) {
+            safeIndex = potentialOpen;
+          }
+
+          const safePart = buffer.slice(0, safeIndex);
+          buffer = buffer.slice(safeIndex);
+
+          if (safePart) {
+            const restored = restorePlaceholders(safePart, placeholderMap);
+            controller.enqueue(encoder.encode(restored));
+          }
         }
       },
       flush(controller) {
-        if (buffer) {
-          const restored = restorePlaceholders(buffer, placeholderMap);
-          controller.enqueue(encoder.encode(restored));
-          buffer = "";
+        if (isSSE) {
+          if (buffer) {
+            const processed = processSSELine(buffer);
+            controller.enqueue(encoder.encode(processed));
+            buffer = "";
+          }
+          if (pendingDeltaText) {
+            const restored = restorePlaceholders(pendingDeltaText, placeholderMap);
+            controller.enqueue(encoder.encode("data: " + JSON.stringify({ v: restored }) + "\n\n"));
+            pendingDeltaText = "";
+          }
+        } else {
+          if (buffer) {
+            const restored = restorePlaceholders(buffer, placeholderMap);
+            controller.enqueue(encoder.encode(restored));
+            buffer = "";
+          }
         }
       },
     });
@@ -511,17 +674,63 @@
     if (!node) return false;
     const el = node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement;
     if (!el) return false;
-    return Boolean(
+
+    // 1. Explicitly allow AI response elements, writing cards, and artifact containers
+    if (
+      el.closest &&
       el.closest(
-        'textarea, input, [contenteditable="true"], [contenteditable=""], [contenteditable]:not([contenteditable="false"])'
+        '.writing-card, #writing-card-area, #response-area, [data-message-author-role="assistant"], [data-message-author-role="system"], .agent-turn, .model-response'
       )
-    );
+    ) {
+      return false;
+    }
+
+    // 2. Protect user prompt composer inputs
+    if (
+      el.closest &&
+      el.closest(
+        '#prompt-textarea, #prompt-input, form textarea, form input, [data-testid="chat-editor"], [data-testid="chatgpt-prompt"]'
+      )
+    ) {
+      return true;
+    }
+
+    // 3. Check activeElement if user is actively focusing a composer input
+    const active = document.activeElement;
+    if (
+      active &&
+      (active.tagName === "TEXTAREA" ||
+        active.tagName === "INPUT" ||
+        active.id === "prompt-textarea" ||
+        active.id === "prompt-input")
+    ) {
+      if (el === active || (el.closest && active.id && el.closest("#" + active.id))) {
+        return true;
+      }
+    }
+
+    // 4. Default: regular inputs or textareas are protected, but contenteditable outside composer is permitted
+    if (
+      el.closest &&
+      el.closest('textarea, input:not([type="button"]):not([type="submit"]):not([type="reset"])')
+    ) {
+      return true;
+    }
+
+    return false;
   }
 
   function scanAndRestoreDOM(node, placeholderMap) {
     if (!isRestoreEnabled()) return;
     if (!node || !placeholderMap || placeholderMap.size === 0) return;
     if (isInsideEditable(node)) return;
+
+    if (node.nodeType === Node.ELEMENT_NODE) {
+      try {
+        node.normalize();
+      } catch {}
+    }
+
     const walker = document.createTreeWalker(
       node,
       NodeFilter.SHOW_TEXT,
@@ -555,6 +764,10 @@
         for (const added of mut.addedNodes) {
           if (isInsideEditable(added)) continue;
           if (added.nodeType === Node.TEXT_NODE) {
+            const parent = added.parentElement;
+            if (parent && !isInsideEditable(parent)) {
+              try { parent.normalize(); } catch {}
+            }
             const val = added.nodeValue;
             if (val && /(?:\{\{|\{)\s*[A-Za-z_]+_[0-9]+\s*(?:\}\}|\})/i.test(val)) {
               added.nodeValue = restorePlaceholders(val, map);
@@ -566,6 +779,10 @@
       } else if (mut.type === "characterData") {
         const target = mut.target;
         if (isInsideEditable(target)) continue;
+        const parent = target.parentElement;
+        if (parent && !isInsideEditable(parent)) {
+          try { parent.normalize(); } catch {}
+        }
         const val = target.nodeValue;
         if (val && /(?:\{\{|\{)\s*[A-Za-z_]+_[0-9]+\s*(?:\}\}|\})/i.test(val)) {
           const restored = restorePlaceholders(val, map);
@@ -621,6 +838,7 @@
       capturedPromptText ||
       readEditorText() ||
       latestEditorText ||
+      extractPromptFromPayload(bodyString) ||
       ""
     ).trim();
 
@@ -668,7 +886,22 @@
       "GET"
     ).toUpperCase();
 
-    let rawBody = init.body !== undefined ? init.body : (resource && resource.body);
+    let rawBody = init.body;
+    let isRequestInstance = false;
+
+    // Handle fetch(new Request(url, init)) where resource is a Request object
+    if (resource && typeof resource === "object" && typeof resource.clone === "function") {
+      isRequestInstance = true;
+      if (rawBody === undefined) {
+        try {
+          rawBody = await resource.clone().text();
+        } catch (e) {
+          rawBody = resource.body;
+        }
+      }
+    } else if (rawBody === undefined && resource) {
+      rawBody = resource.body;
+    }
 
     // PASS-THROUGH 1: If not a POST/PUT with a body, pass through completely unchanged
     if ((method !== "POST" && method !== "PUT") || rawBody === undefined || rawBody === null) {
@@ -689,32 +922,61 @@
       return originalFetch.apply(this, arguments);
     }
 
-    // Obtain candidate prompt text from editor
-    const candidatePrompt = (
+    // Structural payload extraction (Anti-Fail-Open)
+    const structuralPrompt = extractPromptFromPayload(bodyString);
+
+    // Obtain candidate prompt text from editor, rolling snapshot, or structural payload
+    let candidatePrompt = (
       capturedPromptText ||
       readEditorText() ||
       latestEditorText ||
       ""
     ).trim();
 
-    // PASS-THROUGH 2: If editor is empty, pass through directly
-    if (!candidatePrompt) {
-      return originalFetch.apply(this, arguments);
+    if (!candidatePrompt && structuralPrompt) {
+      candidatePrompt = structuralPrompt.trim();
     }
 
     // Verify whether request body contains candidate prompt in ANY serialization form
-    const testVariants = getSerializationVariants(candidatePrompt, "__AIPS_PROBE__");
     let matchedInBody = false;
-
-    for (const { orig } of testVariants) {
-      if (bodyString.includes(orig)) {
-        matchedInBody = true;
-        break;
+    if (candidatePrompt) {
+      const testVariants = getSerializationVariants(candidatePrompt, "__AIPS_PROBE__");
+      for (const { orig } of testVariants) {
+        if (bodyString.includes(orig)) {
+          matchedInBody = true;
+          break;
+        }
       }
     }
 
-    // PASS-THROUGH 3: Request does not contain the candidate prompt (e.g. telemetry, background polling)
+    // If editor candidate did not match body but structural prompt exists, align with structural prompt
+    if (!matchedInBody && structuralPrompt) {
+      candidatePrompt = structuralPrompt.trim();
+      matchedInBody = true;
+    }
+
+    // PASS-THROUGH: If not matched and no structural prompt, check Outbound Content Tripwire before passthrough
     if (!matchedInBody) {
+      // Outbound Content Tripwire:
+      // If request carries known high-risk secrets, block fail-closed!
+      const highRiskSecretPattern = /(?:sk-ant-api03-[A-Za-z0-9_-]{20,}|sk_live_[0-9a-zA-Z]{24}|xox[baprs]-[0-9]{10,}|AKIA[0-9A-Z]{16})/;
+      if (highRiskSecretPattern.test(bodyString)) {
+        recordBlock("SECRET_BLOCKED");
+        adapter.showBlockedBanner("SECRET_BLOCKED");
+        throw new Error("AIPS_FAIL_CLOSED: SECRET_BLOCKED");
+      }
+
+      // If body carries text from user's rolling buffer into conversation/chat endpoint, fail-closed!
+      if (
+        latestEditorText &&
+        latestEditorText.length >= 8 &&
+        bodyString.includes(latestEditorText)
+      ) {
+        recordBlock("RESIDUE_AFTER_REWRITE");
+        adapter.showBlockedBanner("RESIDUE_AFTER_REWRITE");
+        throw new Error("AIPS_FAIL_CLOSED: RESIDUE_AFTER_REWRITE");
+      }
+
       return originalFetch.apply(this, arguments);
     }
 
@@ -779,6 +1041,13 @@
     if (!hasEntities && !hasWarnings) {
       recordSent(false); // Sent without modification
       capturedPromptText = "";
+      if (isRequestInstance && typeof Request === "function") {
+        try {
+          return await originalFetch.call(this, new Request(resource, init));
+        } catch {
+          return originalFetch.apply(this, arguments);
+        }
+      }
       return originalFetch.apply(this, arguments);
     }
 
@@ -876,8 +1145,18 @@
     // Record success
     recordSent(true);
 
-    // Execute original fetch with sanitized payload
-    const response = await originalFetch.call(this, resource, newInit);
+    // Execute original fetch with sanitized payload (supporting Request object)
+    let response;
+    if (isRequestInstance && typeof Request === "function") {
+      try {
+        const rewrittenRequest = new Request(resource, newInit);
+        response = await originalFetch.call(this, rewrittenRequest);
+      } catch (reqErr) {
+        response = await originalFetch.call(this, resource, newInit);
+      }
+    } else {
+      response = await originalFetch.call(this, resource, newInit);
+    }
 
     // 6. Wrap response body stream for automatic desanitization
     if (isRestoreEnabled() && response && response.body && typeof response.body.pipeThrough === "function") {
