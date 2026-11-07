@@ -404,18 +404,14 @@
           }
         }
 
-        // 2. Standard Chat / Claude / Copilot format: { message: "...", prompt: "...", input: "...", text: "..." }
-        if (typeof parsed.message === "string" && parsed.message.trim().length > 0) {
-          return parsed.message;
-        }
-        if (typeof parsed.prompt === "string" && parsed.prompt.trim().length > 0) {
-          return parsed.prompt;
-        }
-        if (typeof parsed.text === "string" && parsed.text.trim().length > 0) {
-          return parsed.text;
-        }
-        if (typeof parsed.input === "string" && parsed.input.trim().length > 0) {
-          return parsed.input;
+        // 2. Completion API payload format with explicit model/chat parameters
+        if (parsed.model || parsed.stream !== undefined || parsed.action === "next") {
+          if (typeof parsed.prompt === "string" && parsed.prompt.trim().length > 0) {
+            return parsed.prompt;
+          }
+          if (typeof parsed.input === "string" && parsed.input.trim().length > 0) {
+            return parsed.input;
+          }
         }
       }
     } catch {
@@ -675,49 +671,22 @@
     const el = node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement;
     if (!el) return false;
 
-    // 1. Explicitly allow AI response elements, writing cards, and artifact containers
+    // 1. Explicitly allow AI response elements, writing cards, and artifact containers (even if contenteditable)
     if (
       el.closest &&
       el.closest(
-        '.writing-card, #writing-card-area, #response-area, [data-message-author-role="assistant"], [data-message-author-role="system"], .agent-turn, .model-response'
+        '.writing-card, #writing-card-area, #response-area, [data-message-author-role="assistant"], [data-message-author-role="system"], .agent-turn, .model-response, [data-testid="writing-card"]'
       )
     ) {
       return false;
     }
 
-    // 2. Protect user prompt composer inputs
-    if (
-      el.closest &&
+    // 2. Protect user prompt composer inputs and general contenteditable / input elements
+    return Boolean(
       el.closest(
-        '#prompt-textarea, #prompt-input, form textarea, form input, [data-testid="chat-editor"], [data-testid="chatgpt-prompt"]'
+        'textarea, input, [contenteditable="true"], [contenteditable=""], [contenteditable]:not([contenteditable="false"])'
       )
-    ) {
-      return true;
-    }
-
-    // 3. Check activeElement if user is actively focusing a composer input
-    const active = document.activeElement;
-    if (
-      active &&
-      (active.tagName === "TEXTAREA" ||
-        active.tagName === "INPUT" ||
-        active.id === "prompt-textarea" ||
-        active.id === "prompt-input")
-    ) {
-      if (el === active || (el.closest && active.id && el.closest("#" + active.id))) {
-        return true;
-      }
-    }
-
-    // 4. Default: regular inputs or textareas are protected, but contenteditable outside composer is permitted
-    if (
-      el.closest &&
-      el.closest('textarea, input:not([type="button"]):not([type="submit"]):not([type="reset"])')
-    ) {
-      return true;
-    }
-
-    return false;
+    );
   }
 
   function scanAndRestoreDOM(node, placeholderMap) {
