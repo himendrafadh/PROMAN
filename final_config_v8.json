@@ -348,6 +348,18 @@
         "s2_e2e_v822": "PASSED (empirical re-evaluation identical to old raw results: DEV 61/508 full, TEST-3 29/492 full; 0 false blocks)",
         "scope": "Tahap 16 Perbaikan False-Block Residu Placeholder dan Tag Baru v8.2.2-final: Perbaikan minimal di extension/content_main.js dengan mengabaikan sintaks placeholder sebelum pengecekan residu entitas, pengujian TDD tests/test_residue_placeholder.py (Tes A & C gagal sebelum fix, lulus setelah fix; Tes B fail-closed tetap aman), evaluasi ulang E2E Structured Realistic ke reports/structured_realistic_summary_v822.json dan per-entity v822, evaluasi empiris S2 DEV dan TEST-3 ke reports/s2_e2e_per_entity_v822.json, penandaan status jujur S8/K8 BELUM DIUJI di tabel indikator final, dan pembaruan worktree S8 serta paket serah-terima Raihan."
       },
+      "tahap17_closure": {
+        "verified_head_base_sha": "d646d69c1e933f378087859dab9bd45d0be8e448",
+        "code_diff_vs_v8_2_1_final": "extension/content_main.js (7 baris: strip sintaks placeholder sebelum pengecekan residu), tests/test_residue_placeholder.py (tes baru); main.py 0 diff",
+        "regression_gate": "PASSED (145/145 tests passing: 142 frozen + 3 residue placeholder tests in 294.63s)",
+        "parity_1200_prompts": "PASSED (100.00% parity across 1,200 prompts: SYNTH-TEST-2, SYNTH-TEST-3, LONG-TEST, LONG-TEST-2 in reports/v7_v8_parity.json)",
+        "k5_10x_runs_v822": "PASSED (100.00% reflect [7380/7380], 100.00% nakal [6480/6480] across 10 runs in reports/k5_10x_runs_results_v822.json)",
+        "a5_browser_latency_v822": "PASSED (1000 char: +206.98 ms delta median, p95 B: 329.41 ms, p95(B)-Med(A): 218.60 ms, selaras baseline historis 217.81 ms [<1 ms deviasi] in reports/a5_browser_latency_indobert_v822.json)",
+        "s5_per_prompt_reconciliation": "PASSED (5/5 API key fail-closed blocked, 45/45 PII non-API-key passed to 8001 in reports/s5_per_case_reconciliation.json; resolves 11 vs 5 API keys discrepancy)",
+        "final_indicator_table": "PASSED (36 rows verified by scripts/verify_report_numbers.py against raw disk JSON sources)",
+        "final_numbers_for_report": "GENERATED (reports/final_numbers_for_report.md generated programmatically by scripts/generate_final_numbers_for_report.py)",
+        "scope": "Tahap 17 Regresi pada tag v8.2.2-final: Rekonsiliasi kasus per-prompt S5 (pembuktian data mentah 5/5 API key terblokir dan penyelesaian kekeliruan kutip '11 API key' dari fallback legacy 11-prompt), pengulangan resmi K5 10x runs (100.00% reflect & nakal) dan A5 latensi e2e browser (selisih p95(B)-Med(A) 218.60 ms vs 217.81 ms), pembaruan final_indicator_table.md dengan perbandingan E2E realistis berdampingan (7/400 v8.2.1-final vs 0/400 v8.2.2-final), penambahan butir batasan fail-closed residu dan token placeholder {{X_n}}, pembuatan reports/final_numbers_for_report.md otomatis dari berkas mentah untuk seluruh indikator K1-K8 dan S1-S8, serta kelulusan gerbang 145 tes dan paritas 1.200 prompt 0 diff."
+      },
       "tahap10_verification": {
         "verified_head_base_sha": "0fe64ecce710e14d00b20d9dd24e59afa0f7b014",
         "code_diff_vs_v8_2_1_final": "none (0 differences across main.py, extension/, and tests/)",

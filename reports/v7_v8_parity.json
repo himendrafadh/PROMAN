@@ -1,7 +1,7 @@
 {
-  "commit_sha": "23f4b0737a3e8ae0c3d704ac7538526a700b835a",
+  "commit_sha": "d646d69c1e933f378087859dab9bd45d0be8e448",
   "main_py_sha256": "f1b25e7a12f897acfdfe1594a8d994b25911791529344258925bdaeaffb3219d",
-  "timestamp": "2026-11-06T05:56:11.520248+00:00",
+  "timestamp": "2026-11-07T03:08:08.846377+00:00",
   "methodology": "Normalized (entity_type, start, end, value) for PERSON, NIK, PHONE, EMAIL, NPWP, ADDRESS, SHA256 hashed per prompt.",
   "datasets": {
     "SYNTH-TEST-2": {
