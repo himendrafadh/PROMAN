@@ -124,6 +124,10 @@ reports/
 !/reports/control_analysis_and_nik_validation.md
 !/reports/npwp_regex_analysis.md
 !/reports/e2e_failure_diagnosis.md
+!/reports/k5_10x_runs_results_v822.json
+!/reports/a5_browser_latency_indobert_v822.json
+!/reports/s5_per_case_reconciliation.json
+!/reports/final_numbers_for_report.md
 
 # ==========================================
 # IDEs & Editors
