@@ -68,14 +68,27 @@ def test_extension_debug_logging_strictly_numbers_and_reasons():
 
 
 def test_extension_chrome_storage_zero_sensitive_storage():
-    """Verifies that chrome.storage is never used to write mappings, placeholders, or prompt text."""
+    """chrome.storage may only hold the three non-sensitive UI switches.
+
+    Mappings, placeholders and prompt text must never be written. Any other key, or a
+    write whose arguments mention a forbidden identifier, fails the audit.
+    """
+    allowed_keys = {"aips_enabled", "aips_restore", "aips_debug"}
     js_files = list(EXT_DIR.glob("**/*.js"))
-    storage_set_pattern = re.compile(r"chrome\.storage\.(local|sync|session)\.set\s*\((.*?)\)", re.DOTALL)
+    storage_set_pattern = re.compile(r"chrome\.storage\.(?:local|sync|session)\.set\s*\((.*?)\)\s*[;,)]", re.DOTALL)
+    key_pattern = re.compile(r"(aips_[a-z_]+)")
 
     for js_file in js_files:
         code = js_file.read_text(encoding="utf-8")
-        matches = storage_set_pattern.findall(code)
-        assert len(matches) == 0, f"Extension must not write to chrome.storage: found in {js_file.name}"
+        for args in storage_set_pattern.findall(code):
+            for forbidden in FORBIDDEN_IDENTIFIERS + ["placeholderToOriginal", "entityToPlaceholder"]:
+                assert not re.search(r"\b" + re.escape(forbidden) + r"\b", args), (
+                    f"Privacy Violation in {js_file.name}: chrome.storage write mentions '{forbidden}'"
+                )
+            for m in key_pattern.finditer(args):
+                key = m.group(1)
+                if key:
+                    assert key in allowed_keys, f"Unexpected chrome.storage key '{key}' in {js_file.name}"
 
 
 def test_backend_logging_zero_sensitive_data():

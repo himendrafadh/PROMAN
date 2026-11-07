@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Privacy Shield</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <main>
+    <header>
+      <div class="title">
+        <span class="name">Privacy Shield</span>
+        <span id="status-line" class="sub">Memeriksa…</span>
+      </div>
+      <span id="status-pill" class="pill" role="status">…</span>
+    </header>
+
+    <label class="row" for="toggle-enabled">
+      <span>Lindungi prompt</span>
+      <span class="switch"><input id="toggle-enabled" type="checkbox" /><i></i></span>
+    </label>
+    <label class="row" for="toggle-restore">
+      <span>Pulihkan jawaban otomatis</span>
+      <span class="switch"><input id="toggle-restore" type="checkbox" /><i></i></span>
+    </label>
+    <label class="row" for="toggle-debug">
+      <span>Mode debug</span>
+      <span class="switch"><input id="toggle-debug" type="checkbox" /><i></i></span>
+    </label>
+
+    <div class="actions">
+      <button id="btn-restore" class="btn primary" type="button">Pulihkan sekarang</button>
+      <button id="btn-clear" class="btn" type="button">Hapus</button>
+    </div>
+    <p id="restore-feedback" class="feedback" aria-live="polite"></p>
+
+    <dl class="stats">
+      <div><dt>Entitas</dt><dd id="stat-mapped">–</dd></div>
+      <div><dt>Dikirim</dt><dd id="stat-sent">–</dd></div>
+      <div><dt>Disamarkan</dt><dd id="stat-replaced">–</dd></div>
+      <div><dt>Diblokir</dt><dd id="stat-blocked">–</dd></div>
+    </dl>
+
+    <footer><span id="foot-version">v–</span> · diproses lokal</footer>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>

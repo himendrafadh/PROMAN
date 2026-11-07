@@ -33,9 +33,46 @@
     }
   }
 
+  // Popup <-> page bridge. The popup only ever receives counts, never values.
+  const POPUP_TO_MAIN = {
+    AIPS_POPUP_STATE: "PAGE_STATE_REQUEST",
+    AIPS_POPUP_RESTORE: "RESTORE_NOW_REQUEST",
+    AIPS_POPUP_CLEAR: "CLEAR_MAP_REQUEST",
+  };
+  const pendingPopup = new Map();
+
+  try {
+    chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+      if (!message || sender.id !== chrome.runtime.id) return false;
+      const mainType = POPUP_TO_MAIN[message.type];
+      if (!mainType) return false;
+
+      const requestId = "popup_" + Math.random().toString(36).slice(2, 11);
+      const timer = setTimeout(() => {
+        if (pendingPopup.delete(requestId)) sendResponse({ ok: false });
+      }, 2000);
+      pendingPopup.set(requestId, (payload) => {
+        clearTimeout(timer);
+        sendResponse(payload);
+      });
+      isolatedPort.postMessage({ type: mainType, requestId });
+      // Fallback when the MessagePort handshake did not reach the page world.
+      window.postMessage({ source: "AIPS_ISOLATED", type: mainType, requestId }, "*");
+      return true; // async response
+    });
+  } catch (_) {}
+
   isolatedPort.onmessage = (event) => {
     if (!event.data) return;
     const { type, requestId, text, conversation_id } = event.data;
+    if (type === "POPUP_RESPONSE" && requestId) {
+      const done = pendingPopup.get(requestId);
+      if (done) {
+        pendingPopup.delete(requestId);
+        done({ ok: true, ...(event.data.payload || {}) });
+      }
+      return;
+    }
     if (type === "QUERY_CONFIG" || type === "QUERY_DEBUG_MODE") {
       syncStorageConfig();
       return;
@@ -138,6 +175,15 @@
 
     const { source, type, requestId, text } = event.data;
     if (source !== "AIPS_MAIN") return;
+
+    if (type === "POPUP_RESPONSE" && requestId) {
+      const done = pendingPopup.get(requestId);
+      if (done) {
+        pendingPopup.delete(requestId);
+        done({ ok: true, ...(event.data.payload || {}) });
+      }
+      return;
+    }
 
     if (type === "QUERY_CONFIG" || type === "QUERY_DEBUG_MODE") {
       syncStorageConfig();

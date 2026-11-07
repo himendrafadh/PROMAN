@@ -54,7 +54,7 @@ MAX_SEGMENT_SIZE = 500
 # Web origins (ChatGPT, Claude, Gemini, localhost) and wildcard extension regex are disallowed.
 ALLOWED_EXTENSION_IDS = [
     ext_id.strip()
-    for ext_id in os.getenv("ALLOWED_EXTENSION_IDS", "abcdefghijklmnopqrstuvwxyz").split(",")
+    for ext_id in os.getenv("ALLOWED_EXTENSION_IDS", "aocfjkanlkpekijgbbdoecepmdogkfcc").split(",")
     if ext_id.strip()
 ]
 ALLOWED_CORS_ORIGINS = [f"chrome-extension://{ext_id}" for ext_id in ALLOWED_EXTENSION_IDS]
@@ -1214,7 +1214,7 @@ def sanitize_prompt(request: PromptRequest):
                 pipe, per_indices, org_loc_indices = _get_hf_pipe_components()
 
                 candidates = list(structured_results)
-                if pipe is not None:
+                if pipe:
                     safe_batch_size = min(len(seg_texts), 16)
                     with _INFERENCE_SEMAPHORE, torch.inference_mode():
                         seg_preds = pipe(seg_texts, batch_size=safe_batch_size)
@@ -1256,7 +1256,12 @@ def sanitize_prompt(request: PromptRequest):
 
                 # C. P3 Recovery for segments using captured chunks
                 collected = getattr(_REQUEST_STATE, "collected_chunks", [])
-                if PERSON_RECOVERY_THRESHOLD > 0.0 and len(collected) == len(segments):
+                if (
+                    PERSON_RECOVERY_THRESHOLD > 0.0
+                    and per_indices
+                    and org_loc_indices is not None
+                    and len(collected) == len(segments)
+                ):
                     for k, (seg_start, seg_end, seg_txt) in enumerate(segments):
                         chunk = collected[k]
                         logits = chunk.logits[0] if chunk.logits.dim() == 3 else chunk.logits
@@ -1342,7 +1347,7 @@ def sanitize_prompt(request: PromptRequest):
 
         if is_blocked:
             return PromptResponse(
-                original_text=request.text,
+                original_text="",
                 masked_text="",
                 extracted_entities=[
                     DetectedEntity(
@@ -1377,6 +1382,17 @@ def sanitize_prompt(request: PromptRequest):
         _REQUEST_STATE.active_text = None
         _REQUEST_STATE.collected_chunks = None
         _REQUEST_STATE.cache = None
+
+
+@app.get("/health")
+def get_health():
+    """Liveness probe for the extension popup. Returns no prompt data."""
+    return {
+        "status": "ok",
+        "engine": "onnx" if (_ONNX_SESSION is not None and INFERENCE_BACKEND == "onnx") else (
+            "torch" if PERSON_ENGINE == PERSON_MODEL else "spacy"
+        ),
+    }
 
 
 @app.get("/audit/stats")

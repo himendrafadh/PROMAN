@@ -61,10 +61,6 @@
     },
   };
 
-  function isDebug() {
-    return isDebugActive || !!window.__AIPS_DEBUG__;
-  }
-
   function logDebugStats() {
     if (!isDebug()) return;
     // Log strictly numbers and reason codes - ZERO prompt text or entity values!
@@ -106,7 +102,9 @@
     isolatedMainPort.onmessage = (event) => {
       if (!event.data) return;
       const { type, requestId, response, debug, enabled, restore } = event.data;
-      if (type === "SET_CONFIG") {
+      if (type === "PAGE_STATE_REQUEST" || type === "RESTORE_NOW_REQUEST" || type === "CLEAR_MAP_REQUEST") {
+        answerPopupRequest(type, requestId);
+      } else if (type === "SET_CONFIG") {
         isDebugActive = !!debug;
         isAipsEnabled = enabled !== false;
         isAipsRestore = restore !== false;
@@ -118,6 +116,26 @@
         }
       }
     };
+  }
+
+  // Popup requests. Replies carry counts only; entity values never leave this world.
+  function answerPopupRequest(type, requestId) {
+    if (!requestId) return;
+    const payload = {};
+    if (type === "RESTORE_NOW_REQUEST") {
+      payload.restored = restoreWholePage();
+    } else if (type === "CLEAR_MAP_REQUEST") {
+      conversationState.reset();
+      payload.cleared = true;
+    }
+    payload.mapped = conversationState.placeholderToOriginal.size;
+    payload.sent = debugMetrics.total_sent;
+    payload.replaced = debugMetrics.successfully_replaced;
+    payload.blocked = Object.values(debugMetrics.blocked_reasons).reduce((a, b) => a + b, 0);
+    if (isolatedMainPort) {
+      isolatedMainPort.postMessage({ type: "POPUP_RESPONSE", requestId, payload });
+    }
+    window.postMessage({ source: "AIPS_MAIN", type: "POPUP_RESPONSE", requestId, payload }, "*");
   }
 
   window.addEventListener(
@@ -137,6 +155,11 @@
   window.addEventListener("message", (event) => {
     if (event.source !== window || !event.data) return;
     if (event.data.source === "AIPS_ISOLATED") {
+      const t = event.data.type;
+      if (t === "PAGE_STATE_REQUEST" || t === "RESTORE_NOW_REQUEST" || t === "CLEAR_MAP_REQUEST") {
+        answerPopupRequest(t, event.data.requestId);
+        return;
+      }
       if (event.data.type === "SET_CONFIG") {
         isDebugActive = !!event.data.debug;
         isAipsEnabled = event.data.enabled !== false;
@@ -270,15 +293,34 @@
 
   // SPA navigation tracking and state cleanup
   let activeConversationId = getConversationId();
+  let activePathname = window.location.pathname;
+
+  // A brand-new chat lives at a root-like path until the first reply is created,
+  // then the site rewrites the URL to /c/<id>, /chat/<id>, /app/<id>, ...
+  function isNewChatPath(pathname) {
+    return /^\/(?:new|app|chat)?\/?$/.test(pathname || "/");
+  }
 
   function checkUrlChangeAndResetState() {
     const currentId = getConversationId();
-    if (currentId !== activeConversationId) {
-      activeConversationId = currentId;
-      conversationState.reset();
-      capturedPromptText = "";
-      latestEditorText = "";
-    }
+    if (currentId === activeConversationId) return;
+
+    const previousPath = activePathname;
+    activeConversationId = currentId;
+    activePathname = window.location.pathname;
+
+    // New chat -> its own freshly created conversation URL is the SAME conversation:
+    // keep the mapping, otherwise the first reply loses its restoration and numbering
+    // restarts at 1 while the AI still sees the old placeholders.
+    const adoptedNewChat =
+      isNewChatPath(previousPath) &&
+      !isNewChatPath(activePathname) &&
+      conversationState.placeholderToOriginal.size > 0;
+    if (adoptedNewChat) return;
+
+    conversationState.reset();
+    capturedPromptText = "";
+    latestEditorText = "";
   }
 
   const originalPushState = window.history.pushState;
@@ -629,129 +671,132 @@
   // =========================================================================
   // 5. Response Stream & DOM Desanitization
   // =========================================================================
-  function restorePlaceholders(text, placeholderMap) {
-    if (!text || !placeholderMap || placeholderMap.size === 0) return text;
+  // Restores {{TYPE_N}} placeholders. When escapeJson is true the restored value is
+  // JSON-string-escaped, so values containing quotes, backslashes or newlines cannot
+  // corrupt a JSON / SSE response body.
+  function restorePlaceholders(text, placeholderMap, escapeJson = false) {
+    if (!text || !placeholderMap) return text;
+    const isMap = placeholderMap instanceof Map;
+    const size = isMap ? placeholderMap.size : Object.keys(placeholderMap).length;
+    if (size === 0) return text;
+
     // Match {{TYPE_INDEX}} with optional whitespace, case variations, or missing one brace
     return text.replace(/(?:\{\{|\{)\s*([A-Za-z_]+_[0-9]+)\s*(?:\}\}|\})/gi, (match, inner) => {
       const normalizedKey = "{{" + inner.replace(/\s+/g, "").toUpperCase() + "}}";
-      if (placeholderMap.has(normalizedKey)) {
-        return placeholderMap.get(normalizedKey);
+      let value;
+      if (isMap) {
+        if (placeholderMap.has(normalizedKey)) value = placeholderMap.get(normalizedKey);
+      } else if (Object.prototype.hasOwnProperty.call(placeholderMap, normalizedKey)) {
+        value = placeholderMap[normalizedKey];
       }
-      return match;
+      if (typeof value !== "string") return match;
+      return escapeJson ? JSON.stringify(value).slice(1, -1) : value;
     });
   }
 
-  function createDesanitizingStream(placeholderMap) {
-    let buffer = "";
-    let isSSE = null;
-    let pendingDeltaText = "";
-    const decoder = new TextDecoder();
-    const encoder = new TextEncoder();
+  // Only textual bodies may be rewritten. Binary payloads (images, protobuf, audio)
+  // would be corrupted by a UTF-8 decode/encode round trip.
+  function isTextualResponse(response) {
+    const type = ((response.headers && response.headers.get("content-type")) || "").toLowerCase();
+    return /(?:text\/|json|event-stream|x-ndjson|javascript|xml)/.test(type);
+  }
 
-    function processSSELine(line) {
-      if (line.startsWith("data: ") && line.length > 6) {
-        const dataStr = line.slice(6).trim();
-        if (dataStr === "[DONE]") {
-          return line;
-        }
-        try {
-          const parsed = JSON.parse(dataStr);
-          if (typeof parsed.v === "string") {
-            let combined = pendingDeltaText + parsed.v;
-            pendingDeltaText = "";
+  function isJsonLikeResponse(response) {
+    const type = ((response.headers && response.headers.get("content-type")) || "").toLowerCase();
+    return /(?:json|event-stream|x-ndjson)/.test(type);
+  }
 
-            const partialMatch = combined.match(/(\{\{[A-Za-z0-9_]*|\{)$/);
-            if (partialMatch) {
-              const cutIdx = combined.length - partialMatch[0].length;
-              pendingDeltaText = combined.slice(cutIdx);
-              combined = combined.slice(0, cutIdx);
-            }
-
-            parsed.v = restorePlaceholders(combined, placeholderMap);
-            return "data: " + JSON.stringify(parsed);
-          } else if (Array.isArray(parsed.blocks)) {
-            for (const b of parsed.blocks) {
-              if (b && typeof b.content === "string") {
-                b.content = restorePlaceholders(b.content, placeholderMap);
-              }
-            }
-            return "data: " + JSON.stringify(parsed);
-          }
-        } catch (e) {
-          // Fallback to text replace if JSON parse fails
-        }
-      }
-      return restorePlaceholders(line, placeholderMap);
+  /**
+   * Desanitizes response body streams (including SSE / Server-Sent Events from ChatGPT).
+   * Reads stream using getReader() and TextDecoder, buffers chunks to handle split placeholders,
+   * restores original entity values via mapping dictionary, and enqueues TextEncoder-encoded chunks.
+   */
+  function createDesanitizedResponse(response, placeholderMap) {
+    if (!response || !response.body || typeof response.body.getReader !== "function") {
+      return response;
     }
 
-    return new TransformStream({
-      transform(chunk, controller) {
-        buffer += decoder.decode(chunk, { stream: true });
+    if (!isTextualResponse(response)) {
+      return response;
+    }
+    const escapeJson = isJsonLikeResponse(response);
 
-        if (isSSE === null && buffer.length > 0) {
-          isSSE =
-            buffer.startsWith("event: ") ||
-            buffer.startsWith("data: ") ||
-            buffer.includes("\ndata: ") ||
-            buffer.includes("\nevent: ");
-        }
+    const reader = response.body.getReader();
+    const decoder = new TextDecoder();
+    const encoder = new TextEncoder();
+    let buffer = "";
 
-        if (isSSE) {
-          const lines = buffer.split("\n");
-          buffer = lines.pop(); // keep trailing partial line
+    const stream = new ReadableStream({
+      async start(controller) {
+        try {
+          while (true) {
+            const { done, value } = await reader.read();
+            if (done) {
+              buffer += decoder.decode();
+              if (buffer.length > 0) {
+                const restored = restorePlaceholders(buffer, placeholderMap, escapeJson);
+                controller.enqueue(encoder.encode(restored));
+                buffer = "";
+              }
+              controller.close();
+              break;
+            }
 
-          for (const l of lines) {
-            const processed = processSSELine(l) + "\n";
-            controller.enqueue(encoder.encode(processed));
+            buffer += decoder.decode(value, { stream: true });
+
+            // Handle potential placeholder split across chunk boundaries (e.g. {{PER ... SON_1}})
+            let safeIndex = buffer.length;
+            const partialMatch = buffer.match(/(?:\{\{|\{)[A-Za-z0-9_\s]*\}?$/);
+            if (partialMatch && !buffer.endsWith("}}") && partialMatch[0].length <= 60) {
+              safeIndex = buffer.length - partialMatch[0].length;
+            }
+
+            if (safeIndex > 0) {
+              const safePart = buffer.slice(0, safeIndex);
+              buffer = buffer.slice(safeIndex);
+              const restored = restorePlaceholders(safePart, placeholderMap, escapeJson);
+              controller.enqueue(encoder.encode(restored));
+            }
           }
-        } else {
-          // Plain text sliding buffer
-          let safeIndex = buffer.length;
-          const lastOpenDouble = buffer.lastIndexOf("{{");
-          const lastCloseDouble = buffer.lastIndexOf("}}");
-          const lastOpenSingle = buffer.lastIndexOf("{");
-
-          let potentialOpen = -1;
-          if (lastOpenDouble !== -1 && lastOpenDouble > lastCloseDouble) {
-            potentialOpen = lastOpenDouble;
-          } else if (buffer.endsWith("{") || (lastOpenSingle !== -1 && buffer.lastIndexOf("}") < lastOpenSingle)) {
-            potentialOpen = lastOpenSingle;
-          }
-
-          if (potentialOpen !== -1 && (buffer.length - potentialOpen) <= 60) {
-            safeIndex = potentialOpen;
-          }
-
-          const safePart = buffer.slice(0, safeIndex);
-          buffer = buffer.slice(safeIndex);
-
-          if (safePart) {
-            const restored = restorePlaceholders(safePart, placeholderMap);
-            controller.enqueue(encoder.encode(restored));
-          }
+        } catch (err) {
+          controller.error(err);
+        } finally {
+          reader.releaseLock();
         }
       },
-      flush(controller) {
-        if (isSSE) {
-          if (buffer) {
-            const processed = processSSELine(buffer);
-            controller.enqueue(encoder.encode(processed));
-            buffer = "";
-          }
-          if (pendingDeltaText) {
-            const restored = restorePlaceholders(pendingDeltaText, placeholderMap);
-            controller.enqueue(encoder.encode("data: " + JSON.stringify({ v: restored }) + "\n\n"));
-            pendingDeltaText = "";
-          }
-        } else {
-          if (buffer) {
-            const restored = restorePlaceholders(buffer, placeholderMap);
-            controller.enqueue(encoder.encode(restored));
-            buffer = "";
-          }
-        }
+      cancel(reason) {
+        return reader.cancel(reason);
       },
     });
+
+    const headers = new Headers(response.headers);
+    headers.delete("content-length");
+
+    return new Response(stream, {
+      status: response.status,
+      statusText: response.statusText,
+      headers: headers,
+    });
+  }
+
+  function wrapResponseWithDesanitizer(response) {
+    if (
+      isRestoreEnabled() &&
+      response &&
+      response.body &&
+      conversationState.placeholderToOriginal &&
+      conversationState.placeholderToOriginal.size > 0
+    ) {
+      try {
+        return createDesanitizedResponse(
+          response,
+          conversationState.placeholderToOriginal
+        );
+      } catch (streamErr) {
+        return response;
+      }
+    }
+    return response;
   }
 
   // MutationObserver for DOM Desanitization
@@ -780,10 +825,16 @@
 
   let isRestoringDOM = false;
 
-  function scanAndRestoreDOM(node, placeholderMap) {
-    if (!isRestoreEnabled()) return;
-    if (!node || !placeholderMap || placeholderMap.size === 0) return;
-    if (isInsideEditable(node)) return;
+  const PLACEHOLDER_TEST = /(?:\{\{|\{)\s*[A-Za-z_]+_[0-9]+\s*(?:\}\}|\})/i;
+  const PLACEHOLDER_GLOBAL = /(?:\{\{|\{)\s*[A-Za-z_]+_[0-9]+\s*(?:\}\}|\})/gi;
+
+  // Returns the number of placeholders restored. `force` bypasses the auto-restore
+  // switch so the popup's manual "restore now" works even when auto-restore is off.
+  function scanAndRestoreDOM(node, placeholderMap, force = false) {
+    if (!force && !isRestoreEnabled()) return 0;
+    if (!node || !placeholderMap || placeholderMap.size === 0) return 0;
+    if (isInsideEditable(node)) return 0;
+    let restoredCount = 0;
 
     const walker = document.createTreeWalker(
       node,
@@ -799,12 +850,26 @@
     let textNode;
     while ((textNode = walker.nextNode())) {
       const val = textNode.nodeValue;
-      if (val && /(?:\{\{|\{)\s*[A-Za-z_]+_[0-9]+\s*(?:\}\}|\})/i.test(val)) {
+      if (val && PLACEHOLDER_TEST.test(val)) {
         const restored = restorePlaceholders(val, placeholderMap);
         if (restored !== val) {
+          restoredCount += (val.match(PLACEHOLDER_GLOBAL) || []).length;
           textNode.nodeValue = restored;
         }
       }
+    }
+    return restoredCount;
+  }
+
+  // Manual restore from the popup: scan the whole page once.
+  function restoreWholePage() {
+    const map = conversationState.placeholderToOriginal;
+    if (!document.body || !map || map.size === 0) return 0;
+    isRestoringDOM = true;
+    try {
+      return scanAndRestoreDOM(document.body, map, true);
+    } finally {
+      isRestoringDOM = false;
     }
   }
 
@@ -1150,14 +1215,17 @@
     if (!hasEntities && !hasWarnings) {
       recordSent(false); // Sent without modification
       capturedPromptText = "";
+      let resp;
       if (isRequestInstance && typeof Request === "function") {
         try {
-          return await originalFetch.call(this, new Request(resource, init));
+          resp = await originalFetch.call(this, new Request(resource, init));
         } catch {
-          return originalFetch.apply(this, arguments);
+          resp = await originalFetch.apply(this, arguments);
         }
+      } else {
+        resp = await originalFetch.apply(this, arguments);
       }
-      return originalFetch.apply(this, arguments);
+      return wrapResponseWithDesanitizer(resp);
     }
 
     // 1. Multi-turn conversation mapping & renumbering
@@ -1268,23 +1336,6 @@
     }
 
     // 6. Wrap response body stream for automatic desanitization
-    if (isRestoreEnabled() && response && response.body && typeof response.body.pipeThrough === "function") {
-      try {
-        const desanitizingStream = createDesanitizingStream(
-          conversationState.placeholderToOriginal
-        );
-        const transformedBody = response.body.pipeThrough(desanitizingStream);
-        return new Response(transformedBody, {
-          status: response.status,
-          statusText: response.statusText,
-          headers: response.headers,
-        });
-      } catch (streamErr) {
-        // Fallback to original response if streaming transform is unsupported
-        return response;
-      }
-    }
-
-    return response;
+    return wrapResponseWithDesanitizer(response);
   };
 })();

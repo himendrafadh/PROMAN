@@ -62,7 +62,11 @@ AI Prompt Security/
 ├── .gitignore
 ├── extension/
 │   ├── manifest.json
-│   └── content.js
+│   ├── background.js
+│   ├── content_main.js
+│   ├── content_isolated.js
+│   ├── ui/
+│   └── popup/
 ├── skrip_dataset.py
 ├── dataset_sintetis.csv
 └── dataset_indonlu.py
@@ -143,6 +147,21 @@ NPWP [ID_NPWP], dan hubungi via wa [ID_PHONE].
 ```
 
 7. Saat respons AI muncul, placeholder dikembalikan menjadi nilai asli hanya di tampilan browser.
+
+---
+
+## 4. Popup Ekstensi & Pemulihan Respons
+
+Klik ikon ekstensi untuk membuka popup bergaya Apple (mendukung mode terang dan gelap):
+
+- **Lindungi prompt**: aktif/nonaktifkan penyamaran.
+- **Pulihkan otomatis**: nilai asli ditampilkan kembali di jawaban AI, hanya di layarmu.
+- **Pulihkan respons sekarang**: pindai ulang halaman dan pulihkan placeholder yang masih tersisa, bahkan saat pemulihan otomatis mati.
+- **Hapus pemetaan**: buang pemetaan placeholder percakapan dari memori tab.
+- **Ringkasan sesi**: jumlah prompt dikirim, disamarkan, dan diblokir di tab aktif.
+- Popup hanya menerima angka. Nilai asli dan teks prompt tidak pernah keluar dari halaman.
+
+Pemetaan tetap hanya di memori tab dan hilang saat halaman dimuat ulang.
 
 ---
 

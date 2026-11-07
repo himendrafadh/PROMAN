@@ -830,7 +830,7 @@ def test_b3_cors_restriction(servers):
     client = TestClient(api_module.app)
 
     # 1. Configured authorized extension origin -> Allowed
-    auth_origin = "chrome-extension://abcdefghijklmnopqrstuvwxyz"
+    auth_origin = api_module.ALLOWED_CORS_ORIGINS[0]
     r_ext = client.get("/audit/stats", headers={"Origin": auth_origin})
     assert r_ext.headers.get("access-control-allow-origin") == auth_origin
 
