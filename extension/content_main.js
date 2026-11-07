@@ -268,6 +268,39 @@
     }
   }
 
+  // SPA navigation tracking and state cleanup
+  let activeConversationId = getConversationId();
+
+  function checkUrlChangeAndResetState() {
+    const currentId = getConversationId();
+    if (currentId !== activeConversationId) {
+      activeConversationId = currentId;
+      conversationState.reset();
+      capturedPromptText = "";
+      latestEditorText = "";
+    }
+  }
+
+  const originalPushState = window.history.pushState;
+  if (typeof originalPushState === "function") {
+    window.history.pushState = function () {
+      const result = originalPushState.apply(this, arguments);
+      checkUrlChangeAndResetState();
+      return result;
+    };
+  }
+
+  const originalReplaceState = window.history.replaceState;
+  if (typeof originalReplaceState === "function") {
+    window.history.replaceState = function () {
+      const result = originalReplaceState.apply(this, arguments);
+      checkUrlChangeAndResetState();
+      return result;
+    };
+  }
+
+  window.addEventListener("popstate", checkUrlChangeAndResetState);
+
   function requestSanitize(text) {
     return new Promise((resolve, reject) => {
       const requestId = "aips_" + Math.random().toString(36).slice(2, 11);
