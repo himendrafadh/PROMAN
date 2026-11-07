@@ -21,7 +21,7 @@ _INFERENCE_SEMAPHORE = threading.Semaphore(4)
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from presidio_analyzer import AnalyzerEngine, EntityRecognizer, Pattern, PatternRecognizer, RecognizerResult
 from presidio_analyzer.nlp_engine import NlpEngineProvider
 from presidio_anonymizer import AnonymizerEngine
@@ -598,7 +598,7 @@ _STRUCTURED_RECOGNIZERS = [
 # DATA MODELS (Request & Response API)
 # =====================================================================
 class PromptRequest(BaseModel):
-    text: str
+    text: str = Field(..., max_length=20000)
     conversation_id: Optional[str] = None
 
 
