@@ -745,16 +745,12 @@
     );
   }
 
+  let isRestoringDOM = false;
+
   function scanAndRestoreDOM(node, placeholderMap) {
     if (!isRestoreEnabled()) return;
     if (!node || !placeholderMap || placeholderMap.size === 0) return;
     if (isInsideEditable(node)) return;
-
-    if (node.nodeType === Node.ELEMENT_NODE) {
-      try {
-        node.normalize();
-      } catch {}
-    }
 
     const walker = document.createTreeWalker(
       node,
@@ -780,42 +776,39 @@
   }
 
   const domObserver = new MutationObserver((mutations) => {
-    if (!isRestoreEnabled()) return;
+    if (isRestoringDOM || !isRestoreEnabled()) return;
     const map = conversationState.placeholderToOriginal;
     if (!map || map.size === 0) return;
 
-    for (const mut of mutations) {
-      if (mut.type === "childList") {
-        for (const added of mut.addedNodes) {
-          if (isInsideEditable(added)) continue;
-          if (added.nodeType === Node.TEXT_NODE) {
-            const parent = added.parentElement;
-            if (parent && !isInsideEditable(parent)) {
-              try { parent.normalize(); } catch {}
+    isRestoringDOM = true;
+    try {
+      for (const mut of mutations) {
+        if (mut.type === "childList") {
+          for (const added of mut.addedNodes) {
+            if (isInsideEditable(added)) continue;
+            if (added.nodeType === Node.TEXT_NODE) {
+              const val = added.nodeValue;
+              if (val && /(?:\{\{|\{)\s*[A-Za-z_]+_[0-9]+\s*(?:\}\}|\})/i.test(val)) {
+                added.nodeValue = restorePlaceholders(val, map);
+              }
+            } else if (added.nodeType === Node.ELEMENT_NODE) {
+              scanAndRestoreDOM(added, map);
             }
-            const val = added.nodeValue;
-            if (val && /(?:\{\{|\{)\s*[A-Za-z_]+_[0-9]+\s*(?:\}\}|\})/i.test(val)) {
-              added.nodeValue = restorePlaceholders(val, map);
-            }
-          } else if (added.nodeType === Node.ELEMENT_NODE) {
-            scanAndRestoreDOM(added, map);
           }
-        }
-      } else if (mut.type === "characterData") {
-        const target = mut.target;
-        if (isInsideEditable(target)) continue;
-        const parent = target.parentElement;
-        if (parent && !isInsideEditable(parent)) {
-          try { parent.normalize(); } catch {}
-        }
-        const val = target.nodeValue;
-        if (val && /(?:\{\{|\{)\s*[A-Za-z_]+_[0-9]+\s*(?:\}\}|\})/i.test(val)) {
-          const restored = restorePlaceholders(val, map);
-          if (restored !== val) {
-            target.nodeValue = restored;
+        } else if (mut.type === "characterData") {
+          const target = mut.target;
+          if (isInsideEditable(target)) continue;
+          const val = target.nodeValue;
+          if (val && /(?:\{\{|\{)\s*[A-Za-z_]+_[0-9]+\s*(?:\}\}|\})/i.test(val)) {
+            const restored = restorePlaceholders(val, map);
+            if (restored !== val) {
+              target.nodeValue = restored;
+            }
           }
         }
       }
+    } finally {
+      isRestoringDOM = false;
     }
   });
 
