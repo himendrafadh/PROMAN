@@ -965,14 +965,20 @@
       }
 
       // If body carries text from user's rolling buffer into conversation/chat endpoint, fail-closed!
-      if (
-        latestEditorText &&
-        latestEditorText.length >= 8 &&
-        bodyString.includes(latestEditorText)
-      ) {
-        recordBlock("RESIDUE_AFTER_REWRITE");
-        adapter.showBlockedBanner("RESIDUE_AFTER_REWRITE");
-        throw new Error("AIPS_FAIL_CLOSED: RESIDUE_AFTER_REWRITE");
+      if (latestEditorText && latestEditorText.length >= 8) {
+        const editorVariants = getSerializationVariants(latestEditorText, "__PROBE__");
+        let editorMatched = false;
+        for (const { orig } of editorVariants) {
+          if (bodyString.includes(orig)) {
+            editorMatched = true;
+            break;
+          }
+        }
+        if (editorMatched) {
+          recordBlock("RESIDUE_AFTER_REWRITE");
+          adapter.showBlockedBanner("RESIDUE_AFTER_REWRITE");
+          throw new Error("AIPS_FAIL_CLOSED: RESIDUE_AFTER_REWRITE");
+        }
       }
 
       return originalFetch.apply(this, arguments);
