@@ -366,11 +366,23 @@ class ApiKeyRecognizer(PatternRecognizer):
         )
 
 
-def _parse_custom_secret_patterns() -> List[Pattern]:
-    raw = os.getenv("CUSTOM_SECRET_PATTERNS", "").strip()
+def _compile_valid_pattern(name: str, regex: str, score: float = 0.95) -> Optional[Pattern]:
+    try:
+        re.compile(regex)
+    except re.error as exc:
+        logger.warning("Pola regex CUSTOM_SECRET_PATTERNS tidak valid (%s), dilewati.", type(exc).__name__)
+        return None
+    return Pattern(name=name, regex=regex, score=score)
+
+
+def _parse_custom_secret_patterns(raw: Optional[str] = None) -> List[Pattern]:
+    if raw is None:
+        raw = os.getenv("CUSTOM_SECRET_PATTERNS", "").strip()
+    else:
+        raw = raw.strip()
     if not raw:
         return []
-    patterns = []
+    patterns: List[Pattern] = []
     if raw.startswith("[") and raw.endswith("]"):
         try:
             import json
@@ -378,15 +390,17 @@ def _parse_custom_secret_patterns() -> List[Pattern]:
             if isinstance(items, list):
                 for i, item in enumerate(items):
                     if isinstance(item, str) and item.strip():
-                        patterns.append(Pattern(name=f"custom_secret_{i+1}", regex=item.strip(), score=0.95))
-                    elif isinstance(item, dict) and "regex" in item:
-                        patterns.append(
-                            Pattern(
-                                name=item.get("name", f"custom_secret_{i+1}"),
-                                regex=item["regex"],
-                                score=float(item.get("score", 0.95)),
-                            )
+                        pat = _compile_valid_pattern(f"custom_secret_{i+1}", item.strip(), 0.95)
+                        if pat is not None:
+                            patterns.append(pat)
+                    elif isinstance(item, dict) and isinstance(item.get("regex"), str) and item["regex"].strip():
+                        pat = _compile_valid_pattern(
+                            str(item.get("name", f"custom_secret_{i+1}")),
+                            item["regex"],
+                            float(item.get("score", 0.95)),
                         )
+                        if pat is not None:
+                            patterns.append(pat)
                 return patterns
         except Exception as e:
             logger.warning("Gagal mem-parsing CUSTOM_SECRET_PATTERNS sebagai JSON: %s", type(e).__name__)
@@ -394,7 +408,9 @@ def _parse_custom_secret_patterns() -> List[Pattern]:
     for i, part in enumerate(raw.split(",")):
         clean = part.strip()
         if clean:
-            patterns.append(Pattern(name=f"custom_secret_{i+1}", regex=clean, score=0.95))
+            pat = _compile_valid_pattern(f"custom_secret_{i+1}", clean, 0.95)
+            if pat is not None:
+                patterns.append(pat)
     return patterns
 
 
@@ -402,28 +418,71 @@ class EnterpriseSecretRecognizer(PatternRecognizer):
     """Recognizer kustom untuk mendeteksi kredensial/rahasia perusahaan berdasarkan pola regex dinamis."""
 
     def __init__(self, **kwargs):
-        patterns = _parse_custom_secret_patterns()
-        if not patterns:
-            patterns = [Pattern(name="enterprise_secret_none", regex=r"(?!)", score=0.0)]
+        self._lock = threading.Lock()
+        self._cached_env: Optional[str] = None
+        self._cached_compiled: Tuple[Tuple[str, re.Pattern, float], ...] = ()
         super().__init__(
             supported_entity="API_KEY",
             supported_language=LANGUAGE,
             name=kwargs.get("name", "EnterpriseSecretRecognizer"),
-            patterns=patterns,
+            patterns=[Pattern(name="enterprise_secret_none", regex=r"(?!)", score=0.0)],
             context=["api", "key", "token", "secret", "bearer", "auth", "credential", "corp", "internal"],
         )
 
-    def analyze(self, text: str, entities: List[str], nlp_artifacts=None) -> List[RecognizerResult]:
-        if "API_KEY" not in entities:
-            return []
+    def _get_compiled_patterns(self) -> Tuple[Tuple[str, re.Pattern, float], ...]:
         current_env = os.getenv("CUSTOM_SECRET_PATTERNS", "").strip()
-        if current_env:
-            self.patterns = _parse_custom_secret_patterns()
-        else:
-            self.patterns = [Pattern(name="enterprise_secret_none", regex=r"(?!)", score=0.0)]
-        if not self.patterns or (len(self.patterns) == 1 and self.patterns[0].name == "enterprise_secret_none"):
+        with self._lock:
+            if current_env != self._cached_env:
+                self._cached_env = current_env
+                compiled: List[Tuple[str, re.Pattern, float]] = []
+                if current_env:
+                    flags = self.global_regex_flags or (re.DOTALL | re.MULTILINE | re.IGNORECASE)
+                    for pat in _parse_custom_secret_patterns(current_env):
+                        try:
+                            compiled.append((pat.name, re.compile(pat.regex, flags=flags), float(pat.score)))
+                        except re.error as exc:
+                            logger.warning("Pola regex CUSTOM_SECRET_PATTERNS tidak valid (%s), dilewati.", type(exc).__name__)
+                self._cached_compiled = tuple(compiled)
+            return self._cached_compiled
+
+    def analyze(self, text: str, entities: List[str], nlp_artifacts=None) -> List[RecognizerResult]:
+        if "API_KEY" not in entities or not text:
             return []
-        return super().analyze(text, entities, nlp_artifacts)
+        compiled_patterns = self._get_compiled_patterns()
+        if not compiled_patterns:
+            return []
+
+        results: List[RecognizerResult] = []
+        for pat_name, regex_obj, score in compiled_patterns:
+            try:
+                for match in regex_obj.finditer(text):
+                    start, end = match.span()
+                    if start == end:
+                        continue
+                    description = self.build_regex_explanation(
+                        self.name,
+                        pat_name,
+                        regex_obj.pattern,
+                        score,
+                        None,
+                        regex_obj.flags,
+                    )
+                    results.append(
+                        RecognizerResult(
+                            entity_type="API_KEY",
+                            start=start,
+                            end=end,
+                            score=score,
+                            analysis_explanation=description,
+                            recognition_metadata={
+                                RecognizerResult.RECOGNIZER_NAME_KEY: self.name,
+                                RecognizerResult.RECOGNIZER_IDENTIFIER_KEY: self.id,
+                            },
+                        )
+                    )
+            except Exception as exc:
+                logger.warning("Gagal menjalankan EnterpriseSecretRecognizer (%s): %s", pat_name, type(exc).__name__)
+        return EntityRecognizer.remove_duplicates(results)
 
 
 ENABLE_DETECT_SECRETS = os.getenv("ENABLE_DETECT_SECRETS", "true").lower() in ("true", "1", "yes")
@@ -1307,6 +1366,9 @@ def sanitize_prompt(request: PromptRequest):
                     context_trigger=PERSON_CONTEXT_TRIGGER,
                     tau_ctx=PERSON_TAU_CTX,
                 )
+                # Disambiguate exact-span structured collisions (CREDIT_CARD / ID_NPWP / ID_NIK)
+                # using context clues BEFORE segment deduplication, then deduplicate and clean.
+                analysis_results = _clean_analysis_results(analysis_results, request.text)
                 analysis_results = deduplicate_overlapping_results(analysis_results)
                 analysis_results = _clean_analysis_results(analysis_results, request.text)
 

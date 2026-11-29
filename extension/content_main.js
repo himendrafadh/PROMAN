@@ -50,6 +50,11 @@
   const debugMetrics = {
     total_sent: 0,
     successfully_replaced: 0,
+    url_resets: 0,
+    url_transitions: [],
+    desanitizer_wrapped: 0,
+    desanitizer_restored_hits: 0,
+    sse_unhandled_shapes: [],
     blocked_reasons: {
       BACKEND_DOWN: 0,
       PROMPT_NOT_FOUND_IN_BODY: 0,
@@ -93,8 +98,13 @@
   }
 
   // Secure MessagePort IPC with Isolated World
+  const isLocalTestHost =
+    typeof window !== "undefined" &&
+    window.location &&
+    (window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost");
   let isolatedMainPort = null;
   const pendingPortRequests = new Map();
+  const handledPopupRequestIds = new Set();
 
   function setupPortFromIsolated(port) {
     if (!port) return;
@@ -116,11 +126,21 @@
         }
       }
     };
+    try {
+      isolatedMainPort.postMessage({ type: "PORT_ACK" });
+    } catch (_) {}
   }
 
   // Popup requests. Replies carry counts only; entity values never leave this world.
   function answerPopupRequest(type, requestId) {
     if (!requestId) return;
+    if (handledPopupRequestIds.has(requestId)) return;
+    handledPopupRequestIds.add(requestId);
+    if (handledPopupRequestIds.size > 200) {
+      const oldest = handledPopupRequestIds.values().next().value;
+      handledPopupRequestIds.delete(oldest);
+    }
+
     const payload = {};
     if (type === "RESTORE_NOW_REQUEST") {
       payload.restored = restoreWholePage();
@@ -134,8 +154,9 @@
     payload.blocked = Object.values(debugMetrics.blocked_reasons).reduce((a, b) => a + b, 0);
     if (isolatedMainPort) {
       isolatedMainPort.postMessage({ type: "POPUP_RESPONSE", requestId, payload });
+    } else {
+      window.postMessage({ source: "AIPS_MAIN", type: "POPUP_RESPONSE", requestId, payload }, "*");
     }
-    window.postMessage({ source: "AIPS_MAIN", type: "POPUP_RESPONSE", requestId, payload }, "*");
   }
 
   window.addEventListener(
@@ -151,15 +172,20 @@
 
   window.dispatchEvent(new CustomEvent("__AIPS_REQUEST_PORT__"));
 
-  // Listen for config and debug mode toggles from isolated script (fallback)
+  // Listen for config and popup fallback messages.
+  // On production origins, config updates are ONLY trusted over the isolated MessagePort
+  // so host-page scripts in MAIN world cannot disable protection via window.postMessage.
   window.addEventListener("message", (event) => {
     if (event.source !== window || !event.data) return;
     if (event.data.source === "AIPS_ISOLATED") {
       const t = event.data.type;
       if (t === "PAGE_STATE_REQUEST" || t === "RESTORE_NOW_REQUEST" || t === "CLEAR_MAP_REQUEST") {
-        answerPopupRequest(t, event.data.requestId);
+        if (!isolatedMainPort || isLocalTestHost) {
+          answerPopupRequest(t, event.data.requestId);
+        }
         return;
       }
+      if (!isLocalTestHost) return;
       if (event.data.type === "SET_CONFIG") {
         isDebugActive = !!event.data.debug;
         isAipsEnabled = event.data.enabled !== false;
@@ -180,10 +206,27 @@
   // =========================================================================
   // 1. In-Memory Conversation Mapping State (Per-Tab, Never to Disk)
   // =========================================================================
+  const ENTITY_TYPE_TO_PREFIX = {
+    PERSON: "PERSON",
+    EMAIL_ADDRESS: "EMAIL",
+    ID_NIK: "NIK",
+    ID_PHONE: "PHONE",
+    ID_NPWP: "NPWP",
+    ID_ADDRESS: "ADDRESS",
+    CREDIT_CARD: "CARD",
+    API_KEY: "APIKEY",
+  };
+
+  function normalizeEntityPrefix(entityType) {
+    const raw = String(entityType || "").toUpperCase();
+    if (!raw) return "ENTITY";
+    return ENTITY_TYPE_TO_PREFIX[raw] || raw.replace(/^ID_/, "");
+  }
+
   const conversationState = {
-    // Key: `${entity_type}:${entity_value.toLowerCase()}` -> assignedPlaceholder
+    // Key: `${prefix}:${entity_value.trim().toLowerCase()}` -> assignedPlaceholder
     entityToPlaceholder: new Map(),
-    // Counter per entity type: { PERSON: 1, EMAIL: 1, ... }
+    // Counter per entity placeholder prefix: { PERSON: 1, EMAIL: 1, ... }
     typeCounters: {
       PERSON: 1,
       EMAIL: 1,
@@ -191,6 +234,8 @@
       PHONE: 1,
       NPWP: 1,
       ADDRESS: 1,
+      CARD: 1,
+      APIKEY: 1,
     },
     // Reverse lookup: normalized placeholder -> original entity value
     placeholderToOriginal: new Map(),
@@ -204,62 +249,69 @@
         PHONE: 1,
         NPWP: 1,
         ADDRESS: 1,
+        CARD: 1,
+        APIKEY: 1,
       };
       this.placeholderToOriginal.clear();
     },
 
     /**
-     * Re-numbers backend placeholders into conversation-level scope.
-     * Reuses existing placeholders for identical entities, assigns new sequential IDs for new ones.
+     * Computes conversation-level placeholder renumbering without mutating state
+     * until `commit()` is called (prevents state pollution on user cancel or fail-closed).
+     * Uses single-pass regex substitution to prevent sequential placeholder collisions.
      */
-    applyBackendMapping(backendMapping, maskedText, extractedEntities) {
+    prepareBackendMapping(backendMapping, maskedText, extractedEntities) {
       if (!backendMapping || typeof backendMapping !== "object") {
-        return { conversationMaskedText: maskedText, updatedEntities: extractedEntities };
+        return {
+          conversationMaskedText: maskedText,
+          updatedEntities: extractedEntities || [],
+          commit() {},
+        };
       }
 
-      // Map: backendPlaceholder (e.g. "{{PERSON_1}}") -> conversationPlaceholder (e.g. "{{PERSON_2}}")
       const backendToConv = new Map();
+      const stagedEntityToPlaceholder = new Map(this.entityToPlaceholder);
+      const stagedCounters = { ...this.typeCounters };
+      const stagedPlaceholderToOriginal = new Map();
 
       for (const [backendPh, origValue] of Object.entries(backendMapping)) {
         if (!origValue) continue;
 
-        // Parse entity type from placeholder (e.g., "{{PERSON_1}}" -> "PERSON")
+        // Parse entity prefix from placeholder (e.g., "{{PERSON_1}}" -> "PERSON")
         const typeMatch = backendPh.match(/^\{\{\s*([A-Za-z_]+)_[0-9]+\s*\}\}$/);
-        const entityType = typeMatch ? typeMatch[1].toUpperCase() : "ENTITY";
+        const entityPrefix = typeMatch ? normalizeEntityPrefix(typeMatch[1]) : "ENTITY";
 
-        const entityKey = `${entityType}:${origValue.toLowerCase()}`;
+        const entityKey = `${entityPrefix}:${origValue.trim().toLowerCase()}`;
         let convPh;
 
-        if (this.entityToPlaceholder.has(entityKey)) {
-          convPh = this.entityToPlaceholder.get(entityKey);
+        if (stagedEntityToPlaceholder.has(entityKey)) {
+          convPh = stagedEntityToPlaceholder.get(entityKey);
         } else {
-          const counter = this.typeCounters[entityType] || 1;
-          convPh = `{{${entityType}_${counter}}}`;
-          this.typeCounters[entityType] = counter + 1;
-          this.entityToPlaceholder.set(entityKey, convPh);
+          const counter = stagedCounters[entityPrefix] || 1;
+          convPh = `{{${entityPrefix}_${counter}}}`;
+          stagedCounters[entityPrefix] = counter + 1;
+          stagedEntityToPlaceholder.set(entityKey, convPh);
         }
 
         backendToConv.set(backendPh, convPh);
-        this.placeholderToOriginal.set(convPh, origValue);
+        stagedPlaceholderToOriginal.set(convPh, origValue);
       }
 
-      // Rewrite masked_text with conversation placeholders
-      let conversationMaskedText = maskedText;
-      // Sort keys by length descending to prevent partial replacement collisions
-      const sortedBackendPhs = Array.from(backendToConv.keys()).sort(
-        (a, b) => b.length - a.length
-      );
-      for (const bPh of sortedBackendPhs) {
-        const cPh = backendToConv.get(bPh);
-        conversationMaskedText = conversationMaskedText.split(bPh).join(cPh);
-      }
+      // Single-pass replacement prevents chained overwrite collisions
+      // (e.g., {{PERSON_1}} -> {{PERSON_2}} followed by {{PERSON_2}} -> {{PERSON_3}})
+      const conversationMaskedText =
+        typeof maskedText === "string"
+          ? maskedText.replace(/\{\{\s*[A-Za-z_]+_[0-9]+\s*\}\}/g, (match) =>
+              backendToConv.has(match) ? backendToConv.get(match) : match
+            )
+          : maskedText;
 
-      // Update extracted entities with conversation placeholders
+      // Update extracted entities with conversation placeholders using normalized prefixes
       const updatedEntities = (extractedEntities || []).map((ent) => {
-        const val = ent.entity_value || ent.value;
-        const type = (ent.entity_type || ent.type || "").toUpperCase();
-        const key = `${type}:${(val || "").toLowerCase()}`;
-        const convPh = this.entityToPlaceholder.get(key) || ent.placeholder || "";
+        const val = ent.entity_value || ent.value || "";
+        const prefix = normalizeEntityPrefix(ent.entity_type || ent.type || "");
+        const key = `${prefix}:${val.trim().toLowerCase()}`;
+        const convPh = stagedEntityToPlaceholder.get(key) || ent.placeholder || "";
         return {
           ...ent,
           assigned_placeholder: convPh,
@@ -267,7 +319,29 @@
         };
       });
 
-      return { conversationMaskedText, updatedEntities };
+      const commit = () => {
+        for (const [k, v] of stagedEntityToPlaceholder.entries()) {
+          this.entityToPlaceholder.set(k, v);
+        }
+        this.typeCounters = { ...this.typeCounters, ...stagedCounters };
+        for (const [ph, orig] of stagedPlaceholderToOriginal.entries()) {
+          this.placeholderToOriginal.set(ph, orig);
+        }
+      };
+
+      return { conversationMaskedText, updatedEntities, commit };
+    },
+
+    /**
+     * Re-numbers backend placeholders into conversation-level scope and commits immediately.
+     */
+    applyBackendMapping(backendMapping, maskedText, extractedEntities) {
+      const prepared = this.prepareBackendMapping(backendMapping, maskedText, extractedEntities);
+      prepared.commit();
+      return {
+        conversationMaskedText: prepared.conversationMaskedText,
+        updatedEntities: prepared.updatedEntities,
+      };
     },
   };
 
@@ -294,11 +368,20 @@
   // SPA navigation tracking and state cleanup
   let activeConversationId = getConversationId();
   let activePathname = window.location.pathname;
+  let pendingNewChatAdoption = false;
+  let lastNavMethod = "";
 
   // A brand-new chat lives at a root-like path until the first reply is created,
   // then the site rewrites the URL to /c/<id>, /chat/<id>, /app/<id>, ...
   function isNewChatPath(pathname) {
     return /^\/(?:new|app|chat)?\/?$/.test(pathname || "/");
+  }
+
+  function classifyPathForMetrics(pathname) {
+    if (isNewChatPath(pathname)) return "NEW_CHAT";
+    if (/^\/(?:c|app|chat)\/[^/]+/.test(pathname || "")) return "CHAT_ID";
+    if (/^\/g\/[^/]+/.test(pathname || "")) return "GPT_APP";
+    return "OTHER";
   }
 
   function checkUrlChangeAndResetState() {
@@ -312,11 +395,27 @@
     // New chat -> its own freshly created conversation URL is the SAME conversation:
     // keep the mapping, otherwise the first reply loses its restoration and numbering
     // restarts at 1 while the AI still sees the old placeholders.
+    // Also handle 2-step new-chat allocation (NEW_CHAT -> temp CHAT_ID during async sanitize -> final CHAT_ID).
     const adoptedNewChat =
-      isNewChatPath(previousPath) &&
+      conversationState.placeholderToOriginal.size > 0 &&
       !isNewChatPath(activePathname) &&
-      conversationState.placeholderToOriginal.size > 0;
-    if (adoptedNewChat) return;
+      (isNewChatPath(previousPath) || (pendingNewChatAdoption && lastNavMethod !== "push"));
+    if (adoptedNewChat) {
+      pendingNewChatAdoption = false;
+      debugMetrics.url_transitions.push(`${classifyPathForMetrics(previousPath)}->${classifyPathForMetrics(activePathname)}:ADOPTED`);
+      if (debugMetrics.url_transitions.length > 20) debugMetrics.url_transitions.shift();
+      return;
+    }
+
+    // If transitioning from NEW_CHAT -> CHAT_ID before COMMIT ran (e.g. while requestSanitize is awaiting),
+    // keep pendingNewChatAdoption armed so the subsequent temp->final CHAT_ID rewrite adopts the mapping.
+    if (!(pendingNewChatAdoption && isNewChatPath(previousPath) && conversationState.placeholderToOriginal.size === 0)) {
+      pendingNewChatAdoption = false;
+    }
+
+    debugMetrics.url_resets++;
+    debugMetrics.url_transitions.push(`${classifyPathForMetrics(previousPath)}->${classifyPathForMetrics(activePathname)}:RESET`);
+    if (debugMetrics.url_transitions.length > 20) debugMetrics.url_transitions.shift();
 
     conversationState.reset();
     capturedPromptText = "";
@@ -326,6 +425,7 @@
   const originalPushState = window.history.pushState;
   if (typeof originalPushState === "function") {
     window.history.pushState = function () {
+      lastNavMethod = "push";
       const result = originalPushState.apply(this, arguments);
       checkUrlChangeAndResetState();
       return result;
@@ -335,22 +435,33 @@
   const originalReplaceState = window.history.replaceState;
   if (typeof originalReplaceState === "function") {
     window.history.replaceState = function () {
+      lastNavMethod = "replace";
       const result = originalReplaceState.apply(this, arguments);
       checkUrlChangeAndResetState();
       return result;
     };
   }
 
-  window.addEventListener("popstate", checkUrlChangeAndResetState);
+  window.addEventListener("popstate", () => {
+    lastNavMethod = "pop";
+    checkUrlChangeAndResetState();
+  });
+  if (typeof window.navigation === "object" && window.navigation && typeof window.navigation.addEventListener === "function") {
+    window.navigation.addEventListener("navigatesuccess", () => {
+      lastNavMethod = "nav";
+      checkUrlChangeAndResetState();
+    });
+  }
 
   function requestSanitize(text) {
     return new Promise((resolve, reject) => {
       const requestId = "aips_" + Math.random().toString(36).slice(2, 11);
+      // Keep client timeout slightly above background.js TIMEOUT_MS (6000 ms)
       const timeoutTimer = setTimeout(() => {
         pendingPortRequests.delete(requestId);
         window.removeEventListener("message", onMessage);
         reject(new Error("AIPS: Sanitization request timed out"));
-      }, 5000);
+      }, 7000);
 
       function handleResponse(response) {
         clearTimeout(timeoutTimer);
@@ -371,7 +482,9 @@
         }
       }
 
-      window.addEventListener("message", onMessage);
+      if (isLocalTestHost || !isolatedMainPort) {
+        window.addEventListener("message", onMessage);
+      }
       pendingPortRequests.set(requestId, handleResponse);
 
       const requestPayload = {
@@ -381,12 +494,25 @@
         conversation_id: getConversationId(),
       };
 
+      // In localhost mock-backend tests, route strictly to window.postMessage so mock handler intercepts
+      if (isLocalTestHost && window.__MOCK_BACKEND__) {
+        window.postMessage(
+          {
+            source: "AIPS_MAIN",
+            ...requestPayload,
+          },
+          "*"
+        );
+        return;
+      }
+
       if (isolatedMainPort) {
         isolatedMainPort.postMessage(requestPayload);
       }
 
-      // In test automation environments, emit to window so test runners can mock responses
-      if (window.__AIPS_TEST__ || window.__MOCK_BACKEND__) {
+      // Only emit on window.postMessage in localhost test harnesses or if port handshake hasn't completed.
+      // Never broadcast raw prompts to MAIN world window.postMessage on production AI sites.
+      if (!isolatedMainPort || isLocalTestHost) {
         window.postMessage(
           {
             source: "AIPS_MAIN",
@@ -535,8 +661,15 @@
           }
         }
 
-        // 2. Completion API payload format with explicit model/chat parameters
-        if (parsed.model || parsed.stream !== undefined || parsed.action === "next") {
+        // 2. Completion API payload format (OpenAI / Anthropic Claude / generic completion)
+        if (
+          parsed.model ||
+          parsed.stream !== undefined ||
+          parsed.action === "next" ||
+          parsed.parent_message_uuid !== undefined ||
+          parsed.timezone !== undefined ||
+          Array.isArray(parsed.attachments)
+        ) {
           if (typeof parsed.prompt === "string" && parsed.prompt.trim().length > 0) {
             return parsed.prompt;
           }
@@ -549,12 +682,12 @@
       // Not plain JSON
     }
 
-    // 3. Gemini format (URL-encoded f.req parameter)
+    // 3. Gemini format (URL-encoded f.req parameter, supporting both %20 and '+' space encoding)
     if (bodyString.includes("f.req=")) {
       try {
         const match = bodyString.match(/(?:^|&)f\.req=([^&]+)/);
         if (match) {
-          const outerRaw = decodeURIComponent(match[1]);
+          const outerRaw = decodeURIComponent(match[1].replace(/\+/g, " "));
           const outer = JSON.parse(outerRaw);
           if (Array.isArray(outer) && typeof outer[1] === "string") {
             const inner = JSON.parse(outer[1]);
@@ -608,6 +741,12 @@
     const urlPlusRep = urlRep.replace(/%20/g, "+");
     add(urlPlusOrig, urlPlusRep);
 
+    function encodeFormStrict(str) {
+      return encodeURIComponent(str)
+        .replace(/[!'()*]/g, (c) => "%" + c.charCodeAt(0).toString(16).toUpperCase())
+        .replace(/%20/g, "+");
+    }
+
     // 6. URL-encoded of JSON-escaped
     const urlJsonOrig = encodeURIComponent(jsonOrig);
     const urlJsonRep = encodeURIComponent(jsonRep);
@@ -625,6 +764,11 @@
     const urlDblJsonPlusOrig = urlDblJsonOrig.replace(/%20/g, "+");
     const urlDblJsonPlusRep = urlDblJsonRep.replace(/%20/g, "+");
     add(urlDblJsonPlusOrig, urlDblJsonPlusRep);
+
+    // 8. Strict URLSearchParams form encoding (encodes ()'!* and '+' for spaces)
+    add(encodeFormStrict(dblJsonOrig), encodeFormStrict(dblJsonRep));
+    add(encodeFormStrict(jsonOrig), encodeFormStrict(jsonRep));
+    add(encodeFormStrict(text), encodeFormStrict(replacement));
 
     // Sort descending by length so larger substrings match before sub-fragments
     pairs.sort((a, b) => b.orig.length - a.orig.length);
@@ -674,14 +818,15 @@
   // Restores {{TYPE_N}} placeholders. When escapeJson is true the restored value is
   // JSON-string-escaped, so values containing quotes, backslashes or newlines cannot
   // corrupt a JSON / SSE response body.
-  function restorePlaceholders(text, placeholderMap, escapeJson = false) {
-    if (!text || !placeholderMap) return text;
+  function restorePlaceholdersWithCount(text, placeholderMap, escapeJson = false) {
+    if (!text || !placeholderMap) return { text, count: 0 };
     const isMap = placeholderMap instanceof Map;
     const size = isMap ? placeholderMap.size : Object.keys(placeholderMap).length;
-    if (size === 0) return text;
+    if (size === 0) return { text, count: 0 };
 
+    let count = 0;
     // Match {{TYPE_INDEX}} with optional whitespace, case variations, or missing one brace
-    return text.replace(/(?:\{\{|\{)\s*([A-Za-z_]+_[0-9]+)\s*(?:\}\}|\})/gi, (match, inner) => {
+    const restored = text.replace(/(?:\{\{|\{)\s*([A-Za-z_]+_[0-9]+)\s*(?:\}\}|\})/gi, (match, inner) => {
       const normalizedKey = "{{" + inner.replace(/\s+/g, "").toUpperCase() + "}}";
       let value;
       if (isMap) {
@@ -690,8 +835,14 @@
         value = placeholderMap[normalizedKey];
       }
       if (typeof value !== "string") return match;
+      count++;
       return escapeJson ? JSON.stringify(value).slice(1, -1) : value;
     });
+    return { text: restored, count };
+  }
+
+  function restorePlaceholders(text, placeholderMap, escapeJson = false) {
+    return restorePlaceholdersWithCount(text, placeholderMap, escapeJson).text;
   }
 
   // Only textual bodies may be rewritten. Binary payloads (images, protobuf, audio)
@@ -707,9 +858,31 @@
   }
 
   /**
+   * Finds the index in `str` where a trailing partial placeholder starts (e.g. "{{", "{{PER", "{PERSON_1}"),
+   * or returns `str.length` if there is no trailing partial placeholder.
+   */
+  function findTrailingPartialPlaceholderIndex(str) {
+    if (!str) return 0;
+    const match = str.match(/(?:\{\{|\{)[A-Za-z0-9_ ]*\}?$/);
+    if (!match) return str.length;
+    if (str.endsWith("}}")) return str.length;
+    // Complete single-brace placeholder like "{PERSON_1}" should be restored immediately, not held
+    if (/^\{\s*[A-Za-z_]+_[0-9]+\s*\}$/.test(match[0])) return str.length;
+    if (match[0].length > 32) return str.length;
+    return str.length - match[0].length;
+  }
+
+  function isSseResponse(response) {
+    const type = ((response.headers && response.headers.get("content-type")) || "").toLowerCase();
+    return type.includes("event-stream");
+  }
+
+  /**
    * Desanitizes response body streams (including SSE / Server-Sent Events from ChatGPT).
-   * Reads stream using getReader() and TextDecoder, buffers chunks to handle split placeholders,
-   * restores original entity values via mapping dictionary, and enqueues TextEncoder-encoded chunks.
+   * - For `text/event-stream`, coalesces token-split placeholders across consecutive SSE `delta`
+   *   JSON events (e.g. `{"v":"{{"}` + `{"v":"PERSON"}` + `{"v":"_1"}` + `{"v":"}}"}`) so
+   *   placeholders are restored BEFORE the client Markdown/UI renderer ever sees `{{...}}`.
+   * - Also buffers chunk-split placeholders across raw byte chunk boundaries.
    */
   function createDesanitizedResponse(response, placeholderMap) {
     if (!response || !response.body || typeof response.body.getReader !== "function") {
@@ -720,10 +893,305 @@
       return response;
     }
     const escapeJson = isJsonLikeResponse(response);
+    const sseMode = isSseResponse(response);
 
     const reader = response.body.getReader();
     const decoder = new TextDecoder();
     const encoder = new TextEncoder();
+
+    if (sseMode) {
+      let sseBuffer = "";
+      let pendingTail = "";
+      let pendingMeta = null; // { eventName, p, o, isPatchArray }
+      let activeDeltaPath = null;
+
+      function emitSseJsonBlock(controller, meta, valueStr) {
+        let payloadObj;
+        if (meta && meta.claudeIndex !== undefined) {
+          payloadObj = {
+            type: "content_block_delta",
+            index: meta.claudeIndex,
+            delta: { type: "text_delta", text: valueStr },
+          };
+        } else if (meta && meta.isPatchArray) {
+          payloadObj = {
+            ...(meta.p !== undefined || meta.o !== undefined ? { o: "patch" } : {}),
+            v: [{ ...(meta.p !== undefined ? { p: meta.p } : {}), o: "append", v: valueStr }],
+          };
+        } else {
+          payloadObj = {};
+          if (meta && meta.p !== undefined) payloadObj.p = meta.p;
+          if (meta && meta.o !== undefined) payloadObj.o = meta.o;
+          payloadObj.v = valueStr;
+        }
+        const prefix = meta && meta.eventName ? `event: ${meta.eventName}\n` : "";
+        controller.enqueue(encoder.encode(`${prefix}data: ${JSON.stringify(payloadObj)}\n\n`));
+      }
+
+      function flushPendingTail(controller) {
+        if (!pendingTail) {
+          pendingMeta = null;
+          return;
+        }
+        const res = restorePlaceholdersWithCount(pendingTail, placeholderMap, false);
+        debugMetrics.desanitizer_restored_hits += res.count;
+        emitSseJsonBlock(controller, pendingMeta, res.text);
+        pendingTail = "";
+        pendingMeta = null;
+      }
+
+      function processSseBlock(controller, block) {
+        if (!block || !block.trim()) {
+          controller.enqueue(encoder.encode(block + "\n\n"));
+          return;
+        }
+
+        const lines = block.split(/\r?\n/);
+        let eventName = null;
+        let dataLine = null;
+        let isSimpleDataEvent = true;
+
+        for (const line of lines) {
+          if (line.startsWith("event:")) {
+            eventName = line.slice(6).trim();
+          } else if (line.startsWith("data:")) {
+            if (dataLine !== null) isSimpleDataEvent = false;
+            dataLine = line.slice(5).trimStart();
+          } else if (line.trim() !== "") {
+            isSimpleDataEvent = false;
+          }
+        }
+
+        if (isSimpleDataEvent && dataLine && dataLine !== "[DONE]") {
+          try {
+            const parsed = JSON.parse(dataLine);
+            if (
+              parsed &&
+              parsed.type === "content_block_delta" &&
+              parsed.delta &&
+              parsed.delta.type === "text_delta" &&
+              typeof parsed.delta.text === "string"
+            ) {
+              const blockPath = `claude:${parsed.index ?? 0}`;
+              if (activeDeltaPath !== null && blockPath !== activeDeltaPath) {
+                flushPendingTail(controller);
+              }
+              activeDeltaPath = blockPath;
+              const combined = pendingTail + parsed.delta.text;
+              const safeEnd = findTrailingPartialPlaceholderIndex(combined);
+              const safeText = combined.slice(0, safeEnd);
+              const nextTail = combined.slice(safeEnd);
+              if (safeText.length > 0) {
+                const res = restorePlaceholdersWithCount(safeText, placeholderMap, false);
+                debugMetrics.desanitizer_restored_hits += res.count;
+                const outObj = {
+                  ...parsed,
+                  delta: { ...parsed.delta, text: res.text },
+                };
+                const prefix = eventName ? `event: ${eventName}\n` : "";
+                controller.enqueue(encoder.encode(`${prefix}data: ${JSON.stringify(outObj)}\n\n`));
+                pendingMeta = null;
+              } else if (!pendingMeta) {
+                pendingMeta = { eventName, claudeIndex: parsed.index ?? 0 };
+              }
+              pendingTail = nextTail;
+              return;
+            }
+
+            const deltaItems = [];
+
+            if (parsed && typeof parsed.v === "string" && (parsed.o === undefined || parsed.o === "append")) {
+              deltaItems.push({
+                text: parsed.v,
+                p: parsed.p,
+                o: parsed.o,
+                isPatchArray: false,
+                topOp: parsed.o,
+              });
+            } else if (
+              parsed &&
+              (parsed.o === undefined || parsed.o === "patch") &&
+              Array.isArray(parsed.v) &&
+              parsed.v.length > 0 &&
+              parsed.v.every((item) => item && item.o === "append" && typeof item.v === "string")
+            ) {
+              for (const item of parsed.v) {
+                deltaItems.push({
+                  text: item.v,
+                  p: item.p,
+                  o: "append",
+                  isPatchArray: true,
+                  topOp: parsed.o,
+                });
+              }
+            } else if (
+              parsed &&
+              (parsed.o === undefined || parsed.o === "patch") &&
+              Array.isArray(parsed.v) &&
+              parsed.v.length > 0
+            ) {
+              // Mixed patch array (e.g. [append:string, replace:string, append:object, ...]):
+              // process each element in order so append:string items still coalesce with pendingTail.
+              const outPatches = [];
+              for (const item of parsed.v) {
+                if (item && item.o === "append" && typeof item.v === "string") {
+                  if (item.p !== undefined && activeDeltaPath !== null && item.p !== activeDeltaPath) {
+                    flushPendingTail(controller);
+                  }
+                  if (item.p !== undefined) {
+                    activeDeltaPath = item.p;
+                  }
+                  const combined = pendingTail + item.v;
+                  const safeEnd = findTrailingPartialPlaceholderIndex(combined);
+                  const safeText = combined.slice(0, safeEnd);
+                  const nextTail = combined.slice(safeEnd);
+                  if (safeText.length > 0) {
+                    const res = restorePlaceholdersWithCount(safeText, placeholderMap, false);
+                    debugMetrics.desanitizer_restored_hits += res.count;
+                    outPatches.push({ ...item, v: res.text });
+                    pendingMeta = null;
+                  } else if (!pendingMeta) {
+                    pendingMeta = { eventName, p: item.p, o: "append", isPatchArray: true };
+                  }
+                  pendingTail = nextTail;
+                } else {
+                  if (pendingTail) {
+                    flushPendingTail(controller);
+                  }
+                  if (item && typeof item.v === "string") {
+                    const res = restorePlaceholdersWithCount(item.v, placeholderMap, false);
+                    debugMetrics.desanitizer_restored_hits += res.count;
+                    outPatches.push({ ...item, v: res.text });
+                  } else if (item && item.v !== undefined) {
+                    const rawItem = JSON.stringify(item);
+                    const res = restorePlaceholdersWithCount(rawItem, placeholderMap, true);
+                    debugMetrics.desanitizer_restored_hits += res.count;
+                    outPatches.push(res.count > 0 ? JSON.parse(res.text) : item);
+                  } else {
+                    outPatches.push(item);
+                  }
+                }
+              }
+              if (outPatches.length > 0) {
+                const outObj = {
+                  ...(parsed.o !== undefined ? { o: parsed.o } : {}),
+                  v: outPatches,
+                };
+                const prefix = eventName ? `event: ${eventName}\n` : "";
+                controller.enqueue(encoder.encode(`${prefix}data: ${JSON.stringify(outObj)}\n\n`));
+              }
+              return;
+            }
+
+            if (deltaItems.length > 0) {
+              for (const item of deltaItems) {
+                if (item.p !== undefined && activeDeltaPath !== null && item.p !== activeDeltaPath) {
+                  flushPendingTail(controller);
+                }
+                if (item.p !== undefined) {
+                  activeDeltaPath = item.p;
+                }
+
+                const combined = pendingTail + item.text;
+                const safeEnd = findTrailingPartialPlaceholderIndex(combined);
+                const safeText = combined.slice(0, safeEnd);
+                const nextTail = combined.slice(safeEnd);
+
+                if (safeText.length > 0) {
+                  const res = restorePlaceholdersWithCount(safeText, placeholderMap, false);
+                  debugMetrics.desanitizer_restored_hits += res.count;
+                  const emitMeta = pendingMeta
+                    ? {
+                        eventName: pendingMeta.eventName || eventName,
+                        p: pendingMeta.p !== undefined ? pendingMeta.p : item.p,
+                        o: pendingMeta.o !== undefined ? pendingMeta.o : item.o,
+                        isPatchArray: pendingMeta.isPatchArray || item.isPatchArray,
+                      }
+                    : { eventName, p: item.p, o: item.o, isPatchArray: item.isPatchArray };
+                  emitSseJsonBlock(controller, emitMeta, res.text);
+                  pendingMeta = null;
+                } else if (!pendingMeta) {
+                  pendingMeta = { eventName, p: item.p, o: item.o, isPatchArray: item.isPatchArray };
+                }
+
+                pendingTail = nextTail;
+              }
+              return;
+            } else if (eventName === "delta" && parsed && typeof parsed === "object") {
+              const shape =
+                "keys=" +
+                Object.keys(parsed).join(",") +
+                "|o=" +
+                String(parsed.o) +
+                "|v=" +
+                (Array.isArray(parsed.v)
+                  ? "arr[" + parsed.v.map((x) => (x && typeof x === "object" ? `${x.o}:${typeof x.v}` : typeof x)).join(";") + "]"
+                  : typeof parsed.v);
+              if (debugMetrics.sse_unhandled_shapes.length < 15 && !debugMetrics.sse_unhandled_shapes.includes(shape)) {
+                debugMetrics.sse_unhandled_shapes.push(shape);
+              }
+            }
+          } catch (_) {
+            // Fall through to raw SSE block restoration
+          }
+        }
+
+        // Any non-delta/non-append event flushes buffered fragment first so ordering stays exact
+        flushPendingTail(controller);
+        const res = restorePlaceholdersWithCount(block, placeholderMap, escapeJson);
+        debugMetrics.desanitizer_restored_hits += res.count;
+        controller.enqueue(encoder.encode(res.text + "\n\n"));
+      }
+
+      const sseStream = new ReadableStream({
+        async start(controller) {
+          try {
+            while (true) {
+              const { done, value } = await reader.read();
+              if (done) {
+                sseBuffer += decoder.decode();
+                // Normalize CRLF boundaries if any remain
+                const normalized = sseBuffer.replace(/\r\n/g, "\n");
+                const parts = normalized.split("\n\n");
+                for (let i = 0; i < parts.length; i++) {
+                  const part = parts[i];
+                  if (part.trim().length > 0) {
+                    processSseBlock(controller, part);
+                  }
+                }
+                flushPendingTail(controller);
+                controller.close();
+                break;
+              }
+
+              sseBuffer += decoder.decode(value, { stream: true }).replace(/\r\n/g, "\n");
+              let sepIdx;
+              while ((sepIdx = sseBuffer.indexOf("\n\n")) !== -1) {
+                const block = sseBuffer.slice(0, sepIdx);
+                sseBuffer = sseBuffer.slice(sepIdx + 2);
+                processSseBlock(controller, block);
+              }
+            }
+          } catch (err) {
+            controller.error(err);
+          } finally {
+            reader.releaseLock();
+          }
+        },
+        cancel(reason) {
+          return reader.cancel(reason);
+        },
+      });
+
+      const headers = new Headers(response.headers);
+      headers.delete("content-length");
+      return new Response(sseStream, {
+        status: response.status,
+        statusText: response.statusText,
+        headers,
+      });
+    }
+
     let buffer = "";
 
     const stream = new ReadableStream({
@@ -734,8 +1202,9 @@
             if (done) {
               buffer += decoder.decode();
               if (buffer.length > 0) {
-                const restored = restorePlaceholders(buffer, placeholderMap, escapeJson);
-                controller.enqueue(encoder.encode(restored));
+                const res = restorePlaceholdersWithCount(buffer, placeholderMap, escapeJson);
+                debugMetrics.desanitizer_restored_hits += res.count;
+                controller.enqueue(encoder.encode(res.text));
                 buffer = "";
               }
               controller.close();
@@ -754,8 +1223,9 @@
             if (safeIndex > 0) {
               const safePart = buffer.slice(0, safeIndex);
               buffer = buffer.slice(safeIndex);
-              const restored = restorePlaceholders(safePart, placeholderMap, escapeJson);
-              controller.enqueue(encoder.encode(restored));
+              const res = restorePlaceholdersWithCount(safePart, placeholderMap, escapeJson);
+              debugMetrics.desanitizer_restored_hits += res.count;
+              controller.enqueue(encoder.encode(res.text));
             }
           }
         } catch (err) {
@@ -788,9 +1258,11 @@
       conversationState.placeholderToOriginal.size > 0
     ) {
       try {
+        debugMetrics.desanitizer_wrapped++;
+        // Snapshot the map so SPA route resets mid-stream cannot wipe active stream restoration
         return createDesanitizedResponse(
           response,
-          conversationState.placeholderToOriginal
+          new Map(conversationState.placeholderToOriginal)
         );
       } catch (streamErr) {
         return response;
@@ -851,10 +1323,10 @@
     while ((textNode = walker.nextNode())) {
       const val = textNode.nodeValue;
       if (val && PLACEHOLDER_TEST.test(val)) {
-        const restored = restorePlaceholders(val, placeholderMap);
-        if (restored !== val) {
-          restoredCount += (val.match(PLACEHOLDER_GLOBAL) || []).length;
-          textNode.nodeValue = restored;
+        const result = restorePlaceholdersWithCount(val, placeholderMap);
+        if (result.count > 0 && result.text !== val) {
+          restoredCount += result.count;
+          textNode.nodeValue = result.text;
         }
       }
     }
@@ -922,20 +1394,28 @@
   // 5.5 MAIN World XMLHttpRequest Interception (Tripwire Fail-Closed)
   // =========================================================================
   function isMonitoredLlmTarget(targetUrl) {
-    const currentOrigin = (typeof window !== "undefined" && window.location && window.location.origin) || "";
-    const currentHref = (typeof window !== "undefined" && window.location && window.location.href) || "";
-    const fullTarget = String(targetUrl || currentHref);
-    const monitoredPatterns = [
-      /chatgpt\.com/i,
-      /claude\.ai/i,
-      /gemini\.google\.com/i,
+    const baseHref = (typeof window !== "undefined" && window.location && window.location.href) || "http://localhost/";
+    let resolvedUrl = String(targetUrl || "");
+    try {
+      if (resolvedUrl) {
+        resolvedUrl = new URL(resolvedUrl, baseHref).href;
+      }
+    } catch (_) {}
+
+    // Match actual LLM conversation/completion endpoints (and local mock AI server)
+    // rather than blindly matching the entire page origin, so non-chat FormData/Blob uploads
+    // (e.g., images, files, audio, telemetry) on ChatGPT/Gemini/Claude are not falsely blocked.
+    const monitoredEndpointPatterns = [
       /127\.0\.0\.1:8001/i,
       /localhost:8001/i,
-      /\/api\/chat/i,
-      /\/backend-api\/conversation/i,
-      /\/completion/i,
+      /\/api\/chat(?:\/|$|\?)/i,
+      /\/backend-api\/(?:f\/)?conversation(?:\/|$|\?)/i,
+      /\/chat_conversations\/[^/]+\/completion/i,
+      /\/completion(?:\/|$|\?)/i,
+      /StreamGenerate/i,
+      /BardChatUi\/data\/assistant\.lamda\.BardFrontendService/i,
     ];
-    return monitoredPatterns.some((pattern) => pattern.test(fullTarget) || pattern.test(currentOrigin));
+    return monitoredEndpointPatterns.some((pattern) => pattern.test(resolvedUrl));
   }
 
   const originalXHROpen = window.XMLHttpRequest.prototype.open;
@@ -1047,16 +1527,46 @@
       return originalFetch.apply(this, arguments);
     }
 
+    // Sync SPA pathname before processing prompt in case navigation bypassed history.pushState
+    checkUrlChangeAndResetState();
+
     // Convert body to string representation for inspection
     let bodyString = "";
     let isURLSearchParams = false;
+    let isBinaryBufferBody = false;
+    let blobBodyType = null;
 
     if (typeof rawBody === "string") {
       bodyString = rawBody;
     } else if (rawBody instanceof URLSearchParams) {
       isURLSearchParams = true;
       bodyString = rawBody.toString();
-    } else {
+    } else if (
+      (typeof ArrayBuffer === "function" && (rawBody instanceof ArrayBuffer || ArrayBuffer.isView(rawBody)))
+    ) {
+      try {
+        const decoded = new TextDecoder("utf-8", { fatal: true }).decode(rawBody);
+        if (/^\s*[\{\[]/.test(decoded) || decoded.includes("f.req=")) {
+          bodyString = decoded;
+          isBinaryBufferBody = true;
+        }
+      } catch (_) {
+        bodyString = "";
+      }
+    } else if (
+      typeof Blob === "function" &&
+      rawBody instanceof Blob &&
+      (!rawBody.type || /(?:json|text|x-www-form-urlencoded)/i.test(rawBody.type))
+    ) {
+      try {
+        bodyString = await rawBody.text();
+        blobBodyType = rawBody.type || "application/json";
+      } catch (_) {
+        bodyString = "";
+      }
+    }
+
+    if (!bodyString && typeof rawBody !== "string" && !(rawBody instanceof URLSearchParams)) {
       const targetUrl = typeof resource === "string" ? resource : (resource && resource.url ? resource.url : "");
       if (isMonitoredLlmTarget(targetUrl)) {
         recordBlock("XHR_TRIPWIRE");
@@ -1103,7 +1613,7 @@
     // PASS-THROUGH: If not matched and no structural prompt, check Outbound Content Tripwire before passthrough
     if (!matchedInBody) {
       const targetUrl = typeof resource === "string" ? resource : (resource && resource.url ? resource.url : "");
-      let isAiConversationTarget = /(?:backend-api\/conversation|chat_conversations|\/completion)/i.test(targetUrl);
+      let isAiConversationTarget = /(?:backend-api\/(?:f\/)?conversation(?:$|\?)|chat_conversations\/[^/]+\/completion|\/completion(?:$|\?))/i.test(targetUrl);
 
       if (!isAiConversationTarget) {
         try {
@@ -1157,6 +1667,10 @@
     // =======================================================================
     // PROMPT DETECTED -> FAIL-CLOSED SANITIZATION PIPELINE
     // =======================================================================
+    if (isNewChatPath(window.location.pathname)) {
+      pendingNewChatAdoption = true;
+    }
+
     let sanitizeData;
     try {
       sanitizeData = await requestSanitize(candidatePrompt);
@@ -1215,6 +1729,7 @@
     if (!hasEntities && !hasWarnings) {
       recordSent(false); // Sent without modification
       capturedPromptText = "";
+      latestEditorText = "";
       let resp;
       if (isRequestInstance && typeof Request === "function") {
         try {
@@ -1228,17 +1743,19 @@
       return wrapResponseWithDesanitizer(resp);
     }
 
-    // 1. Multi-turn conversation mapping & renumbering
+    // 1. Stage multi-turn conversation mapping & renumbering (commit only after user confirms & rewrite passes)
     let conversationMaskedText = masked_text || candidatePrompt;
     let updatedEntities = [];
+    let commitConversationMapping = () => {};
     if (hasEntities) {
-      const convResult = conversationState.applyBackendMapping(
+      const convResult = conversationState.prepareBackendMapping(
         mapping,
         masked_text,
         extracted_entities
       );
       conversationMaskedText = convResult.conversationMaskedText;
       updatedEntities = convResult.updatedEntities;
+      commitConversationMapping = convResult.commit;
     }
 
     // 2. Span deduplication before UI preview
@@ -1252,7 +1769,7 @@
     });
 
     if (decision === "cancel") {
-      // User cancelled -> BLOCK REQUEST WITHOUT SENDING (Fail-closed)
+      // User cancelled -> BLOCK REQUEST WITHOUT SENDING (Fail-closed, no state committed)
       recordBlock("USER_CANCELLED");
       adapter.showBlockedBanner("USER_CANCELLED");
       throw new DOMException("Permintaan pengiriman dibatalkan oleh pengguna.", "AbortError");
@@ -1308,13 +1825,25 @@
       throw new Error("AIPS_FAIL_CLOSED: RESIDUE_AFTER_REWRITE");
     }
 
-    // Clear captured prompt after successful rewrite
+    // Commit conversation mapping only after preview approval, rewrite, and residue verification succeed
+    commitConversationMapping();
+    debugMetrics.url_transitions.push(
+      `COMMIT:${conversationState.placeholderToOriginal.size}@${classifyPathForMetrics(window.location.pathname)}`
+    );
+    if (debugMetrics.url_transitions.length > 20) debugMetrics.url_transitions.shift();
+
+    // Clear captured & rolling editor snapshots after successful rewrite
     capturedPromptText = "";
+    latestEditorText = "";
 
     // Prepare rewritten arguments for originalFetch
     const newInit = { ...init };
     if (isURLSearchParams) {
       newInit.body = new URLSearchParams(rewrittenBody);
+    } else if (isBinaryBufferBody) {
+      newInit.body = new TextEncoder().encode(rewrittenBody);
+    } else if (blobBodyType !== null && typeof Blob === "function") {
+      newInit.body = new Blob([rewrittenBody], { type: blobBodyType });
     } else {
       newInit.body = rewrittenBody;
     }

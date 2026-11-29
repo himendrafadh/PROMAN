@@ -118,13 +118,20 @@
     document.body.appendChild(banner);
   }
 
+  function recordEvent(ev) {
+    window.__AIPS_TEST__.events.push(ev);
+    if (window.__AIPS_TEST__.events.length > 500) {
+      window.__AIPS_TEST__.events.shift();
+    }
+  }
+
   const stubImplementation = {
     /**
      * Resolves to the user's decision ('send' or 'cancel').
      * If warnings is non-empty and no explicit hook is set (window.__aipsStubDecision and
      * window.__AIPS_TEST__.decision are undefined), defaults to interactive mode (real button click).
      * If explicit hook is set ('send', 'cancel', or 'interactive'), hook is respected.
-     * If warnings is empty and no hook is set, defaults immediately to 'send'.
+     * If warnings is empty and no hook is set, defaults immediately to 'send' without rendering a dangling banner.
      */
     async showPreview({ entities, mode, warnings = [] } = {}) {
       const safeWarnings = Array.isArray(warnings) ? warnings.slice() : [];
@@ -133,7 +140,7 @@
         data: { entities, mode, warnings: safeWarnings },
         timestamp: Date.now(),
       };
-      window.__AIPS_TEST__.events.push(eventRecord);
+      recordEvent(eventRecord);
 
       // Check for explicit test hooks
       const hasStubHook = typeof window.__aipsStubDecision !== "undefined" && window.__aipsStubDecision !== null;
@@ -158,7 +165,9 @@
         const finalDecision = (explicitHook === "cancel" || explicitHook === "send")
           ? explicitHook
           : "send";
-        renderStubBanner(safeWarnings, entities, () => {});
+        if (safeWarnings.length > 0) {
+          renderStubBanner(safeWarnings, entities, () => {});
+        }
         return finalDecision;
       }
 
@@ -172,8 +181,7 @@
         });
       }
 
-      // 3. Warnings empty and no hook configured: default immediately to 'send'
-      renderStubBanner(safeWarnings, entities, () => {});
+      // 3. Warnings empty and no hook configured: proceed immediately without a dangling banner
       return "send";
     },
 
@@ -181,7 +189,7 @@
      * Records blocked banner event.
      */
     showBlockedBanner(reason) {
-      window.__AIPS_TEST__.events.push({
+      recordEvent({
         type: "showBlockedBanner",
         reason: String(reason || ""),
         timestamp: Date.now(),
@@ -192,7 +200,7 @@
      * Records status change event.
      */
     setStatus(status) {
-      window.__AIPS_TEST__.events.push({
+      recordEvent({
         type: "setStatus",
         status: String(status || ""),
         timestamp: Date.now(),

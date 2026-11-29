@@ -11,6 +11,19 @@
   const HANDSHAKE_EVENT = "__AIPS_PORT_TRANSFER__";
   const channel = new MessageChannel();
   const isolatedPort = channel.port1;
+  let portAcknowledged = false;
+  const seenSanitizeRequestIds = new Set();
+
+  function markRequestSeen(requestId) {
+    if (!requestId) return false;
+    if (seenSanitizeRequestIds.has(requestId)) return true;
+    seenSanitizeRequestIds.add(requestId);
+    if (seenSanitizeRequestIds.size > 200) {
+      const oldest = seenSanitizeRequestIds.values().next().value;
+      seenSanitizeRequestIds.delete(oldest);
+    }
+    return false;
+  }
 
   function dispatchSanitize(text, conversation_id, onResult) {
     try {
@@ -56,8 +69,10 @@
         sendResponse(payload);
       });
       isolatedPort.postMessage({ type: mainType, requestId });
-      // Fallback when the MessagePort handshake did not reach the page world.
-      window.postMessage({ source: "AIPS_ISOLATED", type: mainType, requestId }, "*");
+      // Only fall back to window.postMessage if the MessagePort handshake was not acknowledged.
+      if (!portAcknowledged) {
+        window.postMessage({ source: "AIPS_ISOLATED", type: mainType, requestId }, "*");
+      }
       return true; // async response
     });
   } catch (_) {}
@@ -65,6 +80,10 @@
   isolatedPort.onmessage = (event) => {
     if (!event.data) return;
     const { type, requestId, text, conversation_id } = event.data;
+    if (type === "PORT_ACK") {
+      portAcknowledged = true;
+      return;
+    }
     if (type === "POPUP_RESPONSE" && requestId) {
       const done = pendingPopup.get(requestId);
       if (done) {
@@ -78,6 +97,7 @@
       return;
     }
     if (type === "SANITIZE_REQUEST") {
+      if (markRequestSeen(requestId)) return;
       dispatchSanitize(text, conversation_id, (payload) => {
         isolatedPort.postMessage({
           type: "SANITIZE_RESPONSE",
@@ -127,26 +147,28 @@
               });
             }
 
-            // Legacy backward-compatibility messages
-            window.postMessage(
-              {
-                source: "AIPS_ISOLATED",
-                type: "SET_CONFIG",
-                debug: isDebug,
-                enabled: isEnabled,
-                restore: isRestore,
-              },
-              "*"
-            );
+            // Only emit window.postMessage fallback before MessagePort handshake completes
+            if (!portAcknowledged) {
+              window.postMessage(
+                {
+                  source: "AIPS_ISOLATED",
+                  type: "SET_CONFIG",
+                  debug: isDebug,
+                  enabled: isEnabled,
+                  restore: isRestore,
+                },
+                "*"
+              );
 
-            window.postMessage(
-              {
-                source: "AIPS_ISOLATED",
-                type: "SET_DEBUG_MODE",
-                debug: isDebug,
-              },
-              "*"
-            );
+              window.postMessage(
+                {
+                  source: "AIPS_ISOLATED",
+                  type: "SET_DEBUG_MODE",
+                  debug: isDebug,
+                },
+                "*"
+              );
+            }
           }
         );
       }
@@ -191,6 +213,9 @@
     }
 
     if (type !== "SANITIZE_REQUEST") return;
+    // Once MessagePort is active, ignore window.postMessage SANITIZE_REQUEST to prevent
+    // duplicate /sanitize backend calls and avoid interfering with localhost mock backends.
+    if (portAcknowledged || markRequestSeen(requestId)) return;
 
     dispatchSanitize(text, event.data.conversation_id, (payload) => {
       window.postMessage(

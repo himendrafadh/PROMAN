@@ -102,6 +102,8 @@ Backend tersedia di:
 - Swagger UI: `http://127.0.0.1:8000/docs`
 - Endpoint sanitasi: `POST http://127.0.0.1:8000/sanitize`
 
+Jika Extension ID yang dihasilkan Chrome di komputer Anda berbeda dari bawaan, atur variabel lingkungan `ALLOWED_EXTENSION_IDS` sebelum menjalankan `uvicorn` (mis. `$env:ALLOWED_EXTENSION_IDS="<extension-id-anda>"`).
+
 Biarkan terminal backend tetap berjalan selama ekstensi digunakan.
 
 ---
