@@ -208,7 +208,3 @@ python dataset_indonlu.py
 - Backend harus berjalan di `127.0.0.1:8000`.
 
 ---
-
-## Lisensi
-
-Dikembangkan untuk keperluan akademik mata kuliah **Data & Network Security**.
