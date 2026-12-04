@@ -244,6 +244,3 @@ AI Prompt Security/
 - The 16-digit filter is conservative because NIK has no checksum.
 - Planned: a spelled-number converter, non-prefixed address patterns, and fewer false positives on informal greetings.
 
----
-
-*Developed for academic purposes.*
