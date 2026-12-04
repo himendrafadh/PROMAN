@@ -11,9 +11,6 @@ Screening of personal data and credentials in AI prompts, **100% local**, real-t
 ![Fail-closed](https://img.shields.io/badge/mode-FAIL--CLOSED-D91E24?style=for-the-badge)
 ![Local](https://img.shields.io/badge/data-100%25%20LOCAL-007A36?style=for-the-badge)
 
-**Group 2 · 4C-TNK · D4 Telecommunication Engineering · Politeknik Negeri Bandung**
-*Data & Network Security* course
-
 </div>
 
 ---
@@ -243,7 +240,3 @@ AI Prompt Security/
 - **Response restoration** (putting placeholders back to the original values on screen) is disabled by default (`aips_restore = false`) to stay stable against DOM changes from AI providers.
 - The 16-digit filter is conservative because NIK has no checksum.
 - Planned: a spelled-number converter, non-prefixed address patterns, and fewer false positives on informal greetings.
-
----
-
-*Developed for academic purposes.*
