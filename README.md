@@ -2,41 +2,41 @@
 
 # 🛡️ PROMAN · AI Privacy Shield
 
-### Sedia PROMAN, Prompt Aman, Tanpa Cemas!
+### Ready with PROMAN: Safe Prompts, Zero Worry!
 
-Penyaringan data pribadi dan kredensial pada prompt AI, **100% lokal**, real-time, tanpa proxy eksternal.
+Screening of personal data and credentials in AI prompts, **100% local**, real-time, with no external proxy.
 
-![Versi](https://img.shields.io/badge/versi-1.3.0-007A36?style=for-the-badge)
+![Version](https://img.shields.io/badge/version-1.3.0-007A36?style=for-the-badge)
 ![Manifest](https://img.shields.io/badge/Chrome-Manifest%20V3-005224?style=for-the-badge)
 ![Fail-closed](https://img.shields.io/badge/mode-FAIL--CLOSED-D91E24?style=for-the-badge)
-![Lokal](https://img.shields.io/badge/data-100%25%20LOKAL-007A36?style=for-the-badge)
+![Local](https://img.shields.io/badge/data-100%25%20LOCAL-007A36?style=for-the-badge)
 
-**Kelompok 2 · 4C-TNK · D4 Teknik Telekomunikasi · Politeknik Negeri Bandung**
-Mata kuliah *Data & Network Security*
+**Group 2 · 4C-TNK · D4 Telecommunication Engineering · Politeknik Negeri Bandung**
+*Data & Network Security* course
 
 </div>
 
 ---
 
-## 📌 Gambaran Singkat
+## 📌 Overview
 
-Pengguna sering menempel nama, NIK, NPWP, nomor HP, email, hingga API key langsung ke kolom chat AI berbasis cloud. **AI Privacy Shield** (kode produk **PROMAN**) mencegat prompt di browser, menyamarkan data sensitif lewat backend FastAPI lokal, lalu hanya mengirim teks yang sudah aman ke penyedia AI.
+Users often paste names, national ID numbers (NIK), tax IDs (NPWP), phone numbers, emails, and even API keys straight into cloud-based AI chat boxes. **AI Privacy Shield** (product codename **PROMAN**) intercepts the prompt in the browser, masks sensitive data through a local FastAPI backend, and only sends the sanitized text to the AI provider.
 
 | | |
 | :--- | :--- |
-| **Tanpa proxy & Root CA** | Tidak memakai mitmproxy, VM, atau server perantara. Semua pemrosesan terjadi di komputer pengguna. |
-| **Dual-world MV3** | `MAIN` + `ISOLATED` + Service Worker, dengan izin minimal (`storage`). |
-| **Fail-closed** | Jika filter gagal, pengiriman diblokir. Data asli tidak pernah lolos. |
+| **No proxy, no Root CA** | No mitmproxy, VM, or intermediary server. All processing happens on the user's computer. |
+| **Dual-world MV3** | `MAIN` + `ISOLATED` + Service Worker, with minimal permissions (`storage`). |
+| **Fail-closed** | If the filter fails, sending is blocked. Original data never slips through. |
 
 ---
 
-## 🧭 Arsitektur
+## 🧭 Architecture
 
 ```text
 Browser (ChatGPT / Claude)
-   │  prompt asli
+   │  original prompt
    ▼
-content_main.js  (MAIN world)  ── mencegat window.fetch / XMLHttpRequest
+content_main.js  (MAIN world)  ── intercepts window.fetch / XMLHttpRequest
    │  MessagePort + requestId
    ▼
 content_isolated.js  (ISOLATED world)
@@ -45,83 +45,83 @@ content_isolated.js  (ISOLATED world)
 background.js  (Service Worker)
    │  POST http://127.0.0.1:8000/sanitize
    ▼
-FastAPI lokal ── Presidio + recognizer Indonesia + IndoBERT NER (ONNX)
+Local FastAPI ── Presidio + Indonesian recognizers + IndoBERT NER (ONNX)
    │  masked_text
    ▼
-Prompt teranonimkan ──► Server AI (Untrusted Zone)
+Anonymized prompt ──► AI server (Untrusted Zone)
 ```
 
-**Trust boundary:** browser + ekstensi + FastAPI `127.0.0.1:8000` adalah *Trusted Zone*. Server cloud AI adalah *Untrusted Zone*.
+**Trust boundary:** the browser, the extension, and FastAPI at `127.0.0.1:8000` form the *Trusted Zone*. The AI provider's cloud servers are the *Untrusted Zone*.
 
 ---
 
-## 🔍 Mesin Deteksi
+## 🔍 Detection Engine
 
-| Entitas | Metode |
+| Entity | Method |
 | :--- | :--- |
-| `PERSON` | IndoBERT NER (`cahya/bert-base-indonesian-NER`) via ONNX Runtime, dengan filter kata umum dan pemulihan nama (ambang 0,14). Fallback ke spaCy `xx_ent_wiki_sm`. |
-| `EMAIL_ADDRESS` | Recognizer bawaan Presidio. |
-| `ID_NIK` | Regex 4 pola, validasi 16 digit. |
-| `ID_NPWP` | Format 15 dan 16 digit, disambiguasi lewat konteks. |
+| `PERSON` | IndoBERT NER (`cahya/bert-base-indonesian-NER`) via ONNX Runtime, with a common-word filter and name recovery (threshold 0.14). Falls back to spaCy `xx_ent_wiki_sm`. |
+| `EMAIL_ADDRESS` | Built-in Presidio recognizer. |
+| `ID_NIK` | 4 regex patterns, 16-digit validation. |
+| `ID_NPWP` | 15- and 16-digit formats, disambiguated by context. |
 | `ID_PHONE` | `+62` / `62` / `08`. |
-| `ID_ADDRESS` | Awalan `Jl.`, `Jalan`, `Gg.`, `Gang`, `Blok`. |
-| `CREDIT_CARD` | Regex + checksum Luhn. |
-| `API_KEY` | Regex (`sk-`, `AIza`, `ghp_`, `xoxb-`, `AKIA`, JWT, `Bearer`) + 20 plugin `detect-secrets` + pola kustom `CUSTOM_SECRET_PATTERNS`. |
+| `ID_ADDRESS` | Prefixes `Jl.`, `Jalan`, `Gg.`, `Gang`, `Blok`. |
+| `CREDIT_CARD` | Regex + Luhn checksum. |
+| `API_KEY` | Regex (`sk-`, `AIza`, `ghp_`, `xoxb-`, `AKIA`, JWT, `Bearer`) + 20 `detect-secrets` plugins + custom `CUSTOM_SECRET_PATTERNS`. |
 
-### Kebijakan 3 Lapis
+### 3-Tier Policy
 
-| Aksi | Perilaku |
+| Action | Behavior |
 | :---: | :--- |
-| 🟢 **MASK** | PII diganti placeholder bernomor, mis. `{{PERSON_1}}`, `{{NIK_1}}`, `{{EMAIL_1}}`. |
-| 🟡 **WARN** | Potongan kode (` ``` `) atau kata kunci dokumen internal memunculkan dialog **Kirim / Batal**. |
-| 🔴 **BLOCK** | API key atau kredensial langsung ditahan sebagai `SECRET_BLOCKED`. |
+| 🟢 **MASK** | PII is replaced by numbered placeholders, e.g. `{{PERSON_1}}`, `{{NIK_1}}`, `{{EMAIL_1}}`. |
+| 🟡 **WARN** | Code blocks (` ``` `) or internal-document keywords open a **Send / Cancel** dialog. |
+| 🔴 **BLOCK** | API keys and credentials are stopped outright as `SECRET_BLOCKED`. |
 
-Contoh transformasi:
+Example transformation:
 
 ```text
-Sebelum : Buatkan surat untuk Budi Santoso, NIK 3273011406910003, HP 081234567890.
-Sesudah : Buatkan surat untuk {{PERSON_1}}, NIK {{NIK_1}}, HP {{PHONE_1}}.
+Before: Write a letter for Budi Santoso, NIK 3273011406910003, phone 081234567890.
+After : Write a letter for {{PERSON_1}}, NIK {{NIK_1}}, phone {{PHONE_1}}.
 ```
 
-### Gerbang Fail-Closed
+### Fail-Closed Gates
 
-| Kode | Pemicu |
+| Code | Trigger |
 | :--- | :--- |
-| `BACKEND_DOWN` | Backend lokal tidak merespons. |
-| `SECRET_BLOCKED` | API key atau kredensial terdeteksi. |
-| `USER_CANCELLED` | Pengguna menekan **Batal** pada dialog Warn. |
-| `RESIDUE_AFTER_REWRITE` | Masih ada sisa fragmen PII setelah payload ditulis ulang. |
+| `BACKEND_DOWN` | The local backend does not respond. |
+| `SECRET_BLOCKED` | An API key or credential is detected. |
+| `USER_CANCELLED` | The user clicks **Cancel** in the Warn dialog. |
+| `RESIDUE_AFTER_REWRITE` | PII fragments remain after the payload is rewritten. |
 
-Kode lain yang juga dipakai: `INVALID_BACKEND_RESPONSE`, `PROMPT_NOT_FOUND_IN_BODY`, `XHR_TRIPWIRE`.
+Other codes also in use: `INVALID_BACKEND_RESPONSE`, `PROMPT_NOT_FOUND_IN_BODY`, `XHR_TRIPWIRE`.
 
 ---
 
-## 📊 Hasil Evaluasi
+## 📊 Evaluation Results
 
-| Metrik | Hasil |
+| Metric | Result |
 | :--- | :--- |
-| Kebocoran paket fisik (`tcpdump`, `enp5s0`) | **0,00%** (0/76 entitas), 5/5 prompt API key diblokir |
-| Entitas terstruktur tidak bocor | **98,75%** (711/720) |
-| Uji E2E browser | **400/400** sukses |
-| Recall `PERSON` (N = 492) | **94,11%** parsial, presisi 93,35%, kebocoran 6,30% |
-| Latensi backend 1.000 karakter | median **100,01 ms**, p95 130,98 ms |
-| Beban Locust 25 klien | **0%** gagal (0/3.431) |
+| Physical packet leakage (`tcpdump`, `enp5s0`) | **0.00%** (0/76 entities), 5/5 API-key prompts blocked |
+| Structured entities not leaked | **98.75%** (711/720) |
+| Browser E2E tests | **400/400** succeeded |
+| `PERSON` recall (N = 492) | **94.11%** partial, precision 93.35%, leakage 6.30% |
+| Backend latency, 1,000 characters | median **100.01 ms**, p95 130.98 ms |
+| Locust load, 25 clients | **0%** failures (0/3,431) |
 
-Angka tersebut bersumber dari berkas di [`reports/`](reports/), terutama [`final_numbers_for_report.md`](reports/final_numbers_for_report.md) dan [`final_indicator_table.md`](reports/final_indicator_table.md).
+These figures come from the files in [`reports/`](reports/), mainly [`final_numbers_for_report.md`](reports/final_numbers_for_report.md) and [`final_indicator_table.md`](reports/final_indicator_table.md).
 
-> **Catatan jujur:** 9 kebocoran penuh berasal dari format NPWP non-resmi pola `2-3-3-1-3-4`. Angka terbilang dan alamat tanpa awalan baku belum tercakup. Uji manual pada ChatGPT dan Gemini sungguhan (K8/S8) belum seluruhnya dijalankan.
+> **Honest note:** the 9 full leaks come from a non-official NPWP format with the `2-3-3-1-3-4` pattern. Spelled-out numbers and addresses without a standard prefix are not yet covered. Manual tests on the real ChatGPT and Gemini sites (K8/S8) have not all been run.
 
 ---
 
-## 🚀 Menjalankan
+## 🚀 Getting Started
 
-### Prasyarat
+### Prerequisites
 
-- Python 3.10+ (diuji pada 3.12)
-- Google Chrome atau Microsoft Edge
+- Python 3.10+ (tested on 3.12)
+- Google Chrome or Microsoft Edge
 - Git
 
-### 1. Backend lokal
+### 1. Local backend
 
 ```powershell
 python -m venv .venv
@@ -131,70 +131,70 @@ pip install -r requirements.txt
 pip install onnx
 python -m spacy download xx_ent_wiki_sm
 
-# Membuat model ONNX (berkas *.onnx tidak disimpan di repositori)
+# Build the ONNX model (*.onnx files are not stored in the repository)
 python eval/ner_diagnosis/export_onnx.py
 
 uvicorn main:app --host 127.0.0.1 --port 8000
 ```
 
-Cek: `http://127.0.0.1:8000/health` harus mengembalikan `{"status":"ok","engine":"onnx"}`. Dokumentasi Swagger ada di `/docs`.
+Check: `http://127.0.0.1:8000/health` should return `{"status":"ok","engine":"onnx"}`. Swagger docs are at `/docs`.
 
-> Jika model ONNX belum dibuat, backend otomatis memakai PyTorch.
+> If the ONNX model has not been built, the backend automatically uses PyTorch.
 
-### 2. Memuat ekstensi
+### 2. Load the extension
 
-1. Buka `chrome://extensions` atau `edge://extensions`.
-2. Aktifkan **Developer mode**.
-3. Klik **Load unpacked**, pilih folder `extension/`.
-4. Salin **ID** ekstensi. Jika berbeda dari bawaan, set sebelum menjalankan `uvicorn`:
+1. Open `chrome://extensions` or `edge://extensions`.
+2. Enable **Developer mode**.
+3. Click **Load unpacked** and select the `extension/` folder.
+4. Copy the extension **ID**. If it differs from the default, set it before running `uvicorn`:
 
 ```powershell
-$env:ALLOWED_EXTENSION_IDS="<id-ekstensi-anda>"
+$env:ALLOWED_EXTENSION_IDS="<your-extension-id>"
 ```
 
-5. Buka `https://chatgpt.com` atau `https://claude.ai`, lalu klik ikon ekstensi dan pastikan **Lindungi prompt** aktif.
+5. Open `https://chatgpt.com` or `https://claude.ai`, click the extension icon, and make sure **Protect prompt** is on.
 
-### 3. Skenario demo
+### 3. Demo scenarios
 
-| # | Skenario | Hasil yang diharapkan |
+| # | Scenario | Expected result |
 | :-: | :--- | :--- |
-| 1 | Prompt aman tanpa PII | Diteruskan apa adanya. |
-| 2 | Prompt berisi nama, NIK, email, HP | Terkirim sebagai `{{PERSON_1}}`, `{{NIK_1}}`, dan seterusnya. |
-| 3 | Prompt berisi blok kode atau kata `INTERNAL_ONLY` | Dialog **Warn** muncul. |
-| 4 | Prompt berisi API key | Diblokir `SECRET_BLOCKED`, tidak ada request keluar. |
-| 5 | Matikan backend lalu kirim prompt | Diblokir `BACKEND_DOWN`. |
+| 1 | Safe prompt, no PII | Passed through unchanged. |
+| 2 | Prompt with name, NIK, email, phone | Sent as `{{PERSON_1}}`, `{{NIK_1}}`, and so on. |
+| 3 | Prompt with a code block or the word `INTERNAL_ONLY` | **Warn** dialog appears. |
+| 4 | Prompt with an API key | Blocked as `SECRET_BLOCKED`, no outgoing request. |
+| 5 | Stop the backend, then send a prompt | Blocked as `BACKEND_DOWN`. |
 
-Verifikasi di **DevTools → Network** (filter Fetch/XHR) bahwa payload keluar tidak memuat data asli.
+Verify in **DevTools → Network** (Fetch/XHR filter) that the outgoing payload contains no original data.
 
 ---
 
-## ⚙️ Konfigurasi
+## ⚙️ Configuration
 
-Semua dibaca dari variabel lingkungan backend (`main.py`).
+All values are read from backend environment variables (`main.py`).
 
-| Variabel | Default | Fungsi |
+| Variable | Default | Purpose |
 | :--- | :--- | :--- |
-| `ALLOWED_EXTENSION_IDS` | ID ekstensi bawaan | Daftar ID ekstensi yang diizinkan CORS (pisah koma). |
-| `INFERENCE_BACKEND` | `onnx` | `onnx` atau `pytorch`. |
-| `ONNX_INTRA_OP_THREADS` | `8` | Jumlah thread ONNX Runtime. |
-| `NER_ENGINE` | `indobert` | `spacy` memaksa spaCy tanpa fallback. |
-| `ENABLE_DETECT_SECRETS` | `true` | Aktif atau nonaktif plugin `detect-secrets`. |
-| `CUSTOM_SECRET_PATTERNS` | kosong | Regex rahasia tambahan (JSON list atau pisah koma). |
-| `POLICY_<ENTITAS>` | `mask` (`API_KEY`: `block`) | Aksi per entitas: `mask`, `warn`, `block`. |
+| `ALLOWED_EXTENSION_IDS` | Bundled extension ID | Extension IDs allowed by CORS (comma-separated). |
+| `INFERENCE_BACKEND` | `onnx` | `onnx` or `pytorch`. |
+| `ONNX_INTRA_OP_THREADS` | `8` | Number of ONNX Runtime threads. |
+| `NER_ENGINE` | `indobert` | `spacy` forces spaCy with no fallback. |
+| `ENABLE_DETECT_SECRETS` | `true` | Enable or disable the `detect-secrets` plugins. |
+| `CUSTOM_SECRET_PATTERNS` | empty | Extra secret regexes (JSON list or comma-separated). |
+| `POLICY_<ENTITY>` | `mask` (`API_KEY`: `block`) | Per-entity action: `mask`, `warn`, `block`. |
 
 ---
 
-## 🔐 Keamanan & Privasi
+## 🔐 Security & Privacy
 
-- **CORS ketat:** hanya `chrome-extension://<ID terotorisasi>`, dengan dukungan Private Network Access.
-- **Kamus placeholder hanya di RAM tab.** Tidak ditulis ke disk dan hilang saat halaman dimuat ulang.
-- **Audit log tanpa PII:** `GET /audit/stats` hanya berisi tipe dan jumlah entitas, dengan ID percakapan di-hash.
-- **Mode debug** (opsional, di popup) hanya mencetak angka dan kode alasan blokir ke Console, tidak pernah teks prompt.
-- **Batasan threat model:** skrip halaman web jahat (XSS) yang membaca memori `MAIN` world berada di luar cakupan.
+- **Strict CORS:** only `chrome-extension://<authorized ID>`, with Private Network Access support.
+- **The placeholder map lives only in tab RAM.** It is never written to disk and disappears when the page reloads.
+- **PII-free audit log:** `GET /audit/stats` contains only entity types and counts, with hashed conversation IDs.
+- **Debug mode** (optional, in the popup) only prints numbers and block-reason codes to the Console, never prompt text.
+- **Threat-model limit:** malicious page scripts (XSS) reading `MAIN` world memory are out of scope.
 
 ---
 
-## 🧪 Pengujian
+## 🧪 Testing
 
 ```powershell
 pip install -r requirements-ext.txt
@@ -203,54 +203,47 @@ playwright install chromium
 pytest tests/ -v
 ```
 
-| Berkas | Fokus |
+| File | Focus |
 | :--- | :--- |
-| `tests/test_extension*.py`, `test_alignment.py` | E2E Playwright: intersepsi, Warn, fail-closed, multi-turn. |
-| `tests/test_bugfix_regressions.py` | Regresi backend dan harness Node untuk ekstensi. |
-| `tests/test_audit_concurrency.py` | Konkurensi audit dan validasi `max_length`. |
-| `tests/test_privacy_static.py` | Audit statis nol kebocoran PII pada log. |
-| `eval/ner_diagnosis/` | Skrip evaluasi, tuning, dan benchmark. |
-| `scripts/` | Benchmark latensi, Locust, inspeksi PCAP, verifikasi angka laporan. |
+| `tests/test_extension*.py`, `test_alignment.py` | Playwright E2E: interception, Warn, fail-closed, multi-turn. |
+| `tests/test_bugfix_regressions.py` | Backend regressions and a Node harness for the extension. |
+| `tests/test_audit_concurrency.py` | Audit concurrency and `max_length` validation. |
+| `tests/test_privacy_static.py` | Static audit for zero PII leakage in logs. |
+| `eval/ner_diagnosis/` | Evaluation, tuning, and benchmark scripts. |
+| `scripts/` | Latency benchmarks, Locust, PCAP inspection, report-number verification. |
 
 ---
 
-## 🗂️ Struktur Repositori
+## 🗂️ Repository Structure
 
 ```text
 AI Prompt Security/
-├── main.py                    # Backend FastAPI
-├── person_postprocessing.py   # Pembersihan hasil PERSON
-├── prompt_segmentation.py     # Segmentasi prompt panjang (>500 karakter)
-├── extension/                 # Ekstensi Chrome MV3
+├── main.py                    # FastAPI backend
+├── person_postprocessing.py   # PERSON result cleanup
+├── prompt_segmentation.py     # Long-prompt segmentation (>500 characters)
+├── extension/                 # Chrome MV3 extension
 │   ├── manifest.json
 │   ├── background.js
 │   ├── content_main.js
 │   ├── content_isolated.js
-│   ├── ui/                    # Dialog Warn
+│   ├── ui/                    # Warn dialog
 │   └── popup/
-├── tests/                     # Pengujian otomatis
-├── eval/ner_diagnosis/        # Evaluasi dan konversi ONNX
-├── scripts/                   # Benchmark dan audit
-├── reports/                   # Hasil pengukuran
-└── docs/                      # Panduan dan kontrak UI
+├── tests/                     # Automated tests
+├── eval/ner_diagnosis/        # Evaluation and ONNX conversion
+├── scripts/                   # Benchmarks and audits
+├── reports/                   # Measurement results
+└── docs/                      # Guides and UI contract
 ```
 
 ---
 
-## 🚧 Batasan & Pengembangan Lanjutan
+## 🚧 Limitations & Future Work
 
-- **Situs yang tervalidasi:** ChatGPT dan Claude. Gemini serta platform lain (DeepSeek, Copilot, Perplexity) masih tahap pengembangan lanjutan.
-- **Pemulihan respons** (mengembalikan placeholder ke nilai asli di layar) dinonaktifkan secara bawaan (`aips_restore = false`) agar stabil terhadap perubahan DOM penyedia AI.
-- Filter 16 digit bersikap konservatif karena NIK tidak punya checksum.
-- Rencana: konverter angka terbilang, pola alamat non-prefiks, serta penekanan *false positive* pada sapaan informal.
+- **Validated sites:** ChatGPT and Claude. Gemini and other platforms (DeepSeek, Copilot, Perplexity) are still in the future-work stage.
+- **Response restoration** (putting placeholders back to the original values on screen) is disabled by default (`aips_restore = false`) to stay stable against DOM changes from AI providers.
+- The 16-digit filter is conservative because NIK has no checksum.
+- Planned: a spelled-number converter, non-prefixed address patterns, and fewer false positives on informal greetings.
 
 ---
 
-## 👥 Tim
-
-| Nama | NIM |
-| :--- | :--- |
-| Himendra Fadhil Gunawan | 231344070 |
-| Muhamad Raihan Nugraha | 231344074 |
-
-Kelompok 2 · 4C-TNK · D4 Teknik Telekomunikasi · Politeknik Negeri Bandung. Dikembangkan untuk keperluan akademik.
+*Developed for academic purposes.*
