@@ -92,6 +92,44 @@ reports/
 !/reports/latency_optimization.md
 !/reports/onnx_latency.md
 !/reports/person_expansion.md
+!/reports/detect_secrets_benchmark.json
+!/reports/format_variation_honest_comparison.json
+!/reports/npwp_evaluation_report.json
+!/reports/s2_benchmark_report.json
+!/reports/spacy_rule_filtered_comparison.json
+!/reports/v7_v8_parity.json
+!/reports/alignment_results.md
+!/reports/secrets_fn_analysis.md
+!/reports/detect_secrets_latency_toggle.json
+!/reports/fresh_secrets_evaluation_report.json
+!/reports/entropy_keyword_fp_audit.json
+!/reports/secrets_side_effects_audit.json
+!/reports/spacy_rule_filtered_full_counts.json
+!/reports/structured_gold_evaluation.json
+!/reports/final_indicator_table.md
+!/reports/s1_mode_a_500_benchmark.json
+!/reports/s2_end_to_end_gold_benchmark.json
+!/reports/s5_raw_hits.json
+!/reports/s2_e2e_per_entity.json
+!/reports/structured_k1_k2_reconciliation.md
+!/reports/secret_origins_reconciliation.md
+!/reports/structured_realistic_summary.json
+!/reports/structured_realistic_per_entity.json
+!/reports/structured_per_entity.json
+!/reports/structured_realistic_rescored.json
+!/reports/structured_realistic_rescored.md
+!/reports/structured_realistic_raw_responses.jsonl
+!/reports/s5_raw_hits_v2.json
+!/reports/e2e_failed_fetches_analysis.md
+!/reports/control_analysis_and_nik_validation.md
+!/reports/npwp_regex_analysis.md
+!/reports/e2e_failure_diagnosis.md
+!/reports/k5_10x_runs_results_v822.json
+!/reports/a5_browser_latency_indobert_v822.json
+!/reports/s5_per_case_reconciliation.json
+!/reports/final_numbers_for_report.md
+!/reports/v8_2_3_diagnosis.md
+!/reports/v8_2_3_multiturn_verification.md
 
 # ==========================================
 # IDEs & Editors
@@ -108,5 +146,3 @@ reports/
 Thumbs.db
 desktop.ini
 
-
-halooooo

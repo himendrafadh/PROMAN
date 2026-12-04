@@ -1,0 +1,908 @@
+import logging
+import threading
+from typing import Dict, List, NamedTuple, Optional, Tuple
+import numpy as np
+
+import torch
+torch.set_num_threads(4)
+
+logger = logging.getLogger("privacy_protection_api")
+
+class PipelineChunk(NamedTuple):
+    logits: torch.Tensor
+    offsets: List[Tuple[int, int]]
+
+class RequestPipelineCache(NamedTuple):
+    sentence: str
+    chunks: Tuple[PipelineChunk, ...]
+
+_REQUEST_STATE = threading.local()
+_INFERENCE_SEMAPHORE = threading.Semaphore(4)
+
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel
+from presidio_analyzer import AnalyzerEngine, Pattern, PatternRecognizer, RecognizerResult
+from presidio_analyzer.nlp_engine import NlpEngineProvider
+from presidio_anonymizer import AnonymizerEngine
+from presidio_anonymizer.entities import OperatorConfig
+from spacy.language import Language
+
+from person_postprocessing import postprocess_person_results
+from prompt_segmentation import create_overlapping_segments, deduplicate_overlapping_results
+
+import os
+from pathlib import Path
+
+# Backend inference configuration: "onnx" or "pytorch"
+INFERENCE_BACKEND = os.getenv("INFERENCE_BACKEND", "onnx").lower()
+ONNX_INTRA_OP_THREADS = int(os.getenv("ONNX_INTRA_OP_THREADS", "8"))
+ONNX_MODEL_PATH = Path(__file__).resolve().parent / "eval/ner_diagnosis/artifacts/onnx_models/bert_ner_fp32.onnx"
+_ONNX_SESSION = None
+
+LONG_PROMPT_CHAR_THRESHOLD = 500
+MAX_SEGMENT_SIZE = 500
+
+# =====================================================================
+# 1. INISIALISASI APLIKASI FASTAPI + CORS
+# =====================================================================
+app = FastAPI(title="Privacy Protection API", version="1.0")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "https://chatgpt.com",
+        "https://chat.openai.com",
+        "https://gemini.google.com",
+        "https://claude.ai",
+    ],
+    allow_origin_regex=r"^chrome-extension://.*$",
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+    allow_private_network=True,
+)
+
+# =====================================================================
+# 2. KONFIGURASI NLP ENGINE
+# =====================================================================
+LANGUAGE = "id"
+PERSON_MODEL = "cahya/bert-base-indonesian-NER"
+PERSON_SCORE_THRESHOLD = 0.50
+PERSON_AGGREGATION_STRATEGY = "max"
+PERSON_MERGE_ADJACENT = True
+PERSON_FILTER_LEXICAL_MENTIONS = True
+PERSON_RECOVERY_THRESHOLD = 0.14
+PERSON_EXPAND_WORD_BOUNDARY = os.getenv("PERSON_EXPAND_WORD_BOUNDARY", "true").lower() in ("true", "1", "yes")
+PERSON_EXPAND_ADJACENT = os.getenv("PERSON_EXPAND_ADJACENT", "true").lower() in ("true", "1", "yes")
+PERSON_TAU_EXPAND = float(os.getenv("PERSON_TAU_EXPAND", "0.02"))
+PERSON_CONTEXT_TRIGGER = os.getenv("PERSON_CONTEXT_TRIGGER", "true").lower() in ("true", "1", "yes")
+PERSON_TAU_CTX = float(os.getenv("PERSON_TAU_CTX", "0.08"))
+
+print("Menginisialisasi NLP Engine Presidio...")
+
+try:
+    from presidio_analyzer.nlp_engine import TransformersNlpEngine
+    from presidio_analyzer.nlp_engine.ner_model_configuration import (
+        NerModelConfiguration,
+    )
+
+    nlp_engine = TransformersNlpEngine(
+        models=[
+            {
+                "lang_code": LANGUAGE,
+                "model_name": {
+                    "spacy": "xx_ent_wiki_sm",
+                    "transformers": PERSON_MODEL,
+                },
+            }
+        ],
+        ner_model_configuration=NerModelConfiguration(
+            aggregation_strategy=PERSON_AGGREGATION_STRATEGY,
+            model_to_presidio_entity_mapping={
+                "PER": "PERSON",
+                "PERSON": "PERSON",
+                "LOC": "LOCATION",
+                "GPE": "LOCATION",
+                "ORG": "ORGANIZATION",
+            },
+        ),
+    )
+    nlp_engine.load()
+    PERSON_ENGINE = PERSON_MODEL
+except Exception as exc:
+    print(f"Transformer engine tidak tersedia ({exc}); fallback ke xx_ent_wiki_sm.")
+    NLP_CONFIGURATION = {
+        "nlp_engine_name": "spacy",
+        "models": [
+            {"lang_code": LANGUAGE, "model_name": "xx_ent_wiki_sm"},
+        ],
+    }
+    nlp_engine = NlpEngineProvider(nlp_configuration=NLP_CONFIGURATION).create_engine()
+    PERSON_ENGINE = "xx_ent_wiki_sm"
+
+@Language.component("lowercase_lemmatizer")
+def lowercase_lemmatizer(doc):
+    for token in doc:
+        token.lemma_ = token.text.lower()
+    return doc
+
+
+for nlp in nlp_engine.nlp.values():
+    if (
+        "lemmatizer" not in nlp.pipe_names
+        and "lowercase_lemmatizer" not in nlp.pipe_names
+    ):
+        nlp.add_pipe("lowercase_lemmatizer", last=True)
+
+analyzer = AnalyzerEngine(
+    nlp_engine=nlp_engine,
+    supported_languages=[LANGUAGE],
+    default_score_threshold=0.0,
+)
+
+# =====================================================================
+# 3. CUSTOM RECOGNIZERS INDONESIA
+# =====================================================================
+class NikRecognizer(PatternRecognizer):
+    def __init__(self):
+        super().__init__(
+            supported_entity="ID_NIK",
+            supported_language=LANGUAGE,
+            name="IndonesianNikRecognizer",
+            patterns=[
+                Pattern(
+                    name="nik_16_digit",
+                    regex=r"\b\d{16}\b",
+                    score=0.85,
+                )
+            ],
+            context=["nik", "ktp", "nomor induk", "identitas"],
+        )
+
+
+class PhoneRecognizer(PatternRecognizer):
+    def __init__(self):
+        super().__init__(
+            supported_entity="ID_PHONE",
+            supported_language=LANGUAGE,
+            name="IndonesianPhoneRecognizer",
+            patterns=[
+                Pattern(
+                    name="phone_id_pattern",
+                    regex=r"(?<![\w+])(?:\+62|62|0)[-\s.]?8[1-9](?:[-\s.]?\d){6,10}\b",
+                    score=0.85,
+                )
+            ],
+            context=["hp", "telepon", "nomor", "wa", "whatsapp"],
+        )
+
+
+class NpwpRecognizer(PatternRecognizer):
+    def __init__(self):
+        super().__init__(
+            supported_entity="ID_NPWP",
+            supported_language=LANGUAGE,
+            name="IndonesianNpwpRecognizer",
+            patterns=[
+                Pattern(
+                    name="npwp_old_15_digit",
+                    regex=r"\b\d{2}\.\d{3}\.\d{3}\.\d{1}-\d{3}\.\d{3}\b",
+                    score=0.85,
+                ),
+                Pattern(
+                    name="npwp_new_16_digit",
+                    regex=r"\b\d{16}\b",
+                    score=0.60,
+                ),
+            ],
+            context=["npwp", "pajak", "nomor pokok wajib pajak"],
+        )
+
+
+class AddressRecognizer(PatternRecognizer):
+    def __init__(self):
+        super().__init__(
+            supported_entity="ID_ADDRESS",
+            supported_language=LANGUAGE,
+            name="IndonesianAddressRecognizer",
+            patterns=[
+                Pattern(
+                    name="address_prefix_pattern",
+                    regex=(
+                        r"\b(?:Jl\.|Jalan|Gg\.|Gang|Blok)\s+"
+                        r"[A-Za-z0-9](?:[A-Za-z0-9 .-]{0,78}[A-Za-z0-9])?"
+                    ),
+                    score=0.60,
+                )
+            ],
+            context=[
+                "rt",
+                "rw",
+                "kelurahan",
+                "kecamatan",
+                "kota",
+                "kabupaten",
+                "provinsi",
+                "alamat",
+                "domisili",
+            ],
+        )
+
+
+for recognizer in (
+    NikRecognizer(),
+    PhoneRecognizer(),
+    NpwpRecognizer(),
+    AddressRecognizer(),
+):
+    analyzer.registry.add_recognizer(recognizer)
+
+# =====================================================================
+# 4. ANONYMIZER: PLACEHOLDER KURUNG SIKU
+# =====================================================================
+ENTITY_TYPES = [
+    "PERSON",
+    "EMAIL_ADDRESS",
+    "ID_NIK",
+    "ID_PHONE",
+    "ID_NPWP",
+    "ID_ADDRESS",
+]
+
+ANONYMIZER_OPERATORS = {
+    entity: OperatorConfig("replace", {"new_value": f"[{entity}]"})
+    for entity in ENTITY_TYPES
+}
+
+anonymizer = AnonymizerEngine()
+
+TYPE_PREFIX_MAP = {
+    "PERSON": "PERSON",
+    "EMAIL_ADDRESS": "EMAIL",
+    "ID_NIK": "NIK",
+    "ID_PHONE": "PHONE",
+    "ID_NPWP": "NPWP",
+    "ID_ADDRESS": "ADDRESS",
+}
+
+
+def anonymize_text_with_numbered_placeholders(
+    text: str,
+    analysis_results: List[RecognizerResult],
+) -> Tuple[str, Dict[str, str]]:
+    """
+    Anonymize text by replacing detected entities with typed, numbered placeholders:
+    - Numbered per entity type (1-indexed, e.g. {{PERSON_1}}, {{PERSON_2}}, {{EMAIL_1}}).
+    - Consistent for identical entity values (case-insensitive) within the same entity type.
+    - Preserves detection spans untouched; resolves overlapping spans by score and length.
+    - Returns (masked_text, placeholder_map).
+    """
+    if not text or not analysis_results:
+        return text, {}
+
+    # Sort candidates by (start ascending, -span_length descending, -score descending)
+    sorted_candidates = sorted(
+        analysis_results,
+        key=lambda r: (r.start, -(r.end - r.start), -float(r.score)),
+    )
+
+    # Merge overlapping/adjacent spans into union intervals so no characters from detected entities leak
+    merged_spans: List[RecognizerResult] = []
+    for cand in sorted_candidates:
+        if not merged_spans:
+            merged_spans.append(cand)
+            continue
+        prev = merged_spans[-1]
+        if cand.start < prev.end:
+            # Overlapping span: compute union interval [min_start, max_end]
+            u_start = min(prev.start, cand.start)
+            u_end = max(prev.end, cand.end)
+            # Pick best type: higher score; if tied, structured entity over PERSON
+            if cand.score > prev.score:
+                best_type = cand.entity_type
+                best_score = cand.score
+            elif prev.score > cand.score:
+                best_type = prev.entity_type
+                best_score = prev.score
+            else:
+                best_type = prev.entity_type if prev.entity_type != "PERSON" else cand.entity_type
+                best_score = prev.score
+            merged_spans[-1] = RecognizerResult(best_type, u_start, u_end, best_score)
+        else:
+            merged_spans.append(cand)
+
+    merged_spans.sort(key=lambda r: r.start)
+
+    type_counters: Dict[str, int] = {}
+    seen_entities: Dict[Tuple[str, str], str] = {}
+    placeholder_map: Dict[str, str] = {}
+    replacements: List[Tuple[int, int, str]] = []
+
+    for res in merged_spans:
+        ptype = TYPE_PREFIX_MAP.get(res.entity_type, res.entity_type.removeprefix("ID_"))
+        original_val = text[res.start : res.end]
+        norm_key = (ptype, original_val.strip().lower())
+
+        if norm_key not in seen_entities:
+            type_counters[ptype] = type_counters.get(ptype, 0) + 1
+            num = type_counters[ptype]
+            placeholder = f"{{{{{ptype}_{num}}}}}"
+            seen_entities[norm_key] = placeholder
+            placeholder_map[placeholder] = original_val
+        else:
+            placeholder = seen_entities[norm_key]
+
+        replacements.append((res.start, res.end, placeholder))
+
+    pieces: List[str] = []
+    last_idx = 0
+    for start, end, placeholder in replacements:
+        pieces.append(text[last_idx:start])
+        pieces.append(placeholder)
+        last_idx = end
+    pieces.append(text[last_idx:])
+    masked_text = "".join(pieces)
+
+    return masked_text, placeholder_map
+
+STRUCTURED_ENTITIES = [e for e in ENTITY_TYPES if e != "PERSON"]
+_STRUCTURED_RECOGNIZERS = [
+    r for r in analyzer.registry.recognizers
+    if any(e in STRUCTURED_ENTITIES for e in r.supported_entities)
+]
+
+# =====================================================================
+# DATA MODELS (Request & Response API)
+# =====================================================================
+class PromptRequest(BaseModel):
+    text: str
+
+
+class DetectedEntity(BaseModel):
+    entity_type: str
+    entity_value: str
+    start: int
+    end: int
+    score: float
+
+
+class PromptResponse(BaseModel):
+    original_text: str
+    masked_text: str
+    extracted_entities: List[DetectedEntity]
+    placeholder_map: Dict[str, str] = {}
+    mapping: Dict[str, str] = {}
+
+# =====================================================================
+# HELPER: BERSIHKAN HASIL ANALISIS
+# =====================================================================
+FALSE_POSITIVE_PERSON_WORDS = {
+    "halo",
+    "hai",
+    "hi",
+    "selamat",
+    "pagi",
+    "siang",
+    "sore",
+    "malam",
+    "saya",
+    "aku",
+    "kamu",
+    "anda",
+    "dia",
+    "ia",
+    "kami",
+    "kita",
+    "mereka",
+    "kalian",
+    "engkau",
+    "gw",
+    "gue",
+    "gua",
+    "lu",
+    "elo",
+    "loe",
+    "sdr",
+    "sdri",
+    "yth",
+    "dr",
+    "prof",
+    "h",
+    "hj",
+    "kak",
+    "mr",
+    "mrs",
+    "ms",
+    "miss",
+    "tolong",
+    "mohon",
+    "silakan",
+    "terima",
+    "kasih",
+}
+
+ADMINISTRATIVE_WORDS = {
+    "jl",
+    "jalan",
+    "gg",
+    "gang",
+    "blok",
+    "rt",
+    "rw",
+    "kelurahan",
+    "kecamatan",
+    "kota",
+    "kabupaten",
+    "provinsi",
+    "alamat",
+    "domisili",
+}
+
+_HF_PIPE = None
+_PER_INDICES = None
+_ORG_LOC_INDICES = None
+
+
+def _get_hf_pipe_components():
+    global _HF_PIPE, _PER_INDICES, _ORG_LOC_INDICES, _ONNX_SESSION
+    if _HF_PIPE is None and PERSON_ENGINE == PERSON_MODEL:
+        try:
+            _HF_PIPE = nlp_engine.nlp[LANGUAGE].get_pipe("hf_token_pipe").hf_pipeline
+            # Guard against out-of-bounds on long prompts
+            _HF_PIPE.tokenizer.model_max_length = 512
+
+            id2label = _HF_PIPE.model.config.id2label
+            _PER_INDICES = [idx for idx, label in id2label.items() if "PER" in label]
+            _ORG_LOC_INDICES = set(
+                idx for idx, label in id2label.items()
+                if "ORG" in label or "LOC" in label or "GPE" in label
+            )
+
+            # Initialize ONNX session if configured
+            if INFERENCE_BACKEND == "onnx" and ONNX_MODEL_PATH.exists():
+                try:
+                    import onnxruntime as ort
+                    sess_opts = ort.SessionOptions()
+                    sess_opts.intra_op_num_threads = ONNX_INTRA_OP_THREADS
+                    sess_opts.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_ALL
+                    _ONNX_SESSION = ort.InferenceSession(str(ONNX_MODEL_PATH), sess_opts, providers=["CPUExecutionProvider"])
+                    logger.info("ONNX Runtime session loaded successfully (threads=%d).", ONNX_INTRA_OP_THREADS)
+                except Exception as ort_err:
+                    logger.exception("Gagal memuat ONNX session (%s); fallback ke PyTorch.", ort_err)
+                    _ONNX_SESSION = None
+
+            # Hook pipeline forward pass to capture chunks in thread-local storage per request
+            orig_forward = _HF_PIPE._forward
+
+            def hooked_forward(model_inputs):
+                if _ONNX_SESSION is not None and INFERENCE_BACKEND == "onnx":
+                    special_tokens_mask = model_inputs.pop("special_tokens_mask")
+                    offset_mapping = model_inputs.pop("offset_mapping", None)
+                    sentence = model_inputs.pop("sentence")
+                    is_last = model_inputs.pop("is_last")
+                    word_ids = model_inputs.pop("word_ids", None)
+                    word_to_chars_map = model_inputs.pop("word_to_chars_map", None)
+
+                    ort_inputs = {
+                        "input_ids": model_inputs["input_ids"].numpy(),
+                        "attention_mask": model_inputs["attention_mask"].numpy(),
+                        "token_type_ids": (
+                            model_inputs["token_type_ids"].numpy()
+                            if "token_type_ids" in model_inputs
+                            else np.zeros_like(model_inputs["input_ids"].numpy())
+                        ),
+                    }
+                    ort_logits = _ONNX_SESSION.run(None, ort_inputs)[0]
+                    logits = torch.from_numpy(ort_logits)
+
+                    out = {
+                        "logits": logits,
+                        "special_tokens_mask": special_tokens_mask,
+                        "offset_mapping": offset_mapping,
+                        "sentence": sentence,
+                        "is_last": is_last,
+                        "word_ids": word_ids,
+                        "word_to_chars_map": word_to_chars_map,
+                        **model_inputs,
+                    }
+                else:
+                    out = orig_forward(model_inputs)
+
+                active_text = getattr(_REQUEST_STATE, "active_text", None)
+                if active_text is not None:
+                    logits = out.get("logits")
+                    offsets = out.get("offset_mapping")
+                    if logits is not None and offsets is not None:
+                        batch_size = logits.shape[0] if logits.dim() >= 2 else 1
+                        collected = getattr(_REQUEST_STATE, "collected_chunks", None)
+                        if collected is not None:
+                            for b in range(batch_size):
+                                b_logits = logits[b : b + 1] if logits.dim() == 3 else logits
+                                b_offsets = offsets[b].tolist() if isinstance(offsets, torch.Tensor) else list(offsets[b])
+                                chunk = PipelineChunk(logits=b_logits.detach(), offsets=b_offsets)
+                                collected.append(chunk)
+                return out
+
+            _HF_PIPE._forward = hooked_forward
+        except Exception as exc:
+            logger.exception("Gagal menginisialisasi komponen HF pipeline: %s", type(exc).__name__)
+            _HF_PIPE = False
+    return _HF_PIPE, _PER_INDICES, _ORG_LOC_INDICES
+
+
+def _spans_from_token_map(
+    token_map: dict[tuple[int, int], float], recovery_threshold: float
+) -> list[RecognizerResult]:
+    """Helper to merge contiguous recovered tokens into entity spans."""
+    if not token_map:
+        return []
+
+    sorted_tokens = sorted(token_map.items(), key=lambda x: x[0][0])
+    spans = []
+    curr = [sorted_tokens[0]]
+    for t in sorted_tokens[1:]:
+        (s, e), prob = t
+        (curr_s, curr_e), curr_p = curr[-1]
+        if s <= curr_e + 1:
+            curr.append(t)
+        else:
+            span_start = curr[0][0][0]
+            span_end = curr[-1][0][1]
+            max_prob = max(x[1] for x in curr)
+            spans.append((span_start, span_end, max_prob))
+            curr = [t]
+    if curr:
+        span_start = curr[0][0][0]
+        span_end = curr[-1][0][1]
+        max_prob = max(x[1] for x in curr)
+        spans.append((span_start, span_end, max_prob))
+
+    recovered = []
+    for start, end, max_per in spans:
+        if max_per >= recovery_threshold:
+            recovered.append(
+                RecognizerResult(
+                    entity_type="PERSON",
+                    start=start,
+                    end=end,
+                    score=max(max_per, PERSON_SCORE_THRESHOLD),
+                )
+            )
+    return recovered
+
+
+def _extract_token_per_map(
+    chunks: list[PipelineChunk],
+    per_indices: list[int],
+    offset_base: int = 0,
+) -> list[tuple[int, int, float]]:
+    token_per_map = []
+    for chunk in chunks:
+        logits = chunk.logits[0] if chunk.logits.dim() == 3 else chunk.logits
+        probs = torch.softmax(logits, dim=-1)
+        per_probs = probs[:, per_indices].sum(dim=-1).tolist()
+        for i, (tok_s, tok_e) in enumerate(chunk.offsets):
+            if tok_s < tok_e:
+                token_per_map.append((offset_base + tok_s, offset_base + tok_e, per_probs[i]))
+    return token_per_map
+
+
+def _recover_org_loc_candidates(text: str, recovery_threshold: float) -> list[RecognizerResult]:
+    """Recover spans classified as ORG/LOC if their token-level PER probability >= recovery_threshold."""
+    pipe, per_indices, org_loc_indices = _get_hf_pipe_components()
+    if not pipe or not per_indices or recovery_threshold <= 0.0 or recovery_threshold >= 1.0:
+        return []
+
+    cache = getattr(_REQUEST_STATE, "cache", None)
+
+    # Fast-Path: single chunk exactly matching active request text
+    if cache is not None and cache.sentence == text and len(cache.chunks) == 1:
+        chunk = cache.chunks[0]
+        offsets = chunk.offsets
+        logits = chunk.logits[0] if chunk.logits.dim() == 3 else chunk.logits
+        probs = torch.softmax(logits, dim=-1)
+        per_probs = probs[:, per_indices].sum(dim=-1).tolist()
+        argmax_indices = logits.argmax(dim=-1).tolist()
+
+        token_map = {}
+        for i, (start, end) in enumerate(offsets):
+            if start == end:
+                continue
+            if argmax_indices[i] in org_loc_indices:
+                token_map[(start, end)] = per_probs[i]
+        return _spans_from_token_map(token_map, recovery_threshold)
+
+    # Multi-chunk cached path: prompt > 512 tokens with multiple recorded chunks
+    if cache is not None and cache.sentence == text and len(cache.chunks) > 1:
+        token_map = {}
+        for chunk in cache.chunks:
+            logits = chunk.logits[0] if chunk.logits.dim() == 3 else chunk.logits
+            probs = torch.softmax(logits, dim=-1)
+            per_probs = probs[:, per_indices].sum(dim=-1).tolist()
+            argmax_indices = logits.argmax(dim=-1).tolist()
+            for i, (start, end) in enumerate(chunk.offsets):
+                if start == end:
+                    continue
+                if argmax_indices[i] in org_loc_indices:
+                    key = (start, end)
+                    token_map[key] = max(token_map.get(key, 0.0), per_probs[i])
+        return _spans_from_token_map(token_map, recovery_threshold)
+
+    # Fallback path (cache absent or standalone call without prior analyzer run)
+    try:
+        inputs = pipe.tokenizer(
+            text,
+            return_offsets_mapping=True,
+            return_tensors="pt",
+            truncation=True,
+            max_length=512,
+            return_overflowing_tokens=True,
+            stride=64,
+            padding=True,
+        )
+        num_chunks = len(inputs["input_ids"])
+        token_map = {}
+        with torch.no_grad():
+            for k in range(num_chunks):
+                chunk_input_ids = inputs["input_ids"][k : k + 1]
+                chunk_attention_mask = inputs["attention_mask"][k : k + 1]
+                outputs = pipe.model(input_ids=chunk_input_ids, attention_mask=chunk_attention_mask)
+                logits = outputs.logits[0]
+                probs = torch.softmax(logits, dim=-1)
+                per_probs = probs[:, per_indices].sum(dim=-1).tolist()
+                argmax_indices = logits.argmax(dim=-1).tolist()
+                offsets = inputs["offset_mapping"][k].tolist()
+                for i, (start, end) in enumerate(offsets):
+                    if start == end:
+                        continue
+                    if argmax_indices[i] in org_loc_indices:
+                        key = (start, end)
+                        token_map[key] = max(token_map.get(key, 0.0), per_probs[i])
+        return _spans_from_token_map(token_map, recovery_threshold)
+    except Exception as exc:
+        logger.exception("P3 recovery fallback exception: %s", type(exc).__name__)
+        return []
+
+
+def _is_false_positive_person(entity_type, value):
+    if entity_type != "PERSON":
+        return False
+
+    words = value.strip().lower().rstrip(".,;:").split()
+    if not words:
+        return False
+
+    if len(words) == 1 and words[0] in FALSE_POSITIVE_PERSON_WORDS:
+        return True
+
+    return words[0] in ADMINISTRATIVE_WORDS
+
+
+def _clean_analysis_results(results, text):
+    protected_spans = [
+        (result.start, result.end)
+        for result in results
+        if result.entity_type != "PERSON"
+    ]
+
+    filtered_results = []
+    for result in results:
+        value = text[result.start : result.end]
+
+        if _is_false_positive_person(result.entity_type, value):
+            continue
+
+        if result.entity_type != "PERSON":
+            filtered_results.append(result)
+            continue
+
+        overlaps_protected = any(
+            result.start < end and start < result.end
+            for start, end in protected_spans
+        )
+        if not overlaps_protected:
+            filtered_results.append(result)
+
+    return filtered_results
+
+# =====================================================================
+# API ENDPOINT
+# =====================================================================
+@app.post("/sanitize", response_model=PromptResponse)
+def sanitize_prompt(request: PromptRequest):
+    # Initialize thread-local state for this request
+    _REQUEST_STATE.active_text = request.text
+    _REQUEST_STATE.collected_chunks = []
+    _REQUEST_STATE.cache = None
+
+    try:
+        # 1. Short prompt path (<= LONG_PROMPT_CHAR_THRESHOLD)
+        if len(request.text) <= LONG_PROMPT_CHAR_THRESHOLD:
+            with _INFERENCE_SEMAPHORE, torch.inference_mode():
+                analysis_results = analyzer.analyze(
+                    text=request.text,
+                    entities=ENTITY_TYPES,
+                    language=LANGUAGE,
+                    score_threshold=0.0,
+                )
+
+                # Atomically build immutable cache for this request
+                collected = getattr(_REQUEST_STATE, "collected_chunks", [])
+                _REQUEST_STATE.cache = RequestPipelineCache(
+                    sentence=request.text,
+                    chunks=tuple(collected),
+                )
+
+                if PERSON_RECOVERY_THRESHOLD > 0.0:
+                    recovered = _recover_org_loc_candidates(request.text, PERSON_RECOVERY_THRESHOLD)
+                    if recovered:
+                        analysis_results = list(analysis_results) + recovered
+
+            pipe, per_indices, org_loc_indices = _get_hf_pipe_components()
+            token_per_map = _extract_token_per_map(collected, per_indices) if per_indices else []
+
+            analysis_results = postprocess_person_results(
+                analysis_results,
+                request.text,
+                PERSON_SCORE_THRESHOLD,
+                merge_adjacent=PERSON_MERGE_ADJACENT,
+                filter_lexical_mentions=PERSON_FILTER_LEXICAL_MENTIONS,
+                token_per_map=token_per_map,
+                expand_word_boundary=PERSON_EXPAND_WORD_BOUNDARY,
+                expand_adjacent=PERSON_EXPAND_ADJACENT,
+                tau_expand=PERSON_TAU_EXPAND,
+                context_trigger=PERSON_CONTEXT_TRIGGER,
+                tau_ctx=PERSON_TAU_CTX,
+            )
+            analysis_results = _clean_analysis_results(analysis_results, request.text)
+
+        else:
+            # 2. Long prompt path (> LONG_PROMPT_CHAR_THRESHOLD) with sentence segmentation
+            segments = create_overlapping_segments(request.text, max_segment_size=MAX_SEGMENT_SIZE)
+
+            if len(segments) <= 1:
+                with _INFERENCE_SEMAPHORE, torch.inference_mode():
+                    analysis_results = analyzer.analyze(
+                        text=request.text,
+                        entities=ENTITY_TYPES,
+                        language=LANGUAGE,
+                        score_threshold=0.0,
+                    )
+                    collected = getattr(_REQUEST_STATE, "collected_chunks", [])
+                    _REQUEST_STATE.cache = RequestPipelineCache(
+                        sentence=request.text,
+                        chunks=tuple(collected),
+                    )
+                    if PERSON_RECOVERY_THRESHOLD > 0.0:
+                        recovered = _recover_org_loc_candidates(request.text, PERSON_RECOVERY_THRESHOLD)
+                        if recovered:
+                            analysis_results = list(analysis_results) + recovered
+                pipe, per_indices, org_loc_indices = _get_hf_pipe_components()
+                token_per_map = _extract_token_per_map(collected, per_indices) if per_indices else []
+                analysis_results = postprocess_person_results(
+                    analysis_results,
+                    request.text,
+                    PERSON_SCORE_THRESHOLD,
+                    merge_adjacent=PERSON_MERGE_ADJACENT,
+                    filter_lexical_mentions=PERSON_FILTER_LEXICAL_MENTIONS,
+                    token_per_map=token_per_map,
+                    expand_word_boundary=PERSON_EXPAND_WORD_BOUNDARY,
+                    expand_adjacent=PERSON_EXPAND_ADJACENT,
+                    tau_expand=PERSON_TAU_EXPAND,
+                    context_trigger=PERSON_CONTEXT_TRIGGER,
+                    tau_ctx=PERSON_TAU_CTX,
+                )
+                analysis_results = _clean_analysis_results(analysis_results, request.text)
+            else:
+                # A. Run structured regex recognizers on FULL TEXT
+                structured_results = []
+                for r in _STRUCTURED_RECOGNIZERS:
+                    structured_results.extend(r.analyze(text=request.text, entities=STRUCTURED_ENTITIES))
+
+                # B. Run batched NER on overlapping segments
+                seg_texts = [s[2] for s in segments]
+                pipe, per_indices, org_loc_indices = _get_hf_pipe_components()
+
+                with _INFERENCE_SEMAPHORE, torch.inference_mode():
+                    seg_preds = pipe(seg_texts, batch_size=len(seg_texts))
+                    if isinstance(seg_preds, dict):
+                        seg_preds = [seg_preds]
+
+                candidates = list(structured_results)
+                for (seg_start, seg_end, seg_txt), p_list in zip(segments, seg_preds):
+                    if isinstance(p_list, dict):
+                        p_list = [p_list]
+                    for ent in p_list:
+                        grp = ent.get("entity_group", ent.get("entity", ""))
+                        if grp in ("PER", "PERSON"):
+                            candidates.append(
+                                RecognizerResult(
+                                    entity_type="PERSON",
+                                    start=seg_start + ent["start"],
+                                    end=seg_start + ent["end"],
+                                    score=float(ent["score"]),
+                                )
+                            )
+
+                # C. P3 Recovery for segments using captured chunks
+                collected = getattr(_REQUEST_STATE, "collected_chunks", [])
+                if PERSON_RECOVERY_THRESHOLD > 0.0 and len(collected) == len(segments):
+                    for k, (seg_start, seg_end, seg_txt) in enumerate(segments):
+                        chunk = collected[k]
+                        logits = chunk.logits[0] if chunk.logits.dim() == 3 else chunk.logits
+                        probs = torch.softmax(logits, dim=-1)
+                        per_probs = probs[:, per_indices].sum(dim=-1).tolist()
+                        argmax_indices = logits.argmax(dim=-1).tolist()
+                        token_map = {}
+                        for i, (tok_s, tok_e) in enumerate(chunk.offsets):
+                            if tok_s == tok_e:
+                                continue
+                            if argmax_indices[i] in org_loc_indices:
+                                token_map[(tok_s, tok_e)] = per_probs[i]
+                        recovered = _spans_from_token_map(token_map, PERSON_RECOVERY_THRESHOLD)
+                        for r in recovered:
+                            candidates.append(
+                                RecognizerResult(
+                                    entity_type="PERSON",
+                                    start=seg_start + r.start,
+                                    end=seg_start + r.end,
+                                    score=r.score,
+                                )
+                            )
+
+                # D. Extract token PER probability map across segments
+                token_per_map = []
+                if per_indices and len(collected) == len(segments):
+                    for k, (seg_start, seg_end, seg_txt) in enumerate(segments):
+                        token_per_map.extend(
+                            _extract_token_per_map([collected[k]], per_indices, offset_base=seg_start)
+                        )
+
+                # E. Postprocess merged results with P2 rules, expansion, deduplicate, and clean
+                analysis_results = postprocess_person_results(
+                    candidates,
+                    request.text,
+                    PERSON_SCORE_THRESHOLD,
+                    merge_adjacent=PERSON_MERGE_ADJACENT,
+                    filter_lexical_mentions=PERSON_FILTER_LEXICAL_MENTIONS,
+                    token_per_map=token_per_map,
+                    expand_word_boundary=PERSON_EXPAND_WORD_BOUNDARY,
+                    expand_adjacent=PERSON_EXPAND_ADJACENT,
+                    tau_expand=PERSON_TAU_EXPAND,
+                    context_trigger=PERSON_CONTEXT_TRIGGER,
+                    tau_ctx=PERSON_TAU_CTX,
+                )
+                analysis_results = deduplicate_overlapping_results(analysis_results)
+                analysis_results = _clean_analysis_results(analysis_results, request.text)
+
+        masked_text, placeholder_map = anonymize_text_with_numbered_placeholders(
+            text=request.text,
+            analysis_results=analysis_results,
+        )
+
+        extracted_entities = [
+            DetectedEntity(
+                entity_type=result.entity_type,
+                entity_value=request.text[result.start : result.end],
+                start=result.start,
+                end=result.end,
+                score=round(float(result.score), 4),
+            )
+            for result in sorted(analysis_results, key=lambda r: (r.start, r.end))
+        ]
+
+        return PromptResponse(
+            original_text=request.text,
+            masked_text=masked_text,
+            extracted_entities=extracted_entities,
+            placeholder_map=placeholder_map,
+            mapping=placeholder_map,
+        )
+    finally:
+        _REQUEST_STATE.active_text = None
+        _REQUEST_STATE.collected_chunks = None
+        _REQUEST_STATE.cache = None
+
+
+print(f"Sistem NLP siap! Engine PERSON: {PERSON_ENGINE}. Menunggu request...")

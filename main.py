@@ -1,5 +1,6 @@
 import logging
 import threading
+from collections import OrderedDict
 from typing import Dict, List, NamedTuple, Optional, Tuple
 import numpy as np
 
@@ -21,8 +22,8 @@ _INFERENCE_SEMAPHORE = threading.Semaphore(4)
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel
-from presidio_analyzer import AnalyzerEngine, Pattern, PatternRecognizer, RecognizerResult
+from pydantic import BaseModel, Field
+from presidio_analyzer import AnalyzerEngine, EntityRecognizer, Pattern, PatternRecognizer, RecognizerResult
 from presidio_analyzer.nlp_engine import NlpEngineProvider
 from presidio_anonymizer import AnonymizerEngine
 from presidio_anonymizer.entities import OperatorConfig
@@ -32,6 +33,8 @@ from person_postprocessing import postprocess_person_results
 from prompt_segmentation import create_overlapping_segments, deduplicate_overlapping_results
 
 import os
+import re
+import hashlib
 from pathlib import Path
 
 # Backend inference configuration: "onnx" or "pytorch"
@@ -46,19 +49,24 @@ MAX_SEGMENT_SIZE = 500
 # =====================================================================
 # 1. INISIALISASI APLIKASI FASTAPI + CORS
 # =====================================================================
+# Allowed Chrome Extension IDs (configured via env var or list).
+# Only explicitly authorized extension IDs are granted CORS access.
+# Web origins (ChatGPT, Claude, Gemini, localhost) and wildcard extension regex are disallowed.
+ALLOWED_EXTENSION_IDS = [
+    ext_id.strip()
+    for ext_id in os.getenv("ALLOWED_EXTENSION_IDS", "aocfjkanlkpekijgbbdoecepmdogkfcc").split(",")
+    if ext_id.strip()
+]
+ALLOWED_CORS_ORIGINS = [f"chrome-extension://{ext_id}" for ext_id in ALLOWED_EXTENSION_IDS]
+
 app = FastAPI(title="Privacy Protection API", version="1.0")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "https://chatgpt.com",
-        "https://chat.openai.com",
-        "https://gemini.google.com",
-        "https://claude.ai",
-    ],
-    allow_origin_regex=r"^chrome-extension://.*$",
+    allow_origins=ALLOWED_CORS_ORIGINS,
+    allow_origin_regex=None,
     allow_credentials=True,
-    allow_methods=["*"],
+    allow_methods=["GET", "POST", "OPTIONS"],
     allow_headers=["*"],
     allow_private_network=True,
 )
@@ -79,39 +87,11 @@ PERSON_TAU_EXPAND = float(os.getenv("PERSON_TAU_EXPAND", "0.02"))
 PERSON_CONTEXT_TRIGGER = os.getenv("PERSON_CONTEXT_TRIGGER", "true").lower() in ("true", "1", "yes")
 PERSON_TAU_CTX = float(os.getenv("PERSON_TAU_CTX", "0.08"))
 
-print("Menginisialisasi NLP Engine Presidio...")
+NER_ENGINE = os.getenv("NER_ENGINE", "indobert").lower()
+print(f"Menginisialisasi NLP Engine Presidio (NER_ENGINE={NER_ENGINE})...")
 
-try:
-    from presidio_analyzer.nlp_engine import TransformersNlpEngine
-    from presidio_analyzer.nlp_engine.ner_model_configuration import (
-        NerModelConfiguration,
-    )
-
-    nlp_engine = TransformersNlpEngine(
-        models=[
-            {
-                "lang_code": LANGUAGE,
-                "model_name": {
-                    "spacy": "xx_ent_wiki_sm",
-                    "transformers": PERSON_MODEL,
-                },
-            }
-        ],
-        ner_model_configuration=NerModelConfiguration(
-            aggregation_strategy=PERSON_AGGREGATION_STRATEGY,
-            model_to_presidio_entity_mapping={
-                "PER": "PERSON",
-                "PERSON": "PERSON",
-                "LOC": "LOCATION",
-                "GPE": "LOCATION",
-                "ORG": "ORGANIZATION",
-            },
-        ),
-    )
-    nlp_engine.load()
-    PERSON_ENGINE = PERSON_MODEL
-except Exception as exc:
-    print(f"Transformer engine tidak tersedia ({exc}); fallback ke xx_ent_wiki_sm.")
+if NER_ENGINE == "spacy":
+    print("NER_ENGINE=spacy: Menginisialisasi Presidio dengan spacy xx_ent_wiki_sm (tanpa fallback)...")
     NLP_CONFIGURATION = {
         "nlp_engine_name": "spacy",
         "models": [
@@ -120,6 +100,46 @@ except Exception as exc:
     }
     nlp_engine = NlpEngineProvider(nlp_configuration=NLP_CONFIGURATION).create_engine()
     PERSON_ENGINE = "xx_ent_wiki_sm"
+else:
+    try:
+        from presidio_analyzer.nlp_engine import TransformersNlpEngine
+        from presidio_analyzer.nlp_engine.ner_model_configuration import (
+            NerModelConfiguration,
+        )
+
+        nlp_engine = TransformersNlpEngine(
+            models=[
+                {
+                    "lang_code": LANGUAGE,
+                    "model_name": {
+                        "spacy": "xx_ent_wiki_sm",
+                        "transformers": PERSON_MODEL,
+                    },
+                }
+            ],
+            ner_model_configuration=NerModelConfiguration(
+                aggregation_strategy=PERSON_AGGREGATION_STRATEGY,
+                model_to_presidio_entity_mapping={
+                    "PER": "PERSON",
+                    "PERSON": "PERSON",
+                    "LOC": "LOCATION",
+                    "GPE": "LOCATION",
+                    "ORG": "ORGANIZATION",
+                },
+            ),
+        )
+        nlp_engine.load()
+        PERSON_ENGINE = PERSON_MODEL
+    except Exception as exc:
+        print(f"Transformer engine tidak tersedia ({exc}); fallback ke xx_ent_wiki_sm.")
+        NLP_CONFIGURATION = {
+            "nlp_engine_name": "spacy",
+            "models": [
+                {"lang_code": LANGUAGE, "model_name": "xx_ent_wiki_sm"},
+            ],
+        }
+        nlp_engine = NlpEngineProvider(nlp_configuration=NLP_CONFIGURATION).create_engine()
+        PERSON_ENGINE = "xx_ent_wiki_sm"
 
 @Language.component("lowercase_lemmatizer")
 def lowercase_lemmatizer(doc):
@@ -144,6 +164,16 @@ analyzer = AnalyzerEngine(
 # =====================================================================
 # 3. CUSTOM RECOGNIZERS INDONESIA
 # =====================================================================
+def is_valid_nik(raw_text: str) -> bool:
+    """Validate Indonesian NIK (Nomor Induk Kependudukan).
+    Matches v7 baseline behavior: exactly 16 numeric digits.
+    For separated NIKs, strips space, dot, and dash separators first,
+    then applies the exact same 16-digit v7 validation without additions.
+    """
+    digits = re.sub(r"[\s.-]", "", raw_text)
+    return len(digits) == 16 and digits.isdigit()
+
+
 class NikRecognizer(PatternRecognizer):
     def __init__(self):
         super().__init__(
@@ -155,10 +185,28 @@ class NikRecognizer(PatternRecognizer):
                     name="nik_16_digit",
                     regex=r"\b\d{16}\b",
                     score=0.85,
-                )
+                ),
+                Pattern(
+                    name="nik_4_4_4_4",
+                    regex=r"\b\d{4}[ .-]?\d{4}[ .-]?\d{4}[ .-]?\d{4}\b",
+                    score=0.85,
+                ),
+                Pattern(
+                    name="nik_6_6_4",
+                    regex=r"\b\d{6}[ .-]?\d{6}[ .-]?\d{4}\b",
+                    score=0.85,
+                ),
+                Pattern(
+                    name="nik_2_4_6_4",
+                    regex=r"\b\d{2}[ .-]?\d{4}[ .-]?\d{6}[ .-]?\d{4}\b",
+                    score=0.85,
+                ),
             ],
             context=["nik", "ktp", "nomor induk", "identitas"],
         )
+
+    def validate_result(self, pattern_text: str) -> bool:
+        return is_valid_nik(pattern_text)
 
 
 class PhoneRecognizer(PatternRecognizer):
@@ -178,6 +226,11 @@ class PhoneRecognizer(PatternRecognizer):
         )
 
 
+def is_valid_npwp(pattern_text: str) -> bool:
+    digits = re.sub(r"[\s.-]", "", pattern_text)
+    return digits.isdigit() and len(digits) in (15, 16)
+
+
 class NpwpRecognizer(PatternRecognizer):
     def __init__(self):
         super().__init__(
@@ -186,9 +239,14 @@ class NpwpRecognizer(PatternRecognizer):
             name="IndonesianNpwpRecognizer",
             patterns=[
                 Pattern(
-                    name="npwp_old_15_digit",
-                    regex=r"\b\d{2}\.\d{3}\.\d{3}\.\d{1}-\d{3}\.\d{3}\b",
+                    name="npwp_15_digit",
+                    regex=r"\b\d{2}[ .-]?\d{3}[ .-]?\d{3}[ .-]?\d{1}[ .-]?\d{3}[ .-]?\d{3}\b",
                     score=0.85,
+                ),
+                Pattern(
+                    name="npwp_16_digit_separated",
+                    regex=r"\b\d{4}[ .-]\d{4}[ .-]\d{4}[ .-]\d{4}\b",
+                    score=0.60,
                 ),
                 Pattern(
                     name="npwp_new_16_digit",
@@ -196,8 +254,19 @@ class NpwpRecognizer(PatternRecognizer):
                     score=0.60,
                 ),
             ],
-            context=["npwp", "pajak", "nomor pokok wajib pajak"],
+            context=[
+                "npwp",
+                "pajak",
+                "nomor pokok wajib pajak",
+                "wajib pajak",
+                "faktur",
+                "spt",
+                "djp",
+            ],
         )
+
+    def validate_result(self, pattern_text: str) -> bool:
+        return is_valid_npwp(pattern_text)
 
 
 class AddressRecognizer(PatternRecognizer):
@@ -230,11 +299,301 @@ class AddressRecognizer(PatternRecognizer):
         )
 
 
+def luhn_checksum(card_number: str) -> bool:
+    digits = [int(c) for c in card_number if c.isdigit()]
+    if len(digits) < 13 or len(digits) > 19:
+        return False
+    checksum = 0
+    reverse_digits = digits[::-1]
+    for i, digit in enumerate(reverse_digits):
+        if i % 2 == 1:
+            doubled = digit * 2
+            checksum += doubled - 9 if doubled > 9 else doubled
+        else:
+            checksum += digit
+    return checksum % 10 == 0
+
+
+class IndonesianCreditCardRecognizer(PatternRecognizer):
+    def __init__(self, **kwargs):
+        super().__init__(
+            supported_entity="CREDIT_CARD",
+            supported_language=LANGUAGE,
+            name=kwargs.get("name", "IndonesianCreditCardRecognizer"),
+            patterns=[
+                Pattern(
+                    name="credit_card_standard",
+                    regex=r"\b(?:4[0-9]{12}(?:[0-9]{3})?|5[1-5][0-9]{14}|6(?:011|5[0-9]{2})[0-9]{12}|(?:2131|1800|35\d{3})\d{11}|(?:\d{4}[ -]?){3}\d{4})\b",
+                    score=0.85,
+                ),
+                Pattern(
+                    name="credit_card_amex",
+                    regex=r"\b3[47]\d{2}(?:[ -]?\d{6}[ -]?\d{5}|\d{11})\b",
+                    score=0.85,
+                ),
+                Pattern(
+                    name="credit_card_diners",
+                    regex=r"\b3(?:0[0-5]|[68]\d)\d(?:[ -]?\d{6}[ -]?\d{4}|\d{10})\b",
+                    score=0.85,
+                ),
+            ],
+            context=["kartu", "kredit", "credit", "card", "visa", "mastercard", "amex", "diners", "cvv", "cc", "debit", "nomor kartu", "pembayaran"],
+        )
+
+    def validate_result(self, pattern_text: str) -> bool:
+        return luhn_checksum(pattern_text)
+
+
+CreditCardRecognizer = IndonesianCreditCardRecognizer
+
+
+class ApiKeyRecognizer(PatternRecognizer):
+    def __init__(self):
+        super().__init__(
+            supported_entity="API_KEY",
+            supported_language=LANGUAGE,
+            name="IndonesianApiKeyRecognizer",
+            patterns=[
+                Pattern(name="api_key_sk", regex=r"\bsk-[A-Za-z0-9_-]{20,}\b", score=0.95),
+                Pattern(name="api_key_aiza", regex=r"\bAIza[0-9A-Za-z_-]{35}\b", score=0.95),
+                Pattern(name="api_key_github", regex=r"\bgh[pousr]_[A-Za-z0-9_]{36,}\b", score=0.95),
+                Pattern(name="api_key_slack", regex=r"\bxox[bpar]-[0-9A-Za-z-]{10,}\b", score=0.95),
+                Pattern(name="api_key_jwt", regex=r"\beyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\b", score=0.95),
+                Pattern(name="api_key_aws", regex=r"\bAKIA[0-9A-Z]{16}\b", score=0.95),
+                Pattern(name="api_key_bearer", regex=r"\b(?:Bearer\s+)[A-Za-z0-9_\-\.]{20,}\b", score=0.95),
+            ],
+            context=["api", "key", "token", "secret", "bearer", "auth", "credential", "apikey"],
+        )
+
+
+def _compile_valid_pattern(name: str, regex: str, score: float = 0.95) -> Optional[Pattern]:
+    try:
+        re.compile(regex)
+    except re.error as exc:
+        logger.warning("Pola regex CUSTOM_SECRET_PATTERNS tidak valid (%s), dilewati.", type(exc).__name__)
+        return None
+    return Pattern(name=name, regex=regex, score=score)
+
+
+def _parse_custom_secret_patterns(raw: Optional[str] = None) -> List[Pattern]:
+    if raw is None:
+        raw = os.getenv("CUSTOM_SECRET_PATTERNS", "").strip()
+    else:
+        raw = raw.strip()
+    if not raw:
+        return []
+    patterns: List[Pattern] = []
+    if raw.startswith("[") and raw.endswith("]"):
+        try:
+            import json
+            items = json.loads(raw)
+            if isinstance(items, list):
+                for i, item in enumerate(items):
+                    if isinstance(item, str) and item.strip():
+                        pat = _compile_valid_pattern(f"custom_secret_{i+1}", item.strip(), 0.95)
+                        if pat is not None:
+                            patterns.append(pat)
+                    elif isinstance(item, dict) and isinstance(item.get("regex"), str) and item["regex"].strip():
+                        pat = _compile_valid_pattern(
+                            str(item.get("name", f"custom_secret_{i+1}")),
+                            item["regex"],
+                            float(item.get("score", 0.95)),
+                        )
+                        if pat is not None:
+                            patterns.append(pat)
+                return patterns
+        except Exception as e:
+            logger.warning("Gagal mem-parsing CUSTOM_SECRET_PATTERNS sebagai JSON: %s", type(e).__name__)
+
+    for i, part in enumerate(raw.split(",")):
+        clean = part.strip()
+        if clean:
+            pat = _compile_valid_pattern(f"custom_secret_{i+1}", clean, 0.95)
+            if pat is not None:
+                patterns.append(pat)
+    return patterns
+
+
+class EnterpriseSecretRecognizer(PatternRecognizer):
+    """Recognizer kustom untuk mendeteksi kredensial/rahasia perusahaan berdasarkan pola regex dinamis."""
+
+    def __init__(self, **kwargs):
+        self._lock = threading.Lock()
+        self._cached_env: Optional[str] = None
+        self._cached_compiled: Tuple[Tuple[str, re.Pattern, float], ...] = ()
+        super().__init__(
+            supported_entity="API_KEY",
+            supported_language=LANGUAGE,
+            name=kwargs.get("name", "EnterpriseSecretRecognizer"),
+            patterns=[Pattern(name="enterprise_secret_none", regex=r"(?!)", score=0.0)],
+            context=["api", "key", "token", "secret", "bearer", "auth", "credential", "corp", "internal"],
+        )
+
+    def _get_compiled_patterns(self) -> Tuple[Tuple[str, re.Pattern, float], ...]:
+        current_env = os.getenv("CUSTOM_SECRET_PATTERNS", "").strip()
+        with self._lock:
+            if current_env != self._cached_env:
+                self._cached_env = current_env
+                compiled: List[Tuple[str, re.Pattern, float]] = []
+                if current_env:
+                    flags = self.global_regex_flags or (re.DOTALL | re.MULTILINE | re.IGNORECASE)
+                    for pat in _parse_custom_secret_patterns(current_env):
+                        try:
+                            compiled.append((pat.name, re.compile(pat.regex, flags=flags), float(pat.score)))
+                        except re.error as exc:
+                            logger.warning("Pola regex CUSTOM_SECRET_PATTERNS tidak valid (%s), dilewati.", type(exc).__name__)
+                self._cached_compiled = tuple(compiled)
+            return self._cached_compiled
+
+    def analyze(self, text: str, entities: List[str], nlp_artifacts=None) -> List[RecognizerResult]:
+        if "API_KEY" not in entities or not text:
+            return []
+        compiled_patterns = self._get_compiled_patterns()
+        if not compiled_patterns:
+            return []
+
+        results: List[RecognizerResult] = []
+        for pat_name, regex_obj, score in compiled_patterns:
+            try:
+                for match in regex_obj.finditer(text):
+                    start, end = match.span()
+                    if start == end:
+                        continue
+                    description = self.build_regex_explanation(
+                        self.name,
+                        pat_name,
+                        regex_obj.pattern,
+                        score,
+                        None,
+                        regex_obj.flags,
+                    )
+                    results.append(
+                        RecognizerResult(
+                            entity_type="API_KEY",
+                            start=start,
+                            end=end,
+                            score=score,
+                            analysis_explanation=description,
+                            recognition_metadata={
+                                RecognizerResult.RECOGNIZER_NAME_KEY: self.name,
+                                RecognizerResult.RECOGNIZER_IDENTIFIER_KEY: self.id,
+                            },
+                        )
+                    )
+            except Exception as exc:
+                logger.warning("Gagal menjalankan EnterpriseSecretRecognizer (%s): %s", pat_name, type(exc).__name__)
+        return EntityRecognizer.remove_duplicates(results)
+
+
+ENABLE_DETECT_SECRETS = os.getenv("ENABLE_DETECT_SECRETS", "true").lower() in ("true", "1", "yes")
+
+
+class DetectSecretsRecognizer(EntityRecognizer):
+    """Integrasi plugin regex detect-secrets v1.5.0 pada jalur rahasia (API_KEY)."""
+
+    def __init__(self):
+        super().__init__(
+            supported_entities=["API_KEY"],
+            supported_language=LANGUAGE,
+            name="DetectSecretsRecognizer",
+        )
+        self.plugins = []
+        try:
+            from detect_secrets.plugins.aws import AWSKeyDetector
+            from detect_secrets.plugins.github_token import GitHubTokenDetector
+            from detect_secrets.plugins.slack import SlackDetector
+            from detect_secrets.plugins.stripe import StripeDetector
+            from detect_secrets.plugins.jwt import JwtTokenDetector
+            from detect_secrets.plugins.private_key import PrivateKeyDetector
+            from detect_secrets.plugins.openai import OpenAIDetector
+            from detect_secrets.plugins.discord import DiscordBotTokenDetector
+            from detect_secrets.plugins.gitlab_token import GitLabTokenDetector
+            from detect_secrets.plugins.sendgrid import SendGridDetector
+            from detect_secrets.plugins.telegram_token import TelegramBotTokenDetector
+            from detect_secrets.plugins.twilio import TwilioKeyDetector
+            from detect_secrets.plugins.pypi_token import PypiTokenDetector
+            from detect_secrets.plugins.npm import NpmDetector
+            from detect_secrets.plugins.mailchimp import MailchimpDetector
+            from detect_secrets.plugins.square_oauth import SquareOAuthDetector
+            from detect_secrets.plugins.artifactory import ArtifactoryDetector
+            from detect_secrets.plugins.azure_storage_key import AzureStorageKeyDetector
+            from detect_secrets.plugins.ibm_cloud_iam import IbmCloudIamDetector
+            from detect_secrets.plugins.ibm_cos_hmac import IbmCosHmacDetector
+
+            self.plugins = [
+                AWSKeyDetector(),
+                GitHubTokenDetector(),
+                SlackDetector(),
+                StripeDetector(),
+                JwtTokenDetector(),
+                PrivateKeyDetector(),
+                OpenAIDetector(),
+                DiscordBotTokenDetector(),
+                GitLabTokenDetector(),
+                SendGridDetector(),
+                TelegramBotTokenDetector(),
+                TwilioKeyDetector(),
+                PypiTokenDetector(),
+                NpmDetector(),
+                MailchimpDetector(),
+                SquareOAuthDetector(),
+                ArtifactoryDetector(),
+                AzureStorageKeyDetector(),
+                IbmCloudIamDetector(),
+                IbmCosHmacDetector(),
+            ]
+        except Exception as e:
+            logger.warning("Gagal menginisialisasi plugin detect-secrets: %s", e)
+
+    def analyze(self, text: str, entities: List[str], nlp_artifacts=None) -> List[RecognizerResult]:
+        if not ENABLE_DETECT_SECRETS:
+            return []
+        if "API_KEY" not in entities:
+            return []
+        if not text or not self.plugins:
+            return []
+
+        results = []
+        seen_spans = set()
+
+        for plugin in self.plugins:
+            try:
+                for secret in plugin.analyze_string(text):
+                    if not secret or len(secret) < 8:
+                        continue
+                    start_search = 0
+                    while True:
+                        idx = text.find(secret, start_search)
+                        if idx == -1:
+                            break
+                        end_idx = idx + len(secret)
+                        span = (idx, end_idx)
+                        if span not in seen_spans:
+                            seen_spans.add(span)
+                            results.append(
+                                RecognizerResult(
+                                    entity_type="API_KEY",
+                                    start=idx,
+                                    end=end_idx,
+                                    score=0.95,
+                                )
+                            )
+                        start_search = end_idx
+            except Exception:
+                continue
+
+        return results
+
+
 for recognizer in (
     NikRecognizer(),
     PhoneRecognizer(),
     NpwpRecognizer(),
     AddressRecognizer(),
+    IndonesianCreditCardRecognizer(),
+    ApiKeyRecognizer(),
+    EnterpriseSecretRecognizer(),
+    DetectSecretsRecognizer(),
 ):
     analyzer.registry.add_recognizer(recognizer)
 
@@ -248,6 +607,8 @@ ENTITY_TYPES = [
     "ID_PHONE",
     "ID_NPWP",
     "ID_ADDRESS",
+    "CREDIT_CARD",
+    "API_KEY",
 ]
 
 ANONYMIZER_OPERATORS = {
@@ -264,6 +625,8 @@ TYPE_PREFIX_MAP = {
     "ID_PHONE": "PHONE",
     "ID_NPWP": "NPWP",
     "ID_ADDRESS": "ADDRESS",
+    "CREDIT_CARD": "CARD",
+    "API_KEY": "APIKEY",
 }
 
 
@@ -356,7 +719,8 @@ _STRUCTURED_RECOGNIZERS = [
 # DATA MODELS (Request & Response API)
 # =====================================================================
 class PromptRequest(BaseModel):
-    text: str
+    text: str = Field(..., max_length=20000)
+    conversation_id: Optional[str] = None
 
 
 class DetectedEntity(BaseModel):
@@ -367,12 +731,71 @@ class DetectedEntity(BaseModel):
     score: float
 
 
+class PolicyAction(BaseModel):
+    entity_type: str
+    action: str  # "mask" | "block" | "warn"
+
+
 class PromptResponse(BaseModel):
     original_text: str
     masked_text: str
     extracted_entities: List[DetectedEntity]
     placeholder_map: Dict[str, str] = {}
     mapping: Dict[str, str] = {}
+    policy_actions: List[PolicyAction] = []
+    warnings: List[str] = []
+    blocked: bool = False
+    block_reason: Optional[str] = None
+
+
+_AUDIT_LOCK = threading.RLock()
+_AUDIT_STATS = {
+    "total_requests": 0,
+    "blocked_requests": 0,
+    "entity_counts": {},
+    "by_conversation": OrderedDict(),
+}
+
+POLICY_ACTIONS_CONFIG = {
+    "PERSON": os.getenv("POLICY_PERSON", "mask"),
+    "EMAIL_ADDRESS": os.getenv("POLICY_EMAIL", "mask"),
+    "ID_NIK": os.getenv("POLICY_NIK", "mask"),
+    "ID_PHONE": os.getenv("POLICY_PHONE", "mask"),
+    "ID_NPWP": os.getenv("POLICY_NPWP", "mask"),
+    "ID_ADDRESS": os.getenv("POLICY_ADDRESS", "mask"),
+    "CREDIT_CARD": os.getenv("POLICY_CREDIT_CARD", "mask"),
+    "API_KEY": os.getenv("POLICY_API_KEY", "block"),
+}
+
+
+def hash_conversation_id(raw_id: str) -> str:
+    """Non-reversible 8-character cryptographic hex digest of conversation ID.
+    Uses SHA-256 truncated to 8 hex characters (32 bits of entropy) with salt 'aips_conv_'
+    to guarantee zero PII or raw session UUID is retained in audit logs."""
+    salted = f"aips_conv_{raw_id}".encode("utf-8")
+    return hashlib.sha256(salted).hexdigest()[:8]
+
+
+MAX_CONVERSATION_STATS = 5000
+
+
+def _record_audit_stats(entity_types: List[str], conversation_id: Optional[str] = None, blocked: bool = False):
+    with _AUDIT_LOCK:
+        _AUDIT_STATS["total_requests"] += 1
+        if blocked:
+            _AUDIT_STATS["blocked_requests"] += 1
+        for etype in entity_types:
+            _AUDIT_STATS["entity_counts"][etype] = _AUDIT_STATS["entity_counts"].get(etype, 0) + 1
+        if conversation_id:
+            conv_hash = hash_conversation_id(conversation_id)
+            by_conv = _AUDIT_STATS["by_conversation"]
+            if conv_hash in by_conv:
+                by_conv.move_to_end(conv_hash)
+            elif len(by_conv) >= MAX_CONVERSATION_STATS:
+                by_conv.popitem(last=False)
+            conv_counts = by_conv.setdefault(conv_hash, {})
+            for etype in entity_types:
+                conv_counts[etype] = conv_counts.get(etype, 0) + 1
 
 # =====================================================================
 # HELPER: BERSIHKAN HASIL ANALISIS
@@ -460,16 +883,20 @@ def _get_hf_pipe_components():
             )
 
             # Initialize ONNX session if configured
-            if INFERENCE_BACKEND == "onnx" and ONNX_MODEL_PATH.exists():
-                try:
-                    import onnxruntime as ort
-                    sess_opts = ort.SessionOptions()
-                    sess_opts.intra_op_num_threads = ONNX_INTRA_OP_THREADS
-                    sess_opts.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_ALL
-                    _ONNX_SESSION = ort.InferenceSession(str(ONNX_MODEL_PATH), sess_opts, providers=["CPUExecutionProvider"])
-                    logger.info("ONNX Runtime session loaded successfully (threads=%d).", ONNX_INTRA_OP_THREADS)
-                except Exception as ort_err:
-                    logger.exception("Gagal memuat ONNX session (%s); fallback ke PyTorch.", ort_err)
+            if INFERENCE_BACKEND == "onnx":
+                if ONNX_MODEL_PATH.exists():
+                    try:
+                        import onnxruntime as ort
+                        sess_opts = ort.SessionOptions()
+                        sess_opts.intra_op_num_threads = ONNX_INTRA_OP_THREADS
+                        sess_opts.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_ALL
+                        _ONNX_SESSION = ort.InferenceSession(str(ONNX_MODEL_PATH), sess_opts, providers=["CPUExecutionProvider"])
+                        logger.info("ONNX Runtime session loaded successfully (threads=%d).", ONNX_INTRA_OP_THREADS)
+                    except Exception as ort_err:
+                        logger.warning("Gagal memuat ONNX session (%s); fallback ke PyTorch.", ort_err)
+                        _ONNX_SESSION = None
+                else:
+                    logger.warning("ONNX model path %s tidak ditemukan; fallback ke PyTorch.", ONNX_MODEL_PATH)
                     _ONNX_SESSION = None
 
             # Hook pipeline forward pass to capture chunks in thread-local storage per request
@@ -680,6 +1107,40 @@ def _is_false_positive_person(entity_type, value):
 
 
 def _clean_analysis_results(results, text):
+    # 1. Disambiguate exact span collisions between CREDIT_CARD, ID_NIK, and ID_NPWP
+    cleaned = []
+    nik_spans = {(r.start, r.end): r for r in results if r.entity_type == "ID_NIK"}
+    npwp_spans = {(r.start, r.end): r for r in results if r.entity_type == "ID_NPWP"}
+    card_spans = {(r.start, r.end): r for r in results if r.entity_type == "CREDIT_CARD"}
+
+    for r in results:
+        span = (r.start, r.end)
+        prefix = text[max(0, r.start - 60):r.start].lower()
+        card_clue = bool(re.search(r"\b(?:kartu|kredit|credit|card|visa|mastercard|debit|cvv|exp)\b", prefix))
+        nik_clue = bool(re.search(r"\b(?:nik|ktp|identitas|induk)\b", prefix))
+        npwp_clue = bool(re.search(r"\b(?:npwp|pajak|faktur|spt|djp)\b", prefix))
+
+        conflicting_types = [
+            t for t, s in [("CREDIT_CARD", card_spans), ("ID_NPWP", npwp_spans), ("ID_NIK", nik_spans)]
+            if span in s
+        ]
+        if len(conflicting_types) > 1:
+            if card_clue and "CREDIT_CARD" in conflicting_types:
+                if r.entity_type == "CREDIT_CARD":
+                    cleaned.append(r)
+            elif npwp_clue and not nik_clue and "ID_NPWP" in conflicting_types:
+                if r.entity_type == "ID_NPWP":
+                    cleaned.append(r)
+            elif "ID_NIK" in conflicting_types:
+                if r.entity_type == "ID_NIK":
+                    cleaned.append(r)
+            else:
+                cleaned.append(r)
+        else:
+            cleaned.append(r)
+
+    results = cleaned
+
     protected_spans = [
         (result.start, result.end)
         for result in results
@@ -704,7 +1165,14 @@ def _clean_analysis_results(results, text):
         if not overlaps_protected:
             filtered_results.append(result)
 
-    return filtered_results
+    dedup = []
+    seen = set()
+    for r in filtered_results:
+        key = (r.entity_type, r.start, r.end)
+        if key not in seen:
+            seen.add(key)
+            dedup.append(r)
+    return dedup
 
 # =====================================================================
 # API ENDPOINT
@@ -804,30 +1272,55 @@ def sanitize_prompt(request: PromptRequest):
                 seg_texts = [s[2] for s in segments]
                 pipe, per_indices, org_loc_indices = _get_hf_pipe_components()
 
-                with _INFERENCE_SEMAPHORE, torch.inference_mode():
-                    seg_preds = pipe(seg_texts, batch_size=len(seg_texts))
-                    if isinstance(seg_preds, dict):
-                        seg_preds = [seg_preds]
-
                 candidates = list(structured_results)
-                for (seg_start, seg_end, seg_txt), p_list in zip(segments, seg_preds):
-                    if isinstance(p_list, dict):
-                        p_list = [p_list]
-                    for ent in p_list:
-                        grp = ent.get("entity_group", ent.get("entity", ""))
-                        if grp in ("PER", "PERSON"):
-                            candidates.append(
-                                RecognizerResult(
-                                    entity_type="PERSON",
-                                    start=seg_start + ent["start"],
-                                    end=seg_start + ent["end"],
-                                    score=float(ent["score"]),
+                if pipe:
+                    safe_batch_size = min(len(seg_texts), 16)
+                    with _INFERENCE_SEMAPHORE, torch.inference_mode():
+                        seg_preds = pipe(seg_texts, batch_size=safe_batch_size)
+                        if isinstance(seg_preds, dict):
+                            seg_preds = [seg_preds]
+
+                    for (seg_start, seg_end, seg_txt), p_list in zip(segments, seg_preds):
+                        if isinstance(p_list, dict):
+                            p_list = [p_list]
+                        for ent in p_list:
+                            grp = ent.get("entity_group", ent.get("entity", ""))
+                            if grp in ("PER", "PERSON"):
+                                candidates.append(
+                                    RecognizerResult(
+                                        entity_type="PERSON",
+                                        start=seg_start + ent["start"],
+                                        end=seg_start + ent["end"],
+                                        score=float(ent["score"]),
+                                    )
                                 )
+                else:
+                    with _INFERENCE_SEMAPHORE:
+                        for seg_start, seg_end, seg_txt in segments:
+                            spacy_results = analyzer.analyze(
+                                text=seg_txt,
+                                entities=["PERSON"],
+                                language=LANGUAGE,
+                                score_threshold=0.0,
                             )
+                            for ent in spacy_results:
+                                candidates.append(
+                                    RecognizerResult(
+                                        entity_type="PERSON",
+                                        start=seg_start + ent.start,
+                                        end=seg_start + ent.end,
+                                        score=float(ent.score),
+                                    )
+                                )
 
                 # C. P3 Recovery for segments using captured chunks
                 collected = getattr(_REQUEST_STATE, "collected_chunks", [])
-                if PERSON_RECOVERY_THRESHOLD > 0.0 and len(collected) == len(segments):
+                if (
+                    PERSON_RECOVERY_THRESHOLD > 0.0
+                    and per_indices
+                    and org_loc_indices is not None
+                    and len(collected) == len(segments)
+                ):
                     for k, (seg_start, seg_end, seg_txt) in enumerate(segments):
                         chunk = collected[k]
                         logits = chunk.logits[0] if chunk.logits.dim() == 3 else chunk.logits
@@ -873,6 +1366,9 @@ def sanitize_prompt(request: PromptRequest):
                     context_trigger=PERSON_CONTEXT_TRIGGER,
                     tau_ctx=PERSON_TAU_CTX,
                 )
+                # Disambiguate exact-span structured collisions (CREDIT_CARD / ID_NPWP / ID_NIK)
+                # using context clues BEFORE segment deduplication, then deduplicate and clean.
+                analysis_results = _clean_analysis_results(analysis_results, request.text)
                 analysis_results = deduplicate_overlapping_results(analysis_results)
                 analysis_results = _clean_analysis_results(analysis_results, request.text)
 
@@ -892,17 +1388,106 @@ def sanitize_prompt(request: PromptRequest):
             for result in sorted(analysis_results, key=lambda r: (r.start, r.end))
         ]
 
+        detected_types = sorted(set(r.entity_type for r in analysis_results))
+        policy_actions = [
+            PolicyAction(
+                entity_type=etype,
+                action=POLICY_ACTIONS_CONFIG.get(etype, "mask")
+            )
+            for etype in detected_types
+        ]
+
+        # B2 minimal warnings: detect code fences and internal keywords without altering masked_text
+        warnings_list: List[str] = []
+        if "```" in request.text:
+            warnings_list.append("CODE_FENCE")
+        if re.search(r"\b(?:CONFIDENTIAL|INTERNAL[_\s-]?ONLY|RESTRICTED|PROPRIETARY|TOP[_\s-]?SECRET|INTERNAL[_\s-]?KEYWORD)\b", request.text, re.IGNORECASE):
+            warnings_list.append("INTERNAL_KEYWORD")
+
+        is_blocked = any(pa.action == "block" for pa in policy_actions)
+        _record_audit_stats(detected_types, request.conversation_id, blocked=is_blocked)
+
+        if is_blocked:
+            return PromptResponse(
+                original_text="",
+                masked_text="",
+                extracted_entities=[
+                    DetectedEntity(
+                        entity_type=result.entity_type,
+                        entity_value="[REDACTED]",
+                        start=result.start,
+                        end=result.end,
+                        score=round(float(result.score), 4),
+                    )
+                    for result in sorted(analysis_results, key=lambda r: (r.start, r.end))
+                ],
+                placeholder_map={},
+                mapping={},
+                policy_actions=policy_actions,
+                warnings=warnings_list,
+                blocked=True,
+                block_reason="SECRET_BLOCKED",
+            )
+
         return PromptResponse(
             original_text=request.text,
             masked_text=masked_text,
             extracted_entities=extracted_entities,
             placeholder_map=placeholder_map,
             mapping=placeholder_map,
+            policy_actions=policy_actions,
+            warnings=warnings_list,
+            blocked=False,
+            block_reason=None,
         )
     finally:
         _REQUEST_STATE.active_text = None
         _REQUEST_STATE.collected_chunks = None
         _REQUEST_STATE.cache = None
 
+
+@app.get("/health")
+def get_health():
+    """Liveness probe for the extension popup. Returns no prompt data."""
+    return {
+        "status": "ok",
+        "engine": "onnx" if (_ONNX_SESSION is not None and INFERENCE_BACKEND == "onnx") else (
+            "torch" if PERSON_ENGINE == PERSON_MODEL else "spacy"
+        ),
+    }
+
+
+@app.get("/audit/stats")
+def get_audit_stats():
+    """Returns aggregated entity counts without any prompt text, entity values, or placeholders."""
+    with _AUDIT_LOCK:
+        return {
+            "total_requests": _AUDIT_STATS["total_requests"],
+            "blocked_requests": _AUDIT_STATS["blocked_requests"],
+            "entity_counts": dict(_AUDIT_STATS["entity_counts"]),
+            "by_conversation": {k: dict(v) for k, v in _AUDIT_STATS["by_conversation"].items()},
+        }
+
+
+@app.post("/audit/reset")
+def reset_audit_stats():
+    """Resets audit stats (for testing)."""
+    with _AUDIT_LOCK:
+        _AUDIT_STATS["total_requests"] = 0
+        _AUDIT_STATS["blocked_requests"] = 0
+        _AUDIT_STATS["entity_counts"].clear()
+        _AUDIT_STATS["by_conversation"].clear()
+        return {"status": "ok"}
+
+
+if PERSON_ENGINE == PERSON_MODEL:
+    _get_hf_pipe_components()
+    active_runtime = "onnx" if (_ONNX_SESSION is not None and INFERENCE_BACKEND == "onnx") else "torch"
+    model_path_str = str(ONNX_MODEL_PATH) if active_runtime == "onnx" else PERSON_MODEL
+    logger.info("NER Startup: runtime=%s, model_path=%s, threads=%d", active_runtime, model_path_str, ONNX_INTRA_OP_THREADS)
+    print(f"NER Startup: runtime={active_runtime}, model_path={model_path_str}, threads={ONNX_INTRA_OP_THREADS}")
+else:
+    logger.info("NER Startup: runtime=spacy, model_path=%s", PERSON_ENGINE)
+    print(f"NER Startup: runtime=spacy, model_path={PERSON_ENGINE}")
 
 print(f"Sistem NLP siap! Engine PERSON: {PERSON_ENGINE}. Menunggu request...")

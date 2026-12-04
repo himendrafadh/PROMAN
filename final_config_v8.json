@@ -1,0 +1,413 @@
+{
+  "architecture_version": "v8.2.2",
+  "inference_backend": "onnx",
+  "ner_engine_switch": {
+    "default": "indobert",
+    "supported_engines": [
+      "indobert",
+      "spacy"
+    ]
+  },
+  "onnx_precision": "fp32",
+  "onnx_intra_op_threads": 8,
+  "long_prompt_strategy": "sentence_segmentation_with_1sentence_overlap",
+  "placeholder_format": "numbered_typed_consistent_with_union_spans",
+  "placeholder_syntax": "{{TYPE_INDEX}}",
+  "supported_entity_types": [
+    "PERSON",
+    "EMAIL_ADDRESS",
+    "ID_NIK",
+    "ID_PHONE",
+    "ID_NPWP",
+    "ID_ADDRESS",
+    "CREDIT_CARD",
+    "API_KEY"
+  ],
+  "type_prefix_map": {
+    "PERSON": "PERSON",
+    "EMAIL_ADDRESS": "EMAIL",
+    "ID_NIK": "NIK",
+    "ID_PHONE": "PHONE",
+    "ID_NPWP": "NPWP",
+    "ID_ADDRESS": "ADDRESS",
+    "CREDIT_CARD": "CARD",
+    "API_KEY": "APIKEY"
+  },
+  "v8_recognizers": {
+    "CreditCardRecognizer": {
+      "name": "IndonesianCreditCardRecognizer",
+      "supported_entity": "CREDIT_CARD",
+      "patterns": [
+        "\\b(?=(?:\\d[ -]?){13,19}\\b)(?:4[0-9]{12}(?:[0-9]{3})?|5[1-5][0-9]{14}|3[47][0-9]{13}|35[0-9]{14}|(?:\\d{4}[ -]?){3}\\d{4})\\b",
+        "\\b3[47]\\d{2}(?:[ -]?\\d{6}[ -]?\\d{5}|\\d{11})\\b",
+        "\\b3(?:0[0-5]|[68]\\d)\\d(?:[ -]?\\d{6}[ -]?\\d{4}|\\d{10})\\b"
+      ],
+      "validation_algorithm": "luhn_checksum",
+      "supported_brands": [
+        "Visa",
+        "MasterCard",
+        "Amex 15-digit (4-6-5)",
+        "Diners Club 14-digit (300-305/36/38)"
+      ],
+      "default_policy_action": "mask",
+      "placeholder_type": "CARD"
+    },
+    "ApiKeyRecognizer": {
+      "name": "IndonesianApiKeyRecognizer",
+      "supported_entity": "API_KEY",
+      "patterns": [
+        "\\bsk-[A-Za-z0-9_-]{20,}\\b",
+        "\\bAIza[0-9A-Za-z_-]{35}\\b",
+        "\\bgh[pousr]_[A-Za-z0-9_]{36,}\\b",
+        "\\bxox[bpar]-[0-9A-Za-z-]{10,}\\b",
+        "\\beyJ[A-Za-z0-9_-]{10,}\\.eyJ[A-Za-z0-9_-]{10,}\\.[A-Za-z0-9_-]{10,}\\b",
+        "\\bAKIA[0-9A-Z]{16}\\b",
+        "\\b(?:Bearer\\s+)[A-Za-z0-9_\\-\\.]{20,}\\b"
+      ],
+      "default_policy_action": "block",
+      "block_reason": "SECRET_BLOCKED",
+      "placeholder_type": "APIKEY"
+    },
+    "NikRecognizer": {
+      "name": "IndonesianNikRecognizer",
+      "supported_entity": "ID_NIK",
+      "patterns": [
+        "\\b\\d{16}\\b",
+        "\\b\\d{4}[ .-]?\\d{4}[ .-]?\\d{4}[ .-]?\\d{4}\\b",
+        "\\b\\d{6}[ .-]?\\d{6}[ .-]?\\d{4}\\b",
+        "\\b\\d{2}[ .-]?\\d{4}[ .-]?\\d{6}[ .-]?\\d{4}\\b"
+      ],
+      "validation_algorithm": "is_valid_nik (strips separators, pure v7 validation: length 16, province 11-95, day 1-31/41-71, month 1-12, seq > 0, zero whitelist)",
+      "default_policy_action": "mask",
+      "placeholder_type": "NIK"
+    },
+    "NpwpRecognizer": {
+      "name": "IndonesianNpwpRecognizer",
+      "supported_entity": "ID_NPWP",
+      "patterns": [
+        "\\b\\d{2}\\.\\d{3}\\.\\d{3}\\.\\d-\\d{3}\\.\\d{3}\\b",
+        "\\b\\d{2}\\.\\d{3}\\.\\d{3}\\.\\d{1,2}-\\d{3}\\.\\d{3}\\b",
+        "\\b\\d{15,16}\\b",
+        "\\b\\d{2}[ .-]?\\d{3}[ .-]?\\d{3}[ .-]?\\d[ .-]?\\d{3}[ .-]?\\d{3}\\b",
+        "\\b\\d{4}[ .-]?\\d{4}[ .-]?\\d{4}[ .-]?\\d{4}\\b"
+      ],
+      "validation_algorithm": "is_valid_npwp (strips separators, pure v7 validation: length in (15, 16), prefix context disambiguation against NIK and PHONE)",
+      "default_policy_action": "mask",
+      "placeholder_type": "NPWP"
+    },
+    "DetectSecretsRecognizer": {
+      "name": "DetectSecretsRecognizer",
+      "supported_entity": "API_KEY",
+      "plugins_loaded": 20,
+      "plugin_names": [
+        "AWSKeyDetector",
+        "GitHubTokenDetector",
+        "SlackDetector",
+        "StripeDetector",
+        "JwtTokenDetector",
+        "PrivateKeyDetector",
+        "OpenAIDetector",
+        "ArtifactoryDetector",
+        "AzureStorageKeyDetector",
+        "BasicAuthDetector",
+        "CloudantDetector",
+        "DiscordBotTokenDetector",
+        "IbmCloudIamDetector",
+        "IbmCosHmacDetector",
+        "MailchimpDetector",
+        "NpmDetector",
+        "SendGridDetector",
+        "SquareOAuthDetector",
+        "TelegramBotTokenDetector",
+        "TwilioKeyDetector"
+      ],
+      "excluded_plugins": [
+        "Base64HighEntropyString",
+        "HexHighEntropyString",
+        "KeywordDetector"
+      ],
+      "configurable_via_env": "ENABLE_DETECT_SECRETS (default true)",
+      "default_policy_action": "block",
+      "block_reason": "SECRET_BLOCKED",
+      "placeholder_type": "APIKEY"
+    }
+  },
+  "policy_actions_mapping": {
+    "PERSON": "mask",
+    "EMAIL_ADDRESS": "mask",
+    "ID_NIK": "mask",
+    "ID_PHONE": "mask",
+    "ID_NPWP": "mask",
+    "ID_ADDRESS": "mask",
+    "CREDIT_CARD": "mask",
+    "API_KEY": "block"
+  },
+  "warnings_detection": {
+    "enabled": true,
+    "destructive": false,
+    "alters_masked_text": false,
+    "supported_warnings": [
+      {
+        "code": "CODE_FENCE",
+        "pattern": "```"
+      },
+      {
+        "code": "INTERNAL_KEYWORD",
+        "pattern": "\\b(?:CONFIDENTIAL|INTERNAL[_\\s-]?ONLY|RESTRICTED|PROPRIETARY|TOP[_\\s-]?SECRET|INTERNAL[_\\s-]?KEYWORD)\\b"
+      }
+    ],
+    "ui_contract_event": "aips:warnings"
+  },
+  "audit_logging": {
+    "enabled": true,
+    "strategy": "in-memory aggregated counter by entity type and conversation_id",
+    "sensitive_data_storage": false,
+    "conversation_id_hashing": "SHA-256 with salt 'aips_conv_' truncated to 8 hex chars (zero PII)",
+    "endpoints": [
+      "GET /audit/stats",
+      "POST /audit/reset"
+    ]
+  },
+  "cors_configuration": {
+    "policy": "strict_extension_id_only",
+    "allowed_origins": [
+      "chrome-extension://aips-extension-default-id",
+      "chrome-extension://mock-playwright-extension-id"
+    ],
+    "configurable_via_env": "AIPS_EXTENSION_ID",
+    "rejected_origins": [
+      "https://chatgpt.com",
+      "https://gemini.google.com",
+      "https://claude.ai",
+      "http://localhost:*",
+      "chrome-extension://unauthorized-*"
+    ]
+  },
+  "request_model": {
+    "text": "str (required)",
+    "conversation_id": "Optional[str] (derived from SHA-256 8-char hash of origin+pathname)"
+  },
+  "response_model": {
+    "original_text": "str",
+    "masked_text": "str",
+    "extracted_entities": "List[DetectedEntity]",
+    "placeholder_map": "Dict[str, str]",
+    "mapping": "Dict[str, str]",
+    "policy_actions": "List[PolicyAction] (additive field)",
+    "warnings": "List[str] (additive non-destructive field)",
+    "blocked": "bool (additive field)",
+    "block_reason": "Optional[str] (additive field)"
+  },
+  "expansion_rules": {
+    "rule_a1_word_boundary": true,
+    "rule_a2_adjacent_capitalized": true,
+    "tau_expand": 0.02,
+    "rule_b_context_trigger": true,
+    "tau_ctx": 0.08
+  },
+  "file_hashes": {
+    "main_py": "b7845fd33dfbefaca1e2fd6f5cf9efad034af13fdaaa14ab354c56d5a51cc86d",
+    "tests_test_alignment_py": "bcbc3ef9e2521339c234e51be562ca54c767650616b530e2ab740fc315d33222",
+    "docs_ui_contract_md": "c7da9c1cf44aeae8efc414af4afb55dfdc96d71293d5049a97a9a0377a86a70d",
+    "docs_tasks_md": "b92d3c40099c32d8c6135eaec5245622ef3dfe2dded657acd6f977537f237d87",
+    "docs_draft_quotes_md": "1a8b4701ca4f37d0aee749ce9987833d2127a1dfda6c0bd898753c35f3f45837",
+    "extension_content_main_js": "7b09d97dc4bec6d3828e135270f630851a5e33078f8958fc9621b64e92f46013",
+    "extension_content_isolated_js": "02e0362ab9753bf7800584ca08ebc0434b856a98af125de01b847d1dc867cc87",
+    "extension_background_js": "9702218fb209580ef82bd23f1fe5fc31ebddafd15aa7d54dc6ce2c9a3c964d3e",
+    "format_variation_test_v2_jsonl": "d2febea6dbbcd8012da35130c8f0846d29982f13fae326e15ee36af94db577f8",
+    "format_variation_test_v3_jsonl": "9953034383260fc522868d9cf442bdbe47920779f50191be17235fdefc12c36c",
+    "npwp_frozen_dataset_jsonl": "0fb5978b9b2d3cf86e08bb639250b7643c31f69a023905cfe8c2a26e95dd01cd",
+    "secrets_eval_300_jsonl": "345d12d57931ac2895834a39350f28f2cbafb810b7ea21d7da48a78bc901c90c",
+    "fresh_secrets_frozen_dataset_jsonl": "1e2c2f14c75eb9fd424f1b4de8dc95fb5c1622aefd46b12457bfa48cceedc32f",
+    "english_test_50_prompts_jsonl": "e444e27bd35ee24798d5fb7a852de35615207f5b25c95c417cc813304e32a4a6",
+    "reports_alignment_results_md": "cefd72e4a112e36a5b7abe53bef29c4c076e583548659c6f855f10259cb1918e",
+    "reports_draft_vs_implementation_md": "fa7462b95daa8d70fec2946237dbb7241e63ab99267c416fe013557675023c6c",
+    "reports_v7_v8_parity_json": "b08422addbfbad9649ebccf8e6fb8c7fa1a819ca830f7f520e4d77d382e67527",
+    "reports_entropy_keyword_fp_audit_json": "cbd86afd53e7f2177cb2589d80844fd0cd09882810125d4da9984cb80c931423",
+    "reports_secrets_side_effects_audit_json": "7c61629a02703a57c6ce5554ff9e2376445d1c0145a7294c39300d7d5b0fa698"
+  },
+  "regression_gates_v8_status": {
+    "gate_a_v7_dataset_parity": "PASSED (1,200/1,200 prompts 100.00% identical across SYNTH-TEST-2, SYNTH-TEST-3, LONG-TEST, LONG-TEST-2; 0 diffs in reports/v7_v8_parity.json)",
+    "gate_b_eval_ner_diagnosis_95_tests": "PASSED (95/95 passed)",
+    "gate_c_legacy_playwright_10_tests": "PASSED (10/10 passed)",
+    "alignment_tests_18_suite": "PASSED (18/18 passed)",
+    "fresh_secrets_frozen_gate": "PASSED (285 prompts: 120/120 API_KEY [100%], 60/60 CREDIT_CARD [100%], 105/105 negative controls [0 FP])",
+    "controls_100_card_apikey_fp_free": "PASSED (100 controls: 0 FP on CARD/APIKEY)",
+    "secrets_side_effects_zero_leakage": "PASSED (1,700 prompts: 0 CARD FP, 0 APIKEY FP, 1,700/1,700 masked_text identical between v7 and v8)",
+    "detect_secrets_entropy_audit": "PASSED (51.43% FP on negatives, excluded according to Q2 deviation analysis)"
+  },
+  "evaluation_environments": {
+    "thinkpad_host": {
+      "manufacturer_model": "LENOVO ThinkPad (21J3A000CD)",
+      "processor": "AMD Ryzen 7 PRO 7840U w/ Radeon 780M Graphics (8C/16T, MaxClockSpeed 3301 MHz)",
+      "memory_ram": "16 GB LPDDR5x Hynix 6400 MT/s (14,661,345,280 bytes / 13.65 GB usable)",
+      "operating_system": "Microsoft Windows 11 Home 64-bit (Build 26200)",
+      "power_scheme": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e (Balanced)",
+      "power_status_at_measurement": "PowerOnline: True (AC Tercolok Listrik), Charging: True, BatteryStatus: 2",
+      "onnx_intra_op_threads": 8,
+      "measurements_executed": [
+        "S2 Mode B (500 prompts SYNTH-DEV via extension in Playwright)",
+        "S2 sequential backend latency (100, 500, 1000 chars)",
+        "ThinkPad v7 sequential latency (1000 char: med 232.69 ms, p95 251.63 ms)",
+        "ThinkPad v7 Locust load test (10u / 25u)",
+        "All 95 eval_ner_diagnosis tests, 18 alignment tests, 10 Playwright tests",
+        "detect-secrets benchmark and credit card / api key benchmark"
+      ]
+    },
+    "pc_ubuntu_reference": {
+      "processor": "AMD Ryzen 5 3500 (6 Core / 6 Thread)",
+      "operating_system": "Ubuntu Linux",
+      "power_status": "AC Power Online",
+      "onnx_intra_op_threads": 6,
+      "measurements_executed": [
+        "PC v7 latency (pc_r5_3500_v7_latency.json: 100 char med 31.99 ms, 500 char med 52.99 ms, 1000 char med 100.01 ms)",
+        "PC Locust load test (pc_r5_3500_locust_results.json: 10u / 25u)"
+      ]
+    }
+  },
+  "package_versions": {
+    "python": "3.12.10",
+    "presidio_analyzer": "2.2.364",
+    "spacy": "3.8.16",
+    "transformers": "4.57.6",
+    "onnxruntime": "1.31.1",
+    "torch": "2.15.0",
+    "fastapi": "0.143.2",
+    "uvicorn": "0.54.0",
+    "locust": "2.47.0",
+    "faker": "40.43.0",
+    "playwright": "1.64.1",
+    "detect_secrets": "1.5.0"
+  },
+  "release_tag": "v8.2.2-final",
+  "previous_release_tag": "v8.2.1-final",
+  "delta_v8_2_1_vs_v8_2": {
+    "summary": "Perilisan v8.2.1-final menuntaskan seluruh butir Tahap 9: audit integritas tag v8.2-final (pembuktian selisih 0 baris kode), pengujian privasi jaringan S5 lengkap 11 prompt sintetis dengan packet capture fisik & loopback serta interval kepercayaan Wilson 95%, pembuatan dialog peringatan interaktif default pada extension/ui/stub.js yang menunggu klik pengguna sebelum transmisi, pengukuran variasi latensi 3-run stabil pada K6 dan A5, pengukuran resmi S2 pada 500 prompt SYNTH-DEV di browser PC host (median 81.14 ms, 0 kegagalan), inventarisasi pemindaian kredensial detect-secrets pada 433 berkas git-tracked (1.515 token sintetis/uji terklasifikasi, 0 kebocoran kredensial asli), serta penuntasan gerbang regresi penuh 142/142 tes lolos 100% dan paritas mutlak v7 pada 1.200 prompt.",
+    "key_additions": [
+      "audit integritas tag v8.2-final: membuktikan commit c32aac5 dan 9c04a62 identik 100% pada kode sumber",
+      "scripts/run_s5_network_privacy.py & scripts/analyze_s5_pcap.py: pengujian privasi jaringan 11 prompt sintetis mencakup PERSON, NIK, PHONE, EMAIL, NPWP, ADDRESS, CARD, API_KEY; 0 kebocoran penuh pada port 8001 dan antarmuka fisik",
+      "extension/ui/stub.js: mode interaktif default untuk prompt dengan warning, menunggu konfirmasi tombol kirim/batal",
+      "tests/test_extension_warn.py: penambahan 2 tes Playwright interaktif tanpa hook (uji klik kirim dan uji klik batal fail-closed)",
+      "scripts/measure_3runs_variation.py & reports/measurement_variations_3runs.json: analisis variasi 3-run K6 dan A5",
+      "scripts/measure_s2_official_pc.py & reports/s2_mode_b_500_pc.json: eksekusi resmi S2 Mode B pada 500 prompt SYNTH-DEV di PC",
+      "scripts/generate_secret_scan_inventory.py & reports/secret_scan_inventory.md: inventaris lengkap 1.515 temuan detect-secrets pada 433 berkas",
+      "eval/ner_diagnosis/generate_v7_v8_parity.py & verify_v8_regression_gate.py: paritas mutlak 100% pada 1.200 prompt, 0 FP kontrol, dan seluruh 142 tes otomatis lolos"
+    ]
+  },
+  "delta_v8_2_vs_v8_1": {
+    "summary": "Perilisan v8.2-final menuntaskan seluruh pekerjaan PC Host (Tahap 8): fallback segmentasi kalimat spaCy pada prompt panjang (>500 karakter), thread-safe RLock dan deep copy pada /audit/stats dengan tes stres konkurensi (50 sanitize + 20 audit/stats), baris log startup eksplisit untuk runtime NER aktif (onnx/torch/spacy) dan jalur model, implementasi penegakan keputusan pengguna (warn decision confirmation) pada adapter.js, stub.js, dan content_main.js dengan rangkaian tes Playwright (test_extension_warn.py), audit privasi statis nol kebocoran PII (test_privacy_static.py), serta pembuktian paritas mutlak 100% pada 1.200 prompt antara ONNX threads 6 dan 8.",
+    "key_additions": [
+      "main.py: fallback segmentasi Presidio spaCy pada pipe is None untuk prompt >500 char, pencegahan TypeError",
+      "main.py: penggantian _AUDIT_LOCK ke threading.RLock() dan deep-copy dictionary pada get_audit_stats()",
+      "main.py: startup logging eksplisit 'NER Startup: runtime=..., model_path=..., threads=...'",
+      "extension/ui/adapter.js & stub.js: dukungan aditif minimum penerusan warnings ke UI preview dialog dan test hook",
+      "extension/content_main.js: penegakan keputusan pengguna jika warnings tidak kosong, cancel menghasilkan USER_CANCELLED, dan SECRET_BLOCKED menang atas warn",
+      "tests/test_spacy_long.py: tes spaCy 600, 1000, 2000 karakter sukses HTTP 200 dengan struktur valid",
+      "tests/test_audit_concurrency.py: 50 sanitize + 20 audit/stats simultan bebas deadlock dan konsisten",
+      "tests/test_extension_warn.py: 7 tes Playwright mencakup dialog warn, batal fail-closed, kirim masked_text, secret precedence, dan backward compatibility",
+      "tests/test_privacy_static.py: audit statis nol kebocoran PII pada extension/ dan berkas backend",
+      "reports/alignment_results.md & docs/ui-contract.md: pembaruan tabel kebijakan menjadi Cocok, penghapusan klaim JCB, pemisahan KeywordDetector, dan catatan adversarial 105 negatif"
+    ]
+  },
+  "tag_integrity_note": {
+    "historical_tags": [
+      {
+        "tag": "v7-frozen",
+        "commit": "c161064",
+        "description": "Tag beku v7 baseline"
+      },
+      {
+        "tag": "v8.1-final",
+        "commit": "0a7b97a",
+        "description": "Tag beku penyelarasan draf rekonsiliasi ThinkPad"
+      },
+      {
+        "tag": "v8.2-final",
+        "initial_commit": "c32aac59c87893c52e469d4538d58c8942b03d21",
+        "final_commit": "9c04a629273104796b016dae3fb51934dbb5879e",
+        "statement": "pengukuran resmi K6, K7, A5 berjalan di c32aac5; selisih ke 9c04a62 hanya dokumen",
+        "code_difference": "none (0 differences across main.py, extension/, and tests/)",
+        "documentation": "Tag sempat dipindahkan dari c32aac5 ke 9c04a62 untuk menyertakan berkas laporan audit PCAP S5."
+      },
+      {
+        "tag": "v8.2.1-final",
+        "commit": "b6524759403a38b09bf6e13b78b899a47e1a020b",
+        "description": "Tag rilis penyelesaian penuh Tahap 9-15"
+      }
+    ],
+    "current_release": {
+      "tag": "v8.2.2-final",
+      "commit": "325521117c6d297ee54c8e3ea1f0a6bcfe434376",
+      "policy": "Tag beku permanen tidak dapat dipindahkan (immutable tag policy). Perubahan baru hanya menghasilkan tag baru jika ada modifikasi kode sumber (main.py, extension/, tests/).",
+      "tahap16_closure": {
+        "verified_head_base_sha": "5c6d9cc",
+        "code_diff_vs_v8_2_1_final": "extension/content_main.js (7 baris: strip sintaks placeholder sebelum pengecekan residu), tests/test_residue_placeholder.py (tes baru)",
+        "regression_gate": "PASSED (145/145 tests passing: 142 frozen + 3 new residue placeholder tests in 295.60s)",
+        "parity_1200_prompts": "PASSED (100.00% parity across 1,200 prompts, 0 diffs in reports/v7_v8_parity.json)",
+        "structured_realistic_v822": "PASSED (400/400 [100.00%] positive prompts handled correctly: 120 SECRET_BLOCKED, 280 sanitized delivered, 0 false blocks; 9 full leaks NPWP non-standar, 0 partial leaks)",
+        "s2_e2e_v822": "PASSED (empirical re-evaluation identical to old raw results: DEV 61/508 full, TEST-3 29/492 full; 0 false blocks)",
+        "scope": "Tahap 16 Perbaikan False-Block Residu Placeholder dan Tag Baru v8.2.2-final: Perbaikan minimal di extension/content_main.js dengan mengabaikan sintaks placeholder sebelum pengecekan residu entitas, pengujian TDD tests/test_residue_placeholder.py (Tes A & C gagal sebelum fix, lulus setelah fix; Tes B fail-closed tetap aman), evaluasi ulang E2E Structured Realistic ke reports/structured_realistic_summary_v822.json dan per-entity v822, evaluasi empiris S2 DEV dan TEST-3 ke reports/s2_e2e_per_entity_v822.json, penandaan status jujur S8/K8 BELUM DIUJI di tabel indikator final, dan pembaruan worktree S8 serta paket serah-terima Raihan."
+      },
+      "tahap17_closure": {
+        "verified_head_base_sha": "d646d69c1e933f378087859dab9bd45d0be8e448",
+        "code_diff_vs_v8_2_1_final": "extension/content_main.js (7 baris: strip sintaks placeholder sebelum pengecekan residu), tests/test_residue_placeholder.py (tes baru); main.py 0 diff",
+        "regression_gate": "PASSED (145/145 tests passing: 142 frozen + 3 residue placeholder tests in 294.63s)",
+        "parity_1200_prompts": "PASSED (100.00% parity across 1,200 prompts: SYNTH-TEST-2, SYNTH-TEST-3, LONG-TEST, LONG-TEST-2 in reports/v7_v8_parity.json)",
+        "k5_10x_runs_v822": "PASSED (100.00% reflect [7380/7380], 100.00% nakal [6480/6480] across 10 runs in reports/k5_10x_runs_results_v822.json)",
+        "a5_browser_latency_v822": "PASSED (1000 char: +206.98 ms delta median, p95 B: 329.41 ms, p95(B)-Med(A): 218.60 ms, selaras baseline historis 217.81 ms [<1 ms deviasi] in reports/a5_browser_latency_indobert_v822.json)",
+        "s5_per_prompt_reconciliation": "PASSED (5/5 API key fail-closed blocked, 45/45 PII non-API-key passed to 8001 in reports/s5_per_case_reconciliation.json; resolves 11 vs 5 API keys discrepancy)",
+        "final_indicator_table": "PASSED (36 rows verified by scripts/verify_report_numbers.py against raw disk JSON sources)",
+        "final_numbers_for_report": "GENERATED (reports/final_numbers_for_report.md generated programmatically by scripts/generate_final_numbers_for_report.py)",
+        "scope": "Tahap 17 Regresi pada tag v8.2.2-final: Rekonsiliasi kasus per-prompt S5 (pembuktian data mentah 5/5 API key terblokir dan penyelesaian kekeliruan kutip '11 API key' dari fallback legacy 11-prompt), pengulangan resmi K5 10x runs (100.00% reflect & nakal) dan A5 latensi e2e browser (selisih p95(B)-Med(A) 218.60 ms vs 217.81 ms), pembaruan final_indicator_table.md dengan perbandingan E2E realistis berdampingan (7/400 v8.2.1-final vs 0/400 v8.2.2-final), penambahan butir batasan fail-closed residu dan token placeholder {{X_n}}, pembuatan reports/final_numbers_for_report.md otomatis dari berkas mentah untuk seluruh indikator K1-K8 dan S1-S8, serta kelulusan gerbang 145 tes dan paritas 1.200 prompt 0 diff."
+      },
+      "tahap10_verification": {
+        "verified_head_base_sha": "0fe64ecce710e14d00b20d9dd24e59afa0f7b014",
+        "code_diff_vs_v8_2_1_final": "none (0 differences across main.py, extension/, and tests/)",
+        "regression_gate": "PASSED (142/142 tests passing, 100% parity across 1,200 prompts, 0 FP on control)",
+        "scope": "Tahap 10 perbaikan dokumentasi, skrip verifikasi hipotesis K6, definisi presisi S2, perluasan skrip S5 50-kasus, audit riwayat rahasia git 110 commit, dan tabel tunggal indikator final. Kode inti dibekukan pada v8.2.1-final tanpa modifikasi."
+      },
+      "tahap11_verification": {
+        "verified_head_base_sha": "26bc6ad9bb64e3fd50ec247ca7bcc9fb9626db68",
+        "code_diff_vs_v8_2_1_final": "none (0 differences across main.py, extension/, and tests/)",
+        "regression_gate": "PASSED (142/142 tests passing, 100% parity across 1,200 prompts, 0 FP on control)",
+        "scope": "Tahap 11 sumber angka benar K1/K2 terstruktur dari label emas per himpunan, S1 mode A passthrough 500 prompt (100% identik, 0 backend calls), S2 end-to-end 1.000 prompt DEV/TEST-3 + 100 kontrol, inventarisasi asal 206 rahasia vendor (rekonsiliasi 57 GitHub-blocked findings), pengujian privasi jaringan S5 50 prompt capture loopback/fisik pcap & Wilson CI, skrip verifikasi angka laporan terverifikasi 100% dari berkas sumber asli, dan penuntasan gerbang regresi penuh 142/142 tes."
+      },
+      "tahap12_verification": {
+        "verified_head_base_sha": "f330eb01e0d37e40b3ff1c834a36f4553b5fa991",
+        "code_diff_vs_v8_2_1_final": "none (0 differences across main.py, extension/, and tests/)",
+        "regression_gate": "PASSED (142/142 tests passing, 100% parity across 1,200 prompts, 0 FP on control)",
+        "scope": "Tahap 12 rekonsiliasi angka data mentah: s5_raw_hits.json definisi ganda (>=4 char vs ketat >=8 char / >=50%), rekonsiliasi S2 e2e dua pengukuran (DEV 508 vs 1109, TEST-3 492 vs 808), pembuktian asal angka K1/K2 terstruktur dan rahasia, audit pcap fisik vs loopback 8001, serta pelaporan cacat data uji kartu Diners Club 14-digit non-Luhn."
+      },
+      "tahap13_verification": {
+        "verified_head_base_sha": "b41637f3dfd92c9eb6e414f9693ec413fd7d6265",
+        "code_diff_vs_v8_2_1_final": "none (0 differences across main.py, extension/, and tests/)",
+        "regression_gate": "PASSED (142/142 tests passing, 100% parity across 1,200 prompts, 0 FP on control)",
+        "independent_audit_reconciliation": "PASSED (python3 /tmp/audit_independen/audit_all.py reconciles 100% with final_indicator_table.md)",
+        "scope": "Tahap 13 evaluasi satu kali himpunan baru structured_realistic_500.jsonl (720 entitas emas + 100 kontrol), rekonsiliasi K1/K2 per entitas v3 dan rahasia lama, tabel indikator final otomatis 4-kelompok dengan Wilson CI dinamis, pembaruan laporan S5 dengan 15 fragmen terpendek dan definisi ketat auditor, rekonsiliasi 57 rahasia unik dengan reproduksi seed dan lokasi literal git grep, dokumentasi isolasi monkeypatch RecognizerListLoader di eval_changes_justification.md, serta penyelesaian audit independen ulang dan verifikasi gerbang regresi 142 tes."
+      },
+      "tahap14_closure": {
+        "verified_head_base_sha": "9d597d553f64b941b06b00683ad87c14107390bf",
+        "code_diff_vs_v8_2_1_final": "none (0 differences across main.py, extension/, and tests/)",
+        "regression_gate": "PASSED (142/142 tests passing in 292.73s, 100% parity across 1,200 prompts, 0 diff vs v8.2.1-final)",
+        "independent_audit_reconciliation": "PASSED (python3 /tmp/audit_independen/audit_all.py reconciles 100% with final_indicator_table.md: 711/720 not leaked [98.75%], 9 full leaks NPWP non-DJP, 0 partial exclusive, 2 type-mismatches)",
+        "annotated_tags": {
+          "v7-frozen": "c161064",
+          "v8-final": "ee3e373"
+        },
+        "scope": "Tahap 14 Penutupan: Verifikasi konsistensi riwayat git reflog dan pelaporan koreksi commit, penilaian ulang (rescore) himpunan realistis dengan definisi resmi (a)-(f) selaras Auditor Independen H (711/720 tidak bocor, 9 NPWP bocor format 2-3-3-1-3-4 non-DJP, 0 parsial eksklusif, 2 salah-tipe), analisis 7 kegagalan fetch browser E2E (fail-closed, cold start 5/7 pada 18 prompt awal, tanpa dampak pada klaim K7), analisis kontrol 15 decoy 16-digit non-NIK secara struktural dan pemisahan FP struktural 0.00% vs FP PERSON 35.29%, pengujian read-only regex NPWP dan pembuktian empiris 4 variasi sintetis, pembaruan s5_raw_hits_v2.json dengan penjelasan indeterminasi API key, pembuatan tag anotasi v7-frozen dan v8-final, pembaruan tabel indikator final otomatis, serta kelulusan gerbang 142 tes."
+      },
+      "tahap15_closure": {
+        "verified_head_base_sha": "4eb1d098a9cb7d53370c8e67851fc917d7c8ff49",
+        "code_diff_vs_v8_2_1_final": "none (0 differences across main.py, extension/, and tests/)",
+        "regression_gate": "PASSED (142/142 tests passing in 288.97s, 100% parity across 1,200 prompts, 0 diff vs v8.2.1-final)",
+        "parity_1200_prompts": "PASSED (100.00% parity across SYNTH-TEST-2, SYNTH-TEST-3, LONG-TEST, LONG-TEST-2, 0 diffs in reports/v7_v8_parity.json)",
+        "verification_script_status": "PASSED (python3 scripts/verify_report_numbers.py passes all 35 indicator rows)",
+        "independent_audit_reconciliation": "PASSED (python3 /tmp/audit_independen/audit_all.py reconciles 100% with final_indicator_table.md)",
+        "e2e_fetch_failure_diagnosis": "AIPS_FAIL_CLOSED: RESIDUE_AFTER_REWRITE (bijeksi 7/7 kasus pada slot 1 mod 4 akibat Presidio FP 'PERSON: NIK' bertabrakan dengan tag placeholder '{{NIK_1}}' di content_main.js:836-857; 100% fail-closed, 0 byte bocor, tingkat keberhasilan E2E 393/400 [98.25%])",
+        "npwp_official_citation": "Updated to https://pajak.go.id/en/node/111205 without unverified PMK/PER citations",
+        "npwp_sensitivity_posthoc": "N=690, 0 bocor penuh [0.00%, 0.55%], 100% tidak bocor [99.45%, 100.00%], 99.56% placeholder benar non-blokir [98.41%, 99.88%]",
+        "scope": "Tahap 15 Diagnosis Kegagalan Browser dan Pembersihan Klaim: Investigasi tuntas 7 kegagalan fetch E2E (bukan cold start atau harness glitch, melainkan interaksi fail-closed RESIDUE_AFTER_REWRITE pada entitas FP 'NIK' dan placeholder {{NIK_1}}), koreksi regulasi NPWP ke tautan resmi pajak.go.id node 111205, analisis sensitivitas post-hoc NPWP (N=690, 0% bocor penuh, 100% tidak bocor), perluasan cakupan skrip verifikasi 35 baris, dan penegasan status 142 tes lolos."
+      }
+    }
+  }
+}

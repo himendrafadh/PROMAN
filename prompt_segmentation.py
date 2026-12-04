@@ -108,7 +108,11 @@ def deduplicate_overlapping_results(
         prev = dedup[-1]
         # Exact match
         if r.start == prev.start and r.end == prev.end:
-            if r.score > prev.score:
+            if r.entity_type == "API_KEY" and prev.entity_type != "API_KEY":
+                dedup[-1] = r
+            elif prev.entity_type == "API_KEY":
+                pass
+            elif r.score > prev.score:
                 dedup[-1] = r
             continue
 
@@ -125,6 +129,12 @@ def deduplicate_overlapping_results(
                     end=new_end,
                     score=best_score,
                 )
+            elif r.entity_type == "API_KEY" and prev.entity_type != "API_KEY":
+                # Never allow any non-API_KEY entity (e.g. greedy ID_ADDRESS) to drop a secret
+                dedup.append(r)
+            elif prev.entity_type == "ID_ADDRESS" and r.entity_type != "PERSON":
+                # Do not let greedy ID_ADDRESS drop structured PII/secrets overlapping it
+                dedup.append(r)
             elif prev.entity_type != "PERSON":
                 # Keep non-PERSON intact
                 continue

@@ -1,0 +1,36 @@
+{
+  "threads": 6,
+  "semaphore": 4,
+  "10_users": {
+    "users": 10,
+    "duration_s": 60,
+    "requests": 1956,
+    "failures": 0,
+    "failure_rate_pct": 0.0,
+    "requests_per_sec": 33.12,
+    "median_ms": 46.0,
+    "p95_ms": 95.0,
+    "p99_ms": 120.0,
+    "avg_ms": 49.91,
+    "min_ms": 16.4,
+    "max_ms": 211.45,
+    "structured_pii_violations": 0,
+    "clean_responses": 1777
+  },
+  "25_users": {
+    "users": 25,
+    "duration_s": 60,
+    "requests": 3255,
+    "failures": 0,
+    "failure_rate_pct": 0.0,
+    "requests_per_sec": 55.1,
+    "median_ms": 190.0,
+    "p95_ms": 280.0,
+    "p99_ms": 360.0,
+    "avg_ms": 194.9,
+    "min_ms": 23.55,
+    "max_ms": 481.34,
+    "structured_pii_violations": 0,
+    "clean_responses": 2943
+  }
+}

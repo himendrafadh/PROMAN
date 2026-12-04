@@ -424,6 +424,16 @@ def build_analyzer(
         )
         nlp_engine.load()
 
+    from presidio_analyzer.recognizer_registry.recognizers_loader_utils import RecognizerListLoader
+    _orig_get_cls = RecognizerListLoader.get_existing_recognizer_cls
+    def _safe_get_cls(recognizer_name: str):
+        all_existing = RecognizerListLoader.get_all_existing_recognizers()
+        for r in all_existing:
+            if r.__name__ == recognizer_name and r.__module__.startswith("presidio_analyzer"):
+                return r
+        return _orig_get_cls(recognizer_name)
+    RecognizerListLoader.get_existing_recognizer_cls = staticmethod(_safe_get_cls)
+
     analyzer = AnalyzerEngine(
         nlp_engine=nlp_engine,
         supported_languages=[lang],

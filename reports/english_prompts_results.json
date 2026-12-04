@@ -1,0 +1,55 @@
+{
+  "dataset": "english_test_50_prompts",
+  "label": "di luar lingkup model Indonesia",
+  "description": "bukan evaluasi formal, hanya pemetaan perilaku saat menerima input multibahasa",
+  "sha256": "3ba3887fc28a57ccc6ddae4d0552a88b480622a50149ccdd715f5ca6754b5e57",
+  "total_prompts": 50,
+  "total_gold": 65,
+  "partial_recall": {
+    "recalled": 65,
+    "total": 65,
+    "rate_pct": 100.0,
+    "wilson_95ci": [
+      94.42,
+      100.0
+    ]
+  },
+  "strict_recall": {
+    "recalled": 59,
+    "total": 65,
+    "rate_pct": 90.77,
+    "wilson_95ci": [
+      81.29,
+      95.7
+    ]
+  },
+  "latency_ms": {
+    "median": 36.03,
+    "p95": 61.64,
+    "mean": 40.54
+  },
+  "by_entity_type": {
+    "PERSON": {
+      "gold": 50,
+      "partial_recalled": 50,
+      "partial_recall_pct": 100.0,
+      "partial_wilson_95ci": [
+        92.87,
+        100.0
+      ],
+      "strict_recalled": 44,
+      "strict_recall_pct": 88.0
+    },
+    "EMAIL_ADDRESS": {
+      "gold": 15,
+      "partial_recalled": 15,
+      "partial_recall_pct": 100.0,
+      "partial_wilson_95ci": [
+        79.61,
+        100.0
+      ],
+      "strict_recalled": 15,
+      "strict_recall_pct": 100.0
+    }
+  }
+}

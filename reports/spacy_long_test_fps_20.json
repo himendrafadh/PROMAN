@@ -1,0 +1,162 @@
+[
+  {
+    "doc_id": 0,
+    "start": 1,
+    "end": 6,
+    "value": "Harap",
+    "score": 0.85,
+    "context": " Harap hubungi H. Jefri Puspasa"
+  },
+  {
+    "doc_id": 0,
+    "start": 15,
+    "end": 33,
+    "value": "H. Jefri Puspasari",
+    "score": 0.85,
+    "context": " Harap hubungi H. Jefri Puspasari untuk mendapatkan inform"
+  },
+  {
+    "doc_id": 0,
+    "start": 129,
+    "end": 132,
+    "value": "Apa",
+    "score": 0.85,
+    "context": "soft Azure minggu depan? Apa arti kata eka dalam KBBI"
+  },
+  {
+    "doc_id": 0,
+    "start": 159,
+    "end": 168,
+    "value": "Bagaimana",
+    "score": 0.85,
+    "context": "rti kata eka dalam KBBI? Bagaimana cara mereset password di"
+  },
+  {
+    "doc_id": 0,
+    "start": 207,
+    "end": 219,
+    "value": "Apakah Gojek",
+    "score": 0.85,
+    "context": "password di aplikasi HR? Apakah Gojek menyediakan API pembayar"
+  },
+  {
+    "doc_id": 0,
+    "start": 248,
+    "end": 251,
+    "value": "Apa",
+    "score": 0.85,
+    "context": "yediakan API pembayaran? Apa keuntungan menggunakan G"
+  },
+  {
+    "doc_id": 0,
+    "start": 282,
+    "end": 285,
+    "value": "Apa",
+    "score": 0.85,
+    "context": "ungan menggunakan Gojek? Apa saja persyaratan untuk m"
+  },
+  {
+    "doc_id": 0,
+    "start": 406,
+    "end": 418,
+    "value": "kapan jadwal",
+    "score": 0.85,
+    "context": "DP di database produksi. kapan jadwal perbaikan database produ"
+  },
+  {
+    "doc_id": 0,
+    "start": 447,
+    "end": 455,
+    "value": "hari ini",
+    "score": 0.85,
+    "context": "baikan database produksi hari ini? bagaimana penggunaan in"
+  },
+  {
+    "doc_id": 0,
+    "start": 457,
+    "end": 466,
+    "value": "bagaimana",
+    "score": 0.85,
+    "context": "abase produksi hari ini? bagaimana penggunaan indah yang be"
+  },
+  {
+    "doc_id": 0,
+    "start": 496,
+    "end": 499,
+    "value": "Apa",
+    "score": 0.85,
+    "context": "gunaan indah yang benar? Apa keuntungan menggunakan G"
+  },
+  {
+    "doc_id": 0,
+    "start": 713,
+    "end": 723,
+    "value": "Jamil Budi",
+    "score": 0.85,
+    "context": "an ini. The meeting with Jamil Budi is scheduled for next Mo"
+  },
+  {
+    "doc_id": 0,
+    "start": 815,
+    "end": 827,
+    "value": "Apakah Gojek",
+    "score": 0.85,
+    "context": "jalankan di aplikasi HR? Apakah Gojek mendukung region Medan? "
+  },
+  {
+    "doc_id": 0,
+    "start": 966,
+    "end": 975,
+    "value": "Bagaimana",
+    "score": 0.85,
+    "context": " dengan sistem internal? Bagaimana cara mengunduh file doku"
+  },
+  {
+    "doc_id": 0,
+    "start": 1179,
+    "end": 1198,
+    "value": "apa langkah-langkah",
+    "score": 0.85,
+    "context": " udp di dashboard admin. apa langkah-langkah verifikasi laporan bulan"
+  },
+  {
+    "doc_id": 0,
+    "start": 1317,
+    "end": 1320,
+    "value": "Apa",
+    "score": 0.85,
+    "context": "aya bisa menemukan jaya? Apa arti kata eka dalam KBBI"
+  },
+  {
+    "doc_id": 0,
+    "start": 1374,
+    "end": 1384,
+    "value": "yang benar",
+    "score": 0.85,
+    "context": "gaimana penggunaan indah yang benar? apa saja persyaratan un"
+  },
+  {
+    "doc_id": 0,
+    "start": 1386,
+    "end": 1394,
+    "value": "apa saja",
+    "score": 0.85,
+    "context": "gunaan indah yang benar? apa saja persyaratan untuk mengaj"
+  },
+  {
+    "doc_id": 0,
+    "start": 1413,
+    "end": 1428,
+    "value": "mengajukan cuti",
+    "score": 0.85,
+    "context": "a saja persyaratan untuk mengajukan cuti bulan "
+  },
+  {
+    "doc_id": 1,
+    "start": 54,
+    "end": 68,
+    "value": "tolong buatkan",
+    "score": 0.85,
+    "context": " soal deadline besok ya. tolong buatkan ringkasan dari arsip rap"
+  }
+]

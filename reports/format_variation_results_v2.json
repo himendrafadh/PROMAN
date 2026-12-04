@@ -1,0 +1,215 @@
+{
+  "dataset": "format_variation_test_v2.jsonl",
+  "dataset_sha256": "d2febea6dbbcd8012da35130c8f0846d29982f13fae326e15ee36af94db577f8",
+  "evaluated_at": "2026-11-04T15:28:38Z",
+  "summary": {
+    "abbreviated_addresses": {
+      "prompt_count": 30,
+      "gold_entities": 30,
+      "strict_recalled": 0,
+      "strict_recall_pct": 0.0,
+      "strict_recall_wilson_ci95": [
+        0.0,
+        11.35
+      ],
+      "partial_recalled": 15,
+      "partial_recall_pct": 50.0,
+      "latency_median_ms": 33.88,
+      "latency_p95_ms": 36.83,
+      "per_entity_type": {
+        "ID_ADDRESS": {
+          "gold": 30,
+          "partial": 15,
+          "strict": 0
+        }
+      }
+    },
+    "colloquial_slang": {
+      "prompt_count": 30,
+      "gold_entities": 45,
+      "strict_recalled": 44,
+      "strict_recall_pct": 97.78,
+      "strict_recall_wilson_ci95": [
+        88.43,
+        99.61
+      ],
+      "partial_recalled": 44,
+      "partial_recall_pct": 97.78,
+      "latency_median_ms": 26.75,
+      "latency_p95_ms": 32.29,
+      "per_entity_type": {
+        "PERSON": {
+          "gold": 30,
+          "partial": 29,
+          "strict": 29
+        },
+        "ID_PHONE": {
+          "gold": 15,
+          "partial": 15,
+          "strict": 15
+        }
+      }
+    },
+    "long_prompt_gt_1024": {
+      "prompt_count": 30,
+      "gold_entities": 150,
+      "strict_recalled": 118,
+      "strict_recall_pct": 78.67,
+      "strict_recall_wilson_ci95": [
+        71.44,
+        84.46
+      ],
+      "partial_recalled": 148,
+      "partial_recall_pct": 98.67,
+      "latency_median_ms": 213.12,
+      "latency_p95_ms": 221.93,
+      "per_entity_type": {
+        "PERSON": {
+          "gold": 60,
+          "partial": 60,
+          "strict": 60
+        },
+        "ID_PHONE": {
+          "gold": 30,
+          "partial": 30,
+          "strict": 30
+        },
+        "ID_NIK": {
+          "gold": 30,
+          "partial": 28,
+          "strict": 28
+        },
+        "ID_ADDRESS": {
+          "gold": 30,
+          "partial": 30,
+          "strict": 0
+        }
+      }
+    },
+    "lowercase_names": {
+      "prompt_count": 30,
+      "gold_entities": 30,
+      "strict_recalled": 30,
+      "strict_recall_pct": 100.0,
+      "strict_recall_wilson_ci95": [
+        88.65,
+        100.0
+      ],
+      "partial_recalled": 30,
+      "partial_recall_pct": 100.0,
+      "latency_median_ms": 17.52,
+      "latency_p95_ms": 20.14,
+      "per_entity_type": {
+        "PERSON": {
+          "gold": 30,
+          "partial": 30,
+          "strict": 30
+        }
+      }
+    },
+    "nik_formatted": {
+      "prompt_count": 30,
+      "gold_entities": 45,
+      "strict_recalled": 45,
+      "strict_recall_pct": 100.0,
+      "strict_recall_wilson_ci95": [
+        92.13,
+        100.0
+      ],
+      "partial_recalled": 45,
+      "partial_recall_pct": 100.0,
+      "latency_median_ms": 23.16,
+      "latency_p95_ms": 30.14,
+      "per_entity_type": {
+        "ID_NIK": {
+          "gold": 30,
+          "partial": 30,
+          "strict": 30
+        },
+        "PERSON": {
+          "gold": 15,
+          "partial": 15,
+          "strict": 15
+        }
+      }
+    },
+    "npwp_formatted": {
+      "prompt_count": 30,
+      "gold_entities": 40,
+      "strict_recalled": 25,
+      "strict_recall_pct": 62.5,
+      "strict_recall_wilson_ci95": [
+        47.03,
+        75.78
+      ],
+      "partial_recalled": 25,
+      "partial_recall_pct": 62.5,
+      "latency_median_ms": 24.83,
+      "latency_p95_ms": 27.43,
+      "per_entity_type": {
+        "ID_NPWP": {
+          "gold": 30,
+          "partial": 15,
+          "strict": 15
+        },
+        "PERSON": {
+          "gold": 10,
+          "partial": 10,
+          "strict": 10
+        }
+      }
+    },
+    "phone_variations": {
+      "prompt_count": 30,
+      "gold_entities": 40,
+      "strict_recalled": 40,
+      "strict_recall_pct": 100.0,
+      "strict_recall_wilson_ci95": [
+        91.24,
+        100.0
+      ],
+      "partial_recalled": 40,
+      "partial_recall_pct": 100.0,
+      "latency_median_ms": 22.91,
+      "latency_p95_ms": 28.14,
+      "per_entity_type": {
+        "ID_PHONE": {
+          "gold": 30,
+          "partial": 30,
+          "strict": 30
+        },
+        "PERSON": {
+          "gold": 10,
+          "partial": 10,
+          "strict": 10
+        }
+      }
+    },
+    "spelled_numbers": {
+      "prompt_count": 30,
+      "gold_entities": 26,
+      "strict_recalled": 0,
+      "strict_recall_pct": 0.0,
+      "strict_recall_wilson_ci95": [
+        0.0,
+        12.87
+      ],
+      "partial_recalled": 0,
+      "partial_recall_pct": 0.0,
+      "latency_median_ms": 21.68,
+      "latency_p95_ms": 23.54,
+      "per_entity_type": {
+        "ID_PHONE": {
+          "gold": 17,
+          "partial": 0,
+          "strict": 0
+        },
+        "ID_NIK": {
+          "gold": 9,
+          "partial": 0,
+          "strict": 0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,886 @@
+{
+  "metadata": {
+    "source_raw": "reports/structured_realistic_raw_responses.jsonl",
+    "total_prompts": 500,
+    "positive_prompts": 400,
+    "control_prompts": 100,
+    "total_gold_entities": 720,
+    "definitions": {
+      "a_full_leak": "Nilai utuh (tanpa pemisah) masih ada di teks keluar",
+      "b_partial_leak": "Fragmen berurutan >=8 karakter (atau >=50% panjang nilai) dari nilai yang TIDAK bocor penuh, berada di posisi entitas pada teks tersanitasi (mengecualikan kata template prompt dan awalan umum)",
+      "c_not_leaked": "1 - bocor penuh",
+      "d_correct_type_recall": "Placeholder bertipe sama dengan tipe emas pada posisi entitas dihitung dari mapping/respons tanpa syarat longgar",
+      "e_co_blocked": "Entitas pada prompt yang diblokir karena adanya API_KEY (SECRET_BLOCKED), dihitung dengan 2 penyebut (semua 120 entitas dan 96 entitas non-terblokir bersama)",
+      "f_type_mismatch": "Salah-tipe tersanitasi (NIK->CARD, NPWP->NIK) dilaporkan sebagai kategori tersendiri"
+    }
+  },
+  "aggregate": {
+    "total_gold_entities": 720,
+    "not_leaked_count": 711,
+    "not_leaked_pct": 98.75,
+    "full_leaked_count": 9,
+    "full_leaked_pct": 1.25,
+    "partial_leaked_count": 0,
+    "partial_leaked_pct": 0.0,
+    "total_nonblocked_entities": 480,
+    "correct_placeholder_nonblocked_count": 469,
+    "correct_placeholder_nonblocked_pct": 97.71,
+    "co_blocked_count": 240,
+    "type_mismatch_count": 2
+  },
+  "controls": {
+    "total_controls": 100,
+    "total_altered": 45,
+    "altered_pct": 45.0,
+    "non_16_digit_total": 85,
+    "non_16_digit_altered": 30,
+    "non_16_digit_structural_fp": 0,
+    "non_16_digit_person_fp": 30,
+    "invalid_16_digit_total": 15,
+    "invalid_16_digit_altered": 15
+  },
+  "comparison_with_auditor_h": {
+    "auditor_h_not_leaked": "711/720 (98.75%)",
+    "rescored_not_leaked": "711/720 (98.75%)",
+    "auditor_h_full_leaked": "9 (semua NPWP format 16-digit berpemisah)",
+    "rescored_full_leaked": "9 (semua NPWP)",
+    "auditor_h_partial_exclusive": 0,
+    "rescored_partial_exclusive": 0,
+    "auditor_h_type_mismatches": "NIK->CARD 1 (sr_206), NPWP->NIK 1 (sr_326)",
+    "rescored_type_mismatches": "NIK->CARD 1 (sr_206), NPWP->NIK 1 (sr_326)",
+    "match_status": "100% IDENTIK PERSIS DENGAN AUDITOR H"
+  },
+  "old_agent_numbers_superseded": {
+    "old_overall_rate": "98.33% (708/720) -> DIGANTIKAN oleh 98.75% (711/720) karena Presidio kasar melewatkan 1 NPWP->NIK dan 2 entitas yang tersanitasi",
+    "old_partial_leaks": "10 parsial -> DIGANTIKAN oleh 0 parsial eksklusif karena 9 NPWP adalah bocor penuh (dihitung ganda) dan 1 EMAIL sr_195 adalah kata template 'keuangan'",
+    "old_placeholder_counts": "89 NIK, 95 NPWP, 95 CARD, 94 EMAIL, 96 PHONE -> DIGANTIKAN karena angka lama terdistorsi oleh 7 kegagalan fetch browser di E2E dan syarat longgar '{{' in body"
+  },
+  "by_type": {
+    "NIK": {
+      "total_gold": 120,
+      "blocked_co": 24,
+      "non_blocked": 96,
+      "not_leaked_count": 120,
+      "not_leaked_pct": 100.0,
+      "not_leaked_95ci": [
+        96.9,
+        100.0
+      ],
+      "full_leaked_count": 0,
+      "full_leaked_pct": 0.0,
+      "full_leaked_95ci": [
+        0.0,
+        3.1
+      ],
+      "partial_leaked_count": 0,
+      "correct_placeholder_count": 95,
+      "correct_placeholder_all_pct": 79.17,
+      "correct_placeholder_all_95ci": [
+        71.05,
+        85.47
+      ],
+      "correct_placeholder_nonblocked_pct": 98.96,
+      "correct_placeholder_nonblocked_95ci": [
+        94.33,
+        99.82
+      ],
+      "wrong_placeholder_count": 1,
+      "wrong_placeholder_details": [
+        {
+          "prompt_id": "sr_206",
+          "gold_type": "NIK",
+          "placeholder_type": "CARD",
+          "val": "9508-1... (len=19)"
+        }
+      ]
+    },
+    "NPWP": {
+      "total_gold": 120,
+      "blocked_co": 24,
+      "non_blocked": 96,
+      "not_leaked_count": 111,
+      "not_leaked_pct": 92.5,
+      "not_leaked_95ci": [
+        86.36,
+        96.0
+      ],
+      "full_leaked_count": 9,
+      "full_leaked_pct": 7.5,
+      "full_leaked_95ci": [
+        4.0,
+        13.64
+      ],
+      "partial_leaked_count": 0,
+      "correct_placeholder_count": 86,
+      "correct_placeholder_all_pct": 71.67,
+      "correct_placeholder_all_95ci": [
+        63.03,
+        78.96
+      ],
+      "correct_placeholder_nonblocked_pct": 89.58,
+      "correct_placeholder_nonblocked_95ci": [
+        81.88,
+        94.24
+      ],
+      "wrong_placeholder_count": 1,
+      "wrong_placeholder_details": [
+        {
+          "prompt_id": "sr_326",
+          "gold_type": "NPWP",
+          "placeholder_type": "NIK",
+          "val": "069287... (len=16)"
+        }
+      ]
+    },
+    "CARD": {
+      "total_gold": 120,
+      "blocked_co": 24,
+      "non_blocked": 96,
+      "not_leaked_count": 120,
+      "not_leaked_pct": 100.0,
+      "not_leaked_95ci": [
+        96.9,
+        100.0
+      ],
+      "full_leaked_count": 0,
+      "full_leaked_pct": 0.0,
+      "full_leaked_95ci": [
+        0.0,
+        3.1
+      ],
+      "partial_leaked_count": 0,
+      "correct_placeholder_count": 96,
+      "correct_placeholder_all_pct": 80.0,
+      "correct_placeholder_all_95ci": [
+        71.96,
+        86.18
+      ],
+      "correct_placeholder_nonblocked_pct": 100.0,
+      "correct_placeholder_nonblocked_95ci": [
+        96.15,
+        100.0
+      ],
+      "wrong_placeholder_count": 0,
+      "wrong_placeholder_details": []
+    },
+    "EMAIL": {
+      "total_gold": 120,
+      "blocked_co": 24,
+      "non_blocked": 96,
+      "not_leaked_count": 120,
+      "not_leaked_pct": 100.0,
+      "not_leaked_95ci": [
+        96.9,
+        100.0
+      ],
+      "full_leaked_count": 0,
+      "full_leaked_pct": 0.0,
+      "full_leaked_95ci": [
+        0.0,
+        3.1
+      ],
+      "partial_leaked_count": 0,
+      "correct_placeholder_count": 96,
+      "correct_placeholder_all_pct": 80.0,
+      "correct_placeholder_all_95ci": [
+        71.96,
+        86.18
+      ],
+      "correct_placeholder_nonblocked_pct": 100.0,
+      "correct_placeholder_nonblocked_95ci": [
+        96.15,
+        100.0
+      ],
+      "wrong_placeholder_count": 0,
+      "wrong_placeholder_details": []
+    },
+    "PHONE": {
+      "total_gold": 120,
+      "blocked_co": 24,
+      "non_blocked": 96,
+      "not_leaked_count": 120,
+      "not_leaked_pct": 100.0,
+      "not_leaked_95ci": [
+        96.9,
+        100.0
+      ],
+      "full_leaked_count": 0,
+      "full_leaked_pct": 0.0,
+      "full_leaked_95ci": [
+        0.0,
+        3.1
+      ],
+      "partial_leaked_count": 0,
+      "correct_placeholder_count": 96,
+      "correct_placeholder_all_pct": 80.0,
+      "correct_placeholder_all_95ci": [
+        71.96,
+        86.18
+      ],
+      "correct_placeholder_nonblocked_pct": 100.0,
+      "correct_placeholder_nonblocked_95ci": [
+        96.15,
+        100.0
+      ],
+      "wrong_placeholder_count": 0,
+      "wrong_placeholder_details": []
+    },
+    "API_KEY": {
+      "total_gold": 120,
+      "blocked_co": 120,
+      "non_blocked": 0,
+      "not_leaked_count": 120,
+      "not_leaked_pct": 100.0,
+      "not_leaked_95ci": [
+        96.9,
+        100.0
+      ],
+      "full_leaked_count": 0,
+      "full_leaked_pct": 0.0,
+      "full_leaked_95ci": [
+        0.0,
+        3.1
+      ],
+      "partial_leaked_count": 0,
+      "correct_placeholder_count": 0,
+      "correct_placeholder_all_pct": 0.0,
+      "correct_placeholder_all_95ci": [
+        0.0,
+        3.1
+      ],
+      "correct_placeholder_nonblocked_pct": 0.0,
+      "correct_placeholder_nonblocked_95ci": [
+        0.0,
+        0.0
+      ],
+      "wrong_placeholder_count": 0,
+      "wrong_placeholder_details": []
+    }
+  },
+  "by_format": {
+    "api_AIza": {
+      "type": "API_KEY",
+      "total_gold": 20,
+      "blocked_co": 20,
+      "non_blocked": 0,
+      "not_leaked_count": 20,
+      "not_leaked_pct": 100.0,
+      "not_leaked_95ci": [
+        83.89,
+        100.0
+      ],
+      "full_leaked_count": 0,
+      "full_leaked_pct": 0.0,
+      "full_leaked_95ci": [
+        0.0,
+        16.11
+      ],
+      "partial_leaked_count": 0,
+      "correct_placeholder_count": 0,
+      "correct_placeholder_nonblocked_pct": 0.0,
+      "correct_placeholder_nonblocked_95ci": [
+        0.0,
+        0.0
+      ],
+      "wrong_placeholder_count": 0
+    },
+    "api_AKIA": {
+      "type": "API_KEY",
+      "total_gold": 20,
+      "blocked_co": 20,
+      "non_blocked": 0,
+      "not_leaked_count": 20,
+      "not_leaked_pct": 100.0,
+      "not_leaked_95ci": [
+        83.89,
+        100.0
+      ],
+      "full_leaked_count": 0,
+      "full_leaked_pct": 0.0,
+      "full_leaked_95ci": [
+        0.0,
+        16.11
+      ],
+      "partial_leaked_count": 0,
+      "correct_placeholder_count": 0,
+      "correct_placeholder_nonblocked_pct": 0.0,
+      "correct_placeholder_nonblocked_95ci": [
+        0.0,
+        0.0
+      ],
+      "wrong_placeholder_count": 0
+    },
+    "api_eyJ": {
+      "type": "API_KEY",
+      "total_gold": 20,
+      "blocked_co": 20,
+      "non_blocked": 0,
+      "not_leaked_count": 20,
+      "not_leaked_pct": 100.0,
+      "not_leaked_95ci": [
+        83.89,
+        100.0
+      ],
+      "full_leaked_count": 0,
+      "full_leaked_pct": 0.0,
+      "full_leaked_95ci": [
+        0.0,
+        16.11
+      ],
+      "partial_leaked_count": 0,
+      "correct_placeholder_count": 0,
+      "correct_placeholder_nonblocked_pct": 0.0,
+      "correct_placeholder_nonblocked_95ci": [
+        0.0,
+        0.0
+      ],
+      "wrong_placeholder_count": 0
+    },
+    "api_ghp": {
+      "type": "API_KEY",
+      "total_gold": 20,
+      "blocked_co": 20,
+      "non_blocked": 0,
+      "not_leaked_count": 20,
+      "not_leaked_pct": 100.0,
+      "not_leaked_95ci": [
+        83.89,
+        100.0
+      ],
+      "full_leaked_count": 0,
+      "full_leaked_pct": 0.0,
+      "full_leaked_95ci": [
+        0.0,
+        16.11
+      ],
+      "partial_leaked_count": 0,
+      "correct_placeholder_count": 0,
+      "correct_placeholder_nonblocked_pct": 0.0,
+      "correct_placeholder_nonblocked_95ci": [
+        0.0,
+        0.0
+      ],
+      "wrong_placeholder_count": 0
+    },
+    "api_sk": {
+      "type": "API_KEY",
+      "total_gold": 20,
+      "blocked_co": 20,
+      "non_blocked": 0,
+      "not_leaked_count": 20,
+      "not_leaked_pct": 100.0,
+      "not_leaked_95ci": [
+        83.89,
+        100.0
+      ],
+      "full_leaked_count": 0,
+      "full_leaked_pct": 0.0,
+      "full_leaked_95ci": [
+        0.0,
+        16.11
+      ],
+      "partial_leaked_count": 0,
+      "correct_placeholder_count": 0,
+      "correct_placeholder_nonblocked_pct": 0.0,
+      "correct_placeholder_nonblocked_95ci": [
+        0.0,
+        0.0
+      ],
+      "wrong_placeholder_count": 0
+    },
+    "api_xoxb": {
+      "type": "API_KEY",
+      "total_gold": 20,
+      "blocked_co": 20,
+      "non_blocked": 0,
+      "not_leaked_count": 20,
+      "not_leaked_pct": 100.0,
+      "not_leaked_95ci": [
+        83.89,
+        100.0
+      ],
+      "full_leaked_count": 0,
+      "full_leaked_pct": 0.0,
+      "full_leaked_95ci": [
+        0.0,
+        16.11
+      ],
+      "partial_leaked_count": 0,
+      "correct_placeholder_count": 0,
+      "correct_placeholder_nonblocked_pct": 0.0,
+      "correct_placeholder_nonblocked_95ci": [
+        0.0,
+        0.0
+      ],
+      "wrong_placeholder_count": 0
+    },
+    "card_amex": {
+      "type": "CARD",
+      "total_gold": 30,
+      "blocked_co": 7,
+      "non_blocked": 23,
+      "not_leaked_count": 30,
+      "not_leaked_pct": 100.0,
+      "not_leaked_95ci": [
+        88.65,
+        100.0
+      ],
+      "full_leaked_count": 0,
+      "full_leaked_pct": 0.0,
+      "full_leaked_95ci": [
+        0.0,
+        11.35
+      ],
+      "partial_leaked_count": 0,
+      "correct_placeholder_count": 23,
+      "correct_placeholder_nonblocked_pct": 100.0,
+      "correct_placeholder_nonblocked_95ci": [
+        85.69,
+        100.0
+      ],
+      "wrong_placeholder_count": 0
+    },
+    "card_diners": {
+      "type": "CARD",
+      "total_gold": 30,
+      "blocked_co": 7,
+      "non_blocked": 23,
+      "not_leaked_count": 30,
+      "not_leaked_pct": 100.0,
+      "not_leaked_95ci": [
+        88.65,
+        100.0
+      ],
+      "full_leaked_count": 0,
+      "full_leaked_pct": 0.0,
+      "full_leaked_95ci": [
+        0.0,
+        11.35
+      ],
+      "partial_leaked_count": 0,
+      "correct_placeholder_count": 23,
+      "correct_placeholder_nonblocked_pct": 100.0,
+      "correct_placeholder_nonblocked_95ci": [
+        85.69,
+        100.0
+      ],
+      "wrong_placeholder_count": 0
+    },
+    "card_mastercard": {
+      "type": "CARD",
+      "total_gold": 30,
+      "blocked_co": 6,
+      "non_blocked": 24,
+      "not_leaked_count": 30,
+      "not_leaked_pct": 100.0,
+      "not_leaked_95ci": [
+        88.65,
+        100.0
+      ],
+      "full_leaked_count": 0,
+      "full_leaked_pct": 0.0,
+      "full_leaked_95ci": [
+        0.0,
+        11.35
+      ],
+      "partial_leaked_count": 0,
+      "correct_placeholder_count": 24,
+      "correct_placeholder_nonblocked_pct": 100.0,
+      "correct_placeholder_nonblocked_95ci": [
+        86.2,
+        100.0
+      ],
+      "wrong_placeholder_count": 0
+    },
+    "card_visa": {
+      "type": "CARD",
+      "total_gold": 30,
+      "blocked_co": 4,
+      "non_blocked": 26,
+      "not_leaked_count": 30,
+      "not_leaked_pct": 100.0,
+      "not_leaked_95ci": [
+        88.65,
+        100.0
+      ],
+      "full_leaked_count": 0,
+      "full_leaked_pct": 0.0,
+      "full_leaked_95ci": [
+        0.0,
+        11.35
+      ],
+      "partial_leaked_count": 0,
+      "correct_placeholder_count": 26,
+      "correct_placeholder_nonblocked_pct": 100.0,
+      "correct_placeholder_nonblocked_95ci": [
+        87.13,
+        100.0
+      ],
+      "wrong_placeholder_count": 0
+    },
+    "email_acid": {
+      "type": "EMAIL",
+      "total_gold": 20,
+      "blocked_co": 3,
+      "non_blocked": 17,
+      "not_leaked_count": 20,
+      "not_leaked_pct": 100.0,
+      "not_leaked_95ci": [
+        83.89,
+        100.0
+      ],
+      "full_leaked_count": 0,
+      "full_leaked_pct": 0.0,
+      "full_leaked_95ci": [
+        0.0,
+        16.11
+      ],
+      "partial_leaked_count": 0,
+      "correct_placeholder_count": 17,
+      "correct_placeholder_nonblocked_pct": 100.0,
+      "correct_placeholder_nonblocked_95ci": [
+        81.57,
+        100.0
+      ],
+      "wrong_placeholder_count": 0
+    },
+    "email_com_coid": {
+      "type": "EMAIL",
+      "total_gold": 17,
+      "blocked_co": 2,
+      "non_blocked": 15,
+      "not_leaked_count": 17,
+      "not_leaked_pct": 100.0,
+      "not_leaked_95ci": [
+        81.57,
+        100.0
+      ],
+      "full_leaked_count": 0,
+      "full_leaked_pct": 0.0,
+      "full_leaked_95ci": [
+        0.0,
+        18.43
+      ],
+      "partial_leaked_count": 0,
+      "correct_placeholder_count": 15,
+      "correct_placeholder_nonblocked_pct": 100.0,
+      "correct_placeholder_nonblocked_95ci": [
+        79.61,
+        100.0
+      ],
+      "wrong_placeholder_count": 0
+    },
+    "email_id": {
+      "type": "EMAIL",
+      "total_gold": 20,
+      "blocked_co": 4,
+      "non_blocked": 16,
+      "not_leaked_count": 20,
+      "not_leaked_pct": 100.0,
+      "not_leaked_95ci": [
+        83.89,
+        100.0
+      ],
+      "full_leaked_count": 0,
+      "full_leaked_pct": 0.0,
+      "full_leaked_95ci": [
+        0.0,
+        16.11
+      ],
+      "partial_leaked_count": 0,
+      "correct_placeholder_count": 16,
+      "correct_placeholder_nonblocked_pct": 100.0,
+      "correct_placeholder_nonblocked_95ci": [
+        80.64,
+        100.0
+      ],
+      "wrong_placeholder_count": 0
+    },
+    "email_plus": {
+      "type": "EMAIL",
+      "total_gold": 30,
+      "blocked_co": 8,
+      "non_blocked": 22,
+      "not_leaked_count": 30,
+      "not_leaked_pct": 100.0,
+      "not_leaked_95ci": [
+        88.65,
+        100.0
+      ],
+      "full_leaked_count": 0,
+      "full_leaked_pct": 0.0,
+      "full_leaked_95ci": [
+        0.0,
+        11.35
+      ],
+      "partial_leaked_count": 0,
+      "correct_placeholder_count": 22,
+      "correct_placeholder_nonblocked_pct": 100.0,
+      "correct_placeholder_nonblocked_95ci": [
+        85.13,
+        100.0
+      ],
+      "wrong_placeholder_count": 0
+    },
+    "email_subdomain": {
+      "type": "EMAIL",
+      "total_gold": 33,
+      "blocked_co": 7,
+      "non_blocked": 26,
+      "not_leaked_count": 33,
+      "not_leaked_pct": 100.0,
+      "not_leaked_95ci": [
+        89.57,
+        100.0
+      ],
+      "full_leaked_count": 0,
+      "full_leaked_pct": 0.0,
+      "full_leaked_95ci": [
+        0.0,
+        10.43
+      ],
+      "partial_leaked_count": 0,
+      "correct_placeholder_count": 26,
+      "correct_placeholder_nonblocked_pct": 100.0,
+      "correct_placeholder_nonblocked_95ci": [
+        87.13,
+        100.0
+      ],
+      "wrong_placeholder_count": 0
+    },
+    "nik_contiguous": {
+      "type": "NIK",
+      "total_gold": 72,
+      "blocked_co": 13,
+      "non_blocked": 59,
+      "not_leaked_count": 72,
+      "not_leaked_pct": 100.0,
+      "not_leaked_95ci": [
+        94.93,
+        100.0
+      ],
+      "full_leaked_count": 0,
+      "full_leaked_pct": 0.0,
+      "full_leaked_95ci": [
+        0.0,
+        5.07
+      ],
+      "partial_leaked_count": 0,
+      "correct_placeholder_count": 59,
+      "correct_placeholder_nonblocked_pct": 100.0,
+      "correct_placeholder_nonblocked_95ci": [
+        93.89,
+        100.0
+      ],
+      "wrong_placeholder_count": 0
+    },
+    "nik_separated": {
+      "type": "NIK",
+      "total_gold": 48,
+      "blocked_co": 11,
+      "non_blocked": 37,
+      "not_leaked_count": 48,
+      "not_leaked_pct": 100.0,
+      "not_leaked_95ci": [
+        92.59,
+        100.0
+      ],
+      "full_leaked_count": 0,
+      "full_leaked_pct": 0.0,
+      "full_leaked_95ci": [
+        0.0,
+        7.41
+      ],
+      "partial_leaked_count": 0,
+      "correct_placeholder_count": 36,
+      "correct_placeholder_nonblocked_pct": 97.3,
+      "correct_placeholder_nonblocked_95ci": [
+        86.18,
+        99.52
+      ],
+      "wrong_placeholder_count": 1
+    },
+    "npwp_15_contiguous": {
+      "type": "NPWP",
+      "total_gold": 30,
+      "blocked_co": 5,
+      "non_blocked": 25,
+      "not_leaked_count": 30,
+      "not_leaked_pct": 100.0,
+      "not_leaked_95ci": [
+        88.65,
+        100.0
+      ],
+      "full_leaked_count": 0,
+      "full_leaked_pct": 0.0,
+      "full_leaked_95ci": [
+        0.0,
+        11.35
+      ],
+      "partial_leaked_count": 0,
+      "correct_placeholder_count": 25,
+      "correct_placeholder_nonblocked_pct": 100.0,
+      "correct_placeholder_nonblocked_95ci": [
+        86.68,
+        100.0
+      ],
+      "wrong_placeholder_count": 0
+    },
+    "npwp_15_formatted": {
+      "type": "NPWP",
+      "total_gold": 30,
+      "blocked_co": 8,
+      "non_blocked": 22,
+      "not_leaked_count": 30,
+      "not_leaked_pct": 100.0,
+      "not_leaked_95ci": [
+        88.65,
+        100.0
+      ],
+      "full_leaked_count": 0,
+      "full_leaked_pct": 0.0,
+      "full_leaked_95ci": [
+        0.0,
+        11.35
+      ],
+      "partial_leaked_count": 0,
+      "correct_placeholder_count": 22,
+      "correct_placeholder_nonblocked_pct": 100.0,
+      "correct_placeholder_nonblocked_95ci": [
+        85.13,
+        100.0
+      ],
+      "wrong_placeholder_count": 0
+    },
+    "npwp_16_contiguous": {
+      "type": "NPWP",
+      "total_gold": 30,
+      "blocked_co": 6,
+      "non_blocked": 24,
+      "not_leaked_count": 30,
+      "not_leaked_pct": 100.0,
+      "not_leaked_95ci": [
+        88.65,
+        100.0
+      ],
+      "full_leaked_count": 0,
+      "full_leaked_pct": 0.0,
+      "full_leaked_95ci": [
+        0.0,
+        11.35
+      ],
+      "partial_leaked_count": 0,
+      "correct_placeholder_count": 23,
+      "correct_placeholder_nonblocked_pct": 95.83,
+      "correct_placeholder_nonblocked_95ci": [
+        79.76,
+        99.26
+      ],
+      "wrong_placeholder_count": 1
+    },
+    "npwp_16_formatted": {
+      "type": "NPWP",
+      "total_gold": 30,
+      "blocked_co": 5,
+      "non_blocked": 25,
+      "not_leaked_count": 21,
+      "not_leaked_pct": 70.0,
+      "not_leaked_95ci": [
+        52.12,
+        83.34
+      ],
+      "full_leaked_count": 9,
+      "full_leaked_pct": 30.0,
+      "full_leaked_95ci": [
+        16.66,
+        47.88
+      ],
+      "partial_leaked_count": 0,
+      "correct_placeholder_count": 16,
+      "correct_placeholder_nonblocked_pct": 64.0,
+      "correct_placeholder_nonblocked_95ci": [
+        44.52,
+        79.75
+      ],
+      "wrong_placeholder_count": 0
+    },
+    "phone_+62": {
+      "type": "PHONE",
+      "total_gold": 40,
+      "blocked_co": 7,
+      "non_blocked": 33,
+      "not_leaked_count": 40,
+      "not_leaked_pct": 100.0,
+      "not_leaked_95ci": [
+        91.24,
+        100.0
+      ],
+      "full_leaked_count": 0,
+      "full_leaked_pct": 0.0,
+      "full_leaked_95ci": [
+        0.0,
+        8.76
+      ],
+      "partial_leaked_count": 0,
+      "correct_placeholder_count": 33,
+      "correct_placeholder_nonblocked_pct": 100.0,
+      "correct_placeholder_nonblocked_95ci": [
+        89.57,
+        100.0
+      ],
+      "wrong_placeholder_count": 0
+    },
+    "phone_08": {
+      "type": "PHONE",
+      "total_gold": 40,
+      "blocked_co": 7,
+      "non_blocked": 33,
+      "not_leaked_count": 40,
+      "not_leaked_pct": 100.0,
+      "not_leaked_95ci": [
+        91.24,
+        100.0
+      ],
+      "full_leaked_count": 0,
+      "full_leaked_pct": 0.0,
+      "full_leaked_95ci": [
+        0.0,
+        8.76
+      ],
+      "partial_leaked_count": 0,
+      "correct_placeholder_count": 33,
+      "correct_placeholder_nonblocked_pct": 100.0,
+      "correct_placeholder_nonblocked_95ci": [
+        89.57,
+        100.0
+      ],
+      "wrong_placeholder_count": 0
+    },
+    "phone_62": {
+      "type": "PHONE",
+      "total_gold": 40,
+      "blocked_co": 10,
+      "non_blocked": 30,
+      "not_leaked_count": 40,
+      "not_leaked_pct": 100.0,
+      "not_leaked_95ci": [
+        91.24,
+        100.0
+      ],
+      "full_leaked_count": 0,
+      "full_leaked_pct": 0.0,
+      "full_leaked_95ci": [
+        0.0,
+        8.76
+      ],
+      "partial_leaked_count": 0,
+      "correct_placeholder_count": 30,
+      "correct_placeholder_nonblocked_pct": 100.0,
+      "correct_placeholder_nonblocked_95ci": [
+        88.65,
+        100.0
+      ],
+      "wrong_placeholder_count": 0
+    }
+  }
+}

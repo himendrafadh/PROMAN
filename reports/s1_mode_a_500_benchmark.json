@@ -1,0 +1,13 @@
+{
+  "scenario": "S1 Mode A Passthrough Baseline",
+  "dataset": "SYNTH-DEV (eval/ner_diagnosis/artifacts/synthetic_person_prompts.jsonl)",
+  "total_prompts": 500,
+  "identical_prompts_received": 500,
+  "identical_rate_pct": 100.0,
+  "backend_sanitize_calls": 0,
+  "mismatches_count": 0,
+  "total_duration_seconds": 3.68,
+  "mean_latency_ms": 7.35,
+  "status": "Tercapai (Identik 500/500, 0 Panggilan ke /sanitize)",
+  "commit_sha": "aa0a09fcbf58772f2d3761c0c47583399d843a5f"
+}

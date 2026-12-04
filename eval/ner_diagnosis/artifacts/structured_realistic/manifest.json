@@ -1,0 +1,34 @@
+{
+  "dataset_name": "structured_realistic_500",
+  "description": "Frozen realistic structured evaluation set with mixed entities and control decoys",
+  "independent_statement": "dibuat tanpa melihat kode deteksi",
+  "seed": 20261107,
+  "total_prompts": 500,
+  "positive_prompts": 400,
+  "control_prompts": 100,
+  "total_entities": 720,
+  "entity_counts": {
+    "NIK": 120,
+    "NPWP": 120,
+    "CARD": 120,
+    "EMAIL": 120,
+    "PHONE": 120,
+    "API_KEY": 120
+  },
+  "nik_format_distribution": {
+    "contiguous": 72,
+    "separated": 48
+  },
+  "card_distribution": {
+    "visa": 30,
+    "mastercard": 30,
+    "amex": 30,
+    "diners": 30,
+    "luhn_valid_percentage": 100.0
+  },
+  "files": {
+    "structured_realistic_500.jsonl": "227d8385f882ad1bb0be5d13eb0f5de8198ea7945379ddfac76427d74db16a67",
+    "struktured_realistic_500.jsonl": "227d8385f882ad1bb0be5d13eb0f5de8198ea7945379ddfac76427d74db16a67",
+    "structured_realistic_500_gold.json": "16c8cb1726d99fdb235844ca9b5ce1266748ec2ae86eae50dbd2fb881bdd2f23"
+  }
+}

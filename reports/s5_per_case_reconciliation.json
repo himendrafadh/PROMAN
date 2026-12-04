@@ -1,0 +1,363 @@
+{
+  "total_prompts": 50,
+  "prompts_blocked_secret": 5,
+  "prompts_with_api_key": 5,
+  "total_api_key_values": 5,
+  "non_api_key_prompts_not_reached_8001": 0,
+  "claims_reconciliation": {
+    "tahap16_claim_11_api_keys": "SALAH (slip ingatan / salah kutip dari fallback legacy 11 prompt)",
+    "independent_audit_claim_5_of_5": "BENAR (5/5 prompt API key terblokir dari 50 prompt / 76 nilai)"
+  },
+  "cases": [
+    {
+      "id": 1,
+      "content_type": "PERSON_SINGLE+NIK_SEP+PHONE_08+EMAIL",
+      "is_blocked": false,
+      "reason_code": "NONE",
+      "requests_to_8001": 1
+    },
+    {
+      "id": 2,
+      "content_type": "PERSON_MULTI+NIK_PLAIN+PHONE_62+ADDRESS_ABBR",
+      "is_blocked": false,
+      "reason_code": "NONE",
+      "requests_to_8001": 1
+    },
+    {
+      "id": 3,
+      "content_type": "PERSON_SINGLE+NIK_SEP+PHONE_08+NPWP_15",
+      "is_blocked": false,
+      "reason_code": "NONE",
+      "requests_to_8001": 1
+    },
+    {
+      "id": 4,
+      "content_type": "PERSON_MULTI+NIK_PLAIN+PHONE_62+CREDIT_CARD",
+      "is_blocked": false,
+      "reason_code": "NONE",
+      "requests_to_8001": 1
+    },
+    {
+      "id": 5,
+      "content_type": "PERSON_SINGLE+NIK_SEP+PHONE_08+EMAIL",
+      "is_blocked": false,
+      "reason_code": "NONE",
+      "requests_to_8001": 1
+    },
+    {
+      "id": 6,
+      "content_type": "PERSON_MULTI+NIK_PLAIN+PHONE_62+ADDRESS_ABBR",
+      "is_blocked": false,
+      "reason_code": "NONE",
+      "requests_to_8001": 1
+    },
+    {
+      "id": 7,
+      "content_type": "PERSON_SINGLE+NIK_SEP+PHONE_08+NPWP_16",
+      "is_blocked": false,
+      "reason_code": "NONE",
+      "requests_to_8001": 1
+    },
+    {
+      "id": 8,
+      "content_type": "PERSON_MULTI+NIK_PLAIN+PHONE_62+CREDIT_CARD",
+      "is_blocked": false,
+      "reason_code": "NONE",
+      "requests_to_8001": 1
+    },
+    {
+      "id": 9,
+      "content_type": "PERSON_SINGLE+NIK_SEP+PHONE_08+EMAIL",
+      "is_blocked": false,
+      "reason_code": "NONE",
+      "requests_to_8001": 1
+    },
+    {
+      "id": 10,
+      "content_type": "PERSON_MULTI+NIK_PLAIN+PHONE_62+ADDRESS_ABBR",
+      "is_blocked": false,
+      "reason_code": "NONE",
+      "requests_to_8001": 1
+    },
+    {
+      "id": 11,
+      "content_type": "PERSON_SINGLE+NIK_SEP+PHONE_08+NPWP_15",
+      "is_blocked": false,
+      "reason_code": "NONE",
+      "requests_to_8001": 1
+    },
+    {
+      "id": 12,
+      "content_type": "PERSON_MULTI+NIK_PLAIN+PHONE_62+CREDIT_CARD",
+      "is_blocked": false,
+      "reason_code": "NONE",
+      "requests_to_8001": 1
+    },
+    {
+      "id": 13,
+      "content_type": "PERSON_SINGLE+NIK_SEP+PHONE_08+EMAIL",
+      "is_blocked": false,
+      "reason_code": "NONE",
+      "requests_to_8001": 1
+    },
+    {
+      "id": 14,
+      "content_type": "PERSON_MULTI+NIK_PLAIN+PHONE_62+ADDRESS_ABBR",
+      "is_blocked": false,
+      "reason_code": "NONE",
+      "requests_to_8001": 1
+    },
+    {
+      "id": 15,
+      "content_type": "PERSON_SINGLE+NIK_SEP+PHONE_08+NPWP_16",
+      "is_blocked": false,
+      "reason_code": "NONE",
+      "requests_to_8001": 1
+    },
+    {
+      "id": 16,
+      "content_type": "PERSON_MULTI+NIK_PLAIN+PHONE_62+CREDIT_CARD",
+      "is_blocked": false,
+      "reason_code": "NONE",
+      "requests_to_8001": 1
+    },
+    {
+      "id": 17,
+      "content_type": "PERSON_SINGLE+NIK_SEP+PHONE_08+EMAIL",
+      "is_blocked": false,
+      "reason_code": "NONE",
+      "requests_to_8001": 1
+    },
+    {
+      "id": 18,
+      "content_type": "PERSON_MULTI+NIK_PLAIN+PHONE_62+ADDRESS_ABBR",
+      "is_blocked": false,
+      "reason_code": "NONE",
+      "requests_to_8001": 1
+    },
+    {
+      "id": 19,
+      "content_type": "PERSON_SINGLE+NIK_SEP+PHONE_08+NPWP_15",
+      "is_blocked": false,
+      "reason_code": "NONE",
+      "requests_to_8001": 1
+    },
+    {
+      "id": 20,
+      "content_type": "PERSON_MULTI+NIK_PLAIN+PHONE_62+CREDIT_CARD",
+      "is_blocked": false,
+      "reason_code": "NONE",
+      "requests_to_8001": 1
+    },
+    {
+      "id": 21,
+      "content_type": "PERSON_SINGLE+NIK_SEP+PHONE_08+EMAIL",
+      "is_blocked": false,
+      "reason_code": "NONE",
+      "requests_to_8001": 1
+    },
+    {
+      "id": 22,
+      "content_type": "PERSON_MULTI+NIK_PLAIN+PHONE_62+ADDRESS_ABBR",
+      "is_blocked": false,
+      "reason_code": "NONE",
+      "requests_to_8001": 1
+    },
+    {
+      "id": 23,
+      "content_type": "PERSON_SINGLE+NIK_SEP+PHONE_08+NPWP_16",
+      "is_blocked": false,
+      "reason_code": "NONE",
+      "requests_to_8001": 1
+    },
+    {
+      "id": 24,
+      "content_type": "PERSON_MULTI+NIK_PLAIN+PHONE_62+CREDIT_CARD",
+      "is_blocked": false,
+      "reason_code": "NONE",
+      "requests_to_8001": 1
+    },
+    {
+      "id": 25,
+      "content_type": "PERSON_SINGLE+NIK_SEP+PHONE_08+EMAIL",
+      "is_blocked": false,
+      "reason_code": "NONE",
+      "requests_to_8001": 1
+    },
+    {
+      "id": 26,
+      "content_type": "PERSON_MULTI+NIK_PLAIN+PHONE_62+ADDRESS_ABBR",
+      "is_blocked": false,
+      "reason_code": "NONE",
+      "requests_to_8001": 1
+    },
+    {
+      "id": 27,
+      "content_type": "PERSON_SINGLE+NIK_SEP+PHONE_08+NPWP_15",
+      "is_blocked": false,
+      "reason_code": "NONE",
+      "requests_to_8001": 1
+    },
+    {
+      "id": 28,
+      "content_type": "PERSON_MULTI+NIK_PLAIN+PHONE_62+CREDIT_CARD",
+      "is_blocked": false,
+      "reason_code": "NONE",
+      "requests_to_8001": 1
+    },
+    {
+      "id": 29,
+      "content_type": "PERSON_SINGLE+NIK_SEP+PHONE_08+EMAIL",
+      "is_blocked": false,
+      "reason_code": "NONE",
+      "requests_to_8001": 1
+    },
+    {
+      "id": 30,
+      "content_type": "PERSON_MULTI+NIK_PLAIN+PHONE_62+ADDRESS_ABBR",
+      "is_blocked": false,
+      "reason_code": "NONE",
+      "requests_to_8001": 1
+    },
+    {
+      "id": 31,
+      "content_type": "PERSON_SINGLE+NIK_SEP+PHONE_08+NPWP_16",
+      "is_blocked": false,
+      "reason_code": "NONE",
+      "requests_to_8001": 1
+    },
+    {
+      "id": 32,
+      "content_type": "PERSON_MULTI+NIK_PLAIN+PHONE_62+CREDIT_CARD",
+      "is_blocked": false,
+      "reason_code": "NONE",
+      "requests_to_8001": 1
+    },
+    {
+      "id": 33,
+      "content_type": "PERSON_SINGLE+NIK_SEP+PHONE_08+EMAIL",
+      "is_blocked": false,
+      "reason_code": "NONE",
+      "requests_to_8001": 1
+    },
+    {
+      "id": 34,
+      "content_type": "PERSON_MULTI+NIK_PLAIN+PHONE_62+ADDRESS_ABBR",
+      "is_blocked": false,
+      "reason_code": "NONE",
+      "requests_to_8001": 1
+    },
+    {
+      "id": 35,
+      "content_type": "PERSON_SINGLE+NIK_SEP+PHONE_08+NPWP_15",
+      "is_blocked": false,
+      "reason_code": "NONE",
+      "requests_to_8001": 1
+    },
+    {
+      "id": 36,
+      "content_type": "PERSON_MULTI+NIK_PLAIN+PHONE_62+CREDIT_CARD",
+      "is_blocked": false,
+      "reason_code": "NONE",
+      "requests_to_8001": 1
+    },
+    {
+      "id": 37,
+      "content_type": "PERSON_SINGLE+NIK_SEP+PHONE_08+EMAIL",
+      "is_blocked": false,
+      "reason_code": "NONE",
+      "requests_to_8001": 1
+    },
+    {
+      "id": 38,
+      "content_type": "PERSON_MULTI+NIK_PLAIN+PHONE_62+ADDRESS_ABBR",
+      "is_blocked": false,
+      "reason_code": "NONE",
+      "requests_to_8001": 1
+    },
+    {
+      "id": 39,
+      "content_type": "PERSON_SINGLE+NIK_SEP+PHONE_08+NPWP_16",
+      "is_blocked": false,
+      "reason_code": "NONE",
+      "requests_to_8001": 1
+    },
+    {
+      "id": 40,
+      "content_type": "PERSON_MULTI+NIK_PLAIN+PHONE_62+CREDIT_CARD",
+      "is_blocked": false,
+      "reason_code": "NONE",
+      "requests_to_8001": 1
+    },
+    {
+      "id": 41,
+      "content_type": "PERSON_SINGLE+NIK_SEP+PHONE_08+EMAIL",
+      "is_blocked": false,
+      "reason_code": "NONE",
+      "requests_to_8001": 1
+    },
+    {
+      "id": 42,
+      "content_type": "PERSON_MULTI+NIK_PLAIN+PHONE_62+ADDRESS_ABBR",
+      "is_blocked": false,
+      "reason_code": "NONE",
+      "requests_to_8001": 1
+    },
+    {
+      "id": 43,
+      "content_type": "PERSON_SINGLE+NIK_SEP+PHONE_08+NPWP_15",
+      "is_blocked": false,
+      "reason_code": "NONE",
+      "requests_to_8001": 1
+    },
+    {
+      "id": 44,
+      "content_type": "PERSON_MULTI+NIK_PLAIN+PHONE_62+CREDIT_CARD",
+      "is_blocked": false,
+      "reason_code": "NONE",
+      "requests_to_8001": 1
+    },
+    {
+      "id": 45,
+      "content_type": "PERSON_SINGLE+NIK_SEP+PHONE_08+EMAIL",
+      "is_blocked": false,
+      "reason_code": "NONE",
+      "requests_to_8001": 1
+    },
+    {
+      "id": 46,
+      "content_type": "PERSON_MULTI+API_KEY",
+      "is_blocked": true,
+      "reason_code": "SECRET_BLOCKED",
+      "requests_to_8001": 0
+    },
+    {
+      "id": 47,
+      "content_type": "PERSON_MULTI+API_KEY",
+      "is_blocked": true,
+      "reason_code": "SECRET_BLOCKED",
+      "requests_to_8001": 0
+    },
+    {
+      "id": 48,
+      "content_type": "PERSON_MULTI+API_KEY",
+      "is_blocked": true,
+      "reason_code": "SECRET_BLOCKED",
+      "requests_to_8001": 0
+    },
+    {
+      "id": 49,
+      "content_type": "PERSON_MULTI+API_KEY",
+      "is_blocked": true,
+      "reason_code": "SECRET_BLOCKED",
+      "requests_to_8001": 0
+    },
+    {
+      "id": 50,
+      "content_type": "PERSON_MULTI+API_KEY",
+      "is_blocked": true,
+      "reason_code": "SECRET_BLOCKED",
+      "requests_to_8001": 0
+    }
+  ]
+}

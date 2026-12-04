@@ -1,0 +1,666 @@
+{
+  "v1": {
+    "dataset_file": "format_variation_test.jsonl",
+    "label": "v1 (himpunan awal terpakai saat eksplorasi)",
+    "total_prompts": 240,
+    "total_gold_entities": 425,
+    "overall_partial_recall_pct": 92.71,
+    "overall_strict_recall_pct": 78.12,
+    "categories": {
+      "abbreviated_addresses": {
+        "prompts": 30,
+        "gold_entities": 40,
+        "partial_recall_pct": 100.0,
+        "partial_95ci": [
+          91.24,
+          100.0
+        ],
+        "strict_recall_pct": 25.0,
+        "strict_95ci": [
+          14.19,
+          40.19
+        ],
+        "per_entity_type": {
+          "ID_ADDRESS": {
+            "gold": 30,
+            "partial": 30,
+            "strict": 0
+          },
+          "PERSON": {
+            "gold": 10,
+            "partial": 10,
+            "strict": 10
+          }
+        }
+      },
+      "colloquial_slang": {
+        "prompts": 30,
+        "gold_entities": 45,
+        "partial_recall_pct": 100.0,
+        "partial_95ci": [
+          92.13,
+          100.0
+        ],
+        "strict_recall_pct": 97.78,
+        "strict_95ci": [
+          88.43,
+          99.61
+        ],
+        "per_entity_type": {
+          "PERSON": {
+            "gold": 30,
+            "partial": 30,
+            "strict": 29
+          },
+          "ID_PHONE": {
+            "gold": 15,
+            "partial": 15,
+            "strict": 15
+          }
+        }
+      },
+      "long_prompt_gt_1024": {
+        "prompts": 30,
+        "gold_entities": 150,
+        "partial_recall_pct": 100.0,
+        "partial_95ci": [
+          97.5,
+          100.0
+        ],
+        "strict_recall_pct": 80.0,
+        "strict_95ci": [
+          72.89,
+          85.62
+        ],
+        "per_entity_type": {
+          "PERSON": {
+            "gold": 60,
+            "partial": 60,
+            "strict": 60
+          },
+          "ID_PHONE": {
+            "gold": 30,
+            "partial": 30,
+            "strict": 30
+          },
+          "ID_NIK": {
+            "gold": 30,
+            "partial": 30,
+            "strict": 30
+          },
+          "ID_ADDRESS": {
+            "gold": 30,
+            "partial": 30,
+            "strict": 0
+          }
+        }
+      },
+      "lowercase_names": {
+        "prompts": 30,
+        "gold_entities": 30,
+        "partial_recall_pct": 100.0,
+        "partial_95ci": [
+          88.65,
+          100.0
+        ],
+        "strict_recall_pct": 96.67,
+        "strict_95ci": [
+          83.33,
+          99.41
+        ],
+        "per_entity_type": {
+          "PERSON": {
+            "gold": 30,
+            "partial": 30,
+            "strict": 29
+          }
+        }
+      },
+      "nik_formatted": {
+        "prompts": 30,
+        "gold_entities": 45,
+        "partial_recall_pct": 100.0,
+        "partial_95ci": [
+          92.13,
+          100.0
+        ],
+        "strict_recall_pct": 100.0,
+        "strict_95ci": [
+          92.13,
+          100.0
+        ],
+        "per_entity_type": {
+          "ID_NIK": {
+            "gold": 30,
+            "partial": 30,
+            "strict": 30
+          },
+          "PERSON": {
+            "gold": 15,
+            "partial": 15,
+            "strict": 15
+          }
+        }
+      },
+      "npwp_formatted": {
+        "prompts": 30,
+        "gold_entities": 35,
+        "partial_recall_pct": 100.0,
+        "partial_95ci": [
+          90.11,
+          100.0
+        ],
+        "strict_recall_pct": 100.0,
+        "strict_95ci": [
+          90.11,
+          100.0
+        ],
+        "per_entity_type": {
+          "ID_NPWP": {
+            "gold": 30,
+            "partial": 30,
+            "strict": 30
+          },
+          "PERSON": {
+            "gold": 5,
+            "partial": 5,
+            "strict": 5
+          }
+        }
+      },
+      "phone_variations": {
+        "prompts": 30,
+        "gold_entities": 40,
+        "partial_recall_pct": 97.5,
+        "partial_95ci": [
+          87.12,
+          99.56
+        ],
+        "strict_recall_pct": 97.5,
+        "strict_95ci": [
+          87.12,
+          99.56
+        ],
+        "per_entity_type": {
+          "ID_PHONE": {
+            "gold": 30,
+            "partial": 30,
+            "strict": 30
+          },
+          "PERSON": {
+            "gold": 10,
+            "partial": 9,
+            "strict": 9
+          }
+        }
+      },
+      "spelled_numbers": {
+        "prompts": 30,
+        "gold_entities": 40,
+        "partial_recall_pct": 25.0,
+        "partial_95ci": [
+          14.19,
+          40.19
+        ],
+        "strict_recall_pct": 25.0,
+        "strict_95ci": [
+          14.19,
+          40.19
+        ],
+        "per_entity_type": {
+          "ID_NIK": {
+            "gold": 15,
+            "partial": 0,
+            "strict": 0
+          },
+          "ID_PHONE": {
+            "gold": 15,
+            "partial": 0,
+            "strict": 0
+          },
+          "PERSON": {
+            "gold": 10,
+            "partial": 10,
+            "strict": 10
+          }
+        }
+      }
+    }
+  },
+  "v2": {
+    "dataset_file": "format_variation_test_v2.jsonl",
+    "label": "v2 (himpunan terpakai, berbagi seed/entitas dengan v1)",
+    "total_prompts": 240,
+    "total_gold_entities": 406,
+    "overall_partial_recall_pct": 89.16,
+    "overall_strict_recall_pct": 78.08,
+    "categories": {
+      "abbreviated_addresses": {
+        "prompts": 30,
+        "gold_entities": 30,
+        "partial_recall_pct": 50.0,
+        "partial_95ci": [
+          33.15,
+          66.85
+        ],
+        "strict_recall_pct": 0.0,
+        "strict_95ci": [
+          0.0,
+          11.35
+        ],
+        "per_entity_type": {
+          "ID_ADDRESS": {
+            "gold": 30,
+            "partial": 15,
+            "strict": 0
+          }
+        }
+      },
+      "colloquial_slang": {
+        "prompts": 30,
+        "gold_entities": 45,
+        "partial_recall_pct": 97.78,
+        "partial_95ci": [
+          88.43,
+          99.61
+        ],
+        "strict_recall_pct": 97.78,
+        "strict_95ci": [
+          88.43,
+          99.61
+        ],
+        "per_entity_type": {
+          "PERSON": {
+            "gold": 30,
+            "partial": 29,
+            "strict": 29
+          },
+          "ID_PHONE": {
+            "gold": 15,
+            "partial": 15,
+            "strict": 15
+          }
+        }
+      },
+      "long_prompt_gt_1024": {
+        "prompts": 30,
+        "gold_entities": 150,
+        "partial_recall_pct": 98.67,
+        "partial_95ci": [
+          95.27,
+          99.63
+        ],
+        "strict_recall_pct": 78.67,
+        "strict_95ci": [
+          71.44,
+          84.46
+        ],
+        "per_entity_type": {
+          "PERSON": {
+            "gold": 60,
+            "partial": 60,
+            "strict": 60
+          },
+          "ID_PHONE": {
+            "gold": 30,
+            "partial": 30,
+            "strict": 30
+          },
+          "ID_NIK": {
+            "gold": 30,
+            "partial": 28,
+            "strict": 28
+          },
+          "ID_ADDRESS": {
+            "gold": 30,
+            "partial": 30,
+            "strict": 0
+          }
+        }
+      },
+      "lowercase_names": {
+        "prompts": 30,
+        "gold_entities": 30,
+        "partial_recall_pct": 100.0,
+        "partial_95ci": [
+          88.65,
+          100.0
+        ],
+        "strict_recall_pct": 100.0,
+        "strict_95ci": [
+          88.65,
+          100.0
+        ],
+        "per_entity_type": {
+          "PERSON": {
+            "gold": 30,
+            "partial": 30,
+            "strict": 30
+          }
+        }
+      },
+      "nik_formatted": {
+        "prompts": 30,
+        "gold_entities": 45,
+        "partial_recall_pct": 100.0,
+        "partial_95ci": [
+          92.13,
+          100.0
+        ],
+        "strict_recall_pct": 100.0,
+        "strict_95ci": [
+          92.13,
+          100.0
+        ],
+        "per_entity_type": {
+          "ID_NIK": {
+            "gold": 30,
+            "partial": 30,
+            "strict": 30
+          },
+          "PERSON": {
+            "gold": 15,
+            "partial": 15,
+            "strict": 15
+          }
+        }
+      },
+      "npwp_formatted": {
+        "prompts": 30,
+        "gold_entities": 40,
+        "partial_recall_pct": 100.0,
+        "partial_95ci": [
+          91.24,
+          100.0
+        ],
+        "strict_recall_pct": 100.0,
+        "strict_95ci": [
+          91.24,
+          100.0
+        ],
+        "per_entity_type": {
+          "ID_NPWP": {
+            "gold": 30,
+            "partial": 30,
+            "strict": 30
+          },
+          "PERSON": {
+            "gold": 10,
+            "partial": 10,
+            "strict": 10
+          }
+        }
+      },
+      "phone_variations": {
+        "prompts": 30,
+        "gold_entities": 40,
+        "partial_recall_pct": 100.0,
+        "partial_95ci": [
+          91.24,
+          100.0
+        ],
+        "strict_recall_pct": 100.0,
+        "strict_95ci": [
+          91.24,
+          100.0
+        ],
+        "per_entity_type": {
+          "ID_PHONE": {
+            "gold": 30,
+            "partial": 30,
+            "strict": 30
+          },
+          "PERSON": {
+            "gold": 10,
+            "partial": 10,
+            "strict": 10
+          }
+        }
+      },
+      "spelled_numbers": {
+        "prompts": 30,
+        "gold_entities": 26,
+        "partial_recall_pct": 0.0,
+        "partial_95ci": [
+          0.0,
+          12.87
+        ],
+        "strict_recall_pct": 0.0,
+        "strict_95ci": [
+          0.0,
+          12.87
+        ],
+        "per_entity_type": {
+          "ID_PHONE": {
+            "gold": 17,
+            "partial": 0,
+            "strict": 0
+          },
+          "ID_NIK": {
+            "gold": 9,
+            "partial": 0,
+            "strict": 0
+          }
+        }
+      }
+    }
+  },
+  "v3": {
+    "dataset_file": "format_variation_test_v3.jsonl",
+    "label": "v3 (himpunan segar baru, seed 20261105, 0 overlap, dievaluasi sekali)",
+    "total_prompts": 240,
+    "total_gold_entities": 409,
+    "overall_partial_recall_pct": 85.57,
+    "overall_strict_recall_pct": 72.62,
+    "categories": {
+      "abbreviated_addresses": {
+        "prompts": 30,
+        "gold_entities": 30,
+        "partial_recall_pct": 50.0,
+        "partial_95ci": [
+          33.15,
+          66.85
+        ],
+        "strict_recall_pct": 0.0,
+        "strict_95ci": [
+          0.0,
+          11.35
+        ],
+        "per_entity_type": {
+          "ID_ADDRESS": {
+            "gold": 30,
+            "partial": 15,
+            "strict": 0
+          }
+        }
+      },
+      "colloquial_slang": {
+        "prompts": 30,
+        "gold_entities": 45,
+        "partial_recall_pct": 91.11,
+        "partial_95ci": [
+          79.27,
+          96.49
+        ],
+        "strict_recall_pct": 80.0,
+        "strict_95ci": [
+          66.18,
+          89.1
+        ],
+        "per_entity_type": {
+          "PERSON": {
+            "gold": 30,
+            "partial": 26,
+            "strict": 21
+          },
+          "ID_PHONE": {
+            "gold": 15,
+            "partial": 15,
+            "strict": 15
+          }
+        }
+      },
+      "long_prompt_gt_1024": {
+        "prompts": 30,
+        "gold_entities": 150,
+        "partial_recall_pct": 96.67,
+        "partial_95ci": [
+          92.43,
+          98.57
+        ],
+        "strict_recall_pct": 75.33,
+        "strict_95ci": [
+          67.86,
+          81.54
+        ],
+        "per_entity_type": {
+          "PERSON": {
+            "gold": 60,
+            "partial": 57,
+            "strict": 55
+          },
+          "ID_PHONE": {
+            "gold": 30,
+            "partial": 30,
+            "strict": 30
+          },
+          "ID_NIK": {
+            "gold": 30,
+            "partial": 28,
+            "strict": 28
+          },
+          "ID_ADDRESS": {
+            "gold": 30,
+            "partial": 30,
+            "strict": 0
+          }
+        }
+      },
+      "lowercase_names": {
+        "prompts": 30,
+        "gold_entities": 30,
+        "partial_recall_pct": 86.67,
+        "partial_95ci": [
+          70.32,
+          94.69
+        ],
+        "strict_recall_pct": 83.33,
+        "strict_95ci": [
+          66.44,
+          92.66
+        ],
+        "per_entity_type": {
+          "PERSON": {
+            "gold": 30,
+            "partial": 26,
+            "strict": 25
+          }
+        }
+      },
+      "nik_formatted": {
+        "prompts": 30,
+        "gold_entities": 45,
+        "partial_recall_pct": 97.78,
+        "partial_95ci": [
+          88.43,
+          99.61
+        ],
+        "strict_recall_pct": 97.78,
+        "strict_95ci": [
+          88.43,
+          99.61
+        ],
+        "per_entity_type": {
+          "PERSON": {
+            "gold": 15,
+            "partial": 14,
+            "strict": 14
+          },
+          "ID_NIK": {
+            "gold": 30,
+            "partial": 30,
+            "strict": 30
+          }
+        }
+      },
+      "npwp_formatted": {
+        "prompts": 30,
+        "gold_entities": 40,
+        "partial_recall_pct": 97.5,
+        "partial_95ci": [
+          87.12,
+          99.56
+        ],
+        "strict_recall_pct": 97.5,
+        "strict_95ci": [
+          87.12,
+          99.56
+        ],
+        "per_entity_type": {
+          "ID_NPWP": {
+            "gold": 30,
+            "partial": 30,
+            "strict": 30
+          },
+          "PERSON": {
+            "gold": 10,
+            "partial": 9,
+            "strict": 9
+          }
+        }
+      },
+      "phone_variations": {
+        "prompts": 30,
+        "gold_entities": 40,
+        "partial_recall_pct": 100.0,
+        "partial_95ci": [
+          91.24,
+          100.0
+        ],
+        "strict_recall_pct": 100.0,
+        "strict_95ci": [
+          91.24,
+          100.0
+        ],
+        "per_entity_type": {
+          "ID_PHONE": {
+            "gold": 30,
+            "partial": 30,
+            "strict": 30
+          },
+          "PERSON": {
+            "gold": 10,
+            "partial": 10,
+            "strict": 10
+          }
+        }
+      },
+      "spelled_numbers": {
+        "prompts": 30,
+        "gold_entities": 29,
+        "partial_recall_pct": 0.0,
+        "partial_95ci": [
+          0.0,
+          11.7
+        ],
+        "strict_recall_pct": 0.0,
+        "strict_95ci": [
+          0.0,
+          11.7
+        ],
+        "per_entity_type": {
+          "ID_PHONE": {
+            "gold": 19,
+            "partial": 0,
+            "strict": 0
+          },
+          "ID_NIK": {
+            "gold": 10,
+            "partial": 0,
+            "strict": 0
+          }
+        }
+      }
+    }
+  }
+}
