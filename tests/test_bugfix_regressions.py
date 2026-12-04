@@ -526,6 +526,7 @@ def test_js_sse_token_split_placeholder_coalescing():
     them BEFORE ChatGPT's client Markdown parser sees '{{...}}'."""
     res = _run_node_harness("""
       const sb = makeSandbox('chatgpt.com', 'https://chatgpt.com/c/123');
+      sb.__AIPS_RESTORE__ = true;
       const port = sb.__TEST_HELPERS__.connectPort();
       sb.__AIPS_ADAPTER__ = {
         async showPreview() { return 'send'; },
@@ -683,6 +684,7 @@ def test_js_claude_uint8array_body_and_content_block_delta_sse():
     and Anthropic content_block_delta SSE stream split across tokens."""
     res = _run_node_harness("""
       const sb = makeSandbox('claude.ai', 'https://claude.ai/chat/111');
+      sb.__AIPS_RESTORE__ = true;
       const port = sb.__TEST_HELPERS__.connectPort();
       sb.__AIPS_ADAPTER__ = {
         async showPreview() { return 'send'; },

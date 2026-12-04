@@ -9,8 +9,7 @@
   "use strict";
 
   const HANDSHAKE_EVENT = "__AIPS_PORT_TRANSFER__";
-  const channel = new MessageChannel();
-  const isolatedPort = channel.port1;
+  let isolatedPort = null;
   let portAcknowledged = false;
   const seenSanitizeRequestIds = new Set();
 
@@ -68,20 +67,21 @@
         clearTimeout(timer);
         sendResponse(payload);
       });
-      isolatedPort.postMessage({ type: mainType, requestId });
-      // Only fall back to window.postMessage if the MessagePort handshake was not acknowledged.
-      if (!portAcknowledged) {
+      if (isolatedPort && portAcknowledged) {
+        isolatedPort.postMessage({ type: mainType, requestId });
+      } else {
         window.postMessage({ source: "AIPS_ISOLATED", type: mainType, requestId }, "*");
       }
       return true; // async response
     });
   } catch (_) {}
 
-  isolatedPort.onmessage = (event) => {
+  function handlePortMessage(event) {
     if (!event.data) return;
     const { type, requestId, text, conversation_id } = event.data;
     if (type === "PORT_ACK") {
       portAcknowledged = true;
+      syncStorageConfig();
       return;
     }
     if (type === "POPUP_RESPONSE" && requestId) {
@@ -99,21 +99,28 @@
     if (type === "SANITIZE_REQUEST") {
       if (markRequestSeen(requestId)) return;
       dispatchSanitize(text, conversation_id, (payload) => {
-        isolatedPort.postMessage({
-          type: "SANITIZE_RESPONSE",
-          requestId,
-          response: payload,
-        });
+        if (isolatedPort) {
+          isolatedPort.postMessage({
+            type: "SANITIZE_RESPONSE",
+            requestId,
+            response: payload,
+          });
+        }
       });
     }
-  };
+  }
 
   function sendPortToMain() {
+    if (portAcknowledged) return;
     try {
-      window.dispatchEvent(
-        new CustomEvent(HANDSHAKE_EVENT, {
-          detail: { port: channel.port2 },
-        })
+      const ch = new MessageChannel();
+      isolatedPort = ch.port1;
+      isolatedPort.onmessage = handlePortMessage;
+      // Transfer port2 via window.postMessage (Chromium strips MessagePort from CustomEvent.detail across worlds)
+      window.postMessage(
+        { source: "AIPS_ISOLATED", type: "AIPS_PORT_TRANSFER" },
+        "*",
+        [ch.port2]
       );
     } catch (_) {}
   }
@@ -131,12 +138,12 @@
           {
             aips_debug: false,
             aips_enabled: true,
-            aips_restore: true,
+            aips_restore: false,
           },
           (res) => {
             const isDebug = !!res.aips_debug;
             const isEnabled = res.aips_enabled !== false;
-            const isRestore = res.aips_restore !== false;
+            const isRestore = res.aips_restore === true;
 
             if (isolatedPort) {
               isolatedPort.postMessage({

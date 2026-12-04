@@ -58,7 +58,7 @@
       pillClass = "pill pill-bad";
       line = "Jalankan server lokal di 127.0.0.1:8000";
     } else if (!pageReady) {
-      line = "Buka ChatGPT, Gemini, atau Claude";
+      line = "Buka ChatGPT atau Claude";
     }
 
     els.pill.textContent = pillText;
@@ -156,9 +156,9 @@
       els.version.textContent = "v" + chrome.runtime.getManifest().version;
     } catch (_) {}
 
-    chrome.storage.local.get({ aips_enabled: true, aips_restore: true, aips_debug: false }, (cfg) => {
+    chrome.storage.local.get({ aips_enabled: true, aips_restore: false, aips_debug: false }, (cfg) => {
       els.enabled.checked = cfg.aips_enabled !== false;
-      els.restore.checked = cfg.aips_restore !== false;
+      els.restore.checked = cfg.aips_restore === true;
       els.debug.checked = !!cfg.aips_debug;
       renderStatus();
     });

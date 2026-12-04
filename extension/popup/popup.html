@@ -20,7 +20,8 @@
       <span>Lindungi prompt</span>
       <span class="switch"><input id="toggle-enabled" type="checkbox" /><i></i></span>
     </label>
-    <label class="row" for="toggle-restore">
+    <!-- Fitur pemulihan respons disembunyikan untuk pengembangan selanjutnya -->
+    <label class="row" for="toggle-restore" hidden>
       <span>Pulihkan jawaban otomatis</span>
       <span class="switch"><input id="toggle-restore" type="checkbox" /><i></i></span>
     </label>
@@ -30,8 +31,8 @@
     </label>
 
     <div class="actions">
-      <button id="btn-restore" class="btn primary" type="button">Pulihkan sekarang</button>
-      <button id="btn-clear" class="btn" type="button">Hapus</button>
+      <button id="btn-restore" class="btn primary" type="button" hidden>Pulihkan sekarang</button>
+      <button id="btn-clear" class="btn" type="button">Hapus pemetaan</button>
     </div>
     <p id="restore-feedback" class="feedback" aria-live="polite"></p>
 

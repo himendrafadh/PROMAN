@@ -27,7 +27,8 @@
   // =========================================================================
   let isDebugActive = false;
   let isAipsEnabled = true;
-  let isAipsRestore = true;
+  // Response restoration is disabled by default (reserved for future development).
+  let isAipsRestore = false;
 
   function isDebug() {
     return isDebugActive || !!window.__AIPS_DEBUG__;
@@ -55,6 +56,7 @@
     desanitizer_wrapped: 0,
     desanitizer_restored_hits: 0,
     sse_unhandled_shapes: [],
+    last_unsupported_payload: null,
     blocked_reasons: {
       BACKEND_DOWN: 0,
       PROMPT_NOT_FOUND_IN_BODY: 0,
@@ -117,7 +119,7 @@
       } else if (type === "SET_CONFIG") {
         isDebugActive = !!debug;
         isAipsEnabled = enabled !== false;
-        isAipsRestore = restore !== false;
+        isAipsRestore = restore === true;
       } else if (type === "SANITIZE_RESPONSE" && requestId) {
         const handler = pendingPortRequests.get(requestId);
         if (handler) {
@@ -179,6 +181,10 @@
     if (event.source !== window || !event.data) return;
     if (event.data.source === "AIPS_ISOLATED") {
       const t = event.data.type;
+      if (t === "AIPS_PORT_TRANSFER" && event.ports && event.ports[0] && !isolatedMainPort) {
+        setupPortFromIsolated(event.ports[0]);
+        return;
+      }
       if (t === "PAGE_STATE_REQUEST" || t === "RESTORE_NOW_REQUEST" || t === "CLEAR_MAP_REQUEST") {
         if (!isolatedMainPort || isLocalTestHost) {
           answerPopupRequest(t, event.data.requestId);
@@ -189,13 +195,13 @@
       if (event.data.type === "SET_CONFIG") {
         isDebugActive = !!event.data.debug;
         isAipsEnabled = event.data.enabled !== false;
-        isAipsRestore = event.data.restore !== false;
+        isAipsRestore = event.data.restore === true;
       } else if (event.data.type === "SET_DEBUG_MODE") {
         isDebugActive = !!event.data.debug;
       } else if (event.data.type === "SET_ENABLED_MODE") {
         isAipsEnabled = event.data.enabled !== false;
       } else if (event.data.type === "SET_RESTORE_MODE") {
-        isAipsRestore = event.data.restore !== false;
+        isAipsRestore = event.data.restore === true;
       }
     }
   });
@@ -668,6 +674,8 @@
           parsed.action === "next" ||
           parsed.parent_message_uuid !== undefined ||
           parsed.timezone !== undefined ||
+          parsed.rendering_mode !== undefined ||
+          parsed.locale !== undefined ||
           Array.isArray(parsed.attachments)
         ) {
           if (typeof parsed.prompt === "string" && parsed.prompt.trim().length > 0) {
@@ -1513,9 +1521,14 @@
       isRequestInstance = true;
       if (rawBody === undefined) {
         try {
-          rawBody = await resource.clone().text();
+          const clonedBuf = await resource.clone().arrayBuffer();
+          rawBody = clonedBuf && clonedBuf.byteLength > 0 ? new Uint8Array(clonedBuf) : null;
         } catch (e) {
-          rawBody = resource.body;
+          try {
+            rawBody = await resource.clone().text();
+          } catch (_) {
+            rawBody = resource.body;
+          }
         }
       }
     } else if (rawBody === undefined && resource) {
@@ -1530,11 +1543,57 @@
     // Sync SPA pathname before processing prompt in case navigation bypassed history.pushState
     checkUrlChangeAndResetState();
 
+    const targetUrlForDecode =
+      typeof resource === "string" ? resource : resource && resource.url ? resource.url : "";
+    const isMonitoredTargetForDecode = isMonitoredLlmTarget(targetUrlForDecode);
+
+    async function gzipDecompressBytes(bytes) {
+      if (typeof DecompressionStream !== "function" || typeof Response !== "function" || typeof Blob !== "function") {
+        return null;
+      }
+      try {
+        const ds = new DecompressionStream("gzip");
+        const stream = new Blob([bytes]).stream().pipeThrough(ds);
+        const ab = await new Response(stream).arrayBuffer();
+        return new Uint8Array(ab);
+      } catch (_) {
+        return null;
+      }
+    }
+
+    async function gzipCompressString(str) {
+      if (typeof CompressionStream !== "function" || typeof Response !== "function" || typeof Blob !== "function") {
+        return null;
+      }
+      try {
+        const cs = new CompressionStream("gzip");
+        const stream = new Blob([new TextEncoder().encode(str)]).stream().pipeThrough(cs);
+        const ab = await new Response(stream).arrayBuffer();
+        return new Uint8Array(ab);
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function tryDecodeStructuredUtf8(bytes) {
+      try {
+        const decoded = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+        if (/^\s*[\{\[]/.test(decoded) || decoded.includes("f.req=")) {
+          return decoded;
+        }
+      } catch (_) {}
+      return "";
+    }
+
     // Convert body to string representation for inspection
     let bodyString = "";
     let isURLSearchParams = false;
     let isBinaryBufferBody = false;
+    let isGzipBody = false;
+    let isStreamBody = false;
+    let connectFrameFlag = null;
     let blobBodyType = null;
+    let extractedBytes = null;
 
     if (typeof rawBody === "string") {
       bodyString = rawBody;
@@ -1542,33 +1601,110 @@
       isURLSearchParams = true;
       bodyString = rawBody.toString();
     } else if (
-      (typeof ArrayBuffer === "function" && (rawBody instanceof ArrayBuffer || ArrayBuffer.isView(rawBody)))
+      typeof ArrayBuffer === "function" &&
+      (rawBody instanceof ArrayBuffer || ArrayBuffer.isView(rawBody))
     ) {
-      try {
-        const decoded = new TextDecoder("utf-8", { fatal: true }).decode(rawBody);
-        if (/^\s*[\{\[]/.test(decoded) || decoded.includes("f.req=")) {
-          bodyString = decoded;
-          isBinaryBufferBody = true;
-        }
-      } catch (_) {
-        bodyString = "";
-      }
+      extractedBytes =
+        rawBody instanceof ArrayBuffer
+          ? new Uint8Array(rawBody)
+          : new Uint8Array(rawBody.buffer, rawBody.byteOffset, rawBody.byteLength);
+      isBinaryBufferBody = true;
     } else if (
       typeof Blob === "function" &&
       rawBody instanceof Blob &&
-      (!rawBody.type || /(?:json|text|x-www-form-urlencoded)/i.test(rawBody.type))
+      (isMonitoredTargetForDecode ||
+        !rawBody.type ||
+        /(?:json|text|x-www-form-urlencoded)/i.test(rawBody.type))
     ) {
       try {
-        bodyString = await rawBody.text();
+        if (typeof rawBody.arrayBuffer === "function") {
+          extractedBytes = new Uint8Array(await rawBody.arrayBuffer());
+        } else if (typeof rawBody.text === "function") {
+          bodyString = await rawBody.text();
+        }
         blobBodyType = rawBody.type || "application/json";
       } catch (_) {
+        extractedBytes = null;
         bodyString = "";
+      }
+    } else if (
+      isMonitoredTargetForDecode &&
+      typeof ReadableStream === "function" &&
+      rawBody instanceof ReadableStream &&
+      typeof Response === "function"
+    ) {
+      try {
+        const ab = await new Response(rawBody).arrayBuffer();
+        extractedBytes = new Uint8Array(ab);
+        isStreamBody = true;
+        isBinaryBufferBody = true;
+      } catch (_) {
+        extractedBytes = null;
+      }
+    }
+
+    if (extractedBytes && extractedBytes.length > 0 && !bodyString) {
+      // 1. Check GZIP magic header (0x1f 0x8b)
+      if (extractedBytes.length >= 2 && extractedBytes[0] === 0x1f && extractedBytes[1] === 0x8b) {
+        const unzipped = await gzipDecompressBytes(extractedBytes);
+        if (unzipped) {
+          const decoded = tryDecodeStructuredUtf8(unzipped);
+          if (decoded) {
+            bodyString = decoded;
+            isGzipBody = true;
+          }
+        }
+      }
+
+      // 2. Check plain UTF-8 JSON / form payload
+      if (!bodyString) {
+        const decoded = tryDecodeStructuredUtf8(extractedBytes);
+        if (decoded) {
+          bodyString = decoded;
+        }
+      }
+
+      // 3. Check 5-byte Connect-RPC / gRPC-Web framed JSON envelope
+      if (!bodyString && extractedBytes.length >= 6 && (extractedBytes[0] === 0 || extractedBytes[0] === 1)) {
+        const frameLen =
+          ((extractedBytes[1] << 24) >>> 0) |
+          (extractedBytes[2] << 16) |
+          (extractedBytes[3] << 8) |
+          extractedBytes[4];
+        if (5 + frameLen === extractedBytes.length) {
+          let payloadBytes = extractedBytes.subarray(5);
+          if (extractedBytes[0] === 1 && payloadBytes.length >= 2 && payloadBytes[0] === 0x1f && payloadBytes[1] === 0x8b) {
+            payloadBytes = (await gzipDecompressBytes(payloadBytes)) || payloadBytes;
+          }
+          const decoded = tryDecodeStructuredUtf8(payloadBytes);
+          if (decoded) {
+            bodyString = decoded;
+            connectFrameFlag = extractedBytes[0];
+          }
+        }
       }
     }
 
     if (!bodyString && typeof rawBody !== "string" && !(rawBody instanceof URLSearchParams)) {
-      const targetUrl = typeof resource === "string" ? resource : (resource && resource.url ? resource.url : "");
-      if (isMonitoredLlmTarget(targetUrl)) {
+      if (isMonitoredTargetForDecode) {
+        let headerContentType = "";
+        let headerContentEncoding = "";
+        try {
+          const hdrs = new Headers(
+            init.headers || (resource && resource.headers ? resource.headers : undefined)
+          );
+          headerContentType = hdrs.get("content-type") || "";
+          headerContentEncoding = hdrs.get("content-encoding") || "";
+        } catch (_) {}
+        debugMetrics.last_unsupported_payload = {
+          bodyCtor: rawBody && rawBody.constructor ? rawBody.constructor.name : typeof rawBody,
+          blobType: rawBody && typeof rawBody.type === "string" ? rawBody.type : "",
+          byteLen: extractedBytes ? extractedBytes.length : -1,
+          firstBytes: extractedBytes ? Array.from(extractedBytes.slice(0, 4)) : [],
+          contentType: headerContentType,
+          contentEncoding: headerContentEncoding,
+          isRequestInstance,
+        };
         recordBlock("XHR_TRIPWIRE");
         adapter.showBlockedBanner("XHR_TRIPWIRE");
         throw new Error("AIPS_FAIL_CLOSED: UNSUPPORTED_PAYLOAD_TYPE");
@@ -1661,6 +1797,11 @@
         }
       }
 
+      if (isStreamBody && extractedBytes) {
+        const passInit = { ...init, body: extractedBytes };
+        delete passInit.duplex;
+        return originalFetch.call(this, resource, passInit);
+      }
       return originalFetch.apply(this, arguments);
     }
 
@@ -1731,7 +1872,11 @@
       capturedPromptText = "";
       latestEditorText = "";
       let resp;
-      if (isRequestInstance && typeof Request === "function") {
+      if (isStreamBody && extractedBytes) {
+        const passInit = { ...init, body: extractedBytes };
+        delete passInit.duplex;
+        resp = await originalFetch.call(this, resource, passInit);
+      } else if (isRequestInstance && typeof Request === "function") {
         try {
           resp = await originalFetch.call(this, new Request(resource, init));
         } catch {
@@ -1838,8 +1983,37 @@
 
     // Prepare rewritten arguments for originalFetch
     const newInit = { ...init };
+    if (isStreamBody) {
+      delete newInit.duplex;
+    }
     if (isURLSearchParams) {
       newInit.body = new URLSearchParams(rewrittenBody);
+    } else if (connectFrameFlag !== null) {
+      let payloadBytes = new TextEncoder().encode(rewrittenBody);
+      if (connectFrameFlag === 1) {
+        const zipped = await gzipCompressString(rewrittenBody);
+        if (zipped) payloadBytes = zipped;
+      }
+      const framed = new Uint8Array(5 + payloadBytes.length);
+      framed[0] = connectFrameFlag;
+      framed[1] = (payloadBytes.length >>> 24) & 0xff;
+      framed[2] = (payloadBytes.length >>> 16) & 0xff;
+      framed[3] = (payloadBytes.length >>> 8) & 0xff;
+      framed[4] = payloadBytes.length & 0xff;
+      framed.set(payloadBytes, 5);
+      newInit.body = blobBodyType !== null && typeof Blob === "function"
+        ? new Blob([framed], { type: blobBodyType })
+        : framed;
+    } else if (isGzipBody) {
+      const zipped = await gzipCompressString(rewrittenBody);
+      if (!zipped) {
+        recordBlock("XHR_TRIPWIRE");
+        adapter.showBlockedBanner("XHR_TRIPWIRE");
+        throw new Error("AIPS_FAIL_CLOSED: UNSUPPORTED_PAYLOAD_TYPE");
+      }
+      newInit.body = blobBodyType !== null && typeof Blob === "function"
+        ? new Blob([zipped], { type: blobBodyType })
+        : zipped;
     } else if (isBinaryBufferBody) {
       newInit.body = new TextEncoder().encode(rewrittenBody);
     } else if (blobBodyType !== null && typeof Blob === "function") {
