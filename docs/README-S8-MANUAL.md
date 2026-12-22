@@ -12,7 +12,7 @@ Dokumen ini merupakan panduan operasional langkah demi langkah untuk pengujian m
 ### A. Menjalankan Backend Sanitasi Lokal (FastAPI v7)
 Buka terminal dan aktifkan environment Python, lalu jalankan backend dengan konfigurasi thread ONNX yang telah dibekukan:
 ```bash
-cd /home/himendra/Documents/folderhimend/code/AI-PromptSecurity
+cd AI-PromptSecurity
 source .venv/bin/activate
 ONNX_INTRA_OP_THREADS=6 uvicorn main:app --host 127.0.0.1 --port 8000
 ```
@@ -28,7 +28,7 @@ INFO:     Application startup complete.
 3. Aktifkan toggle **Developer mode** di pojok kanan atas.
 4. Klik tombol **Load unpacked** di pojok kiri atas.
 5. Pilih direktori repositori:
-   `/home/himendra/Documents/folderhimend/code/AI-PromptSecurity/extension`
+   `./extension`
    *(Gunakan folder `extension/` produksi, bukan build test).*
 6. Pastikan kartu ekstensi muncul dengan rincian:
    - **Nama**: AI Privacy Shield

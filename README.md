@@ -1,242 +1,173 @@
-<div align="center">
+# PROMAN — AI Privacy Shield (v1.3.0)
 
-# 🛡️ PROMAN · AI Privacy Shield
+Zero-proxy, fail-closed browser DLP extension protecting Indonesian PII and developer secrets before prompts leave the browser to ChatGPT & Claude.
 
-### Ready with PROMAN: Safe Prompts, Zero Worry!
+![Manifest V3](https://img.shields.io/badge/Chrome-Manifest%20V3-005224?style=flat-square)
+![FastAPI](https://img.shields.io/badge/Backend-FastAPI-007A36?style=flat-square)
+![ONNX Runtime](https://img.shields.io/badge/Inference-ONNX%20Runtime-0F172A?style=flat-square)
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square)
+![License: MIT](https://img.shields.io/badge/License-MIT-D91E24?style=flat-square)
 
-Screening of personal data and credentials in AI prompts, **100% local**, real-time, with no external proxy.
-
-![Version](https://img.shields.io/badge/version-1.3.0-007A36?style=for-the-badge)
-![Manifest](https://img.shields.io/badge/Chrome-Manifest%20V3-005224?style=for-the-badge)
-![Fail-closed](https://img.shields.io/badge/mode-FAIL--CLOSED-D91E24?style=for-the-badge)
-![Local](https://img.shields.io/badge/data-100%25%20LOCAL-007A36?style=for-the-badge)
-
-</div>
+![PROMAN Demo](docs/assets/demo.gif)
+<!-- Replace docs/assets/demo.gif with a short screen recording GIF (e.g., MASK, WARN, BLOCK, BACKEND_DOWN) or a PNG screenshot. -->
 
 ---
 
-## 📌 Overview
+## 1. The Problem & Threat Model
 
-Users often paste names, national ID numbers (NIK), tax IDs (NPWP), phone numbers, emails, and even API keys straight into cloud-based AI chat boxes. **AI Privacy Shield** (product codename **PROMAN**) intercepts the prompt in the browser, masks sensitive data through a local FastAPI backend, and only sends the sanitized text to the AI provider.
+**Shadow AI** happens when engineers, analysts, or customer-support teams paste real names, ID numbers, internal snippets, or `.env` credentials directly into cloud-based LLM chat interfaces. Once submitted over HTTPS, that data leaves the organization's trust boundary and may be logged, retained, or reviewed outside local control.
 
-| | |
-| :--- | :--- |
-| **No proxy, no Root CA** | No mitmproxy, VM, or intermediary server. All processing happens on the user's computer. |
-| **Dual-world MV3** | `MAIN` + `ISOLATED` + Service Worker, with minimal permissions (`storage`). |
-| **Fail-closed** | If the filter fails, sending is blocked. Original data never slips through. |
+For Indonesia-facing teams, this creates direct compliance exposure under **UU PDP No. 27 Tahun 2022** (Indonesia's Personal Data Protection Law), which mandates protection of both general and specific personal data before cross-border transfer.
+
+PROMAN enforces local client-side Data Loss Prevention (DLP) strictly inside the user's machine (`browser + MV3 extension + 127.0.0.1:8000`) through a **3-tier policy engine** and **fail-closed execution**:
+
+| Action | Triggered By | Runtime Behavior |
+| :--- | :--- | :--- |
+| **`MASK`** | Indonesian & general PII: `PERSON`, `ID_NIK` (16-digit, 4 patterns), `ID_NPWP` (15/16-digit), `ID_PHONE` (`+62`/`62`/`08`), `ID_ADDRESS`, `EMAIL_ADDRESS`, `CREDIT_CARD` (Luhn checksum) | Replaced in-place via single-pass numbered anonymization (`{{PERSON_1}}`, `{{NIK_1}}`, `{{EMAIL_1}}`, etc.). Session dictionary lives only in tab RAM. |
+| **`WARN`** | Code fences (`` ``` ``) and internal markers (`INTERNAL_ONLY`, `CONFIDENTIAL`, `RESTRICTED`, `PROPRIETARY`, `TOP_SECRET`) | Halts outbound fetch and displays an interactive yellow confirmation dialog (**Cancel** = 0 bytes sent; **Send** = forwards sanitized `masked_text`). |
+| **`BLOCK`** | `API_KEY` / secrets (`sk-`, `AIza`, `gh[pousr]_`, `xox[bpar]-`, `AKIA`, JWT, `Bearer`), 20 `detect-secrets` plugins, plus `CUSTOM_SECRET_PATTERNS` | Unconditional hard block (`AIPS_FAIL_CLOSED: SECRET_BLOCKED`) with **0 bytes** egress. Overrides `WARN` and returns redacted values only. |
+
+**Fail-Closed Guarantees (7 Gates):**  
+If any critical check fails, the `window.fetch` / `XMLHttpRequest` wrapper aborts transmission **before** leaving the browser—never falling back to fail-open:
+`BACKEND_DOWN` · `INVALID_BACKEND_RESPONSE` · `SECRET_BLOCKED` · `USER_CANCELLED` · `PROMPT_NOT_FOUND_IN_BODY` · `RESIDUE_AFTER_REWRITE` · `XHR_TRIPWIRE`.
+
+*Out of scope:* malicious in-page scripts (XSS) capable of reading `MAIN` world memory before `document_start`.
 
 ---
 
-## 🧭 Architecture
+## 2. Zero-Proxy Architecture
 
-```text
-Browser (ChatGPT / Claude)
-   │  original prompt
-   ▼
-content_main.js  (MAIN world)  ── intercepts window.fetch / XMLHttpRequest
-   │  MessagePort + requestId
-   ▼
-content_isolated.js  (ISOLATED world)
-   │  chrome.runtime
-   ▼
-background.js  (Service Worker)
-   │  POST http://127.0.0.1:8000/sanitize
-   ▼
-Local FastAPI ── Presidio + Indonesian recognizers + IndoBERT NER (ONNX)
-   │  masked_text
-   ▼
-Anonymized prompt ──► AI server (Untrusted Zone)
+```mermaid
+flowchart LR
+    UI["ChatGPT / Claude Web UI"] --> MAIN["content_main.js (MAIN world / window.fetch & XHR hook)"]
+    MAIN -->|"MessagePort + requestId"| ISO["content_isolated.js (ISOLATED world) & background.js (SW)"]
+    ISO -->|"POST /sanitize (loopback)"| API["Local FastAPI (127.0.0.1:8000)"]
+
+    subgraph HYBRID["Parallel Hybrid Detection Pipeline"]
+        direction TB
+        DET["Deterministic: ID Regex (NIK/NPWP/HP/Address), Luhn, detect-secrets (20 plugins)"]
+        PROB["Probabilistic: cahya/bert-base-indonesian-NER FP32 ONNX (logit recovery tau=0.14, spaCy fallback)"]
+    end
+
+    API --> DET
+    API --> PROB
+    DET --> MASK["Sanitized Payload ({{PERSON_1}}, {{NIK_1}})"]
+    PROB --> MASK
+    MASK -->|"Trust Boundary: Intact HTTPS (No MITM Proxy, No Root CA)"| LLM["Cloud LLM Server (Untrusted Zone)"]
 ```
 
-**Trust boundary:** the browser, the extension, and FastAPI at `127.0.0.1:8000` form the *Trusted Zone*. The AI provider's cloud servers are the *Untrusted Zone*.
+**Security boundaries in code (`main.py`):**
+- **Loopback-only binding:** defaults to `PROMAN_HOST=127.0.0.1` (Docker maps host `127.0.0.1:8000:8000`).
+- **Strict CORS:** explicit `chrome-extension://<ID>` whitelist via `ALLOWED_EXTENSION_IDS`, with optional `PROMAN_ALLOW_ANY_EXTENSION=true` (`^chrome-extension://[a-z]{32}$`) for unpacked reviewers. Public web origins are always rejected.
+- **Header-only DoS guard & optional auth:** rejects `Content-Length > PROMAN_MAX_BODY_BYTES` (`131072` B → HTTP `413`), enforces `max_length=20000` (`422`), and supports optional constant-time `X-PROMAN-Token` auth (`PROMAN_API_TOKEN`).
+- **Zero PII retention:** session mappings live solely in tab memory; `GET /audit/stats` stores only integer counts and 8-hex-char salted SHA-256 conversation hashes inside an LRU-evicted `OrderedDict` (cap `5,000`).
 
 ---
 
-## 🔍 Detection Engine
+## 3. Quantitative Evaluation & PCAP Audit
 
-| Entity | Method |
-| :--- | :--- |
-| `PERSON` | IndoBERT NER (`cahya/bert-base-indonesian-NER`) via ONNX Runtime, with a common-word filter and name recovery (threshold 0.14). Falls back to spaCy `xx_ent_wiki_sm`. |
-| `EMAIL_ADDRESS` | Built-in Presidio recognizer. |
-| `ID_NIK` | 4 regex patterns, 16-digit validation. |
-| `ID_NPWP` | 15- and 16-digit formats, disambiguated by context. |
-| `ID_PHONE` | `+62` / `62` / `08`. |
-| `ID_ADDRESS` | Prefixes `Jl.`, `Jalan`, `Gg.`, `Gang`, `Blok`. |
-| `CREDIT_CARD` | Regex + Luhn checksum. |
-| `API_KEY` | Regex (`sk-`, `AIza`, `ghp_`, `xoxb-`, `AKIA`, JWT, `Bearer`) + 20 `detect-secrets` plugins + custom `CUSTOM_SECRET_PATTERNS`. |
+All figures below are taken directly from recorded evaluation artifacts in [`reports/`](reports/) (no hand-estimated numbers):
 
-### 3-Tier Policy
+| Metric | Measured Result | Scope / Hardware |
+| :--- | :--- | :--- |
+| **Physical Packet Leak (`tcpdump`, `enp5s0`)** | **`0.00%`** (`0/76` PII leaked; `5/5` API keys blocked, `0 bytes` egress) | 50 synthetic multi-entity prompts, deep substring PCAP inspection |
+| **Structured Entities Safe Rate** | **`98.75%`** (`711/720`) | `structured_realistic_500.jsonl` (remaining 9 leaks are non-official NPWP `2-3-3-1-3-4`) |
+| **Structured Recall (Non-Block)** | **`97.71%`** (`469/480`) | `structured_realistic_500.jsonl` |
+| **Browser E2E Pass Rate** | **`400/400`** (`100.00%`) | Positive non-secret prompts via MV3 extension |
+| **Indonesian `PERSON` NER (IndoBERT ONNX)** | Partial Recall **`94.11%`** (`N = 492`) · Partial Precision **`93.35%`** (`N = 496`) | `SYNTH-TEST-3` (independent seed `2027`) |
+| **Real-Time Latency (1,000 chars)** | Median **`100.01 ms`** · P95 **`130.98 ms`** | AMD Ryzen 5 3500 (6C/6T), sequential `n = 100` |
+| **Backend Latency (IndoBERT ONNX 6-thread)** | `31.6 / 45.2 ms` (@ 100 chars) · `57.0 / 85.2 ms` (@ 500 chars) · `107.0 / 174.5 ms` (@ 1,000 chars) | Median / P95 on AMD Ryzen 5 3500 (spaCy fallback: `1.9–14.0 ms`) |
+| **Load Test (Locust)** | **`0%`** failure rate · **`58.04 req/s`** | `25` concurrent clients, `60 s` duration |
 
-| Action | Behavior |
-| :---: | :--- |
-| 🟢 **MASK** | PII is replaced by numbered placeholders, e.g. `{{PERSON_1}}`, `{{NIK_1}}`, `{{EMAIL_1}}`. |
-| 🟡 **WARN** | Code blocks (` ``` `) or internal-document keywords open a **Send / Cancel** dialog. |
-| 🔴 **BLOCK** | API keys and credentials are stopped outright as `SECRET_BLOCKED`. |
+*Reproducibility:* full breakdowns live in [`reports/final_numbers_for_report.md`](reports/final_numbers_for_report.md) and [`reports/final_indicator_table.md`](reports/final_indicator_table.md).
 
-Example transformation:
+---
 
-```text
-Before: Write a letter for Budi Santoso, NIK 3273011406910003, phone 081234567890.
-After : Write a letter for {{PERSON_1}}, NIK {{NIK_1}}, phone {{PHONE_1}}.
+## 4. Design Decisions & Trade-Offs
+
+- **Zero-Proxy (`window.fetch` / XHR interception) over MITM Proxy / Root CA:**  
+  Local TLS-terminating proxies (e.g., `mitmproxy`) require installing a custom Root CA, break certificate pinning, and increase operational attack surface. Intercepting inside the MV3 `MAIN` world at `document_start` preserves native browser HTTPS end-to-end and isolates privileged `chrome.*` APIs in `ISOLATED` world behind a private `MessagePort`.
+- **Auto-unmasking disabled by default (`aips_restore = false`):**  
+  Automatically replacing placeholders back into live ChatGPT/Claude DOM nodes risks re-exposing original PII to third-party page scripts, telemetry observers, or fragile streaming DOM updates. In `v1.3.0`, the restoration UI is hidden and disabled by default so the security guarantee focuses strictly on zero outbound leakage.
+- **Deterministic secret filtering over high-entropy heuristics:**  
+  Generic Base64/Hex entropy detectors and `KeywordDetector` produced a `51.43%` false-positive rate on benign text during offline auditing. Because `API_KEY` triggers a hard `BLOCK`, PROMAN explicitly loads 20 vendor-specific `detect-secrets` plugins instead.
+- **Known Limitations:**
+  - Active support covers **ChatGPT** and **Claude**; **Google Gemini** (XHR / `f.req`) and **DeepSeek** are on the roadmap.
+  - Indonesian NIK has no official mathematical checksum (unlike Luhn for credit cards), so the 16-digit validator errs on the conservative side (may mask non-NIK 16-digit decoys).
+  - Non-official NPWP pattern `2-3-3-1-3-4`, spelled-out numbers, and addresses lacking standard prefixes (`Jl.`, `Jalan`, `Gg.`, `Gang`, `Blok`) are not yet fully covered.
+
+---
+
+## 5. Quick Start (Docker & Manual)
+
+### Option A — Docker Compose (Recommended for Reviewers)
+
+```bash
+git clone https://github.com/himendrafadh/PROMAN.git
+cd PROMAN
+cp .env.example .env   # Optional: customize ALLOWED_EXTENSION_IDS or PROMAN_API_TOKEN
+docker compose up --build
 ```
 
-### Fail-Closed Gates
+The container runs as a non-root user, persists model caches in named volumes (`proman_hf_cache`, `proman_onnx_models`), and publishes strictly on `127.0.0.1:8000`.
 
-| Code | Trigger |
-| :--- | :--- |
-| `BACKEND_DOWN` | The local backend does not respond. |
-| `SECRET_BLOCKED` | An API key or credential is detected. |
-| `USER_CANCELLED` | The user clicks **Cancel** in the Warn dialog. |
-| `RESIDUE_AFTER_REWRITE` | PII fragments remain after the payload is rewritten. |
+### Option B — Local Python (Non-Docker)
 
-Other codes also in use: `INVALID_BACKEND_RESPONSE`, `PROMPT_NOT_FOUND_IN_BODY`, `XHR_TRIPWIRE`.
-
----
-
-## 📊 Evaluation Results
-
-| Metric | Result |
-| :--- | :--- |
-| Physical packet leakage (`tcpdump`, `enp5s0`) | **0.00%** (0/76 entities), 5/5 API-key prompts blocked |
-| Structured entities not leaked | **98.75%** (711/720) |
-| Browser E2E tests | **400/400** succeeded |
-| `PERSON` recall (N = 492) | **94.11%** partial, precision 93.35%, leakage 6.30% |
-| Backend latency, 1,000 characters | median **100.01 ms**, p95 130.98 ms |
-| Locust load, 25 clients | **0%** failures (0/3,431) |
-
-These figures come from the files in [`reports/`](reports/), mainly [`final_numbers_for_report.md`](reports/final_numbers_for_report.md) and [`final_indicator_table.md`](reports/final_indicator_table.md).
-
-> **Honest note:** the 9 full leaks come from a non-official NPWP format with the `2-3-3-1-3-4` pattern. Spelled-out numbers and addresses without a standard prefix are not yet covered. Manual tests on the real ChatGPT and Gemini sites (K8/S8) have not all been run.
-
----
-
-## 🚀 Getting Started
-
-### Prerequisites
-
-- Python 3.10+ (tested on 3.12)
-- Google Chrome or Microsoft Edge
-- Git
-
-### 1. Local backend
-
+**Windows (PowerShell):**
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-
 pip install -r requirements.txt
-pip install onnx
 python -m spacy download xx_ent_wiki_sm
+Copy-Item .env.example .env
 
-# Build the ONNX model (*.onnx files are not stored in the repository)
+# Optional: export ONNX FP32 model for faster CPU inference (otherwise PyTorch is used)
+pip install onnx
 python eval/ner_diagnosis/export_onnx.py
 
-uvicorn main:app --host 127.0.0.1 --port 8000
+python main.py
 ```
 
-Check: `http://127.0.0.1:8000/health` should return `{"status":"ok","engine":"onnx"}`. Swagger docs are at `/docs`.
-
-> If the ONNX model has not been built, the backend automatically uses PyTorch.
-
-### 2. Load the extension
-
-1. Open `chrome://extensions` or `edge://extensions`.
-2. Enable **Developer mode**.
-3. Click **Load unpacked** and select the `extension/` folder.
-4. Copy the extension **ID**. If it differs from the default, set it before running `uvicorn`:
-
-```powershell
-$env:ALLOWED_EXTENSION_IDS="<your-extension-id>"
+**Linux / macOS / Git Bash:**
+```bash
+bash setup.sh          # or: make setup
+# Optional: make export-onnx
+.venv/bin/python main.py   # or: make run
 ```
 
-5. Open `https://chatgpt.com` or `https://claude.ai`, click the extension icon, and make sure **Protect prompt** is on.
+Verify backend health at `http://127.0.0.1:8000/health` (expected: `{"status":"ok","engine":"onnx"}` or `"torch"`/`"spacy"`).
 
-### 3. Demo scenarios
+### Load the Browser Extension (Chrome / Edge)
 
-| # | Scenario | Expected result |
-| :-: | :--- | :--- |
-| 1 | Safe prompt, no PII | Passed through unchanged. |
-| 2 | Prompt with name, NIK, email, phone | Sent as `{{PERSON_1}}`, `{{NIK_1}}`, and so on. |
-| 3 | Prompt with a code block or the word `INTERNAL_ONLY` | **Warn** dialog appears. |
-| 4 | Prompt with an API key | Blocked as `SECRET_BLOCKED`, no outgoing request. |
-| 5 | Stop the backend, then send a prompt | Blocked as `BACKEND_DOWN`. |
+1. Open `chrome://extensions` or `edge://extensions` and enable **Developer mode**.
+2. Click **Load unpacked** and select the **`extension/`** directory.
+3. Copy the generated Extension **ID** and set `ALLOWED_EXTENSION_IDS=<your-id>` in `.env` (or set `PROMAN_ALLOW_ANY_EXTENSION=true`), then restart the backend.
+4. Open `https://chatgpt.com` or `https://claude.ai` and verify the popup reports the backend online.
 
-Verify in **DevTools → Network** (Fetch/XHR filter) that the outgoing payload contains no original data.
+### Quick Verification (Smoke Test & Manual Checks)
 
----
-
-## ⚙️ Configuration
-
-All values are read from backend environment variables (`main.py`).
-
-| Variable | Default | Purpose |
-| :--- | :--- | :--- |
-| `ALLOWED_EXTENSION_IDS` | Bundled extension ID | Extension IDs allowed by CORS (comma-separated). |
-| `INFERENCE_BACKEND` | `onnx` | `onnx` or `pytorch`. |
-| `ONNX_INTRA_OP_THREADS` | `8` | Number of ONNX Runtime threads. |
-| `NER_ENGINE` | `indobert` | `spacy` forces spaCy with no fallback. |
-| `ENABLE_DETECT_SECRETS` | `true` | Enable or disable the `detect-secrets` plugins. |
-| `CUSTOM_SECRET_PATTERNS` | empty | Extra secret regexes (JSON list or comma-separated). |
-| `POLICY_<ENTITY>` | `mask` (`API_KEY`: `block`) | Per-entity action: `mask`, `warn`, `block`. |
-
----
-
-## 🔐 Security & Privacy
-
-- **Strict CORS:** only `chrome-extension://<authorized ID>`, with Private Network Access support.
-- **The placeholder map lives only in tab RAM.** It is never written to disk and disappears when the page reloads.
-- **PII-free audit log:** `GET /audit/stats` contains only entity types and counts, with hashed conversation IDs.
-- **Debug mode** (optional, in the popup) only prints numbers and block-reason codes to the Console, never prompt text.
-- **Threat-model limit:** malicious page scripts (XSS) reading `MAIN` world memory are out of scope.
-
----
-
-## 🧪 Testing
-
-```powershell
-pip install -r requirements-ext.txt
-playwright install chromium
-
-pytest tests/ -v
+Run the automated backend smoke & security tests:
+```bash
+pytest tests/test_security_smoke.py tests/test_privacy_static.py -v
 ```
 
-| File | Focus |
-| :--- | :--- |
-| `tests/test_extension*.py`, `test_alignment.py` | Playwright E2E: interception, Warn, fail-closed, multi-turn. |
-| `tests/test_bugfix_regressions.py` | Backend regressions and a Node harness for the extension. |
-| `tests/test_audit_concurrency.py` | Audit concurrency and `max_length` validation. |
-| `tests/test_privacy_static.py` | Static audit for zero PII leakage in logs. |
-| `eval/ner_diagnosis/` | Evaluation, tuning, and benchmark scripts. |
-| `scripts/` | Latency benchmarks, Locust, PCAP inspection, report-number verification. |
+Manual checks with DevTools (**Network → Fetch/XHR** open):
+- **`MASK`:** Send `Tolong buat surat untuk Budi Santoso, NIK 3273011406910003, HP 081234567890, email budi.santoso@contoh.id.` → Outgoing payload contains `{{PERSON_1}}`, `{{NIK_1}}`, `{{PHONE_1}}`, `{{EMAIL_1}}` with zero raw values.
+- **`BLOCK`:** Send a dummy key formatted like `sk-TEST1234567890abcdef1234567890` → Aborted immediately as `AIPS_FAIL_CLOSED: SECRET_BLOCKED` (`0` new network requests).
+- **`BACKEND_DOWN`:** Stop the backend (`Ctrl+C` or `docker compose down`) and send any prompt → Aborted fail-closed as `AIPS_FAIL_CLOSED: BACKEND_DOWN`.
 
 ---
 
-## 🗂️ Repository Structure
+## 6. Roadmap (v1.4) & Authors
 
-```text
-AI Prompt Security/
-├── main.py                    # FastAPI backend
-├── person_postprocessing.py   # PERSON result cleanup
-├── prompt_segmentation.py     # Long-prompt segmentation (>500 characters)
-├── extension/                 # Chrome MV3 extension
-│   ├── manifest.json
-│   ├── background.js
-│   ├── content_main.js
-│   ├── content_isolated.js
-│   ├── ui/                    # Warn dialog
-│   └── popup/
-├── tests/                     # Automated tests
-├── eval/ner_diagnosis/        # Evaluation and ONNX conversion
-├── scripts/                   # Benchmarks and audits
-├── reports/                   # Measurement results
-└── docs/                      # Guides and UI contract
-```
+### Planned for v1.4
+- **INT8 ONNX quantization** to reduce model footprint (~420 MB FP32 → ~110 MB) and cold-start time.
+- **Opt-in local "Copy with Original Values" side-panel** to restore placeholders outside the LLM DOM without re-exposing PII to page scripts.
+- **Custom keyword & policy settings UI** directly in the extension popup.
+- **Platform adapters** for **Google Gemini (XHR)** and **DeepSeek**.
 
----
+### Authors
+- **Himendra Fadhil Gunawan**
+- **Muhammad Raihan Nugraha**
 
-## 🚧 Limitations & Future Work
-
-- **Validated sites:** ChatGPT and Claude. Gemini and other platforms (DeepSeek, Copilot, Perplexity) are still in the future-work stage.
-- **Response restoration** (putting placeholders back to the original values on screen) is disabled by default (`aips_restore = false`) to stay stable against DOM changes from AI providers.
-- The 16-digit filter is conservative because NIK has no checksum.
-- Planned: a spelled-number converter, non-prefixed address patterns, and fewer false positives on informal greetings.
+Licensed under the [MIT License](LICENSE).

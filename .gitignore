@@ -51,16 +51,44 @@ secrets.json
 *-checkpoint.ipynb
 
 # ==========================================
+# Node.js / Browser Extension Artifacts
+# ==========================================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.crx
+*.xpi
+extension/dist/
+tmp/
+tmp_frames/
+out/
+
+# ==========================================
+# Archives, Packet Captures & Local Backups
+# ==========================================
+*.bundle
+*.pcap
+*.pcapng
+*.cap
+*.tmp
+*.bak
+*.orig
+
+# ==========================================
 # AI Models, Weights & Datasets
 # ==========================================
 *.pt
 *.pth
 *.bin
 *.onnx
+*.onnx.data
 *.safetensors
 *.h5
 *.pkl
 *.joblib
+.cache/
+hf_cache/
 # data/
 # models/
 # datasets/

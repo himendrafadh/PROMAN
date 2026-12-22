@@ -1,0 +1,30 @@
+services:
+  proman-backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: proman-backend
+    restart: unless-stopped
+    # Bind strictly to host loopback so the API is never exposed to the LAN
+    ports:
+      - "127.0.0.1:8000:8000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      PROMAN_HOST: "0.0.0.0"
+      PROMAN_PORT: "8000"
+      INFERENCE_BACKEND: "${INFERENCE_BACKEND:-onnx}"
+      ONNX_INTRA_OP_THREADS: "${ONNX_INTRA_OP_THREADS:-6}"
+      NER_ENGINE: "${NER_ENGINE:-indobert}"
+      PROMAN_ALLOW_ANY_EXTENSION: "${PROMAN_ALLOW_ANY_EXTENSION:-false}"
+      PROMAN_ALLOW_LOCAL_DEV: "${PROMAN_ALLOW_LOCAL_DEV:-false}"
+      PROMAN_API_TOKEN: "${PROMAN_API_TOKEN:-}"
+    volumes:
+      # Persist downloaded HuggingFace weights and exported ONNX models across restarts
+      - proman_hf_cache:/app/.cache/huggingface
+      - proman_onnx_models:/app/eval/ner_diagnosis/artifacts/onnx_models
+
+volumes:
+  proman_hf_cache:
+  proman_onnx_models:

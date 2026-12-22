@@ -20,8 +20,9 @@ class RequestPipelineCache(NamedTuple):
 _REQUEST_STATE = threading.local()
 _INFERENCE_SEMAPHORE = threading.Semaphore(4)
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 from presidio_analyzer import AnalyzerEngine, EntityRecognizer, Pattern, PatternRecognizer, RecognizerResult
 from presidio_analyzer.nlp_engine import NlpEngineProvider
@@ -35,7 +36,35 @@ from prompt_segmentation import create_overlapping_segments, deduplicate_overlap
 import os
 import re
 import hashlib
+import secrets
 from pathlib import Path
+
+
+def _load_dotenv_if_present() -> None:
+    """Lightweight stdlib .env loader (never overrides existing environment variables)."""
+    env_path = Path(__file__).resolve().parent / ".env"
+    if not env_path.is_file():
+        return
+    try:
+        for raw_line in env_path.read_text(encoding="utf-8").splitlines():
+            line = raw_line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            key, value = line.split("=", 1)
+            key = key.strip()
+            value = value.strip().strip('"').strip("'")
+            if key and key not in os.environ:
+                os.environ[key] = value
+    except OSError:
+        logger.warning("Failed to read .env file; continuing with process environment.")
+
+
+_load_dotenv_if_present()
+
+# Server binding and guard configuration (strict loopback by default; Docker sets PROMAN_HOST=0.0.0.0)
+PROMAN_HOST = os.getenv("PROMAN_HOST", "127.0.0.1").strip() or "127.0.0.1"
+PROMAN_PORT = int(os.getenv("PROMAN_PORT", "8000"))
+PROMAN_MAX_BODY_BYTES = int(os.getenv("PROMAN_MAX_BODY_BYTES", "131072"))  # 128 KiB header guard
 
 # Backend inference configuration: "onnx" or "pytorch"
 INFERENCE_BACKEND = os.getenv("INFERENCE_BACKEND", "onnx").lower()
@@ -47,27 +76,79 @@ LONG_PROMPT_CHAR_THRESHOLD = 500
 MAX_SEGMENT_SIZE = 500
 
 # =====================================================================
-# 1. INISIALISASI APLIKASI FASTAPI + CORS
+# 1. INISIALISASI APLIKASI FASTAPI + CORS + SECURITY MIDDLEWARE
 # =====================================================================
-# Allowed Chrome Extension IDs (configured via env var or list).
-# Only explicitly authorized extension IDs are granted CORS access.
-# Web origins (ChatGPT, Claude, Gemini, localhost) and wildcard extension regex are disallowed.
+# Strict CORS policy:
+# - Never uses allow_origins=["*"] and never allows public web origins (ChatGPT/Claude/Gemini).
+# - Default: explicit chrome-extension://<ID> whitelist via ALLOWED_EXTENSION_IDS.
+# - Optional: PROMAN_ALLOW_ANY_EXTENSION=true enables ^chrome-extension://[a-z]{32}$
+#   for unpacked extension reviewers using a different generated Chrome ID.
+# - Optional: PROMAN_ALLOW_LOCAL_DEV=true allows localhost/127.0.0.1 for Locust/pytest browser dev.
 ALLOWED_EXTENSION_IDS = [
     ext_id.strip()
     for ext_id in os.getenv("ALLOWED_EXTENSION_IDS", "aocfjkanlkpekijgbbdoecepmdogkfcc").split(",")
     if ext_id.strip()
 ]
 ALLOWED_CORS_ORIGINS = [f"chrome-extension://{ext_id}" for ext_id in ALLOWED_EXTENSION_IDS]
+PROMAN_ALLOW_ANY_EXTENSION = os.getenv("PROMAN_ALLOW_ANY_EXTENSION", "false").lower() in ("true", "1", "yes")
+PROMAN_ALLOW_LOCAL_DEV = os.getenv("PROMAN_ALLOW_LOCAL_DEV", "false").lower() in ("true", "1", "yes")
 
-app = FastAPI(title="Privacy Protection API", version="1.0")
+_cors_regex_parts: List[str] = []
+if PROMAN_ALLOW_ANY_EXTENSION:
+    _cors_regex_parts.append(r"chrome-extension://[a-z]{32}")
+if PROMAN_ALLOW_LOCAL_DEV:
+    _cors_regex_parts.append(r"https?://(?:127\.0\.0\.1|localhost)(?::\d+)?")
+ALLOWED_CORS_ORIGIN_REGEX = (
+    rf"^(?:{'|'.join(_cors_regex_parts)})$" if _cors_regex_parts else None
+)
+
+app = FastAPI(title="PROMAN — AI Privacy Shield API", version="1.3.0")
+
+
+@app.middleware("http")
+async def security_guard_middleware(request: Request, call_next):
+    """Header-only payload size guard, optional X-PROMAN-Token auth, and defensive headers.
+
+    Never reads or logs HTTP request/response payloads.
+    """
+    # 1. Payload size guard via Content-Length header (complements PromptRequest max_length=20000)
+    content_length = request.headers.get("content-length")
+    if content_length is not None:
+        try:
+            length_val = int(content_length)
+        except ValueError:
+            return JSONResponse(status_code=400, content={"detail": "Invalid Content-Length header"})
+        if length_val < 0:
+            return JSONResponse(status_code=400, content={"detail": "Invalid Content-Length header"})
+        if length_val > PROMAN_MAX_BODY_BYTES:
+            return JSONResponse(
+                status_code=413,
+                content={"detail": f"Request payload exceeds {PROMAN_MAX_BODY_BYTES} bytes limit"},
+            )
+
+    # 2. Optional shared token authentication (non-breaking: disabled when PROMAN_API_TOKEN is empty)
+    expected_token = os.getenv("PROMAN_API_TOKEN", "").strip()
+    if expected_token and request.method != "OPTIONS" and request.url.path != "/health":
+        provided_token = request.headers.get("x-proman-token", "")
+        if not provided_token or not secrets.compare_digest(provided_token, expected_token):
+            return JSONResponse(
+                status_code=401,
+                content={"detail": "Invalid or missing X-PROMAN-Token header"},
+            )
+
+    response = await call_next(request)
+    response.headers.setdefault("X-Content-Type-Options", "nosniff")
+    response.headers.setdefault("Cache-Control", "no-store")
+    return response
+
 
 app.add_middleware(
     CORSMiddleware,
     allow_origins=ALLOWED_CORS_ORIGINS,
-    allow_origin_regex=None,
+    allow_origin_regex=ALLOWED_CORS_ORIGIN_REGEX,
     allow_credentials=True,
     allow_methods=["GET", "POST", "OPTIONS"],
-    allow_headers=["*"],
+    allow_headers=["Content-Type", "X-PROMAN-Token", "Accept"],
     allow_private_network=True,
 )
 
@@ -1491,3 +1572,9 @@ else:
     print(f"NER Startup: runtime=spacy, model_path={PERSON_ENGINE}")
 
 print(f"Sistem NLP siap! Engine PERSON: {PERSON_ENGINE}. Menunggu request...")
+
+
+if __name__ == "__main__":
+    import uvicorn
+
+    uvicorn.run(app, host=PROMAN_HOST, port=PROMAN_PORT)
