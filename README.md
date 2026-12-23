@@ -102,14 +102,22 @@ All figures below are taken directly from recorded evaluation artifacts in [`rep
 
 ### Option A — Docker Compose (Recommended for Reviewers)
 
+> **Note:** Docker runs only the local **FastAPI backend** (`127.0.0.1:8000`). The Chrome/Edge MV3 extension is still loaded manually via **Load unpacked** (see below).
+
 ```bash
 git clone https://github.com/himendrafadh/PROMAN.git
 cd PROMAN
-cp .env.example .env   # Optional: customize ALLOWED_EXTENSION_IDS or PROMAN_API_TOKEN
 docker compose up --build
 ```
 
-The container runs as a non-root user, persists model caches in named volumes (`proman_hf_cache`, `proman_onnx_models`), and publishes strictly on `127.0.0.1:8000`.
+The container uses `requirements-docker.txt` (lean runtime with **CPU-only PyTorch**, `onnx`, and `onnxruntime`), runs as a non-root user (`proman`), persists model caches in named volumes (`proman_hf_cache`, `proman_onnx_models`), and publishes strictly on `127.0.0.1:8000`. Environment variables can be overridden via a `.env` file or shell exports (Compose reads `.env` automatically for `${VAR:-default}` substitution).
+
+On first boot, the backend falls back to PyTorch until the FP32 ONNX graph is exported into the persistent volume (no manual `pip install` needed):
+
+```bash
+docker compose exec proman-backend python eval/ner_diagnosis/export_onnx.py
+docker compose restart
+```
 
 ### Option B — Local Python (Non-Docker)
 

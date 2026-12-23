@@ -12,13 +12,13 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
-# Copy dependency list first for layer caching
-COPY requirements.txt ./
+# Install lean runtime dependencies (CPU-only PyTorch + onnx/onnxruntime)
+COPY requirements-docker.txt ./
 RUN pip install --upgrade pip \
-    && pip install -r requirements.txt \
+    && pip install -r requirements-docker.txt \
     && python -m spacy download xx_ent_wiki_sm
 
-# Copy core backend source files only (zero datasets/tests/secrets in image)
+# Copy core backend source files and ONNX export helper (no datasets/tests/secrets)
 COPY main.py person_postprocessing.py prompt_segmentation.py ./
 COPY eval/ner_diagnosis/export_onnx.py ./eval/ner_diagnosis/export_onnx.py
 

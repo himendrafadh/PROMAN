@@ -1,0 +1,22 @@
+# =====================================================================
+# PROMAN — Runtime-only dependencies for Docker (CPU-only PyTorch)
+# Excludes evaluation/plotting packages (pandas, matplotlib, seaborn,
+# scikit-learn, faker) to keep the container image lean.
+# =====================================================================
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+# Backend & API Framework
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+pydantic>=2.9.0
+
+# Privacy & NLP Engines
+presidio-analyzer>=2.2.355
+presidio-anonymizer>=2.2.355
+spacy>=3.8.0
+phonenumbers>=8.13.0
+torch>=2.0.0
+transformers>=4.40.0
+onnx>=1.16.0
+onnxruntime>=1.18.0
+detect-secrets>=1.5.0
